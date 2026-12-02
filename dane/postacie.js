@@ -11,6 +11,7 @@
 //           wilk: stoi, bieg, szarza, atak, trafiony, smierc
 //           ludzie: stoi, chod, zamach, atak, powrot, trafiony, smierc
 //           Kilka plików w [ ] = animacja, klatki grają po kolei.
+//  skalaObrazkow: 0.5 = obrazki są zapisane w podwójnej rozdzielczości (ostrzejsze)
 //           patrzy: 'prawo' albo 'lewo' — w którą stronę patrzy na obrazkach
 // ============================================================
 
@@ -43,7 +44,7 @@ const POSTACIE = {
   nozownik: { jak: 'bandyta', folder: 'assets/postacie/nozownik' },
 
   wilk: {
-    folder: 'assets/postacie/wilk', patrzy: 'prawo',
+    folder: 'assets/postacie/wilk', skalaObrazkow: 0.5, patrzy: 'prawo',
     klatki: {
       stoi:     'stoi.png',                                   // spoczynek
       bieg:     ['bieg1.png', 'bieg2.png', 'bieg3.png'],      // ruch
@@ -57,7 +58,7 @@ const POSTACIE = {
 
   // Czerwony bandyta z klatek (arkusz od Gemini). wysokosc = wzrost postaci na obrazku (px)
   czerwony_bandyta: {
-    folder: 'assets/postacie/bandyta-klatki', patrzy: 'prawo', wysokosc: 152,
+    folder: 'assets/postacie/bandyta-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 152,
     klatki: {
       stoi:     ['stoi1.png', 'stoi2.png'],
       chod:     ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
@@ -83,7 +84,7 @@ const POSTACIE = {
 
   // Nożownik z klatek. pocisk = obrazek rzucanego noża
   nozownik_klatki: {
-    folder: 'assets/postacie/nozownik-klatki', patrzy: 'prawo', wysokosc: 147, pocisk: 'noz.png', 
+    folder: 'assets/postacie/nozownik-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 147, pocisk: 'noz.png', 
     klatki: {
       atak: ['atak1.png', 'atak2.png'],
       chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
@@ -97,7 +98,7 @@ const POSTACIE = {
 
   // Zbir z klatek (uderzenie w ziemię w klatkach ataku)
   zbir_klatki: {
-    folder: 'assets/postacie/zbir-klatki', patrzy: 'prawo', wysokosc: 150, 
+    folder: 'assets/postacie/zbir-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, 
     klatki: {
       atak: ['atak1.png', 'atak2.png', 'atak3.png'],
       chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
@@ -111,9 +112,9 @@ const POSTACIE = {
 
   // Redan z klatek: ciecie = zamach + 3 ciosy kombo, tarcza, wir, unies/lot/przysiad = skok bojowy
   redan_klatki: {
-    folder: 'assets/postacie/redan-klatki', patrzy: 'prawo', wysokosc: 135, 
+    folder: 'assets/postacie/redan-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 135, 
     klatki: {
-      chod: ['chod3.png', 'chod4.png', 'chod5.png'],
+      chod: ['chod1.png', 'chod2.png'],                 // tylko klatki z mieczem
       ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png', 'ciecie4.png'],
       lot: ['lot1.png'],
       przysiad: ['przysiad1.png'],
@@ -130,7 +131,7 @@ const POSTACIE = {
 
   // Garros z klatek. pocisk = rzucany tasak
   garros_klatki: {
-    folder: 'assets/postacie/garros-klatki', patrzy: 'prawo', wysokosc: 181, pocisk: 'tasak.png', 
+    folder: 'assets/postacie/garros-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 181, pocisk: 'tasak.png', 
     klatki: {
       chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
       ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],

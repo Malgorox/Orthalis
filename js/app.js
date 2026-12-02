@@ -304,6 +304,10 @@ const WSTECZ = { ekSterowanie: 'ekMenu', ekOpcje: 'ekMenu', ekBestiariusz: 'ekMe
 addEventListener('keydown', e => { if (e.code === 'Escape' && !sluchaj && WSTECZ[aktualne]) { e.preventDefault(); pokaz(WSTECZ[aktualne]); } });
 $('#klDomyslne').onclick = () => { OPC.klawisze = JSON.parse(JSON.stringify(DOMYSLNE_KL)); sluchaj = null; zapis.set('orthalis2_opcje', OPC); rysujKlawisze('#klawisze', bohSter(), false); };
 rysujKlawisze('#klawisze', bohSter(), false);
+// Pełny ekran: Esc nie wyrzuca z niego od razu (Chrome: przytrzymaj Esc, żeby wyjść),
+// a jeśli przeglądarka go wyłączy, wraca przy następnym kliknięciu.
+function pelnyEkran() { const p = document.documentElement.requestFullscreen(); if (p && p.then) p.then(() => { try { navigator.keyboard && navigator.keyboard.lock && navigator.keyboard.lock(['Escape']); } catch (e) {} }).catch(() => {}); }
+document.addEventListener('click', () => { if (OPC.pelny && !document.fullscreenElement) { try { pelnyEkran(); } catch (e) {} } }, true);
 document.addEventListener('fullscreenchange', () => { if (aktualne === 'ekOpcje') rysujOpcje(); setTimeout(() => dispatchEvent(new Event('resize')), 50); });
 function rysujOpcje() {
   const b = $('#opAnim'); b.textContent = OPC.anim ? 'Wł.' : 'Wył.'; b.onclick = () => { OPC.anim = !OPC.anim; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
@@ -314,7 +318,7 @@ function rysujOpcje() {
   const NP = { zawsze: 'Zawsze', trafieni: 'Po trafieniu', nigdy: 'Nigdy' }, KP = ['zawsze', 'trafieni', 'nigdy'];
   const bp = $('#opPaski'); bp.textContent = NP[OPC.paski] || 'Po trafieniu'; bp.onclick = () => { OPC.paski = KP[(KP.indexOf(OPC.paski) + 1) % 3]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
   const pe = $('#opPelny'), jest = !!document.fullscreenElement; pe.textContent = jest ? 'Wł.' : 'Wył.';
-  pe.onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+  pe.onclick = () => { OPC.pelny = !document.fullscreenElement; zapis.set('orthalis2_opcje', OPC); try { if (document.fullscreenElement) document.exitFullscreen(); else pelnyEkran(); } catch (e) {} };
   const bf = $('#opFps'); bf.textContent = OPC.fps ? 'Wł.' : 'Wył.'; bf.onclick = () => { OPC.fps = !OPC.fps; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
   [['opMuzyka', 'muzyka'], ['opEfekty', 'efekty']].forEach(([id, k]) => {
     const s = $('#' + id), w = $('#' + id + 'W'), pokazW = () => { w.textContent = OPC[k] + '%'; s.style.setProperty('--p', OPC[k] + '%'); };

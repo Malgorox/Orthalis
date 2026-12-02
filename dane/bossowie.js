@@ -25,8 +25,8 @@ BOSSOWIE.garros = {
   tytul: 'Pan Czerwonej Przełęczy',
   postac: 'garros_klatki',  // 'garros' = stara wersja z części (skala 0.39)
   skala: 0.91,
-  zdrowie: 2600,
-  szybkosc: 115,
+  zdrowie: 800,
+  szybkosc: 140,
   dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'],
              smierc: 'assets/dzwieki/garros/smierc.ogg' },   // ryk = start walki i zmiana fazy
   fazy: [
@@ -35,10 +35,10 @@ BOSSOWIE.garros = {
   ],
   ataki: {
     podejscie:   { },
-    ciecie:      { obrazenia: 22, zasieg: 180, zamach: 0.5, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
-    rzut:        { obrazenia: 22, predkosc: 700, zamach: 0.6, dzwiek: 'assets/dzwieki/garros/rzut.ogg', dzwiekPowrotu: 'assets/dzwieki/garros/powrot.ogg' },
-    tornado:     { obrazenia: 34, czas: 2.6, promien: 135, ostrzezenie: 0.9, dzwiek: 'assets/dzwieki/garros/tornado.ogg' },
-    szarza:      { obrazenia: 24, predkosc: 760, zamach: 0.7, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    ciecie:      { obrazenia: 25, zasieg: 180, zamach: 0.5, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    rzut:        { obrazenia: 40, predkosc: 700, zamach: 0.6, dzwiek: 'assets/dzwieki/garros/rzut.ogg', dzwiekPowrotu: 'assets/dzwieki/garros/powrot.ogg' },
+    tornado:     { obrazenia: 50, czas: 3.0, promien: 135, ostrzezenie: 0.9, dzwiek: 'assets/dzwieki/garros/tornado.ogg' },
+    szarza:      { obrazenia: 30, predkosc: 760, zamach: 0.7, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
     przywolanie: { wrog: 'bandit', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' }
   }
 };

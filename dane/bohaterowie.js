@@ -27,7 +27,7 @@ BOHATEROWIE.redan = {
   skala: 0.93,              // wielkość na ekranie
   zdrowie: 250,
   szybkosc: 240,            // szybkość chodzenia
-  skok: 760,                // siła skoku
+  skok: 700,                // siła skoku
   dzwieki: {
     obrazenia: ['assets/dzwieki/redan/obrazenia-1.ogg', 'assets/dzwieki/redan/obrazenia-2.ogg'],          // gdy Redan dostanie cios
     smierc: 'assets/dzwieki/redan/smierc.ogg',             // gdy Redan polegnie
