@@ -34,7 +34,7 @@ BOHATEROWIE.redan = {
   tytul: 'Rekrut Królestwa Valdoru',
   bron: 'Długi miecz i tarcza z herbem złotego lwa Valdoru.',
   wyglad: 'Młody rycerz w lśniącej płytowej zbroi, z czerwonym pióropuszem na hełmie.',
-  opis: 'Opis wkrótce — tu wpisz historię Redana (skąd pochodzi, dlaczego wstąpił do straży Valdoru, co go czeka na Czerwonej Przełęczy).',
+  opis: 'Syn kowala z przygranicznej wsi Brenna. Gdy bandyci spalili kuźnię jego ojca, Redan przysiągł, że nikt więcej nie zostanie bez obrony. Wstąpił do królewskiej armii Valdoru jako zwykły rekrut, bez tytułu i majątku, z mieczem wykutym jeszcze ręką ojca. Nie jest najsilniejszy ani najbardziej doświadczony, ale nigdy się nie cofa.',
   drzewko: 'redan',         // drzewko talentów Redana z dane/rozwoj.js
   postac: 'redan_klatki',   // wygląd z dane/postacie.js ('redan' = stara wersja z części, skala 0.30)
   skala: 0.70,              // wielkość na ekranie

@@ -168,5 +168,49 @@ const POSTACIE = {
       szarza: ['szarza1.png', 'szarza2.png'],
       trafiony: ['trafiony1.png']
     }
+  },
+
+  // Balkar, boss misji 3. szarza = ciągnie młot (ciecie3) i biegnie (chod3)
+  balkar: {
+    folder: 'assets/postacie/balkar', patrzy: 'prawo', wysokosc: 182, pocisk: 'bomba1.png',
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
+      podpalenie: ['podpalenie1.png', 'podpalenie2.png'],
+      ryk: ['ryk1.png'],
+      rzut: ['rzut1.png', 'rzut2.png', 'rzut3.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png'],
+      uderzenie: ['uderzenie1.png', 'uderzenie2.png', 'uderzenie3.png', 'uderzenie4.png'],
+      szarza: ['ciecie3.png', 'chod3.png']
+    }
+  },
+
+  // Prochownik: wręcz = zamach/atak/powrot (toporek), rzut = garnek z prochem
+  prochownik: {
+    folder: 'assets/postacie/prochownik', patrzy: 'prawo', wysokosc: 225, pocisk: 'garnek1.png',
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      rzut: ['rzut1.png', 'rzut2.png', 'rzut3.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png'],
+      zamach: ['atak1.png'],
+      atak: ['atak2.png'],
+      powrot: ['atak3.png']
+    }
+  },
+
+  // Działo Balkara (1 = stoi, 2 = pali się lont, 3 = strzał)
+  dzialo: {
+    folder: 'assets/postacie/dzialo', patrzy: 'lewo',
+    klatki: { dzialo: ['dzialo1.png', 'dzialo2.png', 'dzialo3.png'] }
+  },
+
+  // Wybuch bomb i garnków z prochem
+  wybuch: {
+    folder: 'assets/postacie/prochownik',
+    klatki: { wybuch: ['wybuch1.png', 'wybuch2.png'] }
   }
 };

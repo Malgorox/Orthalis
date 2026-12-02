@@ -5,6 +5,8 @@
 //
 //  typ:  'wrecz'   – podchodzi i tnie bronią
 //        'dystans' – trzyma dystans i rzuca nożami (pole "predkoscPocisku")
+//                    pocisk: 'bomba' = rzuca łukiem garnkiem z prochem (promienWybuchu)
+//                    wrecz: { zasieg, obrazenia } = z bliska bije bronią zamiast rzucać
 //        'ciezki'  – wolny, uderza w ziemię z falą, nie da się go przewrócić ciosem
 //        'wilk'    – zwierzę rzucające się na bohatera (skacze z pazurami, czasem wyje)
 //  skala:      wielkość na ekranie;  szerokosc: zwężenie postaci (1 = bez zmian, 0.8 = węższa)
@@ -59,4 +61,15 @@ WROGOWIE.alfa = {
   przyzywa: { wrog: 'wolf', ile: 1, limit: 6 },      // wycie przyzywa wilka (limit = maks. wrogów naraz)
   dzwieki: { atak: 'assets/dzwieki/wilk/atak.ogg', trafiony: 'assets/dzwieki/wilk/trafiony.ogg',
              smierc: 'assets/dzwieki/wilk/smierc.ogg', wycie: 'assets/dzwieki/wilk/wycie.ogg' }
+};
+
+// Prochownik — sługus Balkara. Z daleka rzuca garnki z prochem, z bliska tnie toporkiem.
+WROGOWIE.prochownik = {
+  nazwa: 'Prochownik', typ: 'dystans', postac: 'prochownik', skala: 0.56, szerokosc: 0.82,
+  doswiadczenie: 18, zdrowie: 110, obrazenia: 20, szybkosc: 130, zasieg: 520, zamach: 0.6, odnowienie: 2.3,
+  dystans: 300, pocisk: 'bomba', promienWybuchu: 75,
+  wrecz: { zasieg: 85, obrazenia: 14 },
+  dzwieki: { atak: 'assets/dzwieki/balkar/rzut.ogg', wybuch: 'assets/dzwieki/balkar/wybuch.ogg',
+             trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
+             smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };

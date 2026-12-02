@@ -66,5 +66,7 @@ const PORTRETY = {
   'Redan':   'redan',
   'Kapitan': 'kapitan',
   'Garros':  'garros',
-  'Bandyta': 'bandyta'
+  'Bandyta': 'bandyta',
+  'Nadu':    'assets/bestiariusz/ikony/nadu.png',
+  'Balkar':  'assets/bestiariusz/ikony/balkar.png'
 };

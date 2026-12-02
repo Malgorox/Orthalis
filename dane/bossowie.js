@@ -16,6 +16,10 @@
 //    szarza      – rozpędza się przez arenę
 //    przywolanie – woła pomocników (pole "wrog" i "ile")
 //    ogon        – zamach i szeroki cios ogonem (trafia z przodu i z tyłu, pole "zasieg")
+//    bomby       – rzuca bomby łukiem; leżą chwilę (lont) i wybuchają
+//    uderzenie   – uderzenie w ziemię, fale w obie strony (trzeba przeskoczyć, inaczej ogłuszają)
+//  dzialo: działo na arenie — w fazie z podpalaDzialo: true boss ogłusza bohatera i podpala lont,
+//          a działo strzela, gdy boss umiera (strzalPoLinii = po której linijce sceny końcowej)
 //  aura: kolor ciemnej aury wokół bossa ('' = brak);  szerokoscCiala: szerokość ciała do trafień
 //  Każdy atak ma swoje obrazenia i dzwiek. Nowy rodzaj ataku dopisuje Claude.
 // ============================================================
@@ -55,7 +59,7 @@ BOSSOWIE.nadu = {
   szerokoscCiala: 150,
   zdrowie: 1100,
   doswiadczenie: 300,
-  szybkosc: 170,
+  szybkosc: 200,
   aura: '#0a0406',                 // czarna, zła aura
   dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' },
   fazy: [
@@ -63,9 +67,37 @@ BOSSOWIE.nadu = {
     { od: 0.5, nazwa: 'Zew watahy', ataki: ['ciecie', 'szarza', 'ogon', 'przywolanie'], poswiata: '#b0101a', przyspieszenie: 1.25 }
   ],
   ataki: {
-    ciecie:      { obrazenia: 26, zasieg: 170, zamach: 0.45, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },   // ugryzienie
-    szarza:      { obrazenia: 32, predkosc: 820, zamach: 0.6, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
-    ogon:        { obrazenia: 28, zasieg: 210, zamach: 0.55, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
+    ciecie:      { obrazenia: 30, zasieg: 170, zamach: 0.45, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },   // ugryzienie
+    szarza:      { obrazenia: 50, predkosc: 820, zamach: 0.6, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    ogon:        { obrazenia: 50, zasieg: 210, zamach: 0.55, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
     przywolanie: { wrog: 'alfa', ile: 1, dzwiek: 'assets/dzwieki/nadu/ryk.ogg' }
+  }
+};
+
+// Balkar — boss misji „Ogień nad Valdorem”, finał Prologu
+BOSSOWIE.balkar = {
+  nazwa: 'Balkar',
+  tytul: 'Mistrz Prochu',
+  postac: 'balkar',
+  skala: 0.95,
+  szerokoscCiala: 80,
+  zdrowie: 1600,
+  doswiadczenie: 450,
+  szybkosc: 150,
+  dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'], smierc: 'assets/dzwieki/garros/smierc.ogg' },
+  dzialo: { skala: 0.42, odKrawedzi: 150, lontX: 79, lontY: 132, wylotX: 96, wylotY: 133, stoiX: 25,
+            strzalPoLinii: 1, upadaPoLinii: 3, dzwiek: 'assets/dzwieki/balkar/dzialo.ogg' },
+  fazy: [
+    { od: 1.0, ataki: ['ciecie', 'bomby', 'szarza', 'uderzenie', 'podejscie'] },
+    { od: 0.5, nazwa: 'Lont się pali', ataki: ['ciecie', 'bomby', 'szarza', 'uderzenie', 'przywolanie'], poswiata: '#ff6a1a', przyspieszenie: 1.2, podpalaDzialo: true }
+  ],
+  ataki: {
+    ciecie:      { obrazenia: 28, zasieg: 175, zamach: 0.55, dzwiek: 'assets/dzwieki/balkar/mlot.ogg' },
+    bomby:       { obrazenia: 24, ile: 2, dodatkoweWFazie2: 1, rozrzut: 130, lont: 0.9, promien: 85, zamach: 0.6,
+                   dzwiek: 'assets/dzwieki/balkar/rzut.ogg', dzwiekWybuchu: 'assets/dzwieki/balkar/wybuch.ogg' },
+    szarza:      { obrazenia: 30, predkosc: 700, zamach: 0.7, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    uderzenie:   { obrazenia: 18, ogluszenie: 1.2, predkoscFali: 520, zamach: 0.8, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    przywolanie: { wrog: 'prochownik', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' },
+    lont:        { obrazenia: 10, ogluszenie: 2.6, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg', dzwiekLontu: 'assets/dzwieki/balkar/lont.ogg' }
   }
 };

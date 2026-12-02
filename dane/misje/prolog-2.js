@@ -38,7 +38,7 @@ MISJA('prolog-2', {
   boss: {
     id: 'nadu',
     x: 10400,
-    platformy: [{ x: -300, wysokosc: 115, szerokosc: 170, wyglad: 'kamien-maly' }, { x: 130, wysokosc: 115, szerokosc: 170, wyglad: 'kamien-maly' }],
+    platformy: [],             // brak platform na tej arenie
     dialogStart: [['Redan', 'Czarna aura... To nie jest zwykła bestia. To ona strzeże drogi do Balkara.']],
     dialogFazy: { 2: [['Redan', 'Wzywa watahę! Muszę to skończyć, zanim zbiegną się tu wszystkie wilki!']] }
   },

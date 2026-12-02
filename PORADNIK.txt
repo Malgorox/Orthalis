@@ -311,3 +311,14 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Nowy boss: BOSSOWIE.nadu (dane/bossowie.js). Nowy atak "ogon" (pole zasieg), pole "aura" = kolor czarnej aury,
   szerokoscCiala = jak szeroki jest boss do trafień. Przywołanie woła jednego alfę.
 - Grafiki: assets/postacie/alfa, assets/postacie/nadu; dźwięki: assets/dzwieki/nadu.
+
+18. MISJA 3 — OGIEŃ NAD VALDOREM (finał Prologu)
+- Plik: dane/misje/prolog-3.js. Pole dialogLont w bossie = co mówi Balkar, gdy podpala lont.
+- Nowy wróg: WROGOWIE.prochownik. pocisk: 'bomba' = rzuca garnki łukiem (promienWybuchu),
+  wrecz: { zasieg, obrazenia } = z bliska bije toporkiem.
+- Boss BOSSOWIE.balkar: nowe ataki "bomby" (ile, dodatkoweWFazie2, rozrzut, lont, promien)
+  i "uderzenie" (fale po ziemi — trzeba przeskoczyć, inaczej ogłuszają na "ogluszenie" sekund).
+- Działo: pole dzialo w bossie. Faza z podpalaDzialo: true = Balkar ogłusza bohatera i podpala lont
+  (atak "lont"). strzalPoLinii = po której linijce sceny końcowej działo strzela,
+  upadaPoLinii = kiedy Balkar pada.
+- Portrety w dialogach: PORTRETY w dane/ustawienia.js (Nadu i Balkar mają obrazki z Bestiariusza).

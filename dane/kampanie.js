@@ -16,7 +16,8 @@ const KAMPANIE = [
     herb: 'gwiazda',
     misje: [
       { id: 'prolog-1', nazwa: 'Czerwona Przełęcz', dostepna: true },
-      { id: 'prolog-2', nazwa: 'W pogoni za Balkarem', dostepna: true, wymaga: 'prolog-1' }
+      { id: 'prolog-2', nazwa: 'W pogoni za Balkarem', dostepna: true, wymaga: 'prolog-1' },
+      { id: 'prolog-3', nazwa: 'Ogień nad Valdorem', dostepna: true, wymaga: 'prolog-2' }
       // Kolejna misja Prologu: skopiuj linijkę wyżej, np.
       // { id: 'prolog-2', nazwa: 'Nazwa misji', dostepna: true, wymaga: 'prolog-1' }
       // i utwórz plik dane/misje/prolog-2.js (kopia prolog-1.js).

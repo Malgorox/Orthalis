@@ -41,5 +41,15 @@ const BESTIARIUSZ = [
     ikona: 'assets/bestiariusz/ikony/nadu.png', obraz: 'assets/bestiariusz/nadu.png',
     bron: 'Kły, pazury i ciężki ogon. Szarża przez całą arenę.',
     wyglad: 'Ogromny wilk pokryty bliznami po dawnych walkach, z łańcuchami i kośćmi na łapach. Otacza go czarna aura.',
-    opis: 'Opis wkrótce.' }
+    opis: 'Największy wilk, jakiego widziano na Mroźnych Turniach. Pasterze mówią, że kiedyś był zwykłym przywódcą watahy, dopóki ktoś nie założył mu żelaznej obroży i nie nakarmił go czymś, czego nie powinien był tknąć żaden zwierz. Od tamtej pory otacza go czarna aura, a jego rany nigdy do końca się nie goją. Pilnuje górskiego szlaku lepiej niż jakikolwiek oddział.' },
+  { id: 'prochownik', nazwa: 'Prochownik', ranga: 'Sługus Balkara', trudnosc: 3,
+    ikona: 'assets/bestiariusz/ikony/prochownik.png', obraz: 'assets/bestiariusz/prochownik.png',
+    bron: 'Gliniane garnki z prochem i toporek.',
+    wyglad: 'Chudy, umorusany sadzą bandyta w przepalonym fartuchu, z garnkami przy pasie.',
+    opis: 'Najbardziej szaleni spośród ludzi Balkara. Noszą przy pasach gliniane garnki z prochem i rzucają nimi bez namysłu, nie dbając, czy w ogniu zginie wróg, czy towarzysz. Wielu z nich straciło palce, brwi albo słuch, ale żaden nie porzucił swojego mistrza. Gdy podejdziesz za blisko, sięgają po toporki. Najbezpieczniej jest nie stać tam, gdzie właśnie upadł syczący garnek.' },
+  { id: 'balkar', nazwa: 'Balkar', ranga: 'Mistrz Prochu · Boss', boss: true, trudnosc: 5,
+    ikona: 'assets/bestiariusz/ikony/balkar.png', obraz: 'assets/bestiariusz/balkar.png',
+    bron: 'Ciężki kowalski młot i bomby z czarnego prochu.',
+    wyglad: 'Krępy, barczysty mężczyzna w okopconej zbroi, z grubymi rękawicami i pasem pełnym ładunków. Na twarzy ma ślady oparzeń.',
+    opis: 'Niegdyś królewski mistrz puszkarzy Valdoru. Gdy zaczął mieszać proch z zakazaną alchemią, rada królewska skazała go na wygnanie, a jego warsztat spalono. Balkar nie zapomniał. W górach zebrał wyrzutków, oswoił bestie i przez lata budował działo zdolne dosięgnąć stolicy. Garros i jego bandyci napadali na karawany, by zdobyć dla niego żelazo i proch. Wszystko po to, by pewnego dnia Valdor spłonął.' }
 ];
