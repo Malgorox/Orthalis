@@ -1,0 +1,42 @@
+// ============================================================
+//  ORTHALIS — WROGOWIE (zwykłe moby)
+//  Jeden blok = jeden typ wroga. Zmiana tutaj działa we wszystkich misjach.
+//  Nazwę bloku (np. bandit) wpisujesz w falach w pliku misji.
+//
+//  typ:  'wrecz'   – podchodzi i tnie bronią
+//        'dystans' – trzyma dystans i rzuca nożami (pole "predkoscPocisku")
+//        'ciezki'  – wolny, uderza w ziemię z falą, nie da się go przewrócić ciosem
+//        'wilk'    – zwierzę rzucające się na bohatera (skacze z pazurami, czasem wyje)
+//  zasieg:     z jakiej odległości atakuje
+//  zamach:     ile sekund trwa zamach przed ciosem (czas na reakcję gracza)
+//  odnowienie: przerwa między atakami (sekundy)
+//  dzwieki:    atak (zamach/rzut), trafiony (gdy oberwie), smierc
+// ============================================================
+
+const WROGOWIE = {};
+
+WROGOWIE.bandit = {
+  nazwa: 'Bandyta', typ: 'wrecz', postac: 'bandyta', skala: 0.29,
+  zdrowie: 112, obrazenia: 13, szybkosc: 100, zasieg: 85, zamach: 0.45, odnowienie: 1.2,
+  dzwieki: { atak: '', trafiony: '', smierc: '' }
+};
+
+WROGOWIE.nozownik = {
+  nazwa: 'Nożownik', typ: 'dystans', postac: 'nozownik', skala: 0.28,
+  zdrowie: 77, obrazenia: 11, szybkosc: 105, zasieg: 560, zamach: 0.55, odnowienie: 2,
+  dystans: 320, predkoscPocisku: 560,
+  dzwieki: { atak: '', trafiony: '', smierc: '' }
+};
+
+WROGOWIE.zbir = {
+  nazwa: 'Zbir', typ: 'ciezki', postac: 'zbir', skala: 0.38,
+  zdrowie: 416, obrazenia: 26, szybkosc: 60, zasieg: 115, zamach: 0.85, odnowienie: 2.1,
+  dzwieki: { atak: '', trafiony: '', smierc: '' }
+};
+
+WROGOWIE.wolf = {
+  nazwa: 'Wilk górski', typ: 'wilk', postac: 'wilk', skala: 0.24,
+  zdrowie: 74, obrazenia: 11, szybkosc: 175, zasieg: 75, zamach: 0.4, odnowienie: 1.1,
+  szansaWycia: 0.25,        // jak często wilk zawyje przed atakiem (0 = nigdy, 1 = zawsze)
+  dzwieki: { atak: '', trafiony: '', smierc: '', wycie: '' }
+};

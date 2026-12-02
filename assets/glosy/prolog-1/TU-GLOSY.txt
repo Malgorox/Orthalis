@@ -1,0 +1,1 @@
+Tu wrzucaj nagrania dialogów, najlepiej w podfolderze misji (np. glosy/prolog-1/). Ścieżkę wpisujesz jako trzeci element linijki dialogu.

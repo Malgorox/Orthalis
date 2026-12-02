@@ -1,0 +1,232 @@
+=====================================================================
+  ORTHALIS — PORADNIK: JAK SAMEMU ROZBUDOWYWAĆ GRĘ
+=====================================================================
+
+Wszystko, co zmieniasz sam, jest w dwóch miejscach:
+  dane/    – pliki z tekstami, liczbami i nazwami plików (edytujesz je)
+  assets/  – grafiki, muzyka, dźwięki, ikony, nagrania głosów (wrzucasz je)
+
+Folderów js/ i css/ nie musisz ruszać. To silnik gry.
+
+
+---------------------------------------------------------------------
+ 0. ZASADY BEZPIECZNEJ EDYCJI (przeczytaj raz)
+---------------------------------------------------------------------
+- Edytuj w Notepad++ albo VS Code. Nie w Wordzie ani w Notatniku Windows
+  (Notatnik czasem psuje polskie znaki).
+- Teksty zawsze w apostrofach: nazwa: 'Bandyta'
+- Po każdym wpisie przecinek, oprócz ostatniego w nawiasie.
+- Apostrof wewnątrz tekstu poprzedź ukośnikiem: 'Zul\'kesh'
+- Ścieżki do plików piszesz ukośnikiem w prawo: 'assets/dzwieki/miecz.mp3'
+- Wielkość liter w nazwach plików ma znaczenie na GitHubie:
+  Miecz.mp3 to inny plik niż miecz.mp3. Najprościej: same małe litery, bez spacji.
+- Pusty tekst '' oznacza „brak” — gra użyje rzeczy zastępczej
+  (dźwięku, ikony, muzyki wbudowanej w grę).
+
+TESTOWANIE U SIEBIE: rozpakuj folder i kliknij dwa razy index.html.
+Gra otworzy się w przeglądarce. Jeśli zrobisz literówkę, na górze ekranu
+pojawi się czerwony pasek z nazwą pliku, w którym jest błąd. Zepsuta misja
+pokaże się w zakładce Kampania jako „BŁĄD W MISJI”.
+Wskazówka: na GitHubie czerwony pasek pokazuje też numer linii z błędem.
+
+
+---------------------------------------------------------------------
+ 1. GDZIE CO JEST (pliki w folderze dane/)
+---------------------------------------------------------------------
+  ustawienia.js   – grafiki ekranów, muzyka menu, dźwięki interfejsu,
+                    sterowanie, portrety mówiących postaci
+  bohaterowie.js  – bohaterowie: statystyki, umiejętności, ikony, dźwięki
+  wrogowie.js     – zwykłe moby: statystyki i dźwięki
+  bossowie.js     – bossowie: statystyki, fazy walki, ataki, dźwięki
+  kampanie.js     – lista kampanii i misji w zakładce Kampania
+  misje/          – każda misja w osobnym pliku (np. misje/prolog-1.js)
+  bestiariusz.js  – wpisy w księdze przeciwników
+  postacie.js     – plik techniczny (postacie pocięte na części, robi Claude)
+
+
+---------------------------------------------------------------------
+ 2. MUZYKA
+---------------------------------------------------------------------
+Pliki .mp3 wrzucasz do assets/muzyka/
+
+- Muzyka w menu: dane/ustawienia.js, linijka MUZYKA_MENU
+- Muzyka w misji: plik misji, pole  muzyka: 'assets/muzyka/prolog-1.mp3'
+- Muzyka walki z bossem: plik misji, pole  muzykaBoss: 'assets/muzyka/garros.mp3'
+  (puste = przez całą misję gra ta sama muzyka)
+Muzyka zmienia się płynnie (wyciszenie i podgłośnienie).
+
+
+---------------------------------------------------------------------
+ 3. DŹWIĘKI ATAKÓW, OBRAŻEŃ I ANIMACJI
+---------------------------------------------------------------------
+Pliki (.mp3, .ogg, .wav) wrzucasz do assets/dzwieki/
+Krótkie dźwięki (do 1–2 sekund) brzmią najlepiej.
+
+BOHATER (dane/bohaterowie.js):
+  dzwieki: {
+    obrazenia: 'assets/dzwieki/redan-au.mp3',     <- gdy dostanie cios
+    smierc:    'assets/dzwieki/redan-smierc.mp3',
+    blok:      'assets/dzwieki/tarcza-blok.mp3',  <- gdy tarcza zablokuje
+    skok:      'assets/dzwieki/skok.mp3',
+    ladowanie: 'assets/dzwieki/ladowanie.mp3'
+  }
+  Każda umiejętność ma też:
+    dzwiek:          'assets/dzwieki/ciecie.mp3'    <- przy użyciu
+    dzwiekTrafienia: 'assets/dzwieki/trafienie.mp3' <- gdy trafi wroga
+
+WRÓG (dane/wrogowie.js):
+  dzwieki: { atak: '...', trafiony: '...', smierc: '...' }
+
+BOSS (dane/bossowie.js):
+  dzwieki: { ryk: '...', trafiony: '...', smierc: '...' }
+     ryk = początek walki i zmiana fazy
+  Każdy atak bossa ma własne pole dzwiek, np.
+     rzut: { obrazenia: 22, ..., dzwiek: 'assets/dzwieki/tasak-swist.mp3',
+             dzwiekPowrotu: 'assets/dzwieki/tasak-powrot.mp3' }
+
+DŹWIĘKI OGÓLNE (dane/ustawienia.js, DZWIEKI_OGOLNE):
+  klik w menu, przewinięcie dialogu, start fazy, faza ukończona,
+  podniesienie mikstury, zwycięstwo, porażka.
+
+
+---------------------------------------------------------------------
+ 4. IKONY UMIEJĘTNOŚCI
+---------------------------------------------------------------------
+Pliki .png (najlepiej kwadrat 128×128) wrzucasz do assets/ikony/
+W dane/bohaterowie.js przy umiejętności:
+    ikona: 'assets/ikony/ciecie.png'
+Puste = ikona rysowana przez grę.
+
+
+---------------------------------------------------------------------
+ 5. DIALOGI I GŁOSY
+---------------------------------------------------------------------
+Linijka dialogu wygląda tak:
+    ['Kapitan', 'Rekrucie Redan!']
+Z nagranym głosem (trzeci element):
+    ['Kapitan', 'Rekrucie Redan!', 'assets/glosy/prolog-1/kapitan-01.mp3']
+
+Gdzie są dialogi (w pliku misji):
+  scenaStart.dialog   – rozmowa na początku (gracz przewija Spacją)
+  fazy[...].dialog    – krótki komentarz po wejściu w daną fazę
+  boss.dialogStart    – tekst bossa przed walką
+  boss.dialogFazy     – teksty przy zmianie fazy bossa, np. { 2: [...] }
+  scenaKoniec.dialog  – rozmowa po pokonaniu bossa
+
+Portret w okienku rozmowy: dane/ustawienia.js, PORTRETY.
+  'Kapitan': 'kapitan'                         <- postać z gry
+  'Królowa': 'assets/portrety/krolowa.png'     <- własny obrazek
+Imię musi być identyczne jak w dialogu.
+
+Postacie stojące w scenie: scenaStart.postacie / scenaKoniec.postacie
+  { postac: 'kapitan', x: -170 }      <- stoi 170 px na lewo od bohatera
+  { postac: 'kapitan', wchodzi: true } <- wchodzi z lewej strony areny
+
+
+---------------------------------------------------------------------
+ 6. STATYSTYKI
+---------------------------------------------------------------------
+BOHATER:  zdrowie, szybkosc, skok, skala (wielkość na ekranie)
+          umiejętności: obrazenia, odnowienie (sekundy), opis, nazwa
+WRÓG:     zdrowie, obrazenia, szybkosc, zasieg, zamach (czas przed ciosem),
+          odnowienie (przerwa między atakami)
+BOSS:     zdrowie, szybkosc, a każdy atak: obrazenia, zasieg, predkosc,
+          zamach, czas, promien (zależnie od ataku)
+
+Zmiana w bloku wroga działa we wszystkich misjach.
+
+
+---------------------------------------------------------------------
+ 7. NOWA MISJA (np. Rozdział 1 Kampanii Ludzi)
+---------------------------------------------------------------------
+1. Skopiuj plik dane/misje/prolog-1.js i nazwij go ludzie-1.js
+2. W pierwszej linijce zmień id:   MISJA('ludzie-1', {
+3. Zmień w środku: nazwę, opis, cele, ilustrację, tło, muzykę, fazy,
+   wrogów w falach, bossa i dialogi.
+4. W dane/kampanie.js przy tej misji ustaw:  dostepna: true
+   Jeśli misja ma się odblokować dopiero po innej, dopisz:
+       wymaga: 'prolog-1'
+5. Odśwież grę.
+
+Kolejna misja w Prologu: dopisz w dane/kampanie.js w liście misji Prologu
+    { id: 'prolog-2', nazwa: 'Nazwa misji', dostepna: true, wymaga: 'prolog-1' }
+i utwórz plik dane/misje/prolog-2.js (kopia prolog-1.js).
+
+Ważne pola misji:
+  ilustracja – obrazek nad opisem w zakładce Kampania (assets/misje/)
+  tlo.obraz  – panorama rozgrywki (assets/tla/). Lewa strona = start misji,
+               prawa = arena bossa. Najlepiej szeroki obraz, min. 1080 px wysokości.
+  tlo.kolorDrogi / kolorTrawy – kolory pasa ziemi pod postaciami
+  start      – gdzie startuje bohater
+  fazy       – x = miejsce na mapie (rosnąco, co ok. 2000), fale = grupy wrogów
+  wedrowcy   – pojedynczy wrogowie po drodze: [miejsce, 'typ']
+  boss.x     – miejsce areny (ok. 2300 za ostatnią fazą)
+  boss.platformy – platformy na arenie (x względem środka areny, wysokosc, szerokosc)
+               Uwaga: Redan wyskakuje na ok. 135 px, więc wysokosc do 125.
+
+Długość misji: ok. 5 minut to 5 faz po 3 fale i boss.
+
+
+---------------------------------------------------------------------
+ 8. NOWA KAMPANIA (np. po Kampanii Ludzi)
+---------------------------------------------------------------------
+W dane/kampanie.js skopiuj cały blok kampanii { id: 'ludzie', ... },
+zmień id, nazwę, podtytuł, herb i listę misji.
+herb: 'gwiazda', 'lew' albo własny obrazek: 'assets/herby/orkowie.png'
+
+
+---------------------------------------------------------------------
+ 9. NOWY BOHATER
+---------------------------------------------------------------------
+1. Przyślij Claude grafikę postaci — zostanie pocięta na części
+   i dopisana do dane/postacie.js.
+2. W dane/bohaterowie.js skopiuj blok BOHATEROWIE.redan = { ... },
+   zmień nazwę bloku (np. BOHATEROWIE.lyra) i pole postac.
+3. Umiejętności składasz z gotowych typów:
+     'kombo'  – trzy cięcia bronią
+     'tarcza' – pchnięcie tarczą, ogłusza, blokuje z przodu
+     'szarza' – rozpęd przez wrogów
+     'wir'    – obrót, rani dookoła (uderzenia: ile razy)
+     'skok'   – wyskok i fala uderzeniowa przy lądowaniu
+     'pocisk' – rzut lub strzał przed siebie (predkosc, obrazPocisku)
+4. W pliku misji wpisz: bohater: 'lyra'
+5. Dopisz imię do PORTRETY w dane/ustawienia.js.
+Zupełnie nowy rodzaj ruchu (np. leczenie, teleport) dopisuje Claude.
+
+
+---------------------------------------------------------------------
+ 10. NOWY WRÓG I NOWY BOSS
+---------------------------------------------------------------------
+WRÓG: grafikę tnie Claude (dane/postacie.js). Potem w dane/wrogowie.js
+kopiujesz blok, zmieniasz nazwę bloku, postac, typ i liczby.
+  typ: 'wrecz' (miecz), 'dystans' (rzuca nożami), 'ciezki' (uderza w ziemię),
+       'wilk' (zwierzę rysowane przez grę)
+Inny kolor tej samej grafiki (jak Nożownik i Zbir z Bandyty) też robi Claude.
+
+BOSS: w dane/bossowie.js kopiujesz blok Garrosa. Fazy:
+  { od: 0.5, nazwa: 'Krwawy szał', ataki: [...], poswiata: '#ff2a1e', przyspieszenie: 1.3 }
+  od 0.5 = faza zaczyna się przy 50% zdrowia (na pasku pojawi się znacznik).
+Gotowe ataki: podejscie, ciecie, rzut, tornado, szarza, przywolanie.
+Nowy rodzaj ataku dopisuje Claude.
+
+
+---------------------------------------------------------------------
+ 11. BESTIARIUSZ
+---------------------------------------------------------------------
+dane/bestiariusz.js — każdy wpis:
+  { id: 'bandit', nazwa: 'Bandyta', ranga: '...', obraz: '...', opis: '...' }
+id musi być takie samo jak nazwa bloku wroga lub bossa.
+Bossowie: dopisz boss: true (czerwona ramka), opcjonalnie bron i wyglad.
+Wpis wroga odblokowuje się po przejściu fazy, w której wystąpił.
+Wpis bossa — po jego pokonaniu.
+
+
+---------------------------------------------------------------------
+ 12. WRZUCANIE NA GITHUB
+---------------------------------------------------------------------
+Wgraj cały folder (index.html, css, js, dane, assets) do repozytorium,
+zastępując stare pliki. Strona odświeży się po 1–2 minutach.
+Jeśli coś się nie zmieniło: Ctrl + F5.
+
+Konta i postęp graczy zapisują się w przeglądarce, więc po aktualizacji
+nikt nie traci postępu.

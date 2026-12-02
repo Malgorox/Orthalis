@@ -1,0 +1,45 @@
+// ============================================================
+//  ORTHALIS — KAMPANIE (lista w zakładce Kampania)
+//  Każda kampania ma listę misji. Misja z dostepna: true ma swój plik
+//  w folderze dane/misje/ o tej samej nazwie co id (np. dane/misje/prolog-1.js).
+//
+//  dostepna: false        -> misja na szaro z napisem "Wkrótce"
+//  wymaga: 'prolog-1'     -> misja odblokuje się dopiero po ukończeniu tamtej
+//  herb: 'gwiazda' | 'lew' | ścieżka do obrazka (np. 'assets/herby/orkowie.png')
+// ============================================================
+
+const KAMPANIE = [
+  {
+    id: 'prolog',
+    nazwa: 'Prolog',
+    podtytul: 'Początek opowieści',
+    herb: 'gwiazda',
+    misje: [
+      { id: 'prolog-1', nazwa: 'Czerwona Przełęcz', dostepna: true }
+      // Kolejna misja Prologu: skopiuj linijkę wyżej, np.
+      // { id: 'prolog-2', nazwa: 'Nazwa misji', dostepna: true, wymaga: 'prolog-1' }
+      // i utwórz plik dane/misje/prolog-2.js (kopia prolog-1.js).
+    ]
+  },
+  {
+    id: 'ludzie',
+    nazwa: 'Kampania Ludzi',
+    podtytul: '12 rozdziałów',
+    herb: 'lew',
+    misje: [
+      { id: 'ludzie-1',  nazwa: 'Rozdział 1: Królestwo Valdoru', dostepna: false },
+      { id: 'ludzie-2',  nazwa: 'Rozdział 2',  dostepna: false },
+      { id: 'ludzie-3',  nazwa: 'Rozdział 3',  dostepna: false },
+      { id: 'ludzie-4',  nazwa: 'Rozdział 4',  dostepna: false },
+      { id: 'ludzie-5',  nazwa: 'Rozdział 5',  dostepna: false },
+      { id: 'ludzie-6',  nazwa: 'Rozdział 6',  dostepna: false },
+      { id: 'ludzie-7',  nazwa: 'Rozdział 7',  dostepna: false },
+      { id: 'ludzie-8',  nazwa: 'Rozdział 8',  dostepna: false },
+      { id: 'ludzie-9',  nazwa: 'Rozdział 9',  dostepna: false },
+      { id: 'ludzie-10', nazwa: 'Rozdział 10', dostepna: false },
+      { id: 'ludzie-11', nazwa: 'Rozdział 11', dostepna: false },
+      { id: 'ludzie-12', nazwa: 'Rozdział 12', dostepna: false }
+    ]
+  }
+  // Nowa kampania (np. Orków): skopiuj cały blok { id: 'ludzie', ... } i zmień nazwy.
+];

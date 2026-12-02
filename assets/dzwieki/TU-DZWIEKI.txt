@@ -1,0 +1,1 @@
+Tu wrzucaj efekty dźwiękowe (.mp3, .ogg, .wav). Nazwy wpisujesz w plikach z folderu dane/ (patrz PORADNIK.txt).

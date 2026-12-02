@@ -1,0 +1,306 @@
+// ============================================================
+//  ORTHALIS — ekrany, konta, tła i animacje
+// ============================================================
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- zapis ---------- */
+const pam = {};
+const zapis = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (pam[k] ?? d); } catch (e) { return pam[k] ?? d; } },
+  set(k, v) { pam[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let DB = zapis.get('orthalis2_konta', { konta: {} });
+let OPC = Object.assign({ anim: true, muzyka: 60, efekty: 80, glosy: 90 }, zapis.get('orthalis2_opcje', {}));
+let USER = null;
+
+async function hash(login, haslo, sol) {
+  const d = new TextEncoder().encode(sol + '|' + login.toLowerCase() + '|' + haslo);
+  try { const b = await crypto.subtle.digest('SHA-256', d); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { let h = 2166136261; for (const c of d) { h ^= c; h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(16); }
+}
+
+/* ---------- dźwięk: muzyka, efekty, głosy ---------- */
+let AC = null, master;
+let wGrze = false;
+const muz = new Audio(); muz.loop = true; muz.preload = 'auto'; muz.volume = 0;
+let muzPlik = '', fadeT = null;
+const glosnosc = () => (OPC.muzyka / 100) * (wGrze ? .6 : 1);
+function fade(cel, poKoncu) { clearInterval(fadeT); fadeT = setInterval(() => { const d = cel - muz.volume; if (Math.abs(d) < .03) { muz.volume = cel; clearInterval(fadeT); if (poKoncu) poKoncu(); } else muz.volume = Math.max(0, Math.min(1, muz.volume + Math.sign(d) * .03)); }, 50); }
+// zmienia muzykę z płynnym wyciszeniem; ten sam plik = nic nie zmienia
+function muzyka(plik) {
+  plik = plik || MUZYKA_MENU;
+  if (plik === muzPlik && !muz.paused) { fade(glosnosc()); return; }
+  const start = () => { muzPlik = plik; muz.src = plik; muz.volume = 0; if (OPC.muzyka > 0) muz.play().then(() => fade(glosnosc())).catch(() => {}); };
+  if (!muz.paused && muz.volume > 0) fade(0, start); else start();
+}
+function graj() { if (OPC.muzyka > 0) muzyka(muzPlik || MUZYKA_MENU); }
+function cisza() { clearInterval(fadeT); muz.pause(); }
+// efekty dźwiękowe z plików (kilka może grać naraz)
+const pulaEf = {};
+function efekt(plik) {
+  if (!plik || OPC.efekty <= 0) return;
+  const pula = pulaEf[plik] = pulaEf[plik] || [];
+  let a = pula.find(x => x.paused || x.ended); if (!a) { if (pula.length >= 4) a = pula[0]; else { a = new Audio(plik); pula.push(a); } }
+  a.volume = OPC.efekty / 100; try { a.currentTime = 0; } catch (e) {} a.play().catch(() => {});
+}
+// głos w dialogu — nowa linijka przerywa poprzednią
+const glosA = new Audio();
+function glos(plik) { glosA.pause(); if (!plik || OPC.glosy <= 0) return; glosA.src = plik; glosA.volume = OPC.glosy / 100; glosA.play().catch(() => {}); }
+window.DZW = { efekt, glos, muzyka, efekty: () => OPC.efekty / 100 };
+function audio() {
+  if (muz.paused) graj();
+  if (AC) return;
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = .35; master.connect(AC.destination); } catch (e) { AC = null; }
+}
+function ton(f, d, typ = 'triangle', g = .08, opozn = 0) {
+  if (!AC || OPC.efekty <= 0) return; g *= OPC.efekty / 100;
+  const t = AC.currentTime + opozn, o = AC.createOscillator(), v = AC.createGain();
+  o.type = typ; o.frequency.value = f; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .02); v.gain.exponentialRampToValueAtTime(.0008, t + d);
+  o.connect(v); v.connect(master); o.start(t); o.stop(t + d + .05);
+}
+const klik = () => { if (DZWIEKI_OGOLNE.klik) efekt(DZWIEKI_OGOLNE.klik); else ton(660, .08, 'triangle', .06); };
+
+/* ---------- misje: każda w osobnym pliku dane/misje/<id>.js ---------- */
+window.MISJE = {};
+window.MISJA = (id, dane) => { window.MISJE[id] = dane; };
+const bledyMisji = {};
+function wczytajMisje(gotowe) {
+  // pliki misji wczytujemy po kolei, żeby wiedzieć, w którym jest ewentualny błąd
+  const lista = []; KAMPANIE.forEach(k => k.misje.forEach(m => { if (m.dostepna) lista.push(m.id); }));
+  const nastepna = () => { const id = lista.shift(); if (!id) return gotowe();
+    window.OSTATNI_BLAD = null; const s = document.createElement('script'); s.src = 'dane/misje/' + id + '.js';
+    s.onload = () => { const b = window.OSTATNI_BLAD; if (!MISJE[id]) bledyMisji[id] = 'Błąd w pliku dane/misje/' + id + '.js' + (b && b.linia ? ', linia ' + b.linia : '') + (b && b.msg && b.msg !== 'Script error.' ? ' (' + b.msg + ')' : '') + '. Plik musi zaczynać się od MISJA(\'' + id + '\', {'; nastepna(); };
+    s.onerror = () => { bledyMisji[id] = 'Nie znaleziono pliku dane/misje/' + id + '.js'; nastepna(); };
+    document.body.appendChild(s); };
+  nastepna();
+}
+
+
+/* ---------- tła ---------- */
+// Jeśli w assets/ jest grafika — używamy jej. Jeśli nie — malujemy tło zastępcze.
+const tla = {};
+function wczytaj(klucz) {
+  return new Promise(ok => {
+    if (tla[klucz] !== undefined) return ok(tla[klucz]);
+    const img = new Image();
+    img.onload = () => { tla[klucz] = EKRANY[klucz] || klucz; ok(tla[klucz]); };
+    img.onerror = () => { tla[klucz] = namaluj(klucz); ok(tla[klucz]); };
+    img.src = EKRANY[klucz] || klucz;
+  });
+}
+function namaluj(klucz) {
+  const W = 1600, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const R = n => { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); };
+  const noc = klucz !== 'logowanie';
+  let gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, noc ? '#0d1224' : '#1c2448'); gr.addColorStop(.55, noc ? '#3a2a4a' : '#6b4a6a'); gr.addColorStop(1, noc ? '#c0603a' : '#f0a060');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(255,240,220,${R(i) * .7})`; g.fillRect(R(i + 1) * W, R(i + 2) * H * .5, 1.5, 1.5); }
+  const sx = klucz === 'menu' ? 1150 : 1200, sy = 560;
+  gr = g.createRadialGradient(sx, sy, 0, sx, sy, 420); gr.addColorStop(0, 'rgba(255,200,130,.75)'); gr.addColorStop(1, 'rgba(255,160,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#ffe2b0'; g.beginPath(); g.arc(sx, sy, 70, 0, 7); g.fill();
+  const grzbiet = (baza, amp, f, kol, s) => { g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 10) g.lineTo(x, baza - (Math.sin(x * f + s) * amp + Math.sin(x * f * 2.7 + s * 2) * amp * .4)); g.lineTo(W, H); g.fillStyle = kol; g.fill(); };
+  grzbiet(600, 80, .004, '#4a4068', 1); grzbiet(660, 60, .006, '#2e2a48', 3);
+  // zamek na wzgórzu
+  const zx = klucz === 'kampania' ? 380 : 420, zy = 610;
+  g.fillStyle = '#1a1626';
+  g.beginPath(); g.moveTo(zx - 260, H); g.quadraticCurveTo(zx - 160, zy - 10, zx, zy); g.quadraticCurveTo(zx + 180, zy - 10, zx + 300, H); g.fill();
+  const wieza = (x, w, h, dach) => { g.fillRect(x - w / 2, zy - h, w, h); for (let i = 0; i < w / 10; i++) if (i % 2 === 0) g.fillRect(x - w / 2 + i * 10, zy - h - 10, 10, 10); if (dach) { g.beginPath(); g.moveTo(x - w / 2 - 6, zy - h); g.lineTo(x, zy - h - dach); g.lineTo(x + w / 2 + 6, zy - h); g.fill(); } };
+  wieza(zx - 120, 50, 150, 70); wieza(zx + 110, 46, 130, 60); g.fillRect(zx - 110, zy - 100, 220, 100); wieza(zx - 10, 70, 230, 110); wieza(zx + 40, 30, 180, 60);
+  g.fillStyle = '#ffcf7a'; for (let i = 0; i < 14; i++) { const x = zx - 100 + R(i + 40) * 200, y = zy - 30 - R(i + 60) * 160; g.fillRect(x, y, 4, 7); }
+  const flaga = (x, y) => { g.fillStyle = '#1a1626'; g.fillRect(x, y - 50, 3, 50); g.fillStyle = '#9a2a2a'; g.beginPath(); g.moveTo(x + 3, y - 50); g.lineTo(x + 34, y - 44); g.lineTo(x + 3, y - 36); g.fill(); };
+  flaga(zx - 10, zy - 340); flaga(zx - 120, zy - 220);
+  grzbiet(760, 40, .008, '#14111e', 5);
+  for (let i = 0; i < 40; i++) { const x = R(i + 80) * W, h = 80 + R(i + 90) * 120; g.fillStyle = '#0c0a14'; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(x - h * (.3 - k * .07), 800 - h * k * .25); g.lineTo(x, 800 - h * (.45 + k * .25)); g.lineTo(x + h * (.3 - k * .07), 800 - h * k * .25); g.fill(); } }
+  g.fillStyle = '#0a0810'; g.fillRect(0, 790, W, H - 790);
+  if (klucz === 'kampania' || klucz === 'prolog') { g.fillStyle = 'rgba(10,8,16,.35)'; g.fillRect(0, 0, W, H); }
+  return c.toDataURL('image/jpeg', .85);
+}
+async function ustawTlo(klucz) {
+  const url = await wczytaj(klucz), t = $('#tlo');
+  t.style.opacity = 0;
+  setTimeout(() => { t.style.backgroundImage = `url("${url}")`; t.style.opacity = 1; }, 250);
+}
+
+/* ---------- iskry i mgła ---------- */
+const fx = $('#fx'), fc = fx.getContext('2d');
+let FW = 0, FH = 0;
+function dopasuj() { const d = Math.min(devicePixelRatio || 1, 2); FW = innerWidth; FH = innerHeight; fx.width = FW * d; fx.height = FH * d; fc.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener('resize', dopasuj); dopasuj();
+const iskry = Array.from({ length: 70 }, () => nowaIskra(true));
+function nowaIskra(start) { return { x: Math.random() * innerWidth, y: start ? Math.random() * innerHeight : innerHeight + 10, v: 20 + Math.random() * 50, r: .8 + Math.random() * 2.2, f: Math.random() * 7, a: .4 + Math.random() * .6 }; }
+const mgla = Array.from({ length: 7 }, (_, i) => ({ x: Math.random() * innerWidth, y: innerHeight * (.55 + Math.random() * .4), r: 200 + Math.random() * 250, v: 8 + Math.random() * 14 }));
+let ost = performance.now();
+function klatka(t) {
+  const dt = Math.min(.05, (t - ost) / 1000); ost = t;
+  if (aktualne === 'ekGra') { requestAnimationFrame(klatka); return; }   // w trakcie gry iskry menu stoją (oszczędza wydajność)
+  fc.clearRect(0, 0, FW, FH);
+  if (OPC.anim) {
+    for (const m of mgla) { m.x += m.v * dt; if (m.x - m.r > FW) m.x = -m.r; const g = fc.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r); g.addColorStop(0, 'rgba(200,180,220,.07)'); g.addColorStop(1, 'rgba(200,180,220,0)'); fc.fillStyle = g; fc.fillRect(m.x - m.r, m.y - m.r, m.r * 2, m.r * 2); }
+    for (const s of iskry) {
+      s.y -= s.v * dt; s.x += Math.sin(t / 900 + s.f) * 18 * dt; if (s.y < -10) Object.assign(s, nowaIskra(false));
+      const a = s.a * (.6 + .4 * Math.sin(t / 200 + s.f));
+      const g = fc.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4); g.addColorStop(0, `rgba(255,200,110,${a})`); g.addColorStop(1, 'rgba(255,140,60,0)');
+      fc.fillStyle = g; fc.beginPath(); fc.arc(s.x, s.y, s.r * 4, 0, 7); fc.fill();
+    }
+  }
+  requestAnimationFrame(klatka);
+}
+requestAnimationFrame(klatka);
+
+/* ---------- przejścia między ekranami ---------- */
+const TLO_EKRANU = { ekLogin: 'logowanie', ekMenu: 'menu', ekOpcje: 'menu', ekSterowanie: 'menu', ekBestiariusz: 'kampania', ekKampania: 'kampania', ekMisja: 'kampania', ekGra: 'kampania' };
+let aktualne = null;
+function pokaz(id) {
+  if (id === aktualne) return;
+  const z = $('#zaslona'); z.classList.add('on');
+  setTimeout(() => {
+    $$('.ekran').forEach(e => e.classList.toggle('on', e.id === id));
+    if (TLO_EKRANU[id] !== TLO_EKRANU[aktualne]) ustawTlo(TLO_EKRANU[id]);
+    aktualne = id; const sc = document.getElementById('scena'); sc.scrollTop = 0; sc.scrollLeft = 0; document.body.classList.toggle('login', id === 'ekLogin'); document.body.classList.toggle('menu', TLO_EKRANU[id] === 'menu'); document.body.classList.toggle('wgrze', id === 'ekGra'); ['#tlo', '#fx', '#winieta'].forEach(s => { $(s).style.display = id === 'ekGra' ? 'none' : ''; });
+    if (id === 'ekKampania') rysujKampanie();
+    if (id === 'ekOpcje') rysujOpcje();
+    if (id === 'ekBestiariusz') rysujBestiariusz();
+    z.classList.remove('on');
+  }, aktualne ? 420 : 0);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; audio(); klik();
+  if (b.dataset.idz) pokaz(b.dataset.idz);
+});
+
+/* ---------- logowanie ---------- */
+let trybNowe = false;
+function tryb(nowe) {
+  trybNowe = nowe; $('#zmienTryb').textContent = nowe ? 'Masz już konto? Zaloguj się' : 'Nie masz konta? Załóż nowe';
+  $('#formLogin').classList.toggle('nowe', nowe); $('#btnLogin').textContent = nowe ? 'Załóż konto' : 'Zaloguj';
+  $('#pHaslo').autocomplete = nowe ? 'new-password' : 'current-password'; $('#blad').textContent = '';
+}
+$('#zmienTryb').onclick = () => tryb(!trybNowe);
+$('#startBtn').onclick = () => { audio(); $('#ekLogin').classList.add('forma'); setTimeout(() => $('#pLogin').focus(), 300); };
+addEventListener('keydown', e => { if (aktualne === 'ekLogin' && !$('#ekLogin').classList.contains('forma')) $('#startBtn').click(); });
+$('#formLogin').addEventListener('submit', async e => {
+  e.preventDefault(); audio();
+  const login = $('#pLogin').value.trim(), haslo = $('#pHaslo').value, klucz = login.toLowerCase(), blad = $('#blad');
+  if (!/^[\p{L}\d_\-]{3,20}$/u.test(login)) { blad.textContent = 'Login: 3–20 znaków (litery, cyfry, _ lub -).'; return; }
+  if (haslo.length < 4) { blad.textContent = 'Hasło musi mieć co najmniej 4 znaki.'; return; }
+  if (trybNowe) {
+    if (haslo !== $('#pHaslo2').value) { blad.textContent = 'Hasła się różnią.'; return; }
+    if (DB.konta[klucz]) { blad.textContent = 'Taki login już istnieje.'; return; }
+    const sol = Math.random().toString(36).slice(2);
+    DB.konta[klucz] = { login, sol, hash: await hash(login, haslo, sol), postep: {}, utworzono: Date.now() };
+    zapis.set('orthalis2_konta', DB);
+  } else {
+    const k = DB.konta[klucz];
+    if (!k) { blad.textContent = 'Nie ma takiego konta. Załóż nowe.'; return; }
+    if (await hash(login, haslo, k.sol) !== k.hash) { blad.textContent = 'Błędne hasło.'; return; }
+  }
+  USER = klucz; try { sessionStorage.setItem('orthalis2_user', klucz); } catch (_) {}
+  $('#pHaslo').value = ''; $('#pHaslo2').value = '';
+  ton(392, .5, 'triangle', .08); ton(523, .6, 'triangle', .08, .12); ton(659, .8, 'triangle', .08, .24);
+  wejdzDoMenu();
+});
+function wejdzDoMenu() { $('#kto').textContent = 'Zalogowano jako ' + DB.konta[USER].login; pokaz('ekMenu'); }
+$('#btnWyloguj').onclick = () => { USER = null; try { sessionStorage.removeItem('orthalis2_user'); } catch (_) {} tryb(false); $('#ekLogin').classList.remove('forma'); pokaz('ekLogin'); };
+
+/* ---------- kampania ---------- */
+const HERB = {
+  gwiazda: '<svg class="herb" viewBox="0 0 40 40"><path d="M20 3l4 12h12l-10 7 4 13-10-8-10 8 4-13L4 15h12z" fill="#d8b04a" stroke="#2a1806" stroke-width="2"/></svg>',
+  lew: '<svg class="herb" viewBox="0 0 40 40"><path d="M6 4h28v14c0 10-7 16-14 19C13 34 6 28 6 18z" fill="#2f4fa8" stroke="#cfd6dc" stroke-width="2.5"/><path d="M14 26c2-6 4-10 9-12-1 3 0 5 3 6-3 0-4 2-5 5 2-1 4 0 5 2-4-1-8 0-12-1z" fill="#e3b43a"/></svg>'
+};
+const herb = h => HERB[h] || (h && h.includes('/') ? `<img class="herb" src="${esc(h)}" alt="">` : HERB.gwiazda);
+const postep = () => (USER && DB.konta[USER].postep) || {};
+// misja grywalna = ma plik, ma dostepna: true i (jeśli ma "wymaga") tamta misja jest ukończona
+function stanMisji(m) { if (!m.dostepna) return 'wkrotce'; if (bledyMisji[m.id] || !MISJE[m.id]) return 'blad'; if (m.wymaga && !postep()[m.wymaga]) return 'zablokowana'; return 'ok'; }
+let wybKamp = KAMPANIE[0] && KAMPANIE[0].id, wybMisja = null;
+function rysujKampanie() {
+  $('#listaKampanii').innerHTML = KAMPANIE.map(k => { const gra = k.misje.some(m => stanMisji(m) === 'ok');
+    return `<div class="kamp">
+      <button class="kampNag${k.id === wybKamp ? ' on' : ''}" data-kamp="${esc(k.id)}">
+        <span class="${gra ? '' : 'zablok'}">${herb(k.herb)}</span>
+        <span><b class="${gra ? '' : 'zablok'}">${esc(k.nazwa)}</b><small>${gra ? esc(k.podtytul || '') : 'Zablokowana — ' + esc(k.podtytul || '')}</small></span>
+      </button>
+      ${k.id === wybKamp ? `<ul class="misje">${k.misje.map(m => { const s = stanMisji(m), uk = postep()[m.id]; return `<li><button data-misja="${esc(m.id)}" ${s === 'ok' || s === 'blad' ? '' : 'disabled'} class="${m.id === wybMisja ? 'on' : ''}">${uk ? '✓ ' : ''}${esc(m.nazwa)}${s === 'wkrotce' ? ' <small>(wkrótce)</small>' : s === 'zablokowana' ? ' <small>(zablokowana)</small>' : ''}</button></li>`; }).join('')}</ul>` : ''}
+    </div>`; }).join('');
+  $$('[data-kamp]').forEach(b => b.onclick = () => { wybKamp = b.dataset.kamp; const k = KAMPANIE.find(x => x.id === wybKamp); wybMisja = (k.misje.find(m => stanMisji(m) === 'ok') || {}).id || null; rysujKampanie(); });
+  $$('[data-misja]').forEach(b => b.onclick = () => { wybMisja = b.dataset.misja; rysujKampanie(); });
+  rysujOpis();
+}
+function rysujOpis() {
+  const k = KAMPANIE.find(x => x.id === wybKamp); if (!k) return; const box = $('#opisMisji');
+  if (!wybMisja) wybMisja = (k.misje.find(m => stanMisji(m) === 'ok') || {}).id || null;
+  const wpis = k.misje.find(x => x.id === wybMisja), m = wpis && MISJE[wpis.id];
+  if (wpis && bledyMisji[wpis.id]) { box.innerHTML = `<div class="znacznik">BŁĄD W MISJI</div><h2>${esc(wpis.nazwa)}</h2><p class="lore">${esc(bledyMisji[wpis.id])}.</p><p class="maly">Sprawdź przecinki, nawiasy i apostrofy w pliku misji. Szczegóły: konsola przeglądarki (F12).</p>`; return; }
+  if (!wpis || !m) {
+    box.innerHTML = `<div class="znacznik">${esc(k.nazwa.toUpperCase())}</div><h2>${esc(k.nazwa)}</h2><div class="ilustracja zablok" id="ilu"></div><p class="lore">Ta kampania jest jeszcze zablokowana.</p><p class="maly">${k.misje.length} misji w przygotowaniu.</p>`;
+    wczytaj('kampania').then(u => { const i = $('#ilu'); if (i) i.style.backgroundImage = `url("${u}")`; }); return;
+  }
+  const uk = postep()[wpis.id];
+  box.innerHTML = `<div class="znacznik">${esc(k.nazwa.toUpperCase())}${uk ? ' · UKOŃCZONA' : ''}</div><h2>${esc(m.nazwa || wpis.nazwa)}</h2><div class="ilustracja" id="ilu"></div><p class="lore"></p>${m.cele && m.cele.length ? `<div class="maly">Cele misji</div><ul class="cele">${m.cele.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}<button class="przycisk" id="btnStart">Rozpocznij</button>`;
+  box.querySelector('.lore').textContent = m.opis || '';
+  $('#ilu').style.backgroundImage = m.ilustracja ? `url("${m.ilustracja}")` : '';
+  $('#btnStart').onclick = () => { $('#misjaZnacznik').textContent = k.nazwa.toUpperCase(); $('#misjaTytul').textContent = m.nazwa || wpis.nazwa; $('#misjaTekst').textContent = m.opis || ''; rysujKlawisze('#klawisze2', BOHATEROWIE[m.bohater] || BOHATEROWIE.redan, true); pokaz('ekMisja'); };
+}
+
+/* ---------- sterowanie i opcje ---------- */
+function rysujKlawisze(sel, H, opisy) {
+  const um = Object.entries(H.umiejetnosci || {}).map(([k, u]) => [k, u.nazwa + (opisy && u.opis ? ' — ' + u.opis : '')]);
+  $(sel).innerHTML = [[STEROWANIE.ruch, 'Ruch'], [STEROWANIE.skok, 'Skok'], [STEROWANIE.zeskok, 'Zeskok z platformy'], ...um, [STEROWANIE.pauza, 'Pauza']].map(([k, o]) => `<kbd>${esc(k)}</kbd><span>${esc(o)}</span>`).join('');
+}
+rysujKlawisze('#klawisze', BOHATEROWIE.redan || Object.values(BOHATEROWIE)[0], false);
+function rysujOpcje() {
+  const b = $('#opAnim'); b.textContent = OPC.anim ? 'Wł.' : 'Wył.'; b.onclick = () => { OPC.anim = !OPC.anim; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
+  [['opMuzyka', 'muzyka'], ['opEfekty', 'efekty'], ['opGlosy', 'glosy']].forEach(([id, k]) => {
+    const s = $('#' + id), w = $('#' + id + 'W'), pokazW = () => { w.textContent = OPC[k] + '%'; s.style.setProperty('--p', OPC[k] + '%'); };
+    s.value = OPC[k]; pokazW();
+    s.oninput = () => { OPC[k] = +s.value; pokazW(); zapis.set('orthalis2_opcje', OPC);
+      if (k === 'muzyka') { clearInterval(fadeT); muz.volume = glosnosc(); if (OPC.muzyka > 0 && muz.paused) graj(); if (OPC.muzyka === 0) cisza(); } };
+    s.onchange = () => { if (k === 'efekty') { audio(); ton(660, .12, 'triangle', .1); } };
+  });
+}
+
+/* ---------- rozgrywka ---------- */
+$('#btnGraj').onclick = () => {
+  const m = MISJE[wybMisja]; if (!m) return; const k = KAMPANIE.find(x => x.id === wybKamp);
+  m.kampaniaNazwa = k ? k.nazwa : ''; const id = wybMisja;
+  document.activeElement && document.activeElement.blur(); pokaz('ekGra'); wGrze = true; muzyka(m.muzyka || MUZYKA_MENU);
+  setTimeout(() => window.GRA.start(m, wygrana => {
+    if (wygrana && USER) { DB.konta[USER].postep = DB.konta[USER].postep || {}; DB.konta[USER].postep[id] = Date.now(); zapis.set('orthalis2_konta', DB); }
+    wGrze = false; muzyka(MUZYKA_MENU); pokaz('ekKampania');
+  }), 450);
+};
+
+/* ---------- bestiariusz ---------- */
+const odkryte = () => (USER && DB.konta[USER].bestiariusz) || {};
+window.ODBLOKUJ = id => { if (!USER) return; const k = DB.konta[USER]; k.bestiariusz = k.bestiariusz || {}; if (!k.bestiariusz[id]) { k.bestiariusz[id] = Date.now(); zapis.set('orthalis2_konta', DB); } };
+let wybBest = null;
+function obrazWpisu(w, duzy) {
+  const src = duzy && w.obrazDuzy ? w.obrazDuzy : w.obraz;
+  if (src) { const i = new Image(); i.src = src; i.alt = ''; return i; }
+  const c = document.createElement('canvas'); c.width = 240; c.height = 300;
+  const rysuj = () => window.GRA && window.GRA.portretWroga(c, w.id); rysuj(); setTimeout(rysuj, 400); return c;
+}
+function rysujBestiariusz() {
+  const od = odkryte(), siatka = $('#bestSiatka'); siatka.innerHTML = '';
+  $('#bestLicznik').textContent = 'Odkryto ' + BESTIARIUSZ.filter(w => od[w.id]).length + ' z ' + BESTIARIUSZ.length;
+  BESTIARIUSZ.forEach(w => {
+    const b = document.createElement('button'); b.className = 'bestPole' + (od[w.id] ? '' : ' cien') + (w.boss ? ' boss' : '') + (wybBest === w.id ? ' on' : '');
+    b.appendChild(obrazWpisu(w, false)); const s = document.createElement('span'); s.textContent = od[w.id] ? w.nazwa : '???'; b.appendChild(s);
+    b.onclick = () => { wybBest = w.id; rysujBestiariusz(); }; siatka.appendChild(b);
+  });
+  const w = BESTIARIUSZ.find(x => x.id === wybBest), box = $('#bestOpis');
+  if (!w) { box.innerHTML = '<h2>Księga przeciwników</h2><p class="lore">Każdy wróg, którego pokonasz, trafia do tej księgi. Wpis odblokowuje się po przejściu fazy, w której go spotkałeś. Bossowie pojawiają się po zwycięstwie nad nimi.</p>'; return; }
+  if (!od[w.id]) { box.innerHTML = '<div class="znacznik">' + (w.boss ? 'BOSS' : 'PRZECIWNIK') + '</div><h2>???</h2><div class="bestObraz" id="bestIlu"></div><p class="lore">Jeszcze nie spotkałeś tego przeciwnika. Przejdź etap, w którym się pojawia, aby odkryć wpis.</p>'; const im = obrazWpisu(w, true); im.style.filter = 'brightness(0) opacity(.7)'; $('#bestIlu').appendChild(im); return; }
+  box.innerHTML = `<div class="znacznik">${w.boss ? 'BOSS' : 'PRZECIWNIK'}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.ranga || '')}</div><div class="bestObraz" id="bestIlu"></div>${w.bron || w.wyglad ? `<dl>${w.bron ? `<dt>Broń</dt><dd>${esc(w.bron)}</dd>` : ''}${w.wyglad ? `<dt>Wygląd</dt><dd>${esc(w.wyglad)}</dd>` : ''}</dl>` : ''}<div class="maly">Historia</div><p class="lore">${esc(w.opis)}</p>`;
+  $('#bestIlu').appendChild(obrazWpisu(w, true));
+}
+
+/* ---------- start ---------- */
+muzPlik = MUZYKA_MENU; muz.src = MUZYKA_MENU;
+wczytajMisje(() => {
+  let u = null; try { u = sessionStorage.getItem('orthalis2_user'); } catch (_) {}
+  if (u && DB.konta[u]) { USER = u; $('#kto').textContent = 'Zalogowano jako ' + DB.konta[u].login; pokaz('ekMenu'); } else pokaz('ekLogin');
+});
+}
