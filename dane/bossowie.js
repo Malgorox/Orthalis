@@ -79,10 +79,10 @@ BOSSOWIE.balkar = {
   nazwa: 'Balkar',
   tytul: 'Mistrz Prochu',
   postac: 'balkar',
-  skala: 0.95,
+  skala: 0.90,
   szerokoscCiala: 80,
-  zdrowie: 1600,
-  doswiadczenie: 450,
+  zdrowie: 1500,
+  doswiadczenie: 500,
   szybkosc: 150,
   dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'], smierc: 'assets/dzwieki/garros/smierc.ogg' },
   dzialo: { skala: 0.42, odKrawedzi: 150, lontX: 79, lontY: 132, wylotX: 96, wylotY: 133, stoiX: 25,
@@ -92,12 +92,12 @@ BOSSOWIE.balkar = {
     { od: 0.5, nazwa: 'Lont się pali', ataki: ['ciecie', 'bomby', 'szarza', 'uderzenie', 'przywolanie'], poswiata: '#ff6a1a', przyspieszenie: 1.2, podpalaDzialo: true }
   ],
   ataki: {
-    ciecie:      { obrazenia: 28, zasieg: 175, zamach: 0.55, dzwiek: 'assets/dzwieki/balkar/mlot.ogg' },
-    bomby:       { obrazenia: 24, ile: 2, dodatkoweWFazie2: 1, rozrzut: 130, lont: 0.9, promien: 85, zamach: 0.6,
+    ciecie:      { obrazenia: 35, zasieg: 150, zamach: 0.55, dzwiek: 'assets/dzwieki/balkar/mlot.ogg' },
+    bomby:       { obrazenia: 50, ile: 1, dodatkoweWFazie2: 1, rozrzut: 130, lont: 0.9, promien: 85, zamach: 0.6,
                    dzwiek: 'assets/dzwieki/balkar/rzut.ogg', dzwiekWybuchu: 'assets/dzwieki/balkar/wybuch.ogg' },
-    szarza:      { obrazenia: 30, predkosc: 700, zamach: 0.7, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
-    uderzenie:   { obrazenia: 18, ogluszenie: 1.2, predkoscFali: 520, zamach: 0.8, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
-    przywolanie: { wrog: 'prochownik', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' },
-    lont:        { obrazenia: 10, ogluszenie: 2.6, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg', dzwiekLontu: 'assets/dzwieki/balkar/lont.ogg' }
+    szarza:      { obrazenia: 50, predkosc: 700, zamach: 0.7, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    uderzenie:   { obrazenia: 25, ogluszenie: 1.0, predkoscFali: 520, zamach: 0.8, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    przywolanie: { wrog: 'prochownik', ile: 1, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' },
+    lont:        { obrazenia: 10, ogluszenie: 3.0, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg', dzwiekLontu: 'assets/dzwieki/balkar/lont.ogg' }
   }
 };
