@@ -16,6 +16,7 @@
 //          np. 'assets/ikony/ciecie.png'. Puste = ikona rysowana przez grę.
 //  dzwiek: odtwarzany przy użyciu umiejętności. dzwiekTrafienia: gdy trafi wroga.
 //  Pliki dźwiękowe: .mp3, .ogg lub .wav w assets/dzwieki/
+//  Kilka plików w nawiasie [ 'a.ogg', 'b.ogg' ] = gra losuje jeden (mniej monotonnie).
 // ============================================================
 
 const BOHATEROWIE = {};
@@ -24,31 +25,37 @@ BOHATEROWIE.redan = {
   imie: 'Redan',
   postac: 'redan',          // wygląd z dane/postacie.js
   skala: 0.30,              // wielkość na ekranie
-  zdrowie: 260,
+  zdrowie: 250,
   szybkosc: 240,            // szybkość chodzenia
   skok: 760,                // siła skoku
   dzwieki: {
-    obrazenia: '',          // gdy Redan dostanie cios
-    smierc: '',             // gdy Redan polegnie
-    blok: '',               // gdy tarcza zablokuje cios
-    skok: '',               // skok Spacją
-    ladowanie: ''           // lądowanie po skoku
+    obrazenia: ['assets/dzwieki/redan/obrazenia-1.ogg', 'assets/dzwieki/redan/obrazenia-2.ogg'],          // gdy Redan dostanie cios
+    smierc: 'assets/dzwieki/redan/smierc.ogg',             // gdy Redan polegnie
+    blok: 'assets/dzwieki/redan/blok.ogg',               // gdy tarcza zablokuje cios
+    skok: 'assets/dzwieki/redan/skok.ogg',               // skok Spacją
+    ladowanie: 'assets/dzwieki/redan/ladowanie.ogg'           // lądowanie po skoku
   },
   umiejetnosci: {
-    Q: { nazwa: 'Cięcie', typ: 'kombo', obrazenia: 22, odnowienie: 0.36,
+    Q: { nazwa: 'Cięcie', typ: 'kombo', obrazenia: 20, odnowienie: 0.36,
          opis: 'Seria trzech cięć mieczem (trzymaj Q).',
-         ikona: 'assets/ikony/Redan/Q.png', dzwiek: '', dzwiekTrafienia: '' },
-    W: { nazwa: 'Uderzenie tarczą', typ: 'tarcza', obrazenia: 18, odnowienie: 4, ogluszenie: 1.5,
+         ikona: 'assets/ikony/Redan/Q.png',
+         dzwiek: ['assets/dzwieki/redan/q-zamach-1.ogg', 'assets/dzwieki/redan/q-zamach-2.ogg', 'assets/dzwieki/redan/q-zamach-3.ogg'],
+         dzwiekTrafienia: ['assets/dzwieki/redan/q-trafienie-1.ogg', 'assets/dzwieki/redan/q-trafienie-2.ogg', 'assets/dzwieki/redan/q-trafienie-3.ogg'] },
+    W: { nazwa: 'Uderzenie tarczą', typ: 'tarcza', obrazenia: 10, odnowienie: 5, ogluszenie: 1.0,
          opis: 'Pchnięcie tarczą, ogłusza wrogów i blokuje ciosy z przodu.',
-         ikona: 'assets/ikony/Redan/W.png', dzwiek: '', dzwiekTrafienia: '' },
+         ikona: 'assets/ikony/Redan/W.png',
+         dzwiek: 'assets/dzwieki/redan/w-tarcza.ogg', dzwiekTrafienia: 'assets/dzwieki/redan/w-trafienie.ogg' },
     E: { nazwa: 'Szarża', typ: 'szarza', obrazenia: 30, odnowienie: 6,
          opis: 'Rozpęd przez wrogów z tarczą przed sobą.',
-         ikona: 'assets/ikony/Redan/E.png', dzwiek: '', dzwiekTrafienia: '' },
-    R: { nazwa: 'Wir ostrzy', typ: 'wir', obrazenia: 20, odnowienie: 9, uderzenia: 3,
+         ikona: 'assets/ikony/Redan/E.png',
+         dzwiek: 'assets/dzwieki/redan/e-szarza.ogg', dzwiekTrafienia: 'assets/dzwieki/redan/e-trafienie.ogg' },
+    R: { nazwa: 'Wir ostrzy', typ: 'wir', obrazenia: 15, odnowienie: 10, uderzenia: 3,
          opis: 'Seria obrotowych cięć wokół siebie.',
-         ikona: 'assets/ikony/Redan/R.png', dzwiek: '', dzwiekTrafienia: '' },
-    Shift: { nazwa: 'Skok bojowy', typ: 'skok', obrazenia: 45, odnowienie: 10,
+         ikona: 'assets/ikony/Redan/R.png',
+         dzwiek: 'assets/dzwieki/redan/r-wir.ogg', dzwiekTrafienia: ['assets/dzwieki/redan/r-trafienie-1.ogg', 'assets/dzwieki/redan/r-trafienie-2.ogg'] },
+    Shift: { nazwa: 'Skok bojowy', typ: 'skok', obrazenia: 25, odnowienie: 10,
          opis: 'Wyskok i uderzenie w ziemię z falą uderzeniową.',
-         ikona: 'assets/ikony/Redan/S.png', dzwiek: '', dzwiekTrafienia: '' }
+         ikona: 'assets/ikony/Redan/S.png',
+         dzwiek: 'assets/dzwieki/redan/s-skok.ogg', dzwiekTrafienia: 'assets/dzwieki/redan/s-uderzenie.ogg' }
   }
 };

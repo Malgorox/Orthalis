@@ -8,7 +8,8 @@
 //  szkielet 'zbrojny' = części: tulow, noga1, noga2, miecz, reka2
 //  jak: 'redan' = ta sama budowa co Redan, tylko inne obrazki (inny folder)
 //  klatki = postać z osobnych obrazków-póz (bez cięcia na części), np. wilk:
-//           stoi (spoczynek i bieg), atak (skok z pazurami), wycie
+//           stoi, bieg, szarza, atak, trafiony, smierc (opcjonalnie wycie).
+//           Kilka plików w [ ] = animacja, klatki grają po kolei.
 //           patrzy: 'prawo' albo 'lewo' — w którą stronę patrzy na obrazkach
 // ============================================================
 
@@ -42,7 +43,14 @@ const POSTACIE = {
 
   wilk: {
     folder: 'assets/postacie/wilk', patrzy: 'prawo',
-    klatki: { stoi: 'stoi.png', atak: 'atak.png', wycie: 'wycie.png' }
+    klatki: {
+      stoi:     'stoi.png',                                   // spoczynek
+      bieg:     ['bieg1.png', 'bieg2.png', 'bieg3.png'],      // ruch
+      szarza:   ['szarza1.png', 'szarza2.png', 'szarza3.png'],// przygotowanie i wybicie do skoku
+      atak:     ['atak1.png', 'atak2.png', 'atak3.png'],      // ugryzienie
+      trafiony: ['trafiony1.png', 'trafiony2.png', 'trafiony3.png'],
+      smierc:   ['smierc1.png', 'smierc2.png', 'smierc3.png']
+    }
   },
   zbir:     { jak: 'bandyta', folder: 'assets/postacie/zbir' },
 

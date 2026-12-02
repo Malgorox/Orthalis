@@ -11,6 +11,7 @@
 //  zamach:     ile sekund trwa zamach przed ciosem (czas na reakcję gracza)
 //  odnowienie: przerwa między atakami (sekundy)
 //  dzwieki:    atak (zamach/rzut), trafiony (gdy oberwie), smierc
+//              kilka plików w [ ] = gra losuje jeden
 // ============================================================
 
 const WROGOWIE = {};
@@ -18,25 +19,32 @@ const WROGOWIE = {};
 WROGOWIE.bandit = {
   nazwa: 'Bandyta', typ: 'wrecz', postac: 'bandyta', skala: 0.29,
   zdrowie: 112, obrazenia: 13, szybkosc: 100, zasieg: 85, zamach: 0.45, odnowienie: 1.2,
-  dzwieki: { atak: '', trafiony: '', smierc: '' }
+  dzwieki: { atak: 'assets/dzwieki/wrogowie/miecz-zamach.ogg',
+             trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
+             smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
 
 WROGOWIE.nozownik = {
   nazwa: 'Nożownik', typ: 'dystans', postac: 'nozownik', skala: 0.28,
   zdrowie: 77, obrazenia: 11, szybkosc: 105, zasieg: 560, zamach: 0.55, odnowienie: 2,
   dystans: 320, predkoscPocisku: 560,
-  dzwieki: { atak: '', trafiony: '', smierc: '' }
+  dzwieki: { atak: 'assets/dzwieki/wrogowie/noz-rzut.ogg',
+             trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
+             smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
 
 WROGOWIE.zbir = {
   nazwa: 'Zbir', typ: 'ciezki', postac: 'zbir', skala: 0.38,
   zdrowie: 416, obrazenia: 26, szybkosc: 60, zasieg: 115, zamach: 0.85, odnowienie: 2.1,
-  dzwieki: { atak: '', trafiony: '', smierc: '' }
+  dzwieki: { atak: 'assets/dzwieki/wrogowie/zbir-zamach.ogg',
+             trafiony: 'assets/dzwieki/wrogowie/zbir-trafiony.ogg',
+             smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
 
 WROGOWIE.wolf = {
-  nazwa: 'Wilk górski', typ: 'wilk', postac: 'wilk', skala: 0.24,
+  nazwa: 'Wilk górski', typ: 'wilk', postac: 'wilk', skala: 0.64,
   zdrowie: 74, obrazenia: 11, szybkosc: 175, zasieg: 75, zamach: 0.4, odnowienie: 1.1,
   szansaWycia: 0.25,        // jak często wilk zawyje przed atakiem (0 = nigdy, 1 = zawsze)
-  dzwieki: { atak: '', trafiony: '', smierc: '', wycie: '' }
+  dzwieki: { atak: 'assets/dzwieki/wilk/atak.ogg', trafiony: 'assets/dzwieki/wilk/trafiony.ogg',
+             smierc: 'assets/dzwieki/wilk/smierc.ogg', wycie: 'assets/dzwieki/wilk/wycie.ogg' }
 };

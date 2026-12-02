@@ -61,6 +61,15 @@ Muzyka zmienia się płynnie (wyciszenie i podgłośnienie).
 ---------------------------------------------------------------------
 Pliki (.mp3, .ogg, .wav) wrzucasz do assets/dzwieki/
 Krótkie dźwięki (do 1–2 sekund) brzmią najlepiej.
+Wszystkie dźwięki gry są już w assets/dzwieki/ w podfolderach
+(redan, wrogowie, wilk, garros, ogolne). Chcesz inny? Wrzuć swój plik
+i zmień ścieżkę w danych albo nadpisz plik pod tą samą nazwą.
+
+KILKA WERSJI JEDNEGO DŹWIĘKU — gra losuje jedną za każdym razem:
+    dzwiekTrafienia: ['assets/dzwieki/redan/q-trafienie-1.ogg',
+                      'assets/dzwieki/redan/q-trafienie-2.ogg']
+Jeśli plik się nie wczyta (literówka, brak pliku), gra zagra dźwięk
+wbudowany, żeby nie było ciszy.
 
 BOHATER (dane/bohaterowie.js):
   dzwieki: {
@@ -86,7 +95,13 @@ BOSS (dane/bossowie.js):
 
 DŹWIĘKI OGÓLNE (dane/ustawienia.js, DZWIEKI_OGOLNE):
   klik w menu, przewinięcie dialogu, start fazy, faza ukończona,
-  podniesienie mikstury, zwycięstwo, porażka.
+  podniesienie kuli zdrowia, zwycięstwo, porażka.
+
+KULA ZDROWIA (dane/ustawienia.js, PRZEDMIOTY.kulaZdrowia):
+  obraz    – grafika kuli (assets/przedmioty/kula-zdrowia.png)
+  leczy    – ile zdrowia przywraca (0.18 = 18%)
+  szansa   – szansa, że wypadnie z wroga (0.18 = 18%)
+  wielkosc – średnica na ekranie w pikselach
 
 
 ---------------------------------------------------------------------
@@ -99,7 +114,7 @@ Puste = ikona rysowana przez grę.
 
 
 ---------------------------------------------------------------------
- 5. DIALOGI I GŁOSY
+ 5. DIALOGI (nagrania głosów są opcjonalne)
 ---------------------------------------------------------------------
 Linijka dialogu wygląda tak:
     ['Kapitan', 'Rekrucie Redan!']
@@ -214,8 +229,16 @@ Nowy rodzaj ataku dopisuje Claude.
  11. BESTIARIUSZ
 ---------------------------------------------------------------------
 dane/bestiariusz.js — każdy wpis:
-  { id: 'bandit', nazwa: 'Bandyta', ranga: '...', obraz: '...', opis: '...' }
+  { id: 'bandit', nazwa: 'Bandyta', ranga: '...', trudnosc: 1,
+    ikona: '...', obraz: '...', opis: '...' }
 id musi być takie samo jak nazwa bloku wroga lub bossa.
+ikona    – kwadratowy portret w kafelku (256×256, głowa i ramiona).
+           Wszystkie ikony mają ten sam kształt, więc wyglądają równo.
+obraz    – duży obrazek w opisie (cała postać).
+trudnosc – gwiazdki od 1 do 5.
+Statystyki (zdrowie, obrażenia, szybkość, sposób walki, ataki bossa)
+gra wypisuje sama na podstawie wrogowie.js i bossowie.js — zmienisz
+statystykę wroga, zmieni się też w Bestiariuszu.
 Bossowie: dopisz boss: true (czerwona ramka), opcjonalnie bron i wyglad.
 Wpis wroga odblokowuje się po przejściu fazy, w której wystąpił.
 Wpis bossa — po jego pokonaniu.
@@ -230,3 +253,12 @@ Jeśli coś się nie zmieniło: Ctrl + F5.
 
 Konta i postęp graczy zapisują się w przeglądarce, więc po aktualizacji
 nikt nie traci postępu.
+
+
+---------------------------------------------------------------------
+ 13. GRA SIĘ TNIE?
+---------------------------------------------------------------------
+Opcje → Licznik klatek (FPS): Wł. — w prawym dolnym rogu zobaczysz FPS.
+Poniżej ~50 FPS ustaw Opcje → Jakość grafiki w grze: Średnia albo Niska.
+W Chrome sprawdź też: Ustawienia → System → „Używaj akceleracji
+graficznej, gdy jest dostępna" musi być WŁĄCZONE (potem Uruchom ponownie).

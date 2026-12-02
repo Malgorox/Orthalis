@@ -17,13 +17,23 @@ const MUZYKA_MENU = 'assets/muzyka/glowna.mp3';
 
 // Dźwięki interfejsu i wydarzeń w grze (wspólne dla wszystkich misji)
 const DZWIEKI_OGOLNE = {
-  klik:            '',   // kliknięcie przycisku w menu
-  dalejDialog:     '',   // przewinięcie linijki dialogu Spacją
-  startFazy:       '',   // zamknięcie areny, początek fazy
-  fazaUkonczona:   '',   // wszystkie fale pokonane
-  leczenie:        '',   // podniesienie zielonej mikstury
-  zwyciestwo:      '',   // misja ukończona
-  porazka:         ''    // śmierć bohatera
+  klik:            'assets/dzwieki/ogolne/klik.ogg',   // kliknięcie przycisku w menu
+  dalejDialog:     'assets/dzwieki/ogolne/dalej.ogg',   // przewinięcie linijki dialogu Spacją
+  startFazy:       'assets/dzwieki/ogolne/start-fazy.ogg',   // zamknięcie areny, początek fazy
+  fazaUkonczona:   'assets/dzwieki/ogolne/faza-ukonczona.ogg',   // wszystkie fale pokonane
+  leczenie:        'assets/dzwieki/ogolne/leczenie.ogg',   // podniesienie kuli zdrowia
+  zwyciestwo:      'assets/dzwieki/ogolne/zwyciestwo.ogg',   // misja ukończona
+  porazka:         'assets/dzwieki/ogolne/porazka.ogg'    // śmierć bohatera
+};
+
+// Kula zdrowia — wypada czasem z pokonanych wrogów
+const PRZEDMIOTY = {
+  kulaZdrowia: {
+    obraz: 'assets/przedmioty/kula-zdrowia.png',
+    leczy: 0.18,     // ile zdrowia przywraca (0.18 = 18% maksymalnego)
+    szansa: 0.18,    // szansa, że wypadnie z wroga (0.18 = 18%)
+    wielkosc: 34     // średnica na ekranie (piksele)
+  }
 };
 
 const STEROWANIE = {

@@ -12,7 +12,9 @@ const zapis = {
   set(k, v) { pam[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 let DB = zapis.get('orthalis2_konta', { konta: {} });
-let OPC = Object.assign({ anim: true, muzyka: 60, efekty: 80, glosy: 90 }, zapis.get('orthalis2_opcje', {}));
+let OPC = Object.assign({ anim: true, muzyka: 10, efekty: 80, glosy: 90, jakosc: 'wysoka', fps: false }, zapis.get('orthalis2_opcje', {}));
+if (!OPC.v2) { OPC.muzyka = 10; OPC.v2 = 1; zapis.set('orthalis2_opcje', OPC); }   // nowa domyślna głośność muzyki: 10%
+window.OPCJE = OPC;
 let USER = null;
 
 async function hash(login, haslo, sol) {
@@ -38,17 +40,34 @@ function muzyka(plik) {
 function graj() { if (OPC.muzyka > 0) muzyka(muzPlik || MUZYKA_MENU); }
 function cisza() { clearInterval(fadeT); muz.pause(); }
 // efekty dźwiękowe z plików (kilka może grać naraz)
-const pulaEf = {};
-function efekt(plik) {
-  if (!plik || OPC.efekty <= 0) return;
-  const pula = pulaEf[plik] = pulaEf[plik] || [];
-  let a = pula.find(x => x.paused || x.ended); if (!a) { if (pula.length >= 4) a = pula[0]; else { a = new Audio(plik); pula.push(a); } }
-  a.volume = OPC.efekty / 100; try { a.currentTime = 0; } catch (e) {} a.play().catch(() => {});
+// Przez Web Audio: plik dekodowany raz, potem gra natychmiast i bez zacięć.
+// Gdy strona jest otwarta z dysku (file://), przeglądarka nie pozwala tak wczytać pliku —
+// wtedy gra zwykłym odtwarzaczem. Plik, którego nie da się wczytać, zastępuje dźwięk wbudowany.
+const bufory = {}, zle = new Set(), pulaEf = {};
+function wczytajBufor(plik) {
+  if (bufory[plik] !== undefined || !AC || location.protocol === 'file:') return;
+  bufory[plik] = null;
+  fetch(plik).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(b => new Promise((ok, nie) => AC.decodeAudioData(b, ok, nie)))
+    .then(buf => { bufory[plik] = buf; }).catch(() => { bufory[plik] = false; zle.add(plik); });
 }
+function efekt(plik) {
+  if (!plik) return false; if (OPC.efekty <= 0) return true;
+  if (zle.has(plik)) return false;
+  const buf = bufory[plik];
+  if (buf && AC) { const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = buf; g.gain.value = OPC.efekty / 100; s.connect(g); g.connect(AC.destination); s.start(); return true; }
+  wczytajBufor(plik);
+  const pula = pulaEf[plik] = pulaEf[plik] || [];
+  let a = pula.find(x => x.paused || x.ended);
+  if (!a) { if (pula.length >= 4) a = pula[0]; else { a = new Audio(plik); a.onerror = () => zle.add(plik); pula.push(a); } }
+  a.volume = OPC.efekty / 100; try { a.currentTime = 0; } catch (e) {} a.play().catch(() => {});
+  return true;
+}
+function wczytajDzwieki(lista) { audio(); (lista || []).forEach(wczytajBufor); }
 // głos w dialogu — nowa linijka przerywa poprzednią
 const glosA = new Audio();
 function glos(plik) { glosA.pause(); if (!plik || OPC.glosy <= 0) return; glosA.src = plik; glosA.volume = OPC.glosy / 100; glosA.play().catch(() => {}); }
-window.DZW = { efekt, glos, muzyka, efekty: () => OPC.efekty / 100 };
+window.DZW = { efekt, glos, muzyka, wczytaj: wczytajDzwieki, efekty: () => OPC.efekty / 100 };
 function audio() {
   if (muz.paused) graj();
   if (AC) return;
@@ -60,7 +79,7 @@ function ton(f, d, typ = 'triangle', g = .08, opozn = 0) {
   o.type = typ; o.frequency.value = f; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .02); v.gain.exponentialRampToValueAtTime(.0008, t + d);
   o.connect(v); v.connect(master); o.start(t); o.stop(t + d + .05);
 }
-const klik = () => { if (DZWIEKI_OGOLNE.klik) efekt(DZWIEKI_OGOLNE.klik); else ton(660, .08, 'triangle', .06); };
+const klik = () => { if (!efekt(DZWIEKI_OGOLNE.klik)) ton(660, .08, 'triangle', .06); };
 
 /* ---------- misje: każda w osobnym pliku dane/misje/<id>.js ---------- */
 window.MISJE = {};
@@ -252,7 +271,10 @@ function rysujKlawisze(sel, H, opisy) {
 rysujKlawisze('#klawisze', BOHATEROWIE.redan || Object.values(BOHATEROWIE)[0], false);
 function rysujOpcje() {
   const b = $('#opAnim'); b.textContent = OPC.anim ? 'Wł.' : 'Wył.'; b.onclick = () => { OPC.anim = !OPC.anim; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
-  [['opMuzyka', 'muzyka'], ['opEfekty', 'efekty'], ['opGlosy', 'glosy']].forEach(([id, k]) => {
+  const NJ = { wysoka: 'Wysoka', srednia: 'Średnia', niska: 'Niska' }, KJ = ['wysoka', 'srednia', 'niska'];
+  const bj = $('#opJakosc'); bj.textContent = NJ[OPC.jakosc] || 'Wysoka'; bj.onclick = () => { OPC.jakosc = KJ[(KJ.indexOf(OPC.jakosc) + 1) % 3]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); dispatchEvent(new Event('resize')); };
+  const bf = $('#opFps'); bf.textContent = OPC.fps ? 'Wł.' : 'Wył.'; bf.onclick = () => { OPC.fps = !OPC.fps; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
+  [['opMuzyka', 'muzyka'], ['opEfekty', 'efekty']].forEach(([id, k]) => {
     const s = $('#' + id), w = $('#' + id + 'W'), pokazW = () => { w.textContent = OPC[k] + '%'; s.style.setProperty('--p', OPC[k] + '%'); };
     s.value = OPC[k]; pokazW();
     s.oninput = () => { OPC[k] = +s.value; pokazW(); zapis.set('orthalis2_opcje', OPC);
@@ -277,23 +299,37 @@ const odkryte = () => (USER && DB.konta[USER].bestiariusz) || {};
 window.ODBLOKUJ = id => { if (!USER) return; const k = DB.konta[USER]; k.bestiariusz = k.bestiariusz || {}; if (!k.bestiariusz[id]) { k.bestiariusz[id] = Date.now(); zapis.set('orthalis2_konta', DB); } };
 let wybBest = null;
 function obrazWpisu(w, duzy) {
-  const src = duzy && w.obrazDuzy ? w.obrazDuzy : w.obraz;
+  const src = duzy ? (w.obrazDuzy || w.obraz) : (w.ikona || w.obraz);
   if (src) { const i = new Image(); i.src = src; i.alt = ''; return i; }
   const c = document.createElement('canvas'); c.width = 240; c.height = 300;
   const rysuj = () => window.GRA && window.GRA.portretWroga(c, w.id); rysuj(); setTimeout(rysuj, 400); return c;
+}
+const gwiazdki = n => { n = Math.max(0, Math.min(5, Math.round(n || 0))); return n ? '<span class="gw">' + '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i></span>' : ''; };
+const RODZAJ = { wrecz: 'Walczy wręcz', dystans: 'Rzuca nożami z dystansu', ciezki: 'Ciężki — uderza w ziemię', wilk: 'Bestia — rzuca się z pazurami' };
+const NAZWY_ATAKOW = { ciecie: 'Cięcie', rzut: 'Rzut tasakiem', tornado: 'Tornado', szarza: 'Szarża', przywolanie: 'Wezwanie pomocy' };
+function statystyki(w) {
+  const r = [];
+  if (w.boss) { const B = BOSSOWIE[w.id]; if (!B) return '';
+    const at = [...new Set((B.fazy || []).flatMap(f => f.ataki || []))].filter(a => NAZWY_ATAKOW[a]);
+    const ob = at.map(a => (B.ataki[a] || {}).obrazenia).filter(Boolean);
+    r.push(['Zdrowie', B.zdrowie], ['Obrażenia', ob.length ? Math.min(...ob) + '–' + Math.max(...ob) : '—'], ['Fazy walki', (B.fazy || []).length], ['Ataki', at.map(a => NAZWY_ATAKOW[a]).join(', ')]);
+  } else { const E = WROGOWIE[w.id]; if (!E) return '';
+    r.push(['Zdrowie', E.zdrowie], ['Obrażenia', E.obrazenia], ['Szybkość', E.szybkosc >= 150 ? 'Bardzo szybki' : E.szybkosc >= 100 ? 'Średnia' : 'Powolny'], ['Sposób walki', RODZAJ[E.typ] || E.typ]); }
+  return '<div class="bestStaty">' + r.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('') + '</div>';
 }
 function rysujBestiariusz() {
   const od = odkryte(), siatka = $('#bestSiatka'); siatka.innerHTML = '';
   $('#bestLicznik').textContent = 'Odkryto ' + BESTIARIUSZ.filter(w => od[w.id]).length + ' z ' + BESTIARIUSZ.length;
   BESTIARIUSZ.forEach(w => {
     const b = document.createElement('button'); b.className = 'bestPole' + (od[w.id] ? '' : ' cien') + (w.boss ? ' boss' : '') + (wybBest === w.id ? ' on' : '');
-    b.appendChild(obrazWpisu(w, false)); const s = document.createElement('span'); s.textContent = od[w.id] ? w.nazwa : '???'; b.appendChild(s);
+    const ram = document.createElement('div'); ram.className = 'bestIkona'; ram.appendChild(obrazWpisu(w, false)); if (!od[w.id]) ram.insertAdjacentHTML('beforeend', '<em>?</em>'); b.appendChild(ram);
+    const s = document.createElement('span'); s.innerHTML = (od[w.id] ? esc(w.nazwa) : '???') + (od[w.id] ? gwiazdki(w.trudnosc) : ''); b.appendChild(s);
     b.onclick = () => { wybBest = w.id; rysujBestiariusz(); }; siatka.appendChild(b);
   });
   const w = BESTIARIUSZ.find(x => x.id === wybBest), box = $('#bestOpis');
-  if (!w) { box.innerHTML = '<h2>Księga przeciwników</h2><p class="lore">Każdy wróg, którego pokonasz, trafia do tej księgi. Wpis odblokowuje się po przejściu fazy, w której go spotkałeś. Bossowie pojawiają się po zwycięstwie nad nimi.</p>'; return; }
+  if (!w) { box.innerHTML = '<h2>Księga przeciwników</h2><p class="lore">Każdy wróg, którego pokonasz, trafia do tej księgi. Wpis odblokowuje się po przejściu fazy, w której go spotkałeś. Bossowie pojawiają się po zwycięstwie nad nimi.</p><p class="lore">Gwiazdki pokazują, jak groźny jest przeciwnik: od ★ (łatwy) do ★★★★★ (śmiertelnie niebezpieczny).</p>'; return; }
   if (!od[w.id]) { box.innerHTML = '<div class="znacznik">' + (w.boss ? 'BOSS' : 'PRZECIWNIK') + '</div><h2>???</h2><div class="bestObraz" id="bestIlu"></div><p class="lore">Jeszcze nie spotkałeś tego przeciwnika. Przejdź etap, w którym się pojawia, aby odkryć wpis.</p>'; const im = obrazWpisu(w, true); im.style.filter = 'brightness(0) opacity(.7)'; $('#bestIlu').appendChild(im); return; }
-  box.innerHTML = `<div class="znacznik">${w.boss ? 'BOSS' : 'PRZECIWNIK'}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.ranga || '')}</div><div class="bestObraz" id="bestIlu"></div>${w.bron || w.wyglad ? `<dl>${w.bron ? `<dt>Broń</dt><dd>${esc(w.bron)}</dd>` : ''}${w.wyglad ? `<dt>Wygląd</dt><dd>${esc(w.wyglad)}</dd>` : ''}</dl>` : ''}<div class="maly">Historia</div><p class="lore">${esc(w.opis)}</p>`;
+  box.innerHTML = `<div class="znacznik">${w.boss ? 'BOSS' : 'PRZECIWNIK'}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.ranga || '')}</div>${w.trudnosc ? `<div class="bestTrud">Trudność ${gwiazdki(w.trudnosc)}</div>` : ''}<div class="bestObraz" id="bestIlu"></div>${statystyki(w)}${w.bron || w.wyglad ? `<dl>${w.bron ? `<dt>Broń</dt><dd>${esc(w.bron)}</dd>` : ''}${w.wyglad ? `<dt>Wygląd</dt><dd>${esc(w.wyglad)}</dd>` : ''}</dl>` : ''}<div class="maly">Historia</div><p class="lore">${esc(w.opis)}</p>`;
   $('#bestIlu').appendChild(obrazWpisu(w, true));
 }
 
