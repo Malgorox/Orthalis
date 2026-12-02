@@ -97,7 +97,7 @@ const TYP_WROGA = { wrecz: { strike: .25, rec: .55 }, dystans: { strike: .25, re
 function defWroga(id) {
   const d = WROGOWIE[id]; if (!d) { console.warn('Brak wroga w dane/wrogowie.js:', id); return null; }
   const t = TYP_WROGA[d.typ] || TYP_WROGA.wrecz, sk = d.skala || .29, kl = POSTACIE[d.postac] && POSTACIE[d.postac].klatki;
-  return Object.assign({ id, n: d.nazwa, hp: d.zdrowie, dmg: d.obrazenia, spd: d.szybkosc, range: d.zasieg, wind: d.zamach, cd: d.odnowienie, keep: d.dystans || 320, pspd: d.predkoscPocisku || 560, w: t.wolf ? 70 : t.heavy ? 64 : 44, h: t.wolf ? (kl ? 66 : 42) : wzrost(d.postac, sk, .97), rig: d.postac, sc: sk, col: d.kolor || '#8a8692', snd: d.dzwieki || {}, xp: d.doswiadczenie != null ? d.doswiadczenie : Math.round((d.zdrowie || 100) / 10), klatki: !!(POSTACIE[d.postac] && POSTACIE[d.postac].klatki), wycie: d.szansaWycia || 0, szer: d.szerokosc || 1 }, t);
+  return Object.assign({ id, n: d.nazwa, hp: d.zdrowie, dmg: d.obrazenia, spd: d.szybkosc, range: d.zasieg, wind: d.zamach, cd: d.odnowienie, keep: d.dystans || 320, pspd: d.predkoscPocisku || 560, w: t.wolf ? 70 : t.heavy ? 64 : 44, h: t.wolf ? (kl ? 66 : 42) : wzrost(d.postac, sk, .97), rig: d.postac, sc: sk, col: d.kolor || '#8a8692', snd: d.dzwieki || {}, xp: d.doswiadczenie != null ? d.doswiadczenie : Math.round((d.zdrowie || 100) / 10), klatki: !!(POSTACIE[d.postac] && POSTACIE[d.postac].klatki), wycie: d.szansaWycia || 0, szer: d.szerokosc || 1, przyzywa: d.przyzywa || null }, t);
 }
 
 /* ---------- tło ---------- */
@@ -310,8 +310,9 @@ function aktualizujWroga(e, dt) {
   if (e.arena && G.arena && !e.in && e.state !== 'stun') { const cx = (G.arena[0] + G.arena[1]) / 2; e.face = Math.sign(cx - e.x) || 1; e.vx = e.face * Math.max(d.spd, 90); e.x += e.vx * dt; e.walk += dt * Math.abs(e.vx) / 30; if (e.x > G.arena[0] + 30 && e.x < G.arena[1] - 30) e.in = true; if (!d.wolf) animujWroga(e, dt); return; }
   const dx = p.x - e.x, adx = Math.abs(dx);
   switch (e.state) {
-    case 'move': { e.face = Math.sign(dx) || e.face; let mv = 0; if (d.ranged) { if (adx < d.keep - 70) mv = -e.face; else if (adx > d.keep + 60) mv = e.face; } else if (adx > d.range * .75) mv = e.face; e.vx = mv * d.spd; if (!p.dead && adx < d.range && e.cd <= 0 && Math.abs(p.y - e.y) < 220) { e.state = 'wind'; e.t = 0; } if (d.wycie && e.state === 'move' && !e.wyl && adx < 520) { e.wyl = true; if (Math.random() < d.wycie) { e.state = 'wycie'; e.t = 0; e.vx = 0; graj(d.snd.wycie, 'roar'); } } break; }
-    case 'wycie': e.vx = 0; if (e.t >= 1.1) { e.state = 'move'; e.cd = Math.max(e.cd, .2); } break;
+    case 'move': { e.face = Math.sign(dx) || e.face; let mv = 0; if (d.ranged) { if (adx < d.keep - 70) mv = -e.face; else if (adx > d.keep + 60) mv = e.face; } else if (adx > d.range * .75) mv = e.face; e.vx = mv * d.spd; if (!p.dead && adx < d.range && e.cd <= 0 && Math.abs(p.y - e.y) < 220) { e.state = 'wind'; e.t = 0; } if (d.przyzywa) e.wcd = (e.wcd || 0) - dt; if (d.wycie && e.state === 'move' && !e.wyl && adx < 520 && !(e.wcd > 0)) { e.wyl = true; if (d.przyzywa) e.wcd = 9; if (Math.random() < d.wycie) { e.state = 'wycie'; e.t = 0; e.vx = 0; graj(d.snd.wycie, 'roar'); } else if (d.przyzywa) { e.wyl = false; e.wcd = 4; } } break; }
+    case 'wycie': e.vx = 0; if (d.przyzywa && !e.wezwal && e.t > .5) { e.wezwal = true; const zyw = G.enemies.filter(q => !q.dead).length; for (let i = 0; i < (d.przyzywa.ile || 1) && zyw + i < (d.przyzywa.limit || 7); i++) { const str = Math.random() < .5 ? -1 : 1, x = G.arena ? (str < 0 ? G.arena[0] - 40 : G.arena[1] + 40) : G.p.x + str * 560; spawnEnemy(d.przyzywa.wrog || 'wolf', x, !!e.arena); } }
+      if (e.t >= 1.1) { e.state = 'move'; e.cd = Math.max(e.cd, .2); e.wezwal = false; if (d.przyzywa) e.wyl = false; } break;
     case 'wind': e.vx = 0; if (e.t >= d.wind) { e.state = 'strike'; e.t = 0; e.hitDone = false; graj(d.snd.atak, d.ranged ? 'noz' : d.slam ? null : 'swing'); if (d.lunge) e.vx = e.face * d.lunge;
       if (d.ranged) { const sx = e.x + e.face * 30, sy = e.y - 80, ang = Math.atan2(p.y - 60 - sy, p.x - sx); const PP = POSTACIE[d.rig]; proj('e', 'noz', sx, sy, Math.cos(ang) * d.pspd, Math.sin(ang) * d.pspd, d.dmg, { r: 6, obraz: PP && PP.pocisk ? PP.folder + '/' + PP.pocisk : '', sc: d.sc * ((PP && PP.skalaObrazkow) || 1) }); }
       if (d.slam) { const sx = e.x + e.face * 70; G.fx.push({ k: 'ring', x: sx, y: GROUND - 4, r: 10, R: 120, t: 0, d: .35, col: '200,170,120', flat: 1 }); burst(sx, GROUND, 20, '#a98', 260, .6, 4, 500); shake(9); if (!d.snd.atak) ZAST.boom(); if (Math.abs(p.x - sx) < 120 && p.y > GROUND - 60) ranRedan(d.dmg, sx); } } break;
@@ -331,7 +332,7 @@ function fazaBossa(b) { const F = BOSS().fazy; return F[b.faza - 1] || F[0]; }
 function startBoss() {
   const B = BOSS(), bx = M.boss.x; G.bossStart = true; G.arena = [bx - W / 2 + 10, bx + W / 2 - 10];
   G.platformy = (M.boss.platformy || []).map(p => ({ x: bx + p.x, y: GROUND - (p.wysokosc || 115), w: p.szerokosc || 170, wyglad: p.wyglad || '' }));
-  G.boss = { isBoss: 1, def: { heavy: 1 }, x: bx + 230, y: GROUND, vx: 0, w: 70, h: wzrost(B.postac, B.skala, .95), face: -1, faza: 1, stan: 'intro', t: 0, t2: 0, act: null, flash: 0, inv: 0, gap: 1, last: '', hp: B.zdrowie, max: B.zdrowie, anim: {}, walk: 0, maBron: true, alpha: 1 };
+  G.boss = { isBoss: 1, def: { heavy: 1 }, x: bx + 230, y: GROUND, vx: 0, w: B.szerokoscCiala || 70, h: wzrost(B.postac, B.skala, .95), face: -1, faza: 1, stan: 'intro', t: 0, t2: 0, act: null, flash: 0, inv: 0, gap: 1, last: '', hp: B.zdrowie, max: B.zdrowie, anim: {}, walk: 0, maBron: true, alpha: 1 };
   tytul(B.nazwa, B.tytul || '', 3); mow(M.boss.dialogStart, .5); graj(B.dzwieki && B.dzwieki.ryk, 'roar'); shake(8);
   if (M.muzykaBoss && window.DZW) window.DZW.muzyka(M.muzykaBoss);
 }
@@ -353,7 +354,7 @@ function bossPokonany(b) {
 }
 const AI = {
   pick(b, p) { const F = fazaBossa(b), adx = Math.abs(p.x - b.x), o = [];
-    F.ataki.forEach(a => { if (!AI[a]) return; if (a === 'ciecie') { if (adx < 210) o.push(a, a); } else if (a === 'przywolanie') { if (G.enemies.filter(e => !e.dead).length < 2) o.push(a); } else o.push(a); });
+    F.ataki.forEach(a => { if (!AI[a]) return; if (a === 'ciecie') { if (adx < 210) o.push(a, a); } else if (a === 'ogon') { if (adx < 240) o.push(a, a); } else if (a === 'przywolanie') { if (G.enemies.filter(e => !e.dead).length < 2) o.push(a); } else o.push(a); });
     if (!o.length) o.push('podejscie'); let a; let n = 0; do a = o[Math.floor(Math.random() * o.length)]; while (a === b.last && a !== 'ciecie' && o.length > 1 && n++ < 8); return a; },
   podejscie(b, a, dt, p) { b.face = Math.sign(p.x - b.x) || 1; b.vx = b.face * BOSS().szybkosc * b.przysp; return a.t > rnd(.6, 1) || Math.abs(p.x - b.x) < 150; },
   ciecie(b, a, dt, p, A) { const z = A.zamach || .5; b.vx = 0; if (a.t < z) b.face = Math.sign(p.x - b.x) || 1; b.poza = a.t < z ? 'zamach' : 'ciecie'; b.k = clamp((a.t - z) / .25, 0, 1);
@@ -368,10 +369,13 @@ const AI = {
     b.vx = 0; b.poza = 'zawrot'; return a.t > ost + czas + .8; },
   szarza(b, a, dt, p, A) { const z = A.zamach || .7; if (a.t < z) { b.vx = 0; b.poza = 'zamach'; b.face = Math.sign(p.x - b.x) || 1; b.x += Math.sin(a.t * 60); return false; }
     if (!a.go) { a.go = 1; b.vx = b.face * (A.predkosc || 760); graj(A.dzwiek, 'dash'); } b.poza = 'szarza'; b.vx *= Math.pow(.3, dt); if (!a.hit && rectHit(box(b), box(p))) { a.hit = 1; ranRedan(A.obrazenia || 24, b.x); } if (Math.abs(b.vx) < 60) { b.poza = null; return true; } return false; },
+  // ogon: zamach, potem szeroki zamach ogonem — trafia z przodu i z tyłu
+  ogon(b, a, dt, p, A) { const z = A.zamach || .55; b.vx = 0; if (a.t < z) { b.face = Math.sign(p.x - b.x) || 1; b.poza = 'zamach'; return false; } b.poza = 'ogon';
+    if (!a.done) { a.done = 1; graj(A.dzwiek, 'swing'); shake(6); const zs = A.zasieg || 210; if (Math.abs(p.x - b.x) < zs && p.y > GROUND - 150) ranRedan(A.obrazenia || 26, b.x); burst(b.x - b.face * 60, GROUND - 40, 14, '#ddd', 260, .5, 3); } return a.t > z + .55; },
   przywolanie(b, a, dt, p, A) { b.vx = 0; b.poza = 'rzut'; if (!a.done && a.t > .6) { a.done = 1; graj(A.dzwiek, 'roar'); for (let i = 0; i < (A.ile || 2); i++) spawnEnemy(A.wrog || 'bandit', i % 2 ? G.arena[0] - 30 : G.arena[1] + 30, false); } return a.t > 1.2; }
 };
 function aktualizujBossa(b, dt) {
-  const p = G.p; b.t += dt; b.t2 += dt; b.flash -= dt; b.chwyt = (b.chwyt || 0) - dt; b.inv -= dt; b.przysp = fazaBossa(b).przyspieszenie || 1;
+  const p = G.p; b.t += dt; b.t2 += dt; b.flash -= dt; if (BOSS().aura && b.stan !== 'pokonany' && Math.random() < dt * 30) G.parts.push({ x: b.x + rnd(-b.w, b.w), y: b.y - rnd(0, b.h), vx: rnd(-20, 20), vy: rnd(-70, -30), life: 1.1, max: 1.1, col: Math.random() < .3 ? '#3a0a10' : BOSS().aura, size: rnd(3, 7), grav: 0 }); b.chwyt = (b.chwyt || 0) - dt; b.inv -= dt; b.przysp = fazaBossa(b).przyspieszenie || 1;
   if (b.stan === 'intro') { if (b.t < 1.2) { b.vx = -110; b.x += b.vx * dt; b.walk += dt * 4; } else b.vx = 0; if (b.t > 2.6) b.stan = 'walka'; animujBossa(b, dt); return; }
   if (b.stan === 'pokonany') { b.poza = 'kleka'; b.vx = 0; if (G.scena && G.scena.i >= 1) b.alpha = Math.max(0, b.alpha - dt * .8); animujBossa(b, dt); return; }
   const s = dt * b.przysp;
@@ -480,7 +484,9 @@ function klatkaBossa(b) {
   if (n === 'rzut') return b.maBron && b.poza === 'rzut' ? ['rzut', 0] : ['rzut', 1];
   if (n === 'tornado') { if (b.poza === 'zamach') return ['tornado', 0]; if (b.poza === 'tornado') return ['tornado', 1, Math.floor(b.t2 * 12) % 2]; return ['tornado', 2]; }
   if (n === 'szarza') return b.poza === 'zamach' ? ['szarza', 0] : ['szarza', 1];
-  if (n === 'przywolanie') return [ma('ryk') ? 'ryk' : 'stoi', 0];
+  if (n === 'przywolanie') return ma('przywolanie') ? ['przywolanie', a.t < .6 ? 0 : 1] : [ma('ryk') ? 'ryk' : 'stoi', 0];
+  if (n === 'ogon' && ma('ogon')) { const z = ((BOSS().ataki || {}).ogon || {}).zamach || .55, k = ile('ogon'); return ['ogon', a.t < z ? Math.min(k - 1, Math.floor(a.t / z * Math.max(1, k - 2))) : Math.min(k - 1, Math.max(0, k - 2) + Math.floor((a.t - z) / .25))]; }
+  if (n && ma(n) && n !== 'podejscie') return [n, Math.min(ile(n) - 1, Math.floor(a.t * 4))];
   if (b.stan === 'intro' && b.t > 1.3 && b.t < 2.6 && ma('ryk')) return ['ryk', 0];
   if (!a && b.chwyt > 0) return ['rzut', 2];
   if (Math.abs(b.vx) > 10 && ma('chod')) return ['chod', Math.floor(b.walk * 1.1)];
@@ -489,6 +495,7 @@ function klatkaBossa(b) {
 function rysujBossa(c, b) {
   const B = BOSS(), F = fazaBossa(b);
   c.save(); c.globalAlpha = b.alpha;
+  if (B.aura && b.stan !== 'pokonany') { const g = c.createRadialGradient(b.x, b.y - b.h * .45, 10, b.x, b.y - b.h * .45, b.h * 1.05 + Math.sin(b.t2 * 3) * 8); g.addColorStop(0, B.aura + 'aa'); g.addColorStop(.6, B.aura + '55'); g.addColorStop(1, B.aura + '00'); c.fillStyle = g; c.beginPath(); c.ellipse(b.x, b.y - b.h * .45, b.h * 1.3, b.h * 1.05, 0, 0, 7); c.fill(); }
   if (F.poswiata && b.stan === 'walka') glow(c, b.x, b.y - 80, 130 + Math.sin(b.t2 * 6) * 10, F.poswiata + '5a');
   if (b.poza === 'tornado') { c.save(); c.translate(b.x, GROUND); const R = (B.ataki.tornado && B.ataki.tornado.promien) || 135; for (let i = 0; i < 6; i++) { const r = R * .3 + i * R * .13, yy = -20 - i * 22; c.strokeStyle = i % 2 ? (F.poswiata || '#ff5040') + 'aa' : 'rgba(220,200,180,.5)'; c.lineWidth = 5; c.beginPath(); c.ellipse(0, yy, r, 12 + i * 2, 0, b.t2 * 14 + i, b.t2 * 14 + i + 4); c.stroke(); } c.restore(); }
   if (b.act && b.act.n === 'tornado' && b.act.t < ((B.ataki.tornado && B.ataki.tornado.ostrzezenie) || .9)) { const R = (B.ataki.tornado && B.ataki.tornado.promien) || 135; c.strokeStyle = `rgba(255,60,40,${.4 + .4 * Math.sin(b.t * 25)})`; c.lineWidth = 3; c.beginPath(); c.ellipse(b.x, GROUND, R, 22, 0, 0, 7); c.stroke(); c.fillStyle = 'rgba(255,40,30,.12)'; c.fill(); }

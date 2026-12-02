@@ -303,3 +303,11 @@ drewno-kolce, kamien-maly, kamien-flaga, skala, ruiny. Obrazki: assets/platformy
 Pasek postępu: dane/ustawienia.js → PASEK_POSTEPU (ramka i wypełnienie).
 Klawisz X (do zmiany w Sterowaniu) pomija całą rozmowę.
 Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
+
+17. MISJA 2 — W POGONI ZA BALKAREM
+- Plik: dane/misje/prolog-2.js (odblokowuje się po ukończeniu prolog-1 — pole wymaga w dane/kampanie.js).
+- Nowy wróg: WROGOWIE.alfa (dane/wrogowie.js). Pole przyzywa: { wrog: 'wolf', ile: 1, limit: 6 } — wyciem woła wilki.
+  szansaWycia = szansa zawycia (próbuje co ok. 9 s, gdy bohater jest blisko).
+- Nowy boss: BOSSOWIE.nadu (dane/bossowie.js). Nowy atak "ogon" (pole zasieg), pole "aura" = kolor czarnej aury,
+  szerokoscCiala = jak szeroki jest boss do trafień. Przywołanie woła jednego alfę.
+- Grafiki: assets/postacie/alfa, assets/postacie/nadu; dźwięki: assets/dzwieki/nadu.

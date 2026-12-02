@@ -50,3 +50,13 @@ WROGOWIE.wolf = {
   dzwieki: { atak: 'assets/dzwieki/wilk/atak.ogg', trafiony: 'assets/dzwieki/wilk/trafiony.ogg',
              smierc: 'assets/dzwieki/wilk/smierc.ogg', wycie: 'assets/dzwieki/wilk/wycie.ogg' }
 };
+
+// Wilk alfa — elitarna bestia górskich turni. Wyciem przyzywa zwykłe wilki górskie.
+WROGOWIE.alfa = {
+  nazwa: 'Wilk alfa', typ: 'wilk', postac: 'alfa', skala: 0.5,
+  doswiadczenie: 35, zdrowie: 260, obrazenia: 24, szybkosc: 190, zasieg: 85, zamach: 0.45, odnowienie: 1.3,
+  szansaWycia: 0.7,                                  // szansa, że zawyje (co ok. 9 s, gdy bohater jest blisko)
+  przyzywa: { wrog: 'wolf', ile: 1, limit: 6 },      // wycie przyzywa wilka (limit = maks. wrogów naraz)
+  dzwieki: { atak: 'assets/dzwieki/wilk/atak.ogg', trafiony: 'assets/dzwieki/wilk/trafiony.ogg',
+             smierc: 'assets/dzwieki/wilk/smierc.ogg', wycie: 'assets/dzwieki/wilk/wycie.ogg' }
+};

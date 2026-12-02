@@ -138,5 +138,35 @@ const POSTACIE = {
       ryk: ['ryk1.png'], trafiony: ['trafiony1.png'],
       smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png']
     }
+  },
+
+  // Wilk alfa (misja 2): szarza = przyczajenie, warknięcie, skok; atak = ugryzienie; wycie = przyzywa wilki
+  alfa: {
+    folder: 'assets/postacie/alfa', patrzy: 'prawo', wysokosc: 219,
+    klatki: {
+      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
+      bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      szarza: ['szarza1.png', 'szarza2.png', 'szarza3.png'],
+      trafiony: ['trafiony1.png', 'trafiony2.png'],
+      wycie: ['wycie1.png']
+    }
+  },
+
+  // Nadu, boss misji 2. Nazwy klatek = nazwy ataków z bossowie.js (ciecie = ugryzienie, ogon, szarza, przywolanie)
+  nadu: {
+    folder: 'assets/postacie/nadu', patrzy: 'prawo', wysokosc: 216,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
+      ogon: ['ogon1.png', 'ogon2.png', 'ogon3.png', 'ogon4.png'],
+      przywolanie: ['przywolanie1.png', 'przywolanie2.png'],
+      ryk: ['ryk1.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      szarza: ['szarza1.png', 'szarza2.png'],
+      trafiony: ['trafiony1.png']
+    }
   }
 };

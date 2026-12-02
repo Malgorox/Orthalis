@@ -15,6 +15,8 @@
 //    tornado     – wiruje i goni bohatera; trzeba uciec albo wskoczyć na platformę
 //    szarza      – rozpędza się przez arenę
 //    przywolanie – woła pomocników (pole "wrog" i "ile")
+//    ogon        – zamach i szeroki cios ogonem (trafia z przodu i z tyłu, pole "zasieg")
+//  aura: kolor ciemnej aury wokół bossa ('' = brak);  szerokoscCiala: szerokość ciała do trafień
 //  Każdy atak ma swoje obrazenia i dzwiek. Nowy rodzaj ataku dopisuje Claude.
 // ============================================================
 
@@ -41,5 +43,29 @@ BOSSOWIE.garros = {
     tornado:     { obrazenia: 50, czas: 3.0, promien: 135, ostrzezenie: 0.9, dzwiek: 'assets/dzwieki/garros/tornado.ogg' },
     szarza:      { obrazenia: 30, predkosc: 760, zamach: 0.7, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
     przywolanie: { wrog: 'bandit', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' }
+  }
+};
+
+// Nadu — boss misji „W pogoni za Balkarem”
+BOSSOWIE.nadu = {
+  nazwa: 'Nadu',
+  tytul: 'Postrach Mroźnych Turni',
+  postac: 'nadu',
+  skala: 0.82,
+  szerokoscCiala: 150,
+  zdrowie: 1100,
+  doswiadczenie: 300,
+  szybkosc: 170,
+  aura: '#0a0406',                 // czarna, zła aura
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' },
+  fazy: [
+    { od: 1.0, ataki: ['ciecie', 'szarza', 'ogon', 'podejscie'] },
+    { od: 0.5, nazwa: 'Zew watahy', ataki: ['ciecie', 'szarza', 'ogon', 'przywolanie'], poswiata: '#b0101a', przyspieszenie: 1.25 }
+  ],
+  ataki: {
+    ciecie:      { obrazenia: 26, zasieg: 170, zamach: 0.45, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },   // ugryzienie
+    szarza:      { obrazenia: 32, predkosc: 820, zamach: 0.6, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    ogon:        { obrazenia: 28, zasieg: 210, zamach: 0.55, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
+    przywolanie: { wrog: 'alfa', ile: 1, dzwiek: 'assets/dzwieki/nadu/ryk.ogg' }
   }
 };

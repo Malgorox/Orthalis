@@ -31,5 +31,15 @@ const BESTIARIUSZ = [
     ikona: 'assets/bestiariusz/ikony/garros.png', obraz: 'assets/bestiariusz/garros.png',
     bron: 'Stary, potężny tasak zwany Długiem Krwi',
     wyglad: 'Czerwona peleryna, futrzany pancerz, czaszka na ramieniu i blizny zdobyte podczas walk.',
-    opis: 'Podobno kiedyś służył w ludzkiej armii, ale po zdradzie swojego dowódcy zniknął w górach. Z czasem zebrał wokół siebie wyrzutków, dezerterów i złodziei. Teraz napada na karawany, a łupy dzieli według własnego kodeksu. Kto go zdradzi, zostaje wygnany — jeśli ma szczęście.' }
+    opis: 'Podobno kiedyś służył w ludzkiej armii, ale po zdradzie swojego dowódcy zniknął w górach. Z czasem zebrał wokół siebie wyrzutków, dezerterów i złodziei. Teraz napada na karawany, a łupy dzieli według własnego kodeksu. Kto go zdradzi, zostaje wygnany — jeśli ma szczęście.' },
+  { id: 'alfa', nazwa: 'Wilk alfa', ranga: 'Elitarna bestia', trudnosc: 4,
+    ikona: 'assets/bestiariusz/ikony/alfa.png', obraz: 'assets/bestiariusz/alfa.png',
+    bron: 'Kły i pazury. Atak specjalny: szarża.',
+    wyglad: 'Potężny, ciemny wilk o czerwonych ślepiach, większy od reszty watahy.',
+    opis: 'Alfa pilnuje górskiego terytorium. Gdy zawyje, z turni schodzą do niego zwykłe wilki górskie.' },
+  { id: 'nadu', nazwa: 'Nadu', ranga: 'Postrach Mroźnych Turni · Boss', boss: true, trudnosc: 5,
+    ikona: 'assets/bestiariusz/ikony/nadu.png', obraz: 'assets/bestiariusz/nadu.png',
+    bron: 'Kły, pazury i ciężki ogon. Szarża przez całą arenę.',
+    wyglad: 'Ogromny wilk pokryty bliznami po dawnych walkach, z łańcuchami i kośćmi na łapach. Otacza go czarna aura.',
+    opis: 'Opis wkrótce.' }
 ];
