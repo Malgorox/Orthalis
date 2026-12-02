@@ -292,3 +292,14 @@ Menu → Bohater: lewy klik dodaje punkt, prawy zabiera, jest też reset.
 Szał (zasób Wojownika): bohaterowie.js → zasob. Cięcie (Q) daje Szał,
 otrzymany cios też. Pozostałe umiejętności kosztują Szał (pole "koszt").
 Nowa klasa = nowy "zasob" (np. Mana) i nowe drzewko w TALENTY.
+
+---------------------------------------------------------------------
+ 16. PLATFORMY, PASEK POSTĘPU, POMIJANIE ROZMÓW
+---------------------------------------------------------------------
+Platformy (np. przy bossie): w pliku misji
+    platformy: [{ x: -300, wysokosc: 115, szerokosc: 170, wyglad: 'drewno-male' }]
+Dostępne wyglądy (dane/ustawienia.js → PLATFORMY): drewno-male, drewno-duze,
+drewno-kolce, kamien-maly, kamien-flaga, skala, ruiny. Obrazki: assets/platformy/
+Pasek postępu: dane/ustawienia.js → PASEK_POSTEPU (ramka i wypełnienie).
+Klawisz X (do zmiany w Sterowaniu) pomija całą rozmowę.
+Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.

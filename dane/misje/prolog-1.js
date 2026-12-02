@@ -51,7 +51,7 @@ MISJA('prolog-1', {
   boss: {
     id: 'garros',                             // z dane/bossowie.js
     x: 12400,                                 // miejsce areny na mapie (koniec misji)
-    platformy: [{ x: -300, wysokosc: 115, szerokosc: 170 }, { x: 130, wysokosc: 115, szerokosc: 170 }], // x względem środka areny
+    platformy: [{ x: -300, wysokosc: 115, szerokosc: 170, wyglad: 'drewno-male' }, { x: 130, wysokosc: 115, szerokosc: 170, wyglad: 'kamien-maly' }], // x względem środka areny
     dialogStart: [['Garros', 'Zostaw złoto i odejdź. Broń możesz zatrzymać. I tak ci się nie przyda.']],
     dialogFazy: { 2: [['Garros', 'Krew za krew. Tak mówi mój kodeks!']] }   // numer fazy: dialog
   },

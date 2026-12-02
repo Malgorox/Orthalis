@@ -26,6 +26,21 @@ const DZWIEKI_OGOLNE = {
   porazka:         'assets/dzwieki/ogolne/porazka.ogg'    // śmierć bohatera
 };
 
+// Wygląd platform (w misji: platformy: [{ x, wysokosc, szerokosc, wyglad: 'drewno-male' }])
+// gora = na jakiej wysokości obrazka (w pikselach od góry) jest powierzchnia, po której się chodzi
+const PLATFORMY = {
+  'drewno-male':  { obraz: 'assets/platformy/drewno-male.png',  gora: 12 },
+  'drewno-duze':  { obraz: 'assets/platformy/drewno-duze.png',  gora: 19 },
+  'drewno-kolce': { obraz: 'assets/platformy/drewno-kolce.png', gora: 33 },
+  'kamien-maly':  { obraz: 'assets/platformy/kamien-maly.png',  gora: 55 },
+  'kamien-flaga': { obraz: 'assets/platformy/kamien-flaga.png', gora: 80 },
+  'skala':        { obraz: 'assets/platformy/skala.png',        gora: 26 },
+  'ruiny':        { obraz: 'assets/platformy/ruiny.png',        gora: 6 }
+};
+
+// Pasek postępu misji u góry ekranu ('' = prosty pasek rysowany przez grę)
+const PASEK_POSTEPU = { ramka: 'assets/ekrany/pasek-postepu.png', wypelnienie: 'assets/ekrany/pasek-wypelnienie.png' };
+
 // Kula zdrowia — wypada czasem z pokonanych wrogów
 const PRZEDMIOTY = {
   kulaZdrowia: {

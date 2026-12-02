@@ -18,6 +18,7 @@
 //  Pliki dźwiękowe: .mp3, .ogg lub .wav w assets/dzwieki/
 //  Kilka plików w nawiasie [ 'a.ogg', 'b.ogg' ] = gra losuje jeden (mniej monotonnie).
 //
+//  tytul, bron, wyglad, opis: tekst na ekranie Bohater (jak w Bestiariuszu)
 //  klasa / drzewko: nazwa klasy i drzewko talentów z dane/rozwoj.js
 //  zasob: pasek zasobu klasy (u Wojownika Szał). koszt w umiejętności = ile zasobu zużywa.
 //    zaTrafienie – ile zasobu daje zamach umiejętnością typu 'kombo', który kogoś trafi (raz na zamach)
@@ -30,6 +31,10 @@ const BOHATEROWIE = {};
 BOHATEROWIE.redan = {
   imie: 'Redan',
   klasa: 'Wojownik',
+  tytul: 'Rekrut Królestwa Valdoru',
+  bron: 'Długi miecz i tarcza z herbem złotego lwa Valdoru.',
+  wyglad: 'Młody rycerz w lśniącej płytowej zbroi, z czerwonym pióropuszem na hełmie.',
+  opis: 'Opis wkrótce — tu wpisz historię Redana (skąd pochodzi, dlaczego wstąpił do straży Valdoru, co go czeka na Czerwonej Przełęczy).',
   drzewko: 'redan',         // drzewko talentów Redana z dane/rozwoj.js
   postac: 'redan_klatki',   // wygląd z dane/postacie.js ('redan' = stara wersja z części, skala 0.30)
   skala: 0.70,              // wielkość na ekranie

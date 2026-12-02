@@ -190,9 +190,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .bohPortret img{max-height:160px;max-width:100%;image-rendering:auto;filter:drop-shadow(0 6px 8px #000)}
 .bohPoziom{font:700 18px Cinzel,serif;color:var(--zloto2);margin:10px 0 6px}
 .bohPoziom b{color:#ffd34a;font-size:24px}
-.bohPD{position:relative;height:18px;background:#1a1008;border:1px solid #5a4220;border-radius:9px;overflow:hidden;margin:0 0 14px}
+.bohPD{position:relative;height:24px;background:#1a1008;border:1px solid #5a4220;border-radius:12px;overflow:hidden;margin:0 0 14px;display:flex;align-items:center;justify-content:center}
 .bohPD i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#6a3bb0,#a87bff)}
-.bohPD span{position:relative;font:600 12px "Alegreya Sans",serif;color:#fff;line-height:18px;text-shadow:0 1px 0 #000}
+.bohPD span{position:relative;font:600 13px/1 "Alegreya Sans",serif;color:#fff;text-shadow:0 1px 0 #000}
 .bohKarta .bestStaty{text-align:left}
 .bohNaglowek{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .bohNaglowek h2{margin:0}
@@ -222,3 +222,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .kropka{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:#3fbf4a;color:#06200a;font:800 12px "Alegreya Sans",serif;line-height:20px;vertical-align:middle;animation:puls 1.4s infinite}
 .misjaPoziom{display:block;margin-top:10px;font:600 14px "Alegreya Sans",serif;color:var(--zloto2)}
 @media (max-width:820px){.bohUklad{grid-template-columns:1fr;height:auto;max-height:82vh;overflow:auto}.bohGalezie{grid-template-columns:1fr}}
+
+.bohOpis{text-align:left;margin-top:12px;border-top:1px solid #3a2a14;padding-top:10px}
+.bohOpis dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 10px;font-size:15px}
+.bohOpis dt{font:700 13px Cinzel,serif;color:var(--zloto)}
+.bohOpis dd{margin:0}

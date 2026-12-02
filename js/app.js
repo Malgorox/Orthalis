@@ -17,7 +17,7 @@ if (!OPC.v2) { OPC.muzyka = 10; OPC.v2 = 1; zapis.set('orthalis2_opcje', OPC); }
 OPC = Object.assign({ wstrzas: true, liczby: true, paski: 'trafieni' }, OPC);
 window.OPCJE = OPC;
 /* ---------- klawisze (gracz może je zmienić w Sterowaniu) ---------- */
-const DOMYSLNE_KL = { left: ['ArrowLeft'], right: ['ArrowRight'], down: ['ArrowDown'], jump: ['Space'], Q: ['KeyQ'], W: ['KeyW'], E: ['KeyE'], R: ['KeyR'], Shift: ['ShiftLeft', 'ShiftRight'], pauza: ['KeyP'] };
+const DOMYSLNE_KL = { pomin: ['KeyX'], left: ['ArrowLeft'], right: ['ArrowRight'], down: ['ArrowDown'], jump: ['Space'], Q: ['KeyQ'], W: ['KeyW'], E: ['KeyE'], R: ['KeyR'], Shift: ['ShiftLeft', 'ShiftRight'], pauza: ['KeyP'] };
 OPC.klawisze = Object.assign(JSON.parse(JSON.stringify(DOMYSLNE_KL)), OPC.klawisze || {});
 const NAZWY_KL = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Spacja', ShiftLeft: 'Shift', ShiftRight: 'Shift', ControlLeft: 'Ctrl', ControlRight: 'Ctrl', AltLeft: 'Alt', AltRight: 'Alt', Escape: 'Esc', Enter: 'Enter', Tab: 'Tab', Backspace: '⌫', CapsLock: 'Caps', Comma: ',', Period: '.', Slash: '/', Semicolon: ';', Quote: "'", BracketLeft: '[', BracketRight: ']', Backquote: '`', Minus: '-', Equal: '=' };
 const nazwaKodu = c => NAZWY_KL[c] || String(c || '?').replace(/^Key/, '').replace(/^Digit/, '').replace(/^Numpad/, 'Num ');
@@ -279,12 +279,12 @@ function rysujOpis() {
 
 /* ---------- sterowanie i opcje ---------- */
 const AKCJE = H => [['left', 'Ruch w lewo'], ['right', 'Ruch w prawo'], ['jump', 'Skok'], ['down', 'Zeskok z platformy'],
-  ...['Q', 'W', 'E', 'R', 'Shift'].filter(k => H.umiejetnosci && H.umiejetnosci[k]).map(k => [k, H.umiejetnosci[k].nazwa]), ['pauza', 'Pauza']];
+  ...['Q', 'W', 'E', 'R', 'Shift'].filter(k => H.umiejetnosci && H.umiejetnosci[k]).map(k => [k, H.umiejetnosci[k].nazwa]), ['pauza', 'Pauza'], ['pomin', 'Pomiń rozmowę']];
 // opisy = ekran misji (tylko podgląd z opisami umiejętności); bez opisów = ekran Sterowanie (z przypisywaniem)
 function rysujKlawisze(sel, H, opisy) {
   if (opisy) {
     const um = Object.entries(H.umiejetnosci || {}).map(([k, u]) => [KLAW.nazwa(k), u.nazwa + (u.koszt && H.zasob ? ' (' + u.koszt + ' ' + H.zasob.nazwa + 'u)' : '') + (u.opis ? ' — ' + u.opis : '')]);
-    $(sel).innerHTML = [[KLAW.nazwa('left') + ' ' + KLAW.nazwa('right'), 'Ruch'], [KLAW.nazwa('jump'), 'Skok'], [KLAW.nazwa('down'), 'Zeskok z platformy'], ...um, [KLAW.nazwa('pauza'), 'Pauza']].map(([k, o]) => `<kbd>${esc(k)}</kbd><span>${esc(o)}</span>`).join('');
+    $(sel).innerHTML = [[KLAW.nazwa('left') + ' ' + KLAW.nazwa('right'), 'Ruch'], [KLAW.nazwa('jump'), 'Skok'], [KLAW.nazwa('down'), 'Zeskok z platformy'], ...um, [KLAW.nazwa('pauza'), 'Pauza'], [KLAW.nazwa('pomin'), 'Pomiń rozmowę']].map(([k, o]) => `<kbd>${esc(k)}</kbd><span>${esc(o)}</span>`).join('');
     return;
   }
   $(sel).innerHTML = AKCJE(H).map(([a, o]) => `<button class="klPrzycisk${sluchaj === a ? ' czeka' : ''}" data-akcja="${a}"><kbd>${sluchaj === a ? 'naciśnij…' : esc(KLAW.nazwa(a))}</kbd></button><span>${esc(o)}</span>`).join('');
@@ -393,7 +393,8 @@ function rysujBohatera() {
   $('#bohKarta').innerHTML = `${zak}<div class="bohPortret" id="bohPortret"></div><h2>${esc(H.imie)}</h2><div class="maly">${esc(H.klasa || '')}</div>
     <div class="bohPoziom">Poziom <b>${P.poziom}</b>${P.poziom >= RW().maxPoziom ? ' (maks.)' : ''}</div>
     <div class="bohPD"><i style="width:${pr}%"></i><span>${P.doNast ? P.wPoziomie + ' / ' + P.doNast + ' PD' : 'Maksymalny poziom'}</span></div>
-    <div class="bestStaty">${st2.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`;
+    <div class="bestStaty">${st2.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+    <div class="bohOpis">${H.tytul ? `<div class="maly">${esc(H.tytul)}</div>` : ''}${H.bron || H.wyglad ? `<dl>${H.bron ? `<dt>Broń</dt><dd>${esc(H.bron)}</dd>` : ''}${H.wyglad ? `<dt>Wygląd</dt><dd>${esc(H.wyglad)}</dd>` : ''}</dl>` : ''}${H.opis ? `<div class="maly">Historia</div><p class="lore">${esc(H.opis)}</p>` : ''}</div>`;
   $$('#bohKarta [data-boh]').forEach(b => b.onclick = () => { bohWyb = b.dataset.boh; talWyb = null; rysujBohatera(); });
   const im = new Image(), PP = POSTACIE[H.postac]; if (PP && PP.klatki) { im.src = PP.folder + '/' + [].concat(PP.klatki.stoi)[0]; $('#bohPortret').appendChild(im); }
   $('#bohPunkty').innerHTML = `Punkty do wydania: <b>${Math.max(0, pkt)}</b> <span class="maly">· wydane ${wydane(st)}</span>`;

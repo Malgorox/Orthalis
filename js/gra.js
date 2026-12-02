@@ -132,7 +132,7 @@ function rysujTlo(c, cx, t) {
 let G = null, M = null, HB = null, naKoniec = null, wlaczona = false;
 const keys = {}, pressed = {};
 // Klawisze ustawia gracz w menu Sterowanie (zapisane w opcjach); tu tylko domyślne na wypadek braku
-const BIND_DOM = { left: ['ArrowLeft'], right: ['ArrowRight'], down: ['ArrowDown'], jump: ['Space'], Q: ['KeyQ'], W: ['KeyW'], E: ['KeyE'], R: ['KeyR'], Shift: ['ShiftLeft', 'ShiftRight'], pauza: ['KeyP'] };
+const BIND_DOM = { pomin: ['KeyX'], left: ['ArrowLeft'], right: ['ArrowRight'], down: ['ArrowDown'], jump: ['Space'], Q: ['KeyQ'], W: ['KeyW'], E: ['KeyE'], R: ['KeyR'], Shift: ['ShiftLeft', 'ShiftRight'], pauza: ['KeyP'] };
 const kody = a => a === 'dalej' ? [...kody('jump'), 'Enter'] : (window.KLAW ? KLAW.kody(a) : BIND_DOM[a]) || [];
 const nazwaKl = a => window.KLAW ? KLAW.nazwa(a) : a;
 const OPT = (k, d) => (window.OPCJE && window.OPCJE[k] !== undefined) ? window.OPCJE[k] : d;
@@ -330,7 +330,7 @@ function aktualizujWroga(e, dt) {
 function fazaBossa(b) { const F = BOSS().fazy; return F[b.faza - 1] || F[0]; }
 function startBoss() {
   const B = BOSS(), bx = M.boss.x; G.bossStart = true; G.arena = [bx - W / 2 + 10, bx + W / 2 - 10];
-  G.platformy = (M.boss.platformy || []).map(p => ({ x: bx + p.x, y: GROUND - (p.wysokosc || 115), w: p.szerokosc || 170 }));
+  G.platformy = (M.boss.platformy || []).map(p => ({ x: bx + p.x, y: GROUND - (p.wysokosc || 115), w: p.szerokosc || 170, wyglad: p.wyglad || '' }));
   G.boss = { isBoss: 1, def: { heavy: 1 }, x: bx + 230, y: GROUND, vx: 0, w: 70, h: wzrost(B.postac, B.skala, .95), face: -1, faza: 1, stan: 'intro', t: 0, t2: 0, act: null, flash: 0, inv: 0, gap: 1, last: '', hp: B.zdrowie, max: B.zdrowie, anim: {}, walk: 0, maBron: true, alpha: 1 };
   tytul(B.nazwa, B.tytul || '', 3); mow(M.boss.dialogStart, .5); graj(B.dzwieki && B.dzwieki.ryk, 'roar'); shake(8);
   if (M.muzykaBoss && window.DZW) window.DZW.muzyka(M.muzykaBoss);
@@ -529,7 +529,11 @@ function rysujGracza(c, p) {
   if (p.dead && p.dieT > 2.2) c.globalAlpha *= Math.max(0, 1 - (p.dieT - 2.2));
   rysujKlatke(c, HB.postac, n, p.x, p.y, p.face, HB.skala, o);
 }
-function rysujPlatformy(c) { for (const pl of G.platformy) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(pl.x + 6, GROUND - 4, pl.w - 12, 8); c.fillStyle = '#3a2a1c'; c.fillRect(pl.x + 10, pl.y, 10, GROUND - pl.y); c.fillRect(pl.x + pl.w - 20, pl.y, 10, GROUND - pl.y); c.strokeStyle = '#3a2a1c'; c.lineWidth = 5; c.beginPath(); c.moveTo(pl.x + 15, pl.y + 10); c.lineTo(pl.x + pl.w - 15, GROUND - 10); c.moveTo(pl.x + pl.w - 15, pl.y + 10); c.lineTo(pl.x + 15, GROUND - 10); c.stroke(); for (let k = 0; k < pl.w; k += 34) { c.fillStyle = k % 68 ? '#6b4a30' : '#7a5636'; c.fillRect(pl.x + k, pl.y - 4, Math.min(34, pl.w - k) - 2, 14); } c.strokeStyle = OUT; c.lineWidth = 2; c.strokeRect(pl.x, pl.y - 4, pl.w, 14); } }
+function rysujPlatformy(c) { for (const pl of G.platformy) {
+  const PW = typeof PLATFORMY !== 'undefined' && PLATFORMY[pl.wyglad], im = PW && obraz(PW.obraz);
+  if (im) { const s = pl.w / (im.naturalWidth * .9), w = im.naturalWidth * s, h = im.naturalHeight * s, top = pl.y - (PW.gora || 0) * s;
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(pl.x + pl.w / 2, GROUND + 2, pl.w * .45, 6, 0, 0, 7); c.fill();
+    c.drawImage(im, pl.x + pl.w / 2 - w / 2, top, w, h); continue; } c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(pl.x + 6, GROUND - 4, pl.w - 12, 8); c.fillStyle = '#3a2a1c'; c.fillRect(pl.x + 10, pl.y, 10, GROUND - pl.y); c.fillRect(pl.x + pl.w - 20, pl.y, 10, GROUND - pl.y); c.strokeStyle = '#3a2a1c'; c.lineWidth = 5; c.beginPath(); c.moveTo(pl.x + 15, pl.y + 10); c.lineTo(pl.x + pl.w - 15, GROUND - 10); c.moveTo(pl.x + pl.w - 15, pl.y + 10); c.lineTo(pl.x + 15, GROUND - 10); c.stroke(); for (let k = 0; k < pl.w; k += 34) { c.fillStyle = k % 68 ? '#6b4a30' : '#7a5636'; c.fillRect(pl.x + k, pl.y - 4, Math.min(34, pl.w - k) - 2, 14); } c.strokeStyle = OUT; c.lineWidth = 2; c.strokeRect(pl.x, pl.y - 4, pl.w, 14); } }
 function rysujSlady(c, p, t) {
   const a = p.akcja; if (!a) return; const k = a.t / a.dur, f = p.face;
   c.save(); c.lineCap = 'round';
@@ -576,12 +580,21 @@ function rysujHUD(c) {
     c.fillStyle = '#000'; c.fillRect(x - 3, y + 2, w + 6, 20); c.fillStyle = '#2a0f1a'; c.fillRect(x, y + 5, w, 14); const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#8a1f2a'); g.addColorStop(1, '#d23a3a'); c.fillStyle = g; c.fillRect(x, y + 5, w * Math.max(0, b.hp / b.max), 14);
     B.fazy.forEach((f, i) => { if (f.od >= 1) return; const tx = x + w * f.od; c.fillStyle = b.faza > i ? '#777' : '#ffd34a'; c.fillRect(tx - 1.5, y + 1, 3, 22); c.beginPath(); c.moveTo(tx - 6, y - 1); c.lineTo(tx + 6, y - 1); c.lineTo(tx, y + 6); c.closePath(); c.fill(); });
     c.font = '700 13px Cinzel,serif'; c.fillStyle = '#ffd34a'; c.fillText('FAZA ' + ['I', 'II', 'III', 'IV', 'V'][b.faza - 1], W / 2, y + 38); c.textAlign = 'left'; }
-  else if (!G.bossStart) { const x = 300, w = 360, y = 26, kon = M.boss.x - 320 - M.start, pct = clamp((G.maxX - M.start) / kon, 0, 1), nap = M.kampaniaNazwa + ' · ' + M.nazwa; c.textAlign = 'center'; c.font = '700 13px Cinzel,serif'; c.fillStyle = '#000'; c.fillText(nap, W / 2 + 1, y - 7); c.fillStyle = '#f3dd92'; c.fillText(nap, W / 2, y - 8);
-    bar(c, x, y, w, 10, pct, '#d8b04a');
-    G.fazy.forEach(f => { const tx = x + w * clamp((f.x - M.start) / kon, 0, 1); c.save(); c.translate(tx, y + 5); c.rotate(Math.PI / 4); c.fillStyle = f.done ? '#ffd34a' : '#3a2a14'; c.strokeStyle = '#000'; c.lineWidth = 2; c.fillRect(-6, -6, 12, 12); c.strokeRect(-6, -6, 12, 12); c.restore(); });
-    c.save(); c.translate(x + w + 14, y + 5); c.fillStyle = '#e8e0d0'; c.beginPath(); c.arc(0, -1, 8, 0, 7); c.fill(); c.fillRect(-5, 4, 10, 5); c.fillStyle = '#2a0f1a'; c.fillRect(-5, -3, 3, 4); c.fillRect(2, -3, 3, 4); c.restore();
-    c.font = '700 14px Cinzel,serif'; c.fillStyle = '#fff'; c.fillText('Postęp: ' + Math.round(pct * 100) + '%', W / 2, y + 30);
-    if (G.faza >= 0) { const f = G.fazy[G.faza]; c.font = '600 13px "Alegreya Sans"'; c.fillStyle = '#ffb070'; c.fillText('Faza ' + (G.faza + 1) + ': ' + f.nazwa + ' — fala ' + Math.max(1, G.fala) + '/' + f.fale.length, W / 2, y + 46); }
+  else if (!G.bossStart) { const kon = M.boss.x - 320 - M.start, pct = clamp((G.maxX - M.start) / kon, 0, 1), nap = M.kampaniaNazwa + ' · ' + M.nazwa;
+    const PP = typeof PASEK_POSTEPU !== 'undefined' ? PASEK_POSTEPU : {}, rm = PP.ramka && obraz(PP.ramka), wp = PP.wypelnienie && obraz(PP.wypelnienie);
+    let x, w, y, h, ty, tx;
+    if (rm) {   // ozdobna ramka (1054×321): pasek w środku, tabliczka na napis u góry
+      const fw = 400, s = fw / rm.naturalWidth, fx = W / 2 - fw / 2, fy = 2; c.drawImage(rm, fx, fy, fw, rm.naturalHeight * s);
+      x = fx + 231 * s; y = fy + 155.5 * s; w = 621.5 * s; h = 38 * s; tx = fx + 549 * s; ty = fy + 90 * s;
+      if (wp) { const sw = wp.naturalWidth * pct; if (sw > 1) c.drawImage(wp, 0, 0, sw, wp.naturalHeight, x, y, w * pct, h); } else { c.fillStyle = '#b0202a'; c.fillRect(x, y, w * pct, h); }
+      c.textAlign = 'center'; c.font = '700 12px Cinzel,serif'; c.fillStyle = '#000'; c.fillText(nap, tx + 1, ty + 1); c.fillStyle = '#f3dd92'; c.fillText(nap, tx, ty);
+      c.font = '700 10px Cinzel,serif'; c.textAlign = 'right'; c.fillStyle = '#000'; c.fillText(Math.round(pct * 100) + '%', x + w - 5, y + h / 2 + 4); c.fillStyle = '#fff'; c.fillText(Math.round(pct * 100) + '%', x + w - 6, y + h / 2 + 3); c.textAlign = 'center';
+    } else {
+      x = 300; w = 360; y = 26; h = 10; c.textAlign = 'center'; c.font = '700 13px Cinzel,serif'; c.fillStyle = '#000'; c.fillText(nap, W / 2 + 1, y - 7); c.fillStyle = '#f3dd92'; c.fillText(nap, W / 2, y - 8);
+      bar(c, x, y, w, h, pct, '#d8b04a'); c.font = '700 14px Cinzel,serif'; c.fillStyle = '#fff'; c.fillText('Postęp: ' + Math.round(pct * 100) + '%', W / 2, y + 30);
+    }
+    G.fazy.forEach(f => { const fx2 = x + w * clamp((f.x - M.start) / kon, 0, 1); c.save(); c.translate(fx2, y + h / 2); c.rotate(Math.PI / 4); c.fillStyle = f.done ? '#ffd34a' : '#3a2a14'; c.strokeStyle = '#000'; c.lineWidth = 2; c.fillRect(-5, -5, 10, 10); c.strokeRect(-5, -5, 10, 10); c.restore(); });
+    if (G.faza >= 0) { const f = G.fazy[G.faza]; c.textAlign = 'center'; c.font = '600 13px "Alegreya Sans"'; c.fillStyle = '#000'; const ft = 'Faza ' + (G.faza + 1) + ': ' + f.nazwa + ' — fala ' + Math.max(1, G.fala) + '/' + f.fale.length; c.fillText(ft, W / 2 + 1, (rm ? 104 : 72) + 1); c.fillStyle = '#ffb070'; c.fillText(ft, W / 2, rm ? 104 : 72); }
     c.textAlign = 'left'; }
   KLAWISZE.forEach((k, i) => { const u = U(k); if (!u.typ) return; const x = W / 2 - 160 + i * 64, y = H - 66, cd = p.cd[k], max = u.odnowienie || 1; c.fillStyle = 'rgba(16,10,6,.85)'; c.strokeStyle = cd <= 0 ? '#d8b04a' : '#5a4220'; c.lineWidth = 2; c.beginPath(); rr(c, x, y, 54, 54, 7); c.fill(); c.stroke();
     const im = obraz(u.ikona); if (im) { const s = Math.min(58 / im.naturalWidth, 58 / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s; c.drawImage(im, x + 27 - iw / 2, y + 27 - ih / 2, iw, ih); } else ikonaTypu(c, u.typ, x + 27, y + 28);
@@ -589,7 +602,7 @@ function rysujHUD(c) {
     const ko = kosztU(u); if (ko > 0 && p.zas < ko) { c.save(); c.beginPath(); rr(c, x, y, 54, 54, 7); c.clip(); c.fillStyle = p.brak === k && p.brakT > 0 && Math.floor(G.t * 12) % 2 ? 'rgba(220,40,30,.55)' : 'rgba(90,10,10,.45)'; c.fillRect(x, y, 54, 54); c.restore(); }
     if (ko > 0) { c.font = '700 10px "Alegreya Sans"'; c.textAlign = 'right'; c.fillStyle = '#000'; c.fillText(ko, x + 52, y + 52); c.fillStyle = p.zas >= ko ? '#ff9a8a' : '#ff4a3a'; c.fillText(ko, x + 51, y + 51); c.textAlign = 'left'; }
     const kn = nazwaKl(k).replace('Shift', '⇧'); c.font = '700 10px Cinzel'; c.fillStyle = '#000'; c.fillText(kn, x + 5, y + 14); c.fillStyle = '#f3dd92'; c.fillText(kn, x + 4, y + 13); });
-  if (G.dlg) { const d = G.dlg, a = Math.min(1, d.t * 4, (d.d - d.t) * 3); c.globalAlpha = Math.max(0, a); const y = 100; c.fillStyle = 'rgba(12,8,6,.86)'; c.strokeStyle = '#7a5a28'; c.lineWidth = 2; c.beginPath(); rr(c, W / 2 - 300, y, 600, 58, 8); c.fill(); c.stroke(); portret(c, d.kto, W / 2 - 268, y + 29, 22); c.textAlign = 'center'; c.font = '700 12px Cinzel'; c.fillStyle = '#ffd34a'; c.fillText(d.kto.toUpperCase(), W / 2 + 20, y + 18); c.font = '500 16px "Alegreya Sans"'; c.fillStyle = '#f1e6cf'; wrap(c, d.txt, W / 2 + 20, y + 39, 510, 17); c.textAlign = 'left'; c.globalAlpha = 1; }
+  if (G.dlg) { const d = G.dlg, a = Math.min(1, d.t * 4, (d.d - d.t) * 3); c.globalAlpha = Math.max(0, a); const y = G.bossStart ? 100 : 122; c.fillStyle = 'rgba(12,8,6,.86)'; c.strokeStyle = '#7a5a28'; c.lineWidth = 2; c.beginPath(); rr(c, W / 2 - 300, y, 600, 58, 8); c.fill(); c.stroke(); portret(c, d.kto, W / 2 - 268, y + 29, 22); c.textAlign = 'center'; c.font = '700 12px Cinzel'; c.fillStyle = '#ffd34a'; c.fillText(d.kto.toUpperCase(), W / 2 + 20, y + 18); c.font = '500 16px "Alegreya Sans"'; c.fillStyle = '#f1e6cf'; wrap(c, d.txt, W / 2 + 20, y + 39, 510, 17); c.textAlign = 'left'; c.globalAlpha = 1; }
   if (G.tytul) { const T = G.tytul, a = Math.min(1, T.t * 2.5, (T.d - T.t) * 2); c.globalAlpha = Math.max(0, a); c.textAlign = 'center'; c.font = '900 46px "Cinzel Decorative",Cinzel,serif'; c.fillStyle = '#000'; c.fillText(T.a, W / 2 + 2, H / 2 - 38); const g = c.createLinearGradient(0, H / 2 - 80, 0, H / 2 - 30); g.addColorStop(0, '#fff6d0'); g.addColorStop(1, '#d8a63a'); c.fillStyle = g; c.fillText(T.a, W / 2, H / 2 - 40); c.font = '700 20px Cinzel,serif'; c.fillStyle = '#ffd0c8'; c.fillText(T.b, W / 2, H / 2 - 8); c.globalAlpha = 1; c.textAlign = 'left'; }
 }
 function rysujScene(c) {
@@ -601,7 +614,7 @@ function rysujScene(c) {
   c.font = '700 15px Cinzel'; c.fillStyle = '#ffd34a'; c.fillText(l[0].toUpperCase(), 210, y + 30);
   c.font = '500 18px "Alegreya Sans"'; c.fillStyle = '#f1e6cf';
   const pokaz = l[1].slice(0, Math.floor(S.t * 60)); const words = pokaz.split(' '); let line = '', yy = y + 58; for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > W - 330 && line) { c.fillText(line, 210, yy); yy += 22; line = w; } else line = t; } c.fillText(line, 210, yy);
-  c.font = '600 13px "Alegreya Sans"'; c.fillStyle = `rgba(243,221,146,${.5 + .5 * Math.sin(G.t * 4)})`; c.textAlign = 'right'; c.fillText(nazwaKl('jump') + ' — dalej', W - 110, y + 100); c.textAlign = 'left'; c.globalAlpha = 1;
+  c.font = '600 13px "Alegreya Sans"'; c.fillStyle = `rgba(243,221,146,${.5 + .5 * Math.sin(G.t * 4)})`; c.textAlign = 'right'; c.fillText(nazwaKl('jump') + ' — dalej · ' + nazwaKl('pomin') + ' — pomiń', W - 110, y + 100); c.textAlign = 'left'; c.globalAlpha = 1;
 }
 function rysuj(dt) {
   const c = ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, cv.width, cv.height);
@@ -641,12 +654,14 @@ function petla(now) {
   if (!wlaczona) return;
   const dt = Math.min(.05, (now - last) / 1000); FPS = FPS * .95 + (1 / Math.max(.001, (now - last) / 1000 || .016)) * .05; last = now;
   if (G.stan === 'gra') {
+    if (tap('pomin') && (G.dlg || G.dq.length)) { G.dlg = null; G.dq = []; glos(null); }
     if (tap('pauza')) pauza();
     else { let s = dt; if (G.hitstop > 0) { G.hitstop -= dt; s = 0; } if (G.slowmo > 0) { G.slowmo -= dt; s *= .3; }
       G.t += s; aktualizujRedana(s); animujRedana(G.p, s, G.t); for (const e of G.enemies) if (!e.dead) aktualizujWroga(e, s); G.enemies = G.enemies.filter(e => !e.dead); if (G.boss) aktualizujBossa(G.boss, s); aktualizujNpc(s); aktualizujReszte(s); aktualizujPoziom(s); aktualizujKamere(s); G.shake = Math.max(0, G.shake - dt * 30); }
   } else if (G.stan === 'scena') {
     G.t += dt; const S = G.scena; S.t += dt; const pelna = S.t * 60 >= S.linie[S.i][1].length;
-    if (tap('dalej')) { if (!pelna) S.t = 99; else { S.i++; S.t = 0; graj(DZWIEKI_OGOLNE.dalejDialog, null); if (S.i >= S.linie.length) { glos(null); G.stan = 'gra'; const f = S.poKoncu; G.scena = null; if (f) f(); } else glos(S.linie[S.i]); } }
+    if (tap('pomin')) { glos(null); G.stan = 'gra'; const f = S.poKoncu; G.scena = null; if (f) f(); }   // X = pomiń całą rozmowę
+    else if (tap('dalej')) { if (!pelna) S.t = 99; else { S.i++; S.t = 0; graj(DZWIEKI_OGOLNE.dalejDialog, null); if (S.i >= S.linie.length) { glos(null); G.stan = 'gra'; const f = S.poKoncu; G.scena = null; if (f) f(); } else glos(S.linie[S.i]); } }
     const p = G.p; p.vx = 0; if (!p.onGround) { p.vy += 2100 * dt; fizyka(p, dt); } animujRedana(p, dt, G.t); aktualizujNpc(dt); if (G.boss) aktualizujBossa(G.boss, dt); aktualizujReszte(dt); aktualizujKamere(dt); G.shake = Math.max(0, G.shake - dt * 30);
   } else if (G.stan === 'pauza' && tap('pauza')) wznow();
   else if (G.stan === 'smierc' || G.stan === 'wygrana') animujRedana(G.p, dt, G.t);
