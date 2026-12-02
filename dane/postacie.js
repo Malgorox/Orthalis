@@ -7,8 +7,9 @@
 //  szkielet 'rycerz'  = części: tulow, noga1, noga2, miecz, tarcza, pioro
 //  szkielet 'zbrojny' = części: tulow, noga1, noga2, miecz, reka2
 //  jak: 'redan' = ta sama budowa co Redan, tylko inne obrazki (inny folder)
-//  klatki = postać z osobnych obrazków-póz (bez cięcia na części), np. wilk:
-//           stoi, bieg, szarza, atak, trafiony, smierc (opcjonalnie wycie).
+//  klatki = postać z osobnych obrazków-póz (bez cięcia na części):
+//           wilk: stoi, bieg, szarza, atak, trafiony, smierc
+//           ludzie: stoi, chod, zamach, atak, powrot, trafiony, smierc
 //           Kilka plików w [ ] = animacja, klatki grają po kolei.
 //           patrzy: 'prawo' albo 'lewo' — w którą stronę patrzy na obrazkach
 // ============================================================
@@ -54,6 +55,20 @@ const POSTACIE = {
   },
   zbir:     { jak: 'bandyta', folder: 'assets/postacie/zbir' },
 
+  // Czerwony bandyta z klatek (arkusz od Gemini). wysokosc = wzrost postaci na obrazku (px)
+  czerwony_bandyta: {
+    folder: 'assets/postacie/bandyta-klatki', patrzy: 'prawo', wysokosc: 152,
+    klatki: {
+      stoi:     ['stoi1.png', 'stoi2.png'],
+      chod:     ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
+      zamach:   ['atak1.png'],
+      atak:     ['atak2.png', 'atak3.png'],                   // cięcie
+      powrot:   ['atak3.png'],
+      trafiony: ['trafiony1.png', 'trafiony2.png'],
+      smierc:   ['smierc1.png', 'smierc2.png', 'smierc3.png']
+    }
+  },
+
   garros: {
     folder: 'assets/postacie/garros', szkielet: 'zbrojny', srodek: 250, portret: [124, 50],
     kolejnosc: ['noga2', 'tulow', 'reka2', 'noga1', 'miecz'],
@@ -63,6 +78,69 @@ const POSTACIE = {
       noga1: { x: 146.1, y: 272.7, w: 88,  h: 130, px: 198.7, py: 280.5 },
       noga2: { x: 281.3, y: 296.1, w: 76,  h: 124, px: 307.8, py: 298.1 },
       tulow: { x: 105.6, y: 0,     w: 266, h: 376, px: 249.4, py: 218.2 }
+    }
+  },
+
+  // Nożownik z klatek. pocisk = obrazek rzucanego noża
+  nozownik_klatki: {
+    folder: 'assets/postacie/nozownik-klatki', patrzy: 'prawo', wysokosc: 147, pocisk: 'noz.png', 
+    klatki: {
+      atak: ['atak1.png', 'atak2.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
+      powrot: ['powrot1.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png', 'trafiony2.png', 'trafiony3.png'],
+      zamach: ['zamach1.png']
+    }
+  },
+
+  // Zbir z klatek (uderzenie w ziemię w klatkach ataku)
+  zbir_klatki: {
+    folder: 'assets/postacie/zbir-klatki', patrzy: 'prawo', wysokosc: 150, 
+    klatki: {
+      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
+      powrot: ['powrot1.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png', 'smierc5.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png', 'trafiony2.png', 'trafiony3.png', 'trafiony4.png'],
+      zamach: ['zamach1.png', 'zamach2.png']
+    }
+  },
+
+  // Redan z klatek: ciecie = zamach + 3 ciosy kombo, tarcza, wir, unies/lot/przysiad = skok bojowy
+  redan_klatki: {
+    folder: 'assets/postacie/redan-klatki', patrzy: 'prawo', wysokosc: 135, 
+    klatki: {
+      chod: ['chod3.png', 'chod4.png', 'chod5.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png', 'ciecie4.png'],
+      lot: ['lot1.png'],
+      przysiad: ['przysiad1.png'],
+      skok: ['skok1.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png', 'smierc5.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      straz: ['straz1.png'],
+      tarcza: ['tarcza1.png', 'tarcza2.png'],
+      trafiony: ['trafiony1.png'],
+      unies: ['unies1.png'],
+      wir: ['wir1.png', 'wir2.png', 'wir3.png']
+    }
+  },
+
+  // Garros z klatek. pocisk = rzucany tasak
+  garros_klatki: {
+    folder: 'assets/postacie/garros-klatki', patrzy: 'prawo', wysokosc: 181, pocisk: 'tasak.png', 
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
+      ryk: ['ryk1.png'],
+      rzut: ['rzut1.png', 'rzut2.png', 'rzut3.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      szarza: ['szarza1.png', 'szarza2.png'],
+      tornado: ['tornado1.png', 'tornado2.png', 'tornado3.png'],
+      trafiony: ['trafiony1.png']
     }
   }
 };

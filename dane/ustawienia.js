@@ -17,8 +17,8 @@ const MUZYKA_MENU = 'assets/muzyka/glowna.mp3';
 
 // Dźwięki interfejsu i wydarzeń w grze (wspólne dla wszystkich misji)
 const DZWIEKI_OGOLNE = {
-  klik:            'assets/dzwieki/ogolne/klik.ogg',   // kliknięcie przycisku w menu
-  dalejDialog:     'assets/dzwieki/ogolne/dalej.ogg',   // przewinięcie linijki dialogu Spacją
+  klik:            '',   // kliknięcie przycisku w menu
+  dalejDialog:     '',   // przewinięcie linijki dialogu Spacją
   startFazy:       'assets/dzwieki/ogolne/start-fazy.ogg',   // zamknięcie areny, początek fazy
   fazaUkonczona:   'assets/dzwieki/ogolne/faza-ukonczona.ogg',   // wszystkie fale pokonane
   leczenie:        'assets/dzwieki/ogolne/leczenie.ogg',   // podniesienie kuli zdrowia
@@ -41,7 +41,7 @@ const STEROWANIE = {
   skok: 'Spacja',
   zeskok: 'Strzałka ↓',
   umiejetnosci: ['Q', 'W', 'E', 'R', 'Shift'],
-  pauza: 'Esc'
+  pauza: 'P'
 };
 
 // Kto mówi w dialogach -> czyj portret pokazać w okienku rozmowy.

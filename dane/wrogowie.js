@@ -17,7 +17,7 @@
 const WROGOWIE = {};
 
 WROGOWIE.bandit = {
-  nazwa: 'Bandyta', typ: 'wrecz', postac: 'bandyta', skala: 0.29,
+  nazwa: 'Bandyta', typ: 'wrecz', postac: 'czerwony_bandyta', skala: 0.72,
   zdrowie: 112, obrazenia: 13, szybkosc: 100, zasieg: 85, zamach: 0.45, odnowienie: 1.2,
   dzwieki: { atak: 'assets/dzwieki/wrogowie/miecz-zamach.ogg',
              trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
@@ -25,7 +25,7 @@ WROGOWIE.bandit = {
 };
 
 WROGOWIE.nozownik = {
-  nazwa: 'Nożownik', typ: 'dystans', postac: 'nozownik', skala: 0.28,
+  nazwa: 'Nożownik', typ: 'dystans', postac: 'nozownik_klatki', skala: 0.76,
   zdrowie: 77, obrazenia: 11, szybkosc: 105, zasieg: 560, zamach: 0.55, odnowienie: 2,
   dystans: 320, predkoscPocisku: 560,
   dzwieki: { atak: 'assets/dzwieki/wrogowie/noz-rzut.ogg',
@@ -34,7 +34,7 @@ WROGOWIE.nozownik = {
 };
 
 WROGOWIE.zbir = {
-  nazwa: 'Zbir', typ: 'ciezki', postac: 'zbir', skala: 0.38,
+  nazwa: 'Zbir', typ: 'ciezki', postac: 'zbir_klatki', skala: 1.0,
   zdrowie: 416, obrazenia: 26, szybkosc: 60, zasieg: 115, zamach: 0.85, odnowienie: 2.1,
   dzwieki: { atak: 'assets/dzwieki/wrogowie/zbir-zamach.ogg',
              trafiony: 'assets/dzwieki/wrogowie/zbir-trafiony.ogg',

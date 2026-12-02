@@ -262,3 +262,13 @@ Opcje → Licznik klatek (FPS): Wł. — w prawym dolnym rogu zobaczysz FPS.
 Poniżej ~50 FPS ustaw Opcje → Jakość grafiki w grze: Średnia albo Niska.
 W Chrome sprawdź też: Ustawienia → System → „Używaj akceleracji
 graficznej, gdy jest dostępna" musi być WŁĄCZONE (potem Uruchom ponownie).
+
+---------------------------------------------------------------------
+ 14. OPCJE I KLAWISZE
+---------------------------------------------------------------------
+Klawisze każdy gracz ustawia sam: Menu → Sterowanie → kliknij klawisz
+obok akcji i naciśnij nowy. Zapisują się w jego przeglądarce.
+Opcje (Menu → Opcje): pełny ekran, trzęsienie ekranu, liczby obrażeń,
+paski zdrowia wrogów, jakość grafiki, licznik FPS.
+Statystyki w Bestiariuszu są zawsze czytane z wrogowie.js i bossowie.js
+— po zmianie zapisz plik (Ctrl+S) i odśwież grę (Ctrl+F5).

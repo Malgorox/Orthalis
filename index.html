@@ -63,7 +63,9 @@
   <section id="ekSterowanie" class="ekran">
     <div class="ramka okno">
       <h2>Sterowanie</h2>
-      <div class="klawisze" id="klawisze"></div>
+      <p class="opInfo" style="margin:0 0 6px">Kliknij klawisz obok akcji i naciśnij nowy. Esc — anuluj. W menu Esc = Wróć.</p>
+      <div class="klawisze przypisz" id="klawisze"></div>
+      <button class="przycisk ciemny maly" id="klDomyslne" style="margin-top:12px">Przywróć domyślne</button>
       <button class="przycisk ciemny" data-idz="ekMenu">Wróć</button>
     </div>
   </section>
@@ -74,6 +76,10 @@
       <h2>Opcje</h2>
       <div class="opcja"><label for="opMuzyka">Głośność muzyki</label><span class="suwak"><input id="opMuzyka" type="range" min="0" max="100" step="5"><output id="opMuzykaW"></output></span></div>
       <div class="opcja"><label for="opEfekty">Głośność efektów</label><span class="suwak"><input id="opEfekty" type="range" min="0" max="100" step="5"><output id="opEfektyW"></output></span></div>
+      <div class="opcja"><span>Pełny ekran</span><button class="przycisk ciemny maly" id="opPelny"></button></div>
+      <div class="opcja"><span>Trzęsienie ekranu</span><button class="przycisk ciemny maly" id="opWstrzas"></button></div>
+      <div class="opcja"><span>Liczby obrażeń</span><button class="przycisk ciemny maly" id="opLiczby"></button></div>
+      <div class="opcja"><span>Paski zdrowia wrogów</span><button class="przycisk ciemny maly" id="opPaski"></button></div>
       <div class="opcja"><span>Jakość grafiki w grze</span><button class="przycisk ciemny maly" id="opJakosc"></button></div>
       <div class="opcja"><span>Licznik klatek (FPS)</span><button class="przycisk ciemny maly" id="opFps"></button></div>
       <div class="opcja"><span>Animacje tła w menu</span><button class="przycisk ciemny maly" id="opAnim"></button></div>

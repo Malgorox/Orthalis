@@ -14,7 +14,15 @@ const zapis = {
 let DB = zapis.get('orthalis2_konta', { konta: {} });
 let OPC = Object.assign({ anim: true, muzyka: 10, efekty: 80, glosy: 90, jakosc: 'wysoka', fps: false }, zapis.get('orthalis2_opcje', {}));
 if (!OPC.v2) { OPC.muzyka = 10; OPC.v2 = 1; zapis.set('orthalis2_opcje', OPC); }   // nowa domyślna głośność muzyki: 10%
+OPC = Object.assign({ wstrzas: true, liczby: true, paski: 'trafieni' }, OPC);
 window.OPCJE = OPC;
+/* ---------- klawisze (gracz może je zmienić w Sterowaniu) ---------- */
+const DOMYSLNE_KL = { left: ['ArrowLeft'], right: ['ArrowRight'], down: ['ArrowDown'], jump: ['Space'], Q: ['KeyQ'], W: ['KeyW'], E: ['KeyE'], R: ['KeyR'], Shift: ['ShiftLeft', 'ShiftRight'], pauza: ['KeyP'] };
+OPC.klawisze = Object.assign(JSON.parse(JSON.stringify(DOMYSLNE_KL)), OPC.klawisze || {});
+const NAZWY_KL = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Spacja', ShiftLeft: 'Shift', ShiftRight: 'Shift', ControlLeft: 'Ctrl', ControlRight: 'Ctrl', AltLeft: 'Alt', AltRight: 'Alt', Escape: 'Esc', Enter: 'Enter', Tab: 'Tab', Backspace: '⌫', CapsLock: 'Caps', Comma: ',', Period: '.', Slash: '/', Semicolon: ';', Quote: "'", BracketLeft: '[', BracketRight: ']', Backquote: '`', Minus: '-', Equal: '=' };
+const nazwaKodu = c => NAZWY_KL[c] || String(c || '?').replace(/^Key/, '').replace(/^Digit/, '').replace(/^Numpad/, 'Num ');
+if (!OPC.v3) { OPC.v3 = 1; OPC.klawisze.pauza = (OPC.klawisze.pauza || []).filter(k => k !== 'Escape'); if (!OPC.klawisze.pauza.length) OPC.klawisze.pauza = ['KeyP']; zapis.set('orthalis2_opcje', OPC); }   // Esc służy teraz do cofania w menu
+window.KLAW = { kody: a => OPC.klawisze[a] || [], nazwa: a => nazwaKodu((OPC.klawisze[a] || [])[0]) };
 let USER = null;
 
 async function hash(login, haslo, sol) {
@@ -79,7 +87,7 @@ function ton(f, d, typ = 'triangle', g = .08, opozn = 0) {
   o.type = typ; o.frequency.value = f; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .02); v.gain.exponentialRampToValueAtTime(.0008, t + d);
   o.connect(v); v.connect(master); o.start(t); o.stop(t + d + .05);
 }
-const klik = () => { if (!efekt(DZWIEKI_OGOLNE.klik)) ton(660, .08, 'triangle', .06); };
+const klik = () => { if (DZWIEKI_OGOLNE.klik) efekt(DZWIEKI_OGOLNE.klik); };   // pusto = cisza
 
 /* ---------- misje: każda w osobnym pliku dane/misje/<id>.js ---------- */
 window.MISJE = {};
@@ -184,6 +192,7 @@ function pokaz(id) {
     $$('.ekran').forEach(e => e.classList.toggle('on', e.id === id));
     if (id === 'ekKampania') rysujKampanie();
     if (id === 'ekOpcje') rysujOpcje();
+    if (id === 'ekSterowanie') { sluchaj = null; rysujKlawisze('#klawisze', bohSter(), false); }
     if (id === 'ekBestiariusz') rysujBestiariusz();
     z.classList.remove('on');
   }, aktualne ? 470 : 0);
@@ -267,15 +276,45 @@ function rysujOpis() {
 }
 
 /* ---------- sterowanie i opcje ---------- */
+const AKCJE = H => [['left', 'Ruch w lewo'], ['right', 'Ruch w prawo'], ['jump', 'Skok'], ['down', 'Zeskok z platformy'],
+  ...['Q', 'W', 'E', 'R', 'Shift'].filter(k => H.umiejetnosci && H.umiejetnosci[k]).map(k => [k, H.umiejetnosci[k].nazwa]), ['pauza', 'Pauza']];
+// opisy = ekran misji (tylko podgląd z opisami umiejętności); bez opisów = ekran Sterowanie (z przypisywaniem)
 function rysujKlawisze(sel, H, opisy) {
-  const um = Object.entries(H.umiejetnosci || {}).map(([k, u]) => [k, u.nazwa + (opisy && u.opis ? ' — ' + u.opis : '')]);
-  $(sel).innerHTML = [[STEROWANIE.ruch, 'Ruch'], [STEROWANIE.skok, 'Skok'], [STEROWANIE.zeskok, 'Zeskok z platformy'], ...um, [STEROWANIE.pauza, 'Pauza']].map(([k, o]) => `<kbd>${esc(k)}</kbd><span>${esc(o)}</span>`).join('');
+  if (opisy) {
+    const um = Object.entries(H.umiejetnosci || {}).map(([k, u]) => [KLAW.nazwa(k), u.nazwa + (u.opis ? ' — ' + u.opis : '')]);
+    $(sel).innerHTML = [[KLAW.nazwa('left') + ' ' + KLAW.nazwa('right'), 'Ruch'], [KLAW.nazwa('jump'), 'Skok'], [KLAW.nazwa('down'), 'Zeskok z platformy'], ...um, [KLAW.nazwa('pauza'), 'Pauza']].map(([k, o]) => `<kbd>${esc(k)}</kbd><span>${esc(o)}</span>`).join('');
+    return;
+  }
+  $(sel).innerHTML = AKCJE(H).map(([a, o]) => `<button class="klPrzycisk${sluchaj === a ? ' czeka' : ''}" data-akcja="${a}"><kbd>${sluchaj === a ? 'naciśnij…' : esc(KLAW.nazwa(a))}</kbd></button><span>${esc(o)}</span>`).join('');
+  $$(sel + ' .klPrzycisk').forEach(b => b.onclick = () => { sluchaj = b.dataset.akcja; rysujKlawisze(sel, H, false); });
 }
-rysujKlawisze('#klawisze', BOHATEROWIE.redan || Object.values(BOHATEROWIE)[0], false);
+let sluchaj = null;
+const bohSter = () => BOHATEROWIE.redan || Object.values(BOHATEROWIE)[0];
+addEventListener('keydown', e => {
+  if (!sluchaj) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (e.code !== 'Escape' || sluchaj === 'pauza') {
+    const stary = OPC.klawisze[sluchaj] || [];
+    for (const a in OPC.klawisze) if (a !== sluchaj && OPC.klawisze[a].includes(e.code)) OPC.klawisze[a] = stary.length ? [stary[0]] : [];   // zamiana, gdy klawisz był zajęty
+    OPC.klawisze[sluchaj] = [e.code]; zapis.set('orthalis2_opcje', OPC);
+  }
+  sluchaj = null; rysujKlawisze('#klawisze', bohSter(), false);
+}, true);
+// Esc = „Wróć” w menu
+const WSTECZ = { ekSterowanie: 'ekMenu', ekOpcje: 'ekMenu', ekBestiariusz: 'ekMenu', ekKampania: 'ekMenu', ekMisja: 'ekKampania' };
+addEventListener('keydown', e => { if (e.code === 'Escape' && !sluchaj && WSTECZ[aktualne]) { e.preventDefault(); pokaz(WSTECZ[aktualne]); } });
+$('#klDomyslne').onclick = () => { OPC.klawisze = JSON.parse(JSON.stringify(DOMYSLNE_KL)); sluchaj = null; zapis.set('orthalis2_opcje', OPC); rysujKlawisze('#klawisze', bohSter(), false); };
+rysujKlawisze('#klawisze', bohSter(), false);
+document.addEventListener('fullscreenchange', () => { if (aktualne === 'ekOpcje') rysujOpcje(); setTimeout(() => dispatchEvent(new Event('resize')), 50); });
 function rysujOpcje() {
   const b = $('#opAnim'); b.textContent = OPC.anim ? 'Wł.' : 'Wył.'; b.onclick = () => { OPC.anim = !OPC.anim; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
   const NJ = { wysoka: 'Wysoka', srednia: 'Średnia', niska: 'Niska' }, KJ = ['wysoka', 'srednia', 'niska'];
   const bj = $('#opJakosc'); bj.textContent = NJ[OPC.jakosc] || 'Wysoka'; bj.onclick = () => { OPC.jakosc = KJ[(KJ.indexOf(OPC.jakosc) + 1) % 3]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); dispatchEvent(new Event('resize')); };
+  const przel = (id, k) => { const b = $('#' + id); b.textContent = OPC[k] ? 'Wł.' : 'Wył.'; b.onclick = () => { OPC[k] = !OPC[k]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); }; };
+  przel('opWstrzas', 'wstrzas'); przel('opLiczby', 'liczby');
+  const NP = { zawsze: 'Zawsze', trafieni: 'Po trafieniu', nigdy: 'Nigdy' }, KP = ['zawsze', 'trafieni', 'nigdy'];
+  const bp = $('#opPaski'); bp.textContent = NP[OPC.paski] || 'Po trafieniu'; bp.onclick = () => { OPC.paski = KP[(KP.indexOf(OPC.paski) + 1) % 3]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
+  const pe = $('#opPelny'), jest = !!document.fullscreenElement; pe.textContent = jest ? 'Wł.' : 'Wył.';
+  pe.onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
   const bf = $('#opFps'); bf.textContent = OPC.fps ? 'Wł.' : 'Wył.'; bf.onclick = () => { OPC.fps = !OPC.fps; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
   [['opMuzyka', 'muzyka'], ['opEfekty', 'efekty']].forEach(([id, k]) => {
     const s = $('#' + id), w = $('#' + id + 'W'), pokazW = () => { w.textContent = OPC[k] + '%'; s.style.setProperty('--p', OPC[k] + '%'); };
@@ -315,9 +354,9 @@ function statystyki(w) {
   if (w.boss) { const B = BOSSOWIE[w.id]; if (!B) return '';
     const at = [...new Set((B.fazy || []).flatMap(f => f.ataki || []))].filter(a => NAZWY_ATAKOW[a]);
     const ob = at.map(a => (B.ataki[a] || {}).obrazenia).filter(Boolean);
-    r.push(['Zdrowie', B.zdrowie], ['Obrażenia', ob.length ? Math.min(...ob) + '–' + Math.max(...ob) : '—'], ['Fazy walki', (B.fazy || []).length], ['Ataki', at.map(a => NAZWY_ATAKOW[a]).join(', ')]);
+    r.push(['Zdrowie', B.zdrowie], ['Szybkość', B.szybkosc], ['Obrażenia', ob.length ? Math.min(...ob) + '–' + Math.max(...ob) : '—'], ['Fazy walki', (B.fazy || []).length], ['Ataki', at.map(a => NAZWY_ATAKOW[a]).join(', ')]);
   } else { const E = WROGOWIE[w.id]; if (!E) return '';
-    r.push(['Zdrowie', E.zdrowie], ['Obrażenia', E.obrazenia], ['Szybkość', E.szybkosc >= 150 ? 'Bardzo szybki' : E.szybkosc >= 100 ? 'Średnia' : 'Powolny'], ['Sposób walki', RODZAJ[E.typ] || E.typ]); }
+    r.push(['Zdrowie', E.zdrowie], ['Obrażenia', E.obrazenia], ['Szybkość', E.szybkosc + (E.szybkosc >= 150 ? ' — bardzo szybki' : E.szybkosc >= 100 ? ' — średnia' : ' — powolny')], ['Sposób walki', RODZAJ[E.typ] || E.typ]); }
   return '<div class="bestStaty">' + r.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('') + '</div>';
 }
 function rysujBestiariusz() {

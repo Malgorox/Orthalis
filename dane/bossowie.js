@@ -23,8 +23,8 @@ const BOSSOWIE = {};
 BOSSOWIE.garros = {
   nazwa: 'Garros',
   tytul: 'Pan Czerwonej Przełęczy',
-  postac: 'garros',
-  skala: 0.39,
+  postac: 'garros_klatki',  // 'garros' = stara wersja z części (skala 0.39)
+  skala: 0.91,
   zdrowie: 2600,
   szybkosc: 115,
   dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'],

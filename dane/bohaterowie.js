@@ -23,8 +23,8 @@ const BOHATEROWIE = {};
 
 BOHATEROWIE.redan = {
   imie: 'Redan',
-  postac: 'redan',          // wygląd z dane/postacie.js
-  skala: 0.30,              // wielkość na ekranie
+  postac: 'redan_klatki',   // wygląd z dane/postacie.js ('redan' = stara wersja z części, skala 0.30)
+  skala: 0.93,              // wielkość na ekranie
   zdrowie: 250,
   szybkosc: 240,            // szybkość chodzenia
   skok: 760,                // siła skoku
