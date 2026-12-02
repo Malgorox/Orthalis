@@ -180,7 +180,7 @@ function klatka(t) {
 requestAnimationFrame(klatka);
 
 /* ---------- przejścia między ekranami ---------- */
-const TLO_EKRANU = { ekLogin: 'logowanie', ekMenu: 'menu', ekOpcje: 'menu', ekSterowanie: 'menu', ekBestiariusz: 'kampania', ekKampania: 'kampania', ekMisja: 'kampania', ekGra: 'kampania' };
+const TLO_EKRANU = { ekLogin: 'logowanie', ekMenu: 'menu', ekOpcje: 'menu', ekSterowanie: 'menu', ekBestiariusz: 'kampania', ekBohater: 'kampania', ekKampania: 'kampania', ekMisja: 'kampania', ekGra: 'kampania' };
 let aktualne = null;
 function pokaz(id) {
   if (id === aktualne) return;
@@ -194,6 +194,8 @@ function pokaz(id) {
     if (id === 'ekOpcje') rysujOpcje();
     if (id === 'ekSterowanie') { sluchaj = null; rysujKlawisze('#klawisze', bohSter(), false); }
     if (id === 'ekBestiariusz') rysujBestiariusz();
+    if (id === 'ekBohater') rysujBohatera();
+    if (id === 'ekMenu') kropkaPunktow();
     z.classList.remove('on');
   }, aktualne ? 470 : 0);
 }
@@ -272,7 +274,7 @@ function rysujOpis() {
   box.innerHTML = `<div class="znacznik">${esc(k.nazwa.toUpperCase())}${uk ? ' · UKOŃCZONA' : ''}</div><h2>${esc(m.nazwa || wpis.nazwa)}</h2><div class="ilustracja" id="ilu"></div><p class="lore"></p>${m.cele && m.cele.length ? `<div class="maly">Cele misji</div><ul class="cele">${m.cele.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}<button class="przycisk" id="btnStart">Rozpocznij</button>`;
   box.querySelector('.lore').textContent = m.opis || '';
   $('#ilu').style.backgroundImage = m.ilustracja ? `url("${m.ilustracja}")` : '';
-  $('#btnStart').onclick = () => { $('#misjaZnacznik').textContent = k.nazwa.toUpperCase(); $('#misjaTytul').textContent = m.nazwa || wpis.nazwa; $('#misjaTekst').textContent = m.opis || ''; rysujKlawisze('#klawisze2', BOHATEROWIE[m.bohater] || BOHATEROWIE.redan, true); pokaz('ekMisja'); };
+  $('#btnStart').onclick = () => { $('#misjaZnacznik').textContent = k.nazwa.toUpperCase(); $('#misjaTytul').textContent = m.nazwa || wpis.nazwa; $('#misjaTekst').textContent = m.opis || ''; rysujKlawisze('#klawisze2', BOHATEROWIE[m.bohater] || BOHATEROWIE.redan, true); const PZ = poziomZPD(stanBoh(m.bohater || 'redan').pd).poziom; $('#misjaTekst').insertAdjacentHTML('beforeend', `<span class="misjaPoziom">Zalecany poziom: <b>${m.poziom || 1}</b> · ${esc((BOHATEROWIE[m.bohater] || {}).imie || 'Bohater')}: poziom <b>${PZ}</b></span>`); pokaz('ekMisja'); };
 }
 
 /* ---------- sterowanie i opcje ---------- */
@@ -281,7 +283,7 @@ const AKCJE = H => [['left', 'Ruch w lewo'], ['right', 'Ruch w prawo'], ['jump',
 // opisy = ekran misji (tylko podgląd z opisami umiejętności); bez opisów = ekran Sterowanie (z przypisywaniem)
 function rysujKlawisze(sel, H, opisy) {
   if (opisy) {
-    const um = Object.entries(H.umiejetnosci || {}).map(([k, u]) => [KLAW.nazwa(k), u.nazwa + (u.opis ? ' — ' + u.opis : '')]);
+    const um = Object.entries(H.umiejetnosci || {}).map(([k, u]) => [KLAW.nazwa(k), u.nazwa + (u.koszt && H.zasob ? ' (' + u.koszt + ' ' + H.zasob.nazwa + 'u)' : '') + (u.opis ? ' — ' + u.opis : '')]);
     $(sel).innerHTML = [[KLAW.nazwa('left') + ' ' + KLAW.nazwa('right'), 'Ruch'], [KLAW.nazwa('jump'), 'Skok'], [KLAW.nazwa('down'), 'Zeskok z platformy'], ...um, [KLAW.nazwa('pauza'), 'Pauza']].map(([k, o]) => `<kbd>${esc(k)}</kbd><span>${esc(o)}</span>`).join('');
     return;
   }
@@ -300,7 +302,7 @@ addEventListener('keydown', e => {
   sluchaj = null; rysujKlawisze('#klawisze', bohSter(), false);
 }, true);
 // Esc = „Wróć” w menu
-const WSTECZ = { ekSterowanie: 'ekMenu', ekOpcje: 'ekMenu', ekBestiariusz: 'ekMenu', ekKampania: 'ekMenu', ekMisja: 'ekKampania' };
+const WSTECZ = { ekBohater: 'ekMenu', ekSterowanie: 'ekMenu', ekOpcje: 'ekMenu', ekBestiariusz: 'ekMenu', ekKampania: 'ekMenu', ekMisja: 'ekKampania' };
 addEventListener('keydown', e => { if (e.code === 'Escape' && !sluchaj && WSTECZ[aktualne]) { e.preventDefault(); pokaz(WSTECZ[aktualne]); } });
 $('#klDomyslne').onclick = () => { OPC.klawisze = JSON.parse(JSON.stringify(DOMYSLNE_KL)); sluchaj = null; zapis.set('orthalis2_opcje', OPC); rysujKlawisze('#klawisze', bohSter(), false); };
 rysujKlawisze('#klawisze', bohSter(), false);
@@ -308,6 +310,13 @@ rysujKlawisze('#klawisze', bohSter(), false);
 // a jeśli przeglądarka go wyłączy, wraca przy następnym kliknięciu.
 function pelnyEkran() { const p = document.documentElement.requestFullscreen(); if (p && p.then) p.then(() => { try { navigator.keyboard && navigator.keyboard.lock && navigator.keyboard.lock(['Escape']); } catch (e) {} }).catch(() => {}); }
 document.addEventListener('click', () => { if (OPC.pelny && !document.fullscreenElement) { try { pelnyEkran(); } catch (e) {} } }, true);
+function przelaczPelny() { OPC.pelny = !document.fullscreenElement; zapis.set('orthalis2_opcje', OPC); try { if (document.fullscreenElement) document.exitFullscreen(); else pelnyEkran(); } catch (e) {} }
+// F = pełny ekran wł./wył. (poza polami tekstowymi i gdy F nie jest przypisane do akcji)
+addEventListener('keydown', e => {
+  if (e.code !== 'KeyF' || e.repeat || sluchaj || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
+  if (Object.values(OPC.klawisze).some(k => k.includes('KeyF'))) return;
+  e.preventDefault(); przelaczPelny();
+});
 document.addEventListener('fullscreenchange', () => { if (aktualne === 'ekOpcje') rysujOpcje(); setTimeout(() => dispatchEvent(new Event('resize')), 50); });
 function rysujOpcje() {
   const b = $('#opAnim'); b.textContent = OPC.anim ? 'Wł.' : 'Wył.'; b.onclick = () => { OPC.anim = !OPC.anim; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
@@ -318,7 +327,7 @@ function rysujOpcje() {
   const NP = { zawsze: 'Zawsze', trafieni: 'Po trafieniu', nigdy: 'Nigdy' }, KP = ['zawsze', 'trafieni', 'nigdy'];
   const bp = $('#opPaski'); bp.textContent = NP[OPC.paski] || 'Po trafieniu'; bp.onclick = () => { OPC.paski = KP[(KP.indexOf(OPC.paski) + 1) % 3]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
   const pe = $('#opPelny'), jest = !!document.fullscreenElement; pe.textContent = jest ? 'Wł.' : 'Wył.';
-  pe.onclick = () => { OPC.pelny = !document.fullscreenElement; zapis.set('orthalis2_opcje', OPC); try { if (document.fullscreenElement) document.exitFullscreen(); else pelnyEkran(); } catch (e) {} };
+  pe.onclick = przelaczPelny;
   const bf = $('#opFps'); bf.textContent = OPC.fps ? 'Wł.' : 'Wył.'; bf.onclick = () => { OPC.fps = !OPC.fps; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
   [['opMuzyka', 'muzyka'], ['opEfekty', 'efekty']].forEach(([id, k]) => {
     const s = $('#' + id), w = $('#' + id + 'W'), pokazW = () => { w.textContent = OPC[k] + '%'; s.style.setProperty('--p', OPC[k] + '%'); };
@@ -341,6 +350,68 @@ $('#btnGraj').onclick = () => {
 };
 
 /* ---------- bestiariusz ---------- */
+/* ---------- rozwój bohatera: poziomy, PD, talenty ---------- */
+const RW = () => (typeof ROZWOJ !== 'undefined' ? ROZWOJ : { maxPoziom: 20, prog: { baza: 100, wzrost: 1.5 }, luzPoziomow: 2, karaZaPoziom: .25, zaPoziom: { zdrowie: .06, obrazenia: .03 }, punktyZaPoziom: 1 });
+const progPD = L => Math.round(RW().prog.baza * Math.pow(L, RW().prog.wzrost));
+function stanBoh(id) { if (!USER) return { pd: 0, talenty: {} }; const k = DB.konta[USER]; k.bohaterowie = k.bohaterowie || {}; return k.bohaterowie[id] = k.bohaterowie[id] || { pd: 0, talenty: {} }; }
+function poziomZPD(pd) { let L = 1; while (L < RW().maxPoziom && pd >= progPD(L)) { pd -= progPD(L); L++; } return { poziom: L, wPoziomie: L < RW().maxPoziom ? pd : 0, doNast: L < RW().maxPoziom ? progPD(L) : 0 }; }
+const drzewkoBoh = id => { const H = BOHATEROWIE[id]; return H && typeof TALENTY !== 'undefined' ? TALENTY[H.drzewko] : null; };
+const wszystkieTalenty = D => D ? D.galezie.flatMap(g => g.talenty.map(t => Object.assign({ galaz: g.id }, t))) : [];
+const wydane = st => Object.values(st.talenty || {}).reduce((a, b) => a + b, 0);
+const punktyBoh = id => { const st = stanBoh(id); return (poziomZPD(st.pd).poziom - 1) * RW().punktyZaPoziom - wydane(st); };
+// ile punktów jest w gałęzi w rzędach niższych niż "rzad"
+const wGalezi = (D, st, gal, rzad) => wszystkieTalenty(D).filter(t => t.galaz === gal && t.rzad < rzad).reduce((a, t) => a + (st.talenty[t.id] || 0), 0);
+const prog = (D, rzad) => (D.progiRzedow || [0, 3, 6])[rzad - 1] || 0;
+function moznaDodac(id, t) { const D = drzewkoBoh(id), st = stanBoh(id); return punktyBoh(id) > 0 && (st.talenty[t.id] || 0) < t.max && wGalezi(D, st, t.galaz, t.rzad) >= prog(D, t.rzad); }
+function moznaZabrac(id, t) {
+  const D = drzewkoBoh(id), st = stanBoh(id); if (!(st.talenty[t.id] > 0)) return false;
+  st.talenty[t.id]--; const ok = wszystkieTalenty(D).every(x => !(st.talenty[x.id] > 0) || wGalezi(D, st, x.galaz, x.rzad) >= prog(D, x.rzad)); st.talenty[t.id]++; return ok;
+}
+// suma efektów talentów + bonusy za poziom — gra używa tego na starcie misji
+function modyBoh(id) {
+  const st = stanBoh(id), D = drzewkoBoh(id), L = poziomZPD(st.pd).poziom, e = {};
+  for (const t of wszystkieTalenty(D)) { const n = st.talenty[t.id] || 0; if (n) for (const k in t.efekt) e[k] = (e[k] || 0) + t.efekt[k] * n; }
+  e.poziom = L; e.zdrowieMn = (1 + RW().zaPoziom.zdrowie * (L - 1)) * (1 + (e.zdrowie || 0)); e.obrazeniaMn = (1 + RW().zaPoziom.obrazenia * (L - 1)) * (1 + (e.obrazenia || 0));
+  return e;
+}
+function dodajPD(id, ile, poziomMisji) {
+  const st = stanBoh(id), przed = poziomZPD(st.pd), R = RW(); if (przed.poziom >= R.maxPoziom) return { dodane: 0, awans: false, poziom: przed.poziom };
+  const nad = przed.poziom - (poziomMisji || 1) - R.luzPoziomow, mn = nad > 0 ? Math.max(0, 1 - R.karaZaPoziom * nad) : 1, d = Math.round(ile * mn);
+  if (d <= 0) return { dodane: 0, awans: false, poziom: przed.poziom };
+  st.pd += d; zapis.set('orthalis2_konta', DB); const po = poziomZPD(st.pd);
+  return { dodane: d, awans: po.poziom > przed.poziom, poziom: po.poziom };
+}
+window.ROZWOJ_API = { mody: modyBoh, dodajPD, poziom: id => poziomZPD(stanBoh(id).pd), punkty: punktyBoh };
+function kropkaPunktow() { const k = $('#punktyKropka'); if (!k) return; const n = Object.keys(BOHATEROWIE).reduce((a, id) => a + Math.max(0, punktyBoh(id)), 0); k.textContent = n > 0 ? n : ''; k.style.display = n > 0 ? '' : 'none'; }
+let bohWyb = null, talWyb = null;
+function rysujBohatera() {
+  const ids = Object.keys(BOHATEROWIE); bohWyb = bohWyb && BOHATEROWIE[bohWyb] ? bohWyb : ids[0];
+  const id = bohWyb, H = BOHATEROWIE[id], st = stanBoh(id), P = poziomZPD(st.pd), D = drzewkoBoh(id), m = modyBoh(id), pkt = punktyBoh(id);
+  const zak = ids.length > 1 ? '<div class="bohZakladki">' + ids.map(i => `<button class="przycisk ciemny maly${i === id ? ' on' : ''}" data-boh="${i}">${esc(BOHATEROWIE[i].imie)}</button>`).join('') + '</div>' : '';
+  const pr = P.doNast ? Math.round(P.wPoziomie / P.doNast * 100) : 100;
+  const st2 = [['Zdrowie', Math.round(H.zdrowie * m.zdrowieMn)], ['Obrażenia', '+' + Math.round((m.obrazeniaMn - 1) * 100) + '%'], ['Trafienie krytyczne', Math.round((.12 + (m.kryt || 0)) * 100) + '%'], ['Odnowienia', '-' + Math.round((m.odnowienia || 0) * 100) + '%'], ['Redukcja obrażeń', Math.round((m.pancerz || 0) * 100) + '%'], [H.zasob ? H.zasob.nazwa : 'Zasób', H.zasob ? H.zasob.max : '—']];
+  $('#bohKarta').innerHTML = `${zak}<div class="bohPortret" id="bohPortret"></div><h2>${esc(H.imie)}</h2><div class="maly">${esc(H.klasa || '')}</div>
+    <div class="bohPoziom">Poziom <b>${P.poziom}</b>${P.poziom >= RW().maxPoziom ? ' (maks.)' : ''}</div>
+    <div class="bohPD"><i style="width:${pr}%"></i><span>${P.doNast ? P.wPoziomie + ' / ' + P.doNast + ' PD' : 'Maksymalny poziom'}</span></div>
+    <div class="bestStaty">${st2.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`;
+  $$('#bohKarta [data-boh]').forEach(b => b.onclick = () => { bohWyb = b.dataset.boh; talWyb = null; rysujBohatera(); });
+  const im = new Image(), PP = POSTACIE[H.postac]; if (PP && PP.klatki) { im.src = PP.folder + '/' + [].concat(PP.klatki.stoi)[0]; $('#bohPortret').appendChild(im); }
+  $('#bohPunkty').innerHTML = `Punkty do wydania: <b>${Math.max(0, pkt)}</b> <span class="maly">· wydane ${wydane(st)}</span>`;
+  if (!D) { $('#bohGalezie').innerHTML = '<p class="lore">Ten bohater nie ma jeszcze drzewka talentów.</p>'; return; }
+  $('#bohGalezie').innerHTML = D.galezie.map(g => { const w = wGalezi(D, st, g.id, 99);
+    const rzedy = [1, 2, 3].map(rz => { const ts = g.talenty.filter(t => t.rzad === rz), zabl = w < prog(D, rz) && wGalezi(D, st, g.id, rz) < prog(D, rz);
+      return `<div class="bohRzad${zabl ? ' zabl' : ''}">${zabl ? `<div class="bohProg">${prog(D, rz)} pkt w gałęzi</div>` : ''}${ts.map(t => { const n = st.talenty[t.id] || 0, T = Object.assign({ galaz: g.id }, t);
+        return `<button class="bohTal${n ? ' ma' : ''}${n >= t.max ? ' pelny' : ''}${moznaDodac(id, T) ? ' moze' : ''}${talWyb === t.id ? ' wyb' : ''}" data-tal="${t.id}" style="--k:${g.kolor}">${t.ikona ? `<img src="${esc(t.ikona)}" alt="">` : `<em>${esc(t.nazwa[0])}</em>`}<span>${n}/${t.max}</span></button>`; }).join('')}</div>`; }).join('');
+    return `<div class="bohGalaz" style="--k:${g.kolor}"><h3>${esc(g.nazwa)} <small>${w}</small></h3>${rzedy}</div>`; }).join('');
+  const info = t => { if (!t) return; const n = st.talenty[t.id] || 0; $('#bohInfo').innerHTML = `<b style="color:${(D.galezie.find(g => g.id === t.galaz) || {}).kolor}">${esc(t.nazwa)}</b> <span class="maly">${n}/${t.max} · rząd ${t.rzad}${prog(D, t.rzad) ? ' (wymaga ' + prog(D, t.rzad) + ' pkt w gałęzi)' : ''}</span><br>${esc(t.opis)}`; };
+  const T = tid => wszystkieTalenty(D).find(t => t.id === tid);
+  $$('#bohGalezie .bohTal').forEach(b => { const t = T(b.dataset.tal);
+    b.onmouseenter = () => info(t);
+    b.onclick = () => { talWyb = t.id; if (moznaDodac(id, t)) { st.talenty[t.id] = (st.talenty[t.id] || 0) + 1; zapis.set('orthalis2_konta', DB); } rysujBohatera(); info(t); };
+    b.oncontextmenu = e => { e.preventDefault(); talWyb = t.id; if (moznaZabrac(id, t)) { st.talenty[t.id]--; if (!st.talenty[t.id]) delete st.talenty[t.id]; zapis.set('orthalis2_konta', DB); } rysujBohatera(); info(t); }; });
+  if (talWyb) info(T(talWyb));
+}
+$('#bohReset').onclick = () => { if (!bohWyb) return; stanBoh(bohWyb).talenty = {}; zapis.set('orthalis2_konta', DB); talWyb = null; rysujBohatera(); };
 const odkryte = () => (USER && DB.konta[USER].bestiariusz) || {};
 window.ODBLOKUJ = id => { if (!USER) return; const k = DB.konta[USER]; k.bestiariusz = k.bestiariusz || {}; if (!k.bestiariusz[id]) { k.bestiariusz[id] = Date.now(); zapis.set('orthalis2_konta', DB); } };
 let wybBest = null;

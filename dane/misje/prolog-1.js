@@ -19,7 +19,8 @@ MISJA('prolog-1', {
         'Nasza historia rozpoczyna się w królestwie Valdoru, gdzie nowy rekrut o imieniu Redan dołącza do królewskiej armii.',
   cele: ['Dotrzyj do osady bandytów na Czerwonej Przełęczy', 'Pokonaj Garrosa, Pana Czerwonej Przełęczy'],
 
-  bohater: 'redan',                           // z dane/bohaterowie.js
+  bohater: 'redan',          // z dane/bohaterowie.js
+  poziom: 1,                  // zalecany poziom bohatera (wpływa na zdobywane PD)
   muzyka: 'assets/muzyka/Prolog_1.mp3',                                 // muzyka misji, np. 'assets/muzyka/prolog-1.mp3' ('' = muzyka z menu)
   muzykaBoss: '',                             // muzyka walki z bossem ('' = dalej muzyka misji)
 

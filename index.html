@@ -39,6 +39,7 @@
   <section id="ekMenu" class="ekran">
     <nav class="menuPasek">
       <button class="przycisk" data-idz="ekKampania">Kampania</button>
+      <button class="przycisk ciemny" data-idz="ekBohater">Bohater <span class="kropka" id="punktyKropka"></span></button>
       <button class="przycisk ciemny" data-idz="ekBestiariusz">Bestiariusz</button>
       <button class="przycisk ciemny" data-idz="ekSterowanie">Sterowanie</button>
       <button class="przycisk ciemny" data-idz="ekOpcje">Opcje</button>
@@ -76,7 +77,7 @@
       <h2>Opcje</h2>
       <div class="opcja"><label for="opMuzyka">Głośność muzyki</label><span class="suwak"><input id="opMuzyka" type="range" min="0" max="100" step="5"><output id="opMuzykaW"></output></span></div>
       <div class="opcja"><label for="opEfekty">Głośność efektów</label><span class="suwak"><input id="opEfekty" type="range" min="0" max="100" step="5"><output id="opEfektyW"></output></span></div>
-      <div class="opcja"><span>Pełny ekran</span><button class="przycisk ciemny maly" id="opPelny"></button></div>
+      <div class="opcja"><span>Pełny ekran <small style="opacity:.6">(klawisz F)</small></span><button class="przycisk ciemny maly" id="opPelny"></button></div>
       <div class="opcja"><span>Trzęsienie ekranu</span><button class="przycisk ciemny maly" id="opWstrzas"></button></div>
       <div class="opcja"><span>Liczby obrażeń</span><button class="przycisk ciemny maly" id="opLiczby"></button></div>
       <div class="opcja"><span>Paski zdrowia wrogów</span><button class="przycisk ciemny maly" id="opPaski"></button></div>
@@ -89,6 +90,14 @@
   </section>
 
   <!-- BESTIARIUSZ -->
+  <section id="ekBohater" class="ekran">
+    <div class="bohUklad">
+      <div class="ramka bohKarta" id="bohKarta"></div>
+      <div class="ramka bohDrzewko"><div class="bohNaglowek"><h2>Talenty</h2><div id="bohPunkty"></div><button class="przycisk ciemny maly" id="bohReset">Resetuj talenty</button></div>
+        <div class="bohGalezie" id="bohGalezie"></div><div class="bohInfo" id="bohInfo">Najedź na talent, żeby zobaczyć opis. Lewy przycisk — dodaj punkt, prawy — zabierz.</div></div>
+    </div>
+    <button class="przycisk ciemny wstecz" data-idz="ekMenu">Wróć</button>
+  </section>
   <section id="ekBestiariusz" class="ekran">
     <div class="bestUklad">
       <div class="ramka bestLista"><h2>Bestiariusz</h2><div class="maly" id="bestLicznik"></div><div class="bestSiatka" id="bestSiatka"></div></div>
@@ -134,6 +143,7 @@ window.SPRAWDZ = function (plik, ok) {
 <script src="dane/bossowie.js"></script><script>SPRAWDZ('dane/bossowie.js', typeof BOSSOWIE !== 'undefined')</script>
 <script src="dane/kampanie.js"></script><script>SPRAWDZ('dane/kampanie.js', typeof KAMPANIE !== 'undefined')</script>
 <script src="dane/bestiariusz.js"></script><script>SPRAWDZ('dane/bestiariusz.js', typeof BESTIARIUSZ !== 'undefined')</script>
+<script src="dane/rozwoj.js"></script><script>SPRAWDZ('dane/rozwoj.js', typeof ROZWOJ !== 'undefined' && typeof TALENTY !== 'undefined')</script>
 <script src="js/app.js"></script>
 <script src="js/gra.js"></script>
 </body>

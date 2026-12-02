@@ -112,36 +112,31 @@ const POSTACIE = {
 
   // Redan z klatek: ciecie = zamach + 3 ciosy kombo, tarcza, wir, unies/lot/przysiad = skok bojowy
   redan_klatki: {
-    folder: 'assets/postacie/redan-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 135, 
+    folder: 'assets/postacie/redan-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 181,
     klatki: {
-      chod: ['chod1.png', 'chod2.png'],                 // tylko klatki z mieczem
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png', 'ciecie4.png'],
-      lot: ['lot1.png'],
-      przysiad: ['przysiad1.png'],
-      skok: ['skok1.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png', 'smierc5.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      straz: ['straz1.png'],
-      tarcza: ['tarcza1.png', 'tarcza2.png'],
-      trafiony: ['trafiony1.png'],
-      unies: ['unies1.png'],
-      wir: ['wir1.png', 'wir2.png', 'wir3.png']
+      stoi: ['stoi1.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      skok: ['skok1.png'], lot: ['lot1.png'], przysiad: ['przysiad1.png'], unies: ['unies1.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png', 'ciecie4.png'],   // zamach + 3 ciosy kombo Q
+      tarcza: ['tarcza1.png'], szarza: ['szarza1.png'],
+      wir: ['wir1.png', 'wir2.png'],
+      trafiony: ['trafiony1.png'], straz: ['straz1.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png']
     }
   },
 
   // Garros z klatek. pocisk = rzucany tasak
   garros_klatki: {
-    folder: 'assets/postacie/garros-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 181, pocisk: 'tasak.png', 
+    folder: 'assets/postacie/garros-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 226, pocisk: 'tasak.png',
     klatki: {
+      stoi: ['stoi1.png', 'stoi2.png'],
       chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
       ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      ryk: ['ryk1.png'],
       rzut: ['rzut1.png', 'rzut2.png', 'rzut3.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      szarza: ['szarza1.png', 'szarza2.png'],
       tornado: ['tornado1.png', 'tornado2.png', 'tornado3.png'],
-      trafiony: ['trafiony1.png']
+      szarza: ['szarza1.png', 'szarza2.png'],
+      ryk: ['ryk1.png'], trafiony: ['trafiony1.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png']
     }
   }
 };

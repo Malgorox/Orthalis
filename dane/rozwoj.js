@@ -1,0 +1,94 @@
+// ============================================================
+//  ORTHALIS — ROZWÓJ BOHATERÓW: poziomy, doświadczenie (PD), talenty
+//
+//  PD dają pokonani wrogowie (pole "doswiadczenie" w wrogowie.js i bossowie.js).
+//  Misja ma "poziom" (zalecany). Gdy bohater ma o więcej niż "luzPoziomow"
+//  poziomów więcej, każdy kolejny poziom zabiera "karaZaPoziom" PD,
+//  aż w końcu misja nie daje nic — można farmić, ale tylko do pewnego momentu.
+//  Każdy poziom daje punkt talentu. Punktów jest mniej niż talentów,
+//  więc trzeba wybrać swój build.
+// ============================================================
+
+const ROZWOJ = {
+  maxPoziom: 20,
+  // PD potrzebne, żeby wejść z poziomu N na N+1 = baza × N^wzrost
+  // (100, 283, 520, 800, 1118, ...)
+  prog: { baza: 100, wzrost: 1.5 },
+  luzPoziomow: 2,          // np. misja poziomu 1: pełne PD do poziomu 3 bohatera
+  karaZaPoziom: 0.25,      // potem -25% PD za każdy poziom (75%, 50%, 25%, 0%)
+  zaPoziom: { zdrowie: 0.06, obrazenia: 0.03 },   // każdy poziom: +6% zdrowia, +3% obrażeń
+  punktyZaPoziom: 1
+};
+
+// ------------------------------------------------------------
+//  DRZEWKA TALENTÓW — każdy bohater ma własne drzewko (TALENTY.redan, TALENTY.nowyBohater…)
+//  Bohater wskazuje swoje drzewko polem  drzewko: 'redan'  w dane/bohaterowie.js.
+//  rzad 1 jest dostępny od razu; rzad 2 wymaga 3 punktów w gałęzi; rzad 3 — 6 punktów
+//  (progiRzedow). max = ile razy można wziąć talent.
+//  ikona: obrazek 128×128 (puste = gra narysuje literę).
+//
+//  efekt — co robi JEDEN punkt talentu (gra mnoży przez liczbę punktów):
+//    obrazenia    +X do obrażeń (0.04 = +4%)
+//    kryt         +X szansy na trafienie krytyczne (0.05 = +5%)
+//    egzekutor    +X obrażeń wobec wrogów poniżej 30% zdrowia
+//    wir          +X obrotów umiejętności typu 'wir'
+//    rozplatanie  +X obrażeń trzeciego ciosu kombo
+//    gniew        +X zasobu (Szału) za każde trafienie kombo
+//    odnowienia   -X czasu odnowienia umiejętności (0.06 = -6%)
+//    krwawaFuria  przy zasobie ≥ 80%: +8% szybkości i +5% obrażeń za punkt
+//    zadzaKrwi    zabicie wroga leczy X maksymalnego zdrowia (0.02 = 2%)
+//    berserker    zasób nie opada, a umiejętności kosztują 20% mniej
+//    zdrowie      +X maksymalnego zdrowia (0.06 = +6%)
+//    pancerz      -X otrzymywanych obrażeń (0.04 = -4%)
+//    odwet        +X zasobu, gdy bohater dostaje cios
+//    ogluszenie   +X sekund ogłuszenia umiejętności typu 'tarcza'
+//    bastion      raz na misję śmiertelny cios zostawia 1 zdrowia
+// ------------------------------------------------------------
+
+const TALENTY = {};
+
+// Drzewko Redana (Wojownik). Nazwy, opisy i wartości możesz dowolnie zmieniać.
+TALENTY.redan = {
+  progiRzedow: [0, 3, 6],
+  galezie: [
+    { id: 'bron', nazwa: 'Broń', kolor: '#d8b04a', opis: 'Mistrzostwo miecza. Większe obrażenia i trafienia krytyczne.',
+      talenty: [
+        { id: 'weteran', nazwa: 'Ostrze weterana', rzad: 1, max: 3, efekt: { obrazenia: 0.04 }, ikona: 'assets/ikony/talenty/weteran.png',
+          opis: '+4% obrażeń za każdy punkt.' },
+        { id: 'rany', nazwa: 'Głębokie rany', rzad: 1, max: 3, efekt: { kryt: 0.05 }, ikona: 'assets/ikony/talenty/rany.png',
+          opis: '+5% szansy na trafienie krytyczne za każdy punkt.' },
+        { id: 'egzekutor', nazwa: 'Egzekutor', rzad: 2, max: 2, efekt: { egzekutor: 0.25 }, ikona: 'assets/ikony/talenty/egzekutor.png',
+          opis: '+25% obrażeń wobec wrogów poniżej 30% zdrowia za każdy punkt.' },
+        { id: 'mistrzWiru', nazwa: 'Mistrz wiru', rzad: 2, max: 2, efekt: { wir: 1 }, ikona: 'assets/ikony/talenty/mistrzWiru.png',
+          opis: 'Wir ostrzy wykonuje o 1 obrót więcej za każdy punkt.' },
+        { id: 'rozplatanie', nazwa: 'Rozpłatanie', rzad: 3, max: 1, efekt: { rozplatanie: 0.6 }, ikona: 'assets/ikony/talenty/rozplatanie.png',
+          opis: 'Trzeci cios serii Cięcia zadaje +60% obrażeń.' }
+      ] },
+    { id: 'furia', nazwa: 'Furia', kolor: '#e0402e', opis: 'Gniew w czystej postaci. Więcej Szału i szybsze umiejętności.',
+      talenty: [
+        { id: 'gniew', nazwa: 'Gniew', rzad: 1, max: 3, efekt: { gniew: 1 }, ikona: 'assets/ikony/talenty/gniew.png',
+          opis: '+1 Szału za każdy trafiony zamach Cięciem za każdy punkt.' },
+        { id: 'nieustepliwosc', nazwa: 'Nieustępliwość', rzad: 1, max: 3, efekt: { odnowienia: 0.06 }, ikona: 'assets/ikony/talenty/nieustepliwosc.png',
+          opis: 'Odnowienie umiejętności krótsze o 6% za każdy punkt.' },
+        { id: 'krwawaFuria', nazwa: 'Krwawa furia', rzad: 2, max: 2, efekt: { krwawaFuria: 1 }, ikona: 'assets/ikony/talenty/krwawaFuria.png',
+          opis: 'Przy Szale powyżej 80: +8% szybkości ruchu i +5% obrażeń za każdy punkt.' },
+        { id: 'zadzaKrwi', nazwa: 'Żądza krwi', rzad: 2, max: 2, efekt: { zadzaKrwi: 0.02 }, ikona: 'assets/ikony/talenty/zadzaKrwi.png',
+          opis: 'Każde zabicie wroga leczy 2% zdrowia za każdy punkt.' },
+        { id: 'berserker', nazwa: 'Berserker', rzad: 3, max: 1, efekt: { berserker: 1 }, ikona: 'assets/ikony/talenty/berserker.png',
+          opis: 'Szał nie opada poza walką, a umiejętności kosztują 20% mniej Szału.' }
+      ] },
+    { id: 'ochrona', nazwa: 'Ochrona', kolor: '#5a8fd8', opis: 'Tarcza i stal. Więcej zdrowia i mniejsze obrażenia.',
+      talenty: [
+        { id: 'zbroja', nazwa: 'Hartowana zbroja', rzad: 1, max: 3, efekt: { zdrowie: 0.06 }, ikona: 'assets/ikony/talenty/zbroja.png',
+          opis: '+6% maksymalnego zdrowia za każdy punkt.' },
+        { id: 'mur', nazwa: 'Mur tarcz', rzad: 1, max: 3, efekt: { pancerz: 0.04 }, ikona: 'assets/ikony/talenty/mur.png',
+          opis: 'Otrzymujesz o 4% mniej obrażeń za każdy punkt.' },
+        { id: 'odwet', nazwa: 'Odwet', rzad: 2, max: 2, efekt: { odwet: 5 }, ikona: 'assets/ikony/talenty/odwet.png',
+          opis: '+5 Szału, gdy otrzymasz cios, za każdy punkt.' },
+        { id: 'ogluszajacy', nazwa: 'Ogłuszający cios', rzad: 2, max: 2, efekt: { ogluszenie: 0.5 }, ikona: 'assets/ikony/talenty/ogluszajacy.png',
+          opis: 'Uderzenie tarczą ogłusza o 0,5 s dłużej za każdy punkt.' },
+        { id: 'bastion', nazwa: 'Ostatni bastion', rzad: 3, max: 1, efekt: { bastion: 1 }, ikona: 'assets/ikony/talenty/bastion.png',
+          opis: 'Raz na misję śmiertelny cios zostawia cię z 1 zdrowia i daje 2 s nietykalności.' }
+      ] }
+  ]
+};

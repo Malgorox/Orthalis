@@ -97,7 +97,7 @@ const TYP_WROGA = { wrecz: { strike: .25, rec: .55 }, dystans: { strike: .25, re
 function defWroga(id) {
   const d = WROGOWIE[id]; if (!d) { console.warn('Brak wroga w dane/wrogowie.js:', id); return null; }
   const t = TYP_WROGA[d.typ] || TYP_WROGA.wrecz, sk = d.skala || .29, kl = POSTACIE[d.postac] && POSTACIE[d.postac].klatki;
-  return Object.assign({ id, n: d.nazwa, hp: d.zdrowie, dmg: d.obrazenia, spd: d.szybkosc, range: d.zasieg, wind: d.zamach, cd: d.odnowienie, keep: d.dystans || 320, pspd: d.predkoscPocisku || 560, w: t.wolf ? 70 : t.heavy ? 64 : 44, h: t.wolf ? (kl ? 66 : 42) : wzrost(d.postac, sk, .97), rig: d.postac, sc: sk, col: d.kolor || '#8a8692', snd: d.dzwieki || {}, klatki: !!(POSTACIE[d.postac] && POSTACIE[d.postac].klatki), wycie: d.szansaWycia || 0, szer: d.szerokosc || 1 }, t);
+  return Object.assign({ id, n: d.nazwa, hp: d.zdrowie, dmg: d.obrazenia, spd: d.szybkosc, range: d.zasieg, wind: d.zamach, cd: d.odnowienie, keep: d.dystans || 320, pspd: d.predkoscPocisku || 560, w: t.wolf ? 70 : t.heavy ? 64 : 44, h: t.wolf ? (kl ? 66 : 42) : wzrost(d.postac, sk, .97), rig: d.postac, sc: sk, col: d.kolor || '#8a8692', snd: d.dzwieki || {}, xp: d.doswiadczenie != null ? d.doswiadczenie : Math.round((d.zdrowie || 100) / 10), klatki: !!(POSTACIE[d.postac] && POSTACIE[d.postac].klatki), wycie: d.szansaWycia || 0, szer: d.szerokosc || 1 }, t);
 }
 
 /* ---------- tło ---------- */
@@ -149,7 +149,7 @@ const BOSS = () => BOSSOWIE[M.boss.id];
 
 function nowaGra() {
   G = { t: 0, camX: 0, shake: 0, hitstop: 0, slowmo: 0, enemies: [], projs: [], parts: [], texts: [], fx: [], drops: [], trupy: [], fazy: M.fazy.map(f => ({ ...f, done: false })), arena: null, faza: -1, fala: 0, falaT: 0, wedI: 0, maxX: M.start, cp: 0, boss: null, bossStart: false, dq: [], dlg: null, tytul: null, stan: 'gra', zabici: 0, smierci: 0, platformy: [], npc: [], scena: null };
-  spawnRedan(M.start);
+  wczytajMody(); spawnRedan(M.start);
   const sc = M.scenaStart;
   if (sc && sc.dialog && sc.dialog.length) {
     (sc.postacie || []).forEach(n => G.npc.push({ postac: n.postac, x: M.start + (n.x || -170), y: GROUND, face: (n.x || -170) < 0 ? 1 : -1, anim: {}, walk: 0, vx: 0 }));
@@ -157,7 +157,12 @@ function nowaGra() {
     scena(sc.dialog, () => { G.p.face = 1; tytul(M.kampaniaNazwa || M.nazwa, M.kampaniaNazwa ? M.nazwa : '', 3); });
   } else tytul(M.kampaniaNazwa || M.nazwa, M.kampaniaNazwa ? M.nazwa : '', 3);
 }
-function spawnRedan(x) { G.p = { x, y: GROUND, vx: 0, vy: 0, w: 44, h: wzrost(HB.postac, HB.skala, .94), face: 1, onGround: true, hp: HB.zdrowie, max: HB.zdrowie, cd: { Q: 0, W: 0, E: 0, R: 0, Shift: 0 }, akcja: null, kombo: 0, komboT: 0, iframes: 1, kbT: 0, flash: 0, walk: 0, dead: false, dieT: 0, anim: {}, zeskok: 0 }; }
+// Rozwój: bonusy z poziomu i talentów (liczone w menu, dane/rozwoj.js)
+const MOD = () => (G && G.mod) || {};
+const ZAS = () => HB.zasob || null;
+function wczytajMody() { G.mod = window.ROZWOJ_API ? ROZWOJ_API.mody(M.bohater || 'redan') : { poziom: 1, zdrowieMn: 1, obrazeniaMn: 1 }; }
+function maxZdrowie() { return Math.round(HB.zdrowie * (MOD().zdrowieMn || 1)); }
+function spawnRedan(x) { const stary = G.p; G.p = { x, y: GROUND, vx: 0, vy: 0, w: 44, h: wzrost(HB.postac, HB.skala, .94), face: 1, onGround: true, hp: maxZdrowie(), max: maxZdrowie(), zas: 0, walkaT: 99, bastion: (MOD().bastion || 0) > 0 && !(stary && stary.bastionUzyty), bastionUzyty: !!(stary && stary.bastionUzyty), brakT: 0, cd: { Q: 0, W: 0, E: 0, R: 0, Shift: 0 }, akcja: null, kombo: 0, komboT: 0, iframes: 1, kbT: 0, flash: 0, walk: 0, dead: false, dieT: 0, anim: {}, zeskok: 0 }; }
 function scena(linie, poKoncu) { G.stan = 'scena'; G.scena = { linie, i: 0, t: 0, poKoncu }; G.dlg = null; glos(linie[0]); }
 function tytul(a, b, d) { G.tytul = { a, b, t: 0, d }; }
 function mow(lines, delay = 0) { (lines || []).forEach((l, i) => G.dq.push({ kto: l[0], txt: l[1], l, t: -(delay + i * .1), d: Math.max(3.2, l[1].length * .065) })); }
@@ -207,11 +212,15 @@ function animujWroga(e, dt) {
 
 /* ---------- bohater: umiejętności ---------- */
 const CZAS = { kombo: [.42, .38, .4], tarcza: .45, szarza: .42, wir: 1.15, skok: 9, pocisk: .45 };
+const kosztU = u => ZAS() && u.koszt ? Math.round(u.koszt * (MOD().berserker ? .8 : 1)) : 0;
 function uzyj(k) {
   const p = G.p, u = U(k); if (!u.typ || p.cd[k] > 0 || p.dead) return;
   if (p.akcja && !(u.typ === 'kombo' && p.akcja.typ === 'kombo' && p.akcja.t > p.akcja.dur * .6)) return;
+  const koszt = kosztU(u);
+  if (koszt > 0 && p.zas < koszt) { if (p.brakT <= 0) { text(p.x, p.y - 150, 'Za mało: ' + ZAS().nazwa + '!', '#ff8a6a', 15); p.brakT = .8; p.brak = k; } return; }
+  p.zas -= koszt;
   const f = p.face, akc = (dur, extra = {}) => { p.akcja = Object.assign({ k, u, typ: u.typ, t: 0, dur, hit: new Set() }, extra); };
-  p.cd[k] = u.odnowienie || 1;
+  p.cd[k] = (u.odnowienie || 1) * Math.max(.3, 1 - (MOD().odnowienia || 0));
   switch (u.typ) {
     case 'kombo': p.kombo = p.komboT > 0 ? (p.kombo + 1) % 3 : 0; p.komboT = .8; akc(CZAS.kombo[p.kombo], { kombo: p.kombo }); graj(u.dzwiek, 'swing'); break;
     case 'tarcza': akc(CZAS.tarcza); p.iframes = Math.max(p.iframes, .3); graj(u.dzwiek, 'swing'); break;
@@ -223,7 +232,11 @@ function uzyj(k) {
 }
 function trafWroga(e, dmg, dir, o = {}) {
   if (e.dead || e.inv > 0) return;
-  dmg = Math.round(dmg * rnd(.9, 1.1)); const kryt = Math.random() < .12; if (kryt) dmg = Math.round(dmg * 1.6);
+  const gracz = !!o.u, m = MOD(), p = G.p;
+  if (gracz) { dmg *= m.obrazeniaMn || 1; if (m.egzekutor && e.hp / e.max < .3) dmg *= 1 + m.egzekutor; if (m.krwawaFuria && ZAS() && p.zas >= ZAS().max * .8) dmg *= 1 + .05 * m.krwawaFuria; if (o.u.typ === 'kombo' && p.akcja && p.akcja.kombo === 2 && m.rozplatanie) dmg *= 1 + m.rozplatanie; }
+  dmg = Math.round(dmg * rnd(.9, 1.1)); const kryt = Math.random() < .12 + (gracz ? m.kryt || 0 : 0); if (kryt) dmg = Math.round(dmg * 1.6);
+  if (gracz && ZAS() && o.u.typ === 'kombo' && p.akcja && !p.akcja.szal) { p.akcja.szal = true; dodajZasob(ZAS().zaTrafienie + (m.gniew || 0)); }   // Szał raz na zamach, nie za każdego wroga
+  if (gracz) p.walkaT = 0;
   e.hp -= dmg; e.flash = .12; if (OPT('liczby', true)) text(e.x + rnd(-10, 10), e.y - e.h - 8, dmg + (kryt ? '!' : ''), kryt ? '#ffd34a' : '#fff', kryt ? 22 : 16);
   burst(e.x, e.y - e.h * .5, 7, e.def && e.def.wolf ? '#ddd' : '#c33', 170, .4, 3);
   if (o.u && o.u.dzwiekTrafienia) graj(o.u.dzwiekTrafienia); else if (e.isBoss) graj(BOSS().dzwieki && BOSS().dzwieki.trafiony, 'hit'); else graj(e.def.snd.trafiony, 'hit');
@@ -232,11 +245,19 @@ function trafWroga(e, dmg, dir, o = {}) {
   if (e.isBoss) bossFaza(e);
   if (e.hp <= 0) zabij(e);
 }
-function zabij(e) { if (e.isBoss) { e.hp = 1; bossPokonany(e); return; } e.dead = true; G.zabici++; graj(e.def.snd.smierc, 'smierc'); if (e.def.klatki && ileKlatek(e.def.rig, 'smierc')) G.trupy.push({ rig: e.def.rig, x: e.x, y: e.y, face: e.face, sc: e.def.sc, t: 0 }); burst(e.x, e.y - e.h / 2, 18, '#aaa', 260, .8, 4); if (Math.random() < KULA().szansa) G.drops.push({ x: e.x, y: e.y - 20, vy: -260, vx: rnd(-60, 60), t: 0 }); }
+function dodajZasob(n) { const p = G.p, Z = ZAS(); if (!Z || !n) return; p.zas = clamp(p.zas + n, 0, Z.max); }
+// PD za wroga (osłabione, jeśli bohater ma za wysoki poziom na tę misję)
+function dajPD(ile, x, y) {
+  if (!window.ROZWOJ_API || !ile) return; const w = ROZWOJ_API.dodajPD(M.bohater || 'redan', ile, M.poziom || 1);
+  if (w.dodane > 0) text(x, y - 20, '+' + w.dodane + ' PD', '#c9a6ff', 13);
+  if (w.awans) { const staryMax = G.p.max; wczytajMody(); G.p.max = maxZdrowie(); G.p.hp = G.p.max; tytul('Poziom ' + w.poziom + '!', 'Nowy punkt talentu — Menu → Bohater', 2.6); graj(DZWIEKI_OGOLNE.fazaUkonczona, 'phase'); burst(G.p.x, G.p.y - 60, 40, '#ffd34a', 300, 1, 4, -200); G.fx.push({ k: 'ring', x: G.p.x, y: G.p.y - 60, r: 10, R: 160, t: 0, d: .7, col: '255,211,74' }); }
+}
+function zabij(e) { if (e.isBoss) { e.hp = 1; bossPokonany(e); return; } e.dead = true; G.zabici++; graj(e.def.snd.smierc, 'smierc'); dajPD(e.def.xp, e.x, e.y - e.h); if (MOD().zadzaKrwi) heal(G.p.max * MOD().zadzaKrwi); if (e.def.klatki && ileKlatek(e.def.rig, 'smierc')) G.trupy.push({ rig: e.def.rig, x: e.x, y: e.y, face: e.face, sc: e.def.sc, t: 0 }); burst(e.x, e.y - e.h / 2, 18, '#aaa', 260, .8, 4); if (Math.random() < KULA().szansa) G.drops.push({ x: e.x, y: e.y - 20, vy: -260, vx: rnd(-60, 60), t: 0 }); }
 function ranRedan(dmg, srcX, o = {}) {
   const p = G.p; if (p.iframes > 0 || p.dead || G.stan !== 'gra') return false;
   if (p.akcja && p.akcja.typ === 'tarcza' && Math.sign(srcX - p.x) === p.face && !o.nieblok) { text(p.x, p.y - 130, 'Blok!', '#cfe8ff', 16); graj(HB.dzwieki.blok, 'shield'); return false; }
-  dmg = Math.round(dmg); p.hp -= dmg; if (OPT('liczby', true)) text(p.x, p.y - 130, '-' + dmg, '#ff5a5a', 18);
+  dmg = Math.round(dmg * Math.max(.2, 1 - (MOD().pancerz || 0))); p.hp -= dmg; p.walkaT = 0; if (ZAS()) dodajZasob(ZAS().zaObrazenia + (MOD().odwet || 0));
+  if (p.hp <= 0 && p.bastion) { p.hp = 1; p.bastion = false; p.bastionUzyty = true; p.iframes = 2; tytul('Ostatni bastion!', '', 1.4); burst(p.x, p.y - 70, 30, '#9cc8ff', 260, .8, 4, -150); } if (OPT('liczby', true)) text(p.x, p.y - 130, '-' + dmg, '#ff5a5a', 18);
   p.iframes = .75; p.flash = .3; if (!o.noKb) { p.vx = (p.x < srcX ? -1 : 1) * 280; p.vy = -260; p.onGround = false; p.kbT = .22; p.akcja = null; }
   shake(7);
   if (p.hp <= 0) { p.hp = 0; p.dead = true; p.dieT = 0; graj(HB.dzwieki.smierc, 'die'); G.smierci++; } else graj(HB.dzwieki.obrazenia, 'hurt');
@@ -255,21 +276,22 @@ function aktualizujRedana(dt) {
   const p = G.p;
   if (p.dead) { p.dieT += dt; if (p.dieT > 1.6 && G.stan === 'gra') { G.stan = 'smierc'; graj(DZWIEKI_OGOLNE.porazka, null); pokazPanel('smierc'); } return; }
   for (const k in p.cd) p.cd[k] = Math.max(0, p.cd[k] - dt);
+  p.walkaT += dt; p.brakT -= dt; if (ZAS() && !MOD().berserker && p.walkaT > (ZAS().opoznienie || 3)) p.zas = Math.max(0, p.zas - (ZAS().spadek || 6) * dt);
   p.iframes -= dt; p.flash -= dt; p.komboT -= dt;
   const dir = (held('right') ? 1 : 0) - (held('left') ? 1 : 0), a = p.akcja;
   if (a) {
     a.t += dt; const f = p.face, u = a.u, o = { u };
     if (a.typ === 'kombo') { const ok = a.kombo === 2 ? [.12, .3] : [.16, .3]; if (a.t >= ok[0] && a.t <= ok[1]) trafStrefa({ x: f > 0 ? p.x - 10 : p.x - 125, y: p.y - 175, w: 135, h: 175 }, u.obrazenia * (a.kombo === 2 ? 1.35 : 1), f, { u, kb: a.kombo === 2 ? 320 : 200 }, a.hit); }
-    if (a.typ === 'tarcza') { if (a.t >= .1 && a.t <= .25) trafStrefa({ x: f > 0 ? p.x : p.x - 95, y: p.y - 130, w: 95, h: 130 }, u.obrazenia, f, { u, kb: 380, stun: u.ogluszenie || 1.5 }, a.hit); if (a.t < .2) G.projs.forEach(q => { if (q.from === 'e' && q.kind === 'noz' && Math.abs(q.x - (p.x + f * 40)) < 50 && Math.abs(q.y - (p.y - 60)) < 70) { q.life = 0; burst(q.x, q.y, 8, '#cfe8ff', 150, .3, 2); graj(HB.dzwieki.blok, 'shield'); } }); }
+    if (a.typ === 'tarcza') { if (a.t >= .1 && a.t <= .25) trafStrefa({ x: f > 0 ? p.x : p.x - 95, y: p.y - 130, w: 95, h: 130 }, u.obrazenia, f, { u, kb: 380, stun: (u.ogluszenie || 1.5) + (MOD().ogluszenie || 0) }, a.hit); if (a.t < .2) G.projs.forEach(q => { if (q.from === 'e' && q.kind === 'noz' && Math.abs(q.x - (p.x + f * 40)) < 50 && Math.abs(q.y - (p.y - 60)) < 70) { q.life = 0; burst(q.x, q.y, 8, '#cfe8ff', 150, .3, 2); graj(HB.dzwieki.blok, 'shield'); } }); }
     if (a.typ === 'szarza') { p.vx = f * 760; trafStrefa({ x: p.x - 40, y: p.y - 120, w: 80, h: 120 }, u.obrazenia, f, { u, kb: 420 }, a.hit); if (Math.random() < .8) G.parts.push({ x: p.x - f * 25, y: p.y - rnd(10, 100), vx: -f * 90, vy: 0, life: .3, max: .3, col: '#ffcf8a', size: 3, grav: 0 }); }
-    if (a.typ === 'wir') { a.tick -= dt; if (a.tick <= 0) { a.tick = a.dur / (u.uderzenia || 3); a.hit = new Set(); trafStrefa({ x: p.x - 125, y: p.y - 150, w: 250, h: 150 }, u.obrazenia, 1, { u, kb: 160 }, a.hit); graj(u.dzwiek, 'swing'); } }
+    if (a.typ === 'wir') { a.tick -= dt; if (a.tick <= 0) { a.tick = a.dur / ((u.uderzenia || 3) + (MOD().wir || 0)); a.hit = new Set(); trafStrefa({ x: p.x - 125, y: p.y - 150, w: 250, h: 150 }, u.obrazenia, 1, { u, kb: 160 }, a.hit); graj(u.dzwiek, 'swing'); } }
     if (a.typ === 'skok') { if (!a.lad && p.onGround && a.t > .15) { a.lad = a.t; shake(14); graj(u.dzwiekTrafienia, 'boom'); burst(p.x + f * 50, p.y, 34, '#d8c8a0', 320, .7, 4, 500); G.fx.push({ k: 'ring', x: p.x + f * 40, y: p.y - 4, r: 10, R: 170, t: 0, d: .4, col: '255,220,150', flat: 1 }); for (const e of targets()) { if (Math.abs(e.x - p.x) < 170 + e.w / 2 && Math.abs(e.y - p.y) < 160) trafWroga(e, u.obrazenia, Math.sign(e.x - p.x) || 1, { kb: 380, stun: 1 }); } } if (a.lad && a.t > a.lad + .35) a.t = a.dur; }
     if (a.typ === 'pocisk' && !a.rzucil && a.t >= a.dur * .45) { a.rzucil = true; proj('p', 'pocisk', p.x + f * 40, p.y - 75, f * (u.predkosc || 700), 0, u.obrazenia, { r: 10, u, obraz: u.obrazPocisku }); }
     if (a.t >= a.dur) p.akcja = null;
   }
   const melee = p.akcja && (p.akcja.typ === 'kombo' || p.akcja.typ === 'tarcza' || p.akcja.typ === 'pocisk');
   if (p.kbT > 0) { p.kbT -= dt; p.vx *= Math.pow(.02, dt); }
-  else if (!(p.akcja && (p.akcja.typ === 'szarza' || p.akcja.typ === 'skok'))) { p.vx = dir * HB.szybkosc * (melee && p.onGround ? .3 : 1) * (p.akcja && p.akcja.typ === 'wir' ? .75 : 1); if (dir && !melee) p.face = dir; }
+  else if (!(p.akcja && (p.akcja.typ === 'szarza' || p.akcja.typ === 'skok'))) { p.vx = dir * HB.szybkosc * (MOD().krwawaFuria && ZAS() && p.zas >= ZAS().max * .8 ? 1 + .08 * MOD().krwawaFuria : 1) * (melee && p.onGround ? .3 : 1) * (p.akcja && p.akcja.typ === 'wir' ? .75 : 1); if (dir && !melee) p.face = dir; }
   if (tap('jump') && p.onGround && !(p.akcja && p.akcja.typ === 'szarza')) { p.vy = -HB.skok; p.onGround = false; graj(HB.dzwieki.skok, 'jump'); burst(p.x, p.y, 6, '#bba', 120, .35, 2, 300); }
   if (tap('down') && p.onGround && p.y < GROUND - 1) { p.zeskok = .25; p.onGround = false; p.vy = 60; }
   KLAWISZE.forEach(k => { if (tap(k) || (U(k).typ === 'kombo' && held(k))) uzyj(k); });
@@ -322,7 +344,7 @@ function bossFaza(b) {
 }
 function bossPokonany(b) {
   const B = BOSS(); b.stan = 'pokonany'; b.t = 0; b.act = null; b.vx = 0; b.maBron = true; G.projs = []; G.enemies.forEach(e => { if (!e.dead) { e.dead = true; burst(e.x, e.y - e.h / 2, 10, '#aaa', 200, .6, 3); } });
-  G.slowmo = 1.2; shake(16); graj(B.dzwieki && B.dzwieki.smierc, 'boom'); odblokuj(M.boss.id); G.p.akcja = null;
+  G.slowmo = 1.2; shake(16); graj(B.dzwieki && B.dzwieki.smierc, 'boom'); odblokuj(M.boss.id); dajPD(B.doswiadczenie != null ? B.doswiadczenie : 150, b.x, b.y - b.h); G.p.akcja = null;
   setTimeout(() => { if (!G) return; const sc = M.scenaKoniec || {};
     (sc.postacie || []).forEach((n, i) => G.npc.push({ postac: n.postac, x: n.wchodzi ? G.arena[0] - 60 - i * 70 : G.p.x + (n.x || -150), y: GROUND, face: 1, anim: {}, walk: 0, vx: 0, cel: G.p.x - 150 - i * 90 }));
     G.p.face = Math.sign(b.x - G.p.x) || 1;
@@ -493,7 +515,7 @@ function klatkaGracza(p) {
   if (a) { const k = clamp(a.t / a.dur, 0, 1);
     if (a.typ === 'kombo' || a.typ === 'pocisk') { if (k < .22) return ['ciecie', 0]; return ['ciecie', Math.min(ile('ciecie') - 1, 1 + (a.kombo || 0))]; }
     if (a.typ === 'tarcza') return ['tarcza', k < .3 ? 0 : 1];
-    if (a.typ === 'szarza') return ['tarcza', 1];
+    if (a.typ === 'szarza') return ma('szarza') ? ['szarza', 0] : ['tarcza', 1];
     if (a.typ === 'wir') return [ma('wir') ? 'wir' : 'ciecie', Math.floor(a.t * 16)];
     if (a.typ === 'skok') { if (!a.lad) return [p.vy < 0 && ma('unies') ? 'unies' : ma('lot') ? 'lot' : 'skok', 0]; return [ma('przysiad') ? 'przysiad' : 'ciecie', ma('przysiad') ? 0 : 1]; } }
   if (!p.onGround) return [p.vy < 0 || !ma('lot') ? 'skok' : 'lot', 0];
@@ -543,10 +565,12 @@ function portret(c, kto, x, y, r) {
 function rysujHUD(c) {
   const p = G.p;
   if (G.stan === 'scena') { rysujScene(c); return; }
-  c.fillStyle = 'rgba(16,10,6,.8)'; c.strokeStyle = '#7a5a28'; c.lineWidth = 2; c.beginPath(); rr(c, 12, 10, 250, 64, 8); c.fill(); c.stroke();
+  const Zs = ZAS(); c.fillStyle = 'rgba(16,10,6,.8)'; c.strokeStyle = '#7a5a28'; c.lineWidth = 2; c.beginPath(); rr(c, 12, 10, 250, Zs ? 84 : 70, 8); c.fill(); c.stroke();
   portret(c, HB.imie, 42, 42, 24);
-  c.font = '700 15px Cinzel,serif'; c.fillStyle = '#f3dd92'; c.textAlign = 'left'; c.fillText(HB.imie, 76, 32);
+  c.font = '700 15px Cinzel,serif'; c.fillStyle = '#f3dd92'; c.textAlign = 'left'; c.fillText(HB.imie, 76, 32); c.font = '700 11px Cinzel,serif'; c.fillStyle = '#c9a6ff'; c.textAlign = 'right'; c.fillText('Poz. ' + (MOD().poziom || 1), 248, 31); c.textAlign = 'left';
   bar(c, 76, 42, 172, 14, p.hp / p.max, p.hp / p.max < .3 ? '#e0402e' : '#3fbf4a'); c.font = '700 11px "Alegreya Sans"'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(Math.ceil(p.hp) + ' / ' + p.max, 162, 53); c.textAlign = 'left';
+  if (Zs) { bar(c, 76, 60, 172, 10, p.zas / Zs.max, Zs.kolor || '#c0392b'); c.font = '700 9px "Alegreya Sans"'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(Zs.nazwa + ' ' + Math.floor(p.zas), 162, 68.5); c.textAlign = 'left'; }
+  if (window.ROZWOJ_API) { const P = ROZWOJ_API.poziom(M.bohater || 'redan'), yb = Zs ? 76 : 62; c.fillStyle = '#1a1008'; c.fillRect(76, yb, 172, 4); c.fillStyle = '#a87bff'; c.fillRect(76, yb, 172 * (P.doNast ? P.wPoziomie / P.doNast : 1), 4); }
   const b = G.boss, B = BOSS();
   if (b && G.bossStart && b.stan !== 'pokonany') { const x = 270, w = 420, y = 22, nap = (B.nazwa + (B.tytul ? ' · ' + B.tytul : '')).toUpperCase(); c.textAlign = 'center'; c.font = '700 18px Cinzel,serif'; c.fillStyle = '#000'; c.fillText(nap, W / 2 + 1, y - 2); c.fillStyle = '#ffd0c8'; c.fillText(nap, W / 2, y - 3);
     c.fillStyle = '#000'; c.fillRect(x - 3, y + 2, w + 6, 20); c.fillStyle = '#2a0f1a'; c.fillRect(x, y + 5, w, 14); const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#8a1f2a'); g.addColorStop(1, '#d23a3a'); c.fillStyle = g; c.fillRect(x, y + 5, w * Math.max(0, b.hp / b.max), 14);
@@ -562,8 +586,10 @@ function rysujHUD(c) {
   KLAWISZE.forEach((k, i) => { const u = U(k); if (!u.typ) return; const x = W / 2 - 160 + i * 64, y = H - 66, cd = p.cd[k], max = u.odnowienie || 1; c.fillStyle = 'rgba(16,10,6,.85)'; c.strokeStyle = cd <= 0 ? '#d8b04a' : '#5a4220'; c.lineWidth = 2; c.beginPath(); rr(c, x, y, 54, 54, 7); c.fill(); c.stroke();
     const im = obraz(u.ikona); if (im) { const s = Math.min(58 / im.naturalWidth, 58 / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s; c.drawImage(im, x + 27 - iw / 2, y + 27 - ih / 2, iw, ih); } else ikonaTypu(c, u.typ, x + 27, y + 28);
     if (cd > 0) { c.save(); c.beginPath(); rr(c, x, y, 54, 54, 7); c.clip(); c.fillStyle = 'rgba(0,0,0,.62)'; c.beginPath(); c.moveTo(x + 27, y + 27); c.arc(x + 27, y + 27, 40, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (cd / max)); c.fill(); c.restore(); if (cd > .5) { c.font = '700 15px "Alegreya Sans"'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(cd.toFixed(cd < 10 ? 1 : 0), x + 27, y + 33); c.textAlign = 'left'; } }
+    const ko = kosztU(u); if (ko > 0 && p.zas < ko) { c.save(); c.beginPath(); rr(c, x, y, 54, 54, 7); c.clip(); c.fillStyle = p.brak === k && p.brakT > 0 && Math.floor(G.t * 12) % 2 ? 'rgba(220,40,30,.55)' : 'rgba(90,10,10,.45)'; c.fillRect(x, y, 54, 54); c.restore(); }
+    if (ko > 0) { c.font = '700 10px "Alegreya Sans"'; c.textAlign = 'right'; c.fillStyle = '#000'; c.fillText(ko, x + 52, y + 52); c.fillStyle = p.zas >= ko ? '#ff9a8a' : '#ff4a3a'; c.fillText(ko, x + 51, y + 51); c.textAlign = 'left'; }
     const kn = nazwaKl(k).replace('Shift', '⇧'); c.font = '700 10px Cinzel'; c.fillStyle = '#000'; c.fillText(kn, x + 5, y + 14); c.fillStyle = '#f3dd92'; c.fillText(kn, x + 4, y + 13); });
-  if (G.dlg) { const d = G.dlg, a = Math.min(1, d.t * 4, (d.d - d.t) * 3); c.globalAlpha = Math.max(0, a); const y = G.bossStart ? 74 : 86; c.fillStyle = 'rgba(12,8,6,.86)'; c.strokeStyle = '#7a5a28'; c.lineWidth = 2; c.beginPath(); rr(c, W / 2 - 300, y, 600, 58, 8); c.fill(); c.stroke(); portret(c, d.kto, W / 2 - 268, y + 29, 22); c.textAlign = 'center'; c.font = '700 12px Cinzel'; c.fillStyle = '#ffd34a'; c.fillText(d.kto.toUpperCase(), W / 2 + 20, y + 18); c.font = '500 16px "Alegreya Sans"'; c.fillStyle = '#f1e6cf'; wrap(c, d.txt, W / 2 + 20, y + 39, 510, 17); c.textAlign = 'left'; c.globalAlpha = 1; }
+  if (G.dlg) { const d = G.dlg, a = Math.min(1, d.t * 4, (d.d - d.t) * 3); c.globalAlpha = Math.max(0, a); const y = 100; c.fillStyle = 'rgba(12,8,6,.86)'; c.strokeStyle = '#7a5a28'; c.lineWidth = 2; c.beginPath(); rr(c, W / 2 - 300, y, 600, 58, 8); c.fill(); c.stroke(); portret(c, d.kto, W / 2 - 268, y + 29, 22); c.textAlign = 'center'; c.font = '700 12px Cinzel'; c.fillStyle = '#ffd34a'; c.fillText(d.kto.toUpperCase(), W / 2 + 20, y + 18); c.font = '500 16px "Alegreya Sans"'; c.fillStyle = '#f1e6cf'; wrap(c, d.txt, W / 2 + 20, y + 39, 510, 17); c.textAlign = 'left'; c.globalAlpha = 1; }
   if (G.tytul) { const T = G.tytul, a = Math.min(1, T.t * 2.5, (T.d - T.t) * 2); c.globalAlpha = Math.max(0, a); c.textAlign = 'center'; c.font = '900 46px "Cinzel Decorative",Cinzel,serif'; c.fillStyle = '#000'; c.fillText(T.a, W / 2 + 2, H / 2 - 38); const g = c.createLinearGradient(0, H / 2 - 80, 0, H / 2 - 30); g.addColorStop(0, '#fff6d0'); g.addColorStop(1, '#d8a63a'); c.fillStyle = g; c.fillText(T.a, W / 2, H / 2 - 40); c.font = '700 20px Cinzel,serif'; c.fillStyle = '#ffd0c8'; c.fillText(T.b, W / 2, H / 2 - 8); c.globalAlpha = 1; c.textAlign = 'left'; }
 }
 function rysujScene(c) {

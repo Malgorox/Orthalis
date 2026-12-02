@@ -24,8 +24,9 @@ BOSSOWIE.garros = {
   nazwa: 'Garros',
   tytul: 'Pan Czerwonej Przełęczy',
   postac: 'garros_klatki',  // 'garros' = stara wersja z części (skala 0.39)
-  skala: 0.91,
+  skala: 0.73,
   zdrowie: 800,
+  doswiadczenie: 150,     // PD za pokonanie
   szybkosc: 140,
   dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'],
              smierc: 'assets/dzwieki/garros/smierc.ogg' },   // ryk = start walki i zmiana fazy

@@ -179,3 +179,46 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .klPrzycisk kbd{display:inline-block;min-width:64px;text-align:center;transition:.15s}
 .klPrzycisk:hover kbd{border-color:var(--zloto);color:#fff}
 .klPrzycisk.czeka kbd{background:#5a3a10;color:#fff;animation:puls .9s infinite}
+/* ---------- ekran Bohater ---------- */
+.bohUklad{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;width:min(1180px,96vw);height:min(640px,82vh)}
+.bohKarta,.bohDrzewko{overflow-y:auto;overflow-x:hidden;background:rgba(14,9,6,.86)}
+.bohKarta{text-align:center}
+.bohKarta h2{margin:6px 0 0}
+.bohZakladki{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.bohZakladki .on{border-color:var(--zloto);color:#fff}
+.bohPortret{height:170px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 80%,#3a2a18,transparent 70%)}
+.bohPortret img{max-height:160px;max-width:100%;image-rendering:auto;filter:drop-shadow(0 6px 8px #000)}
+.bohPoziom{font:700 18px Cinzel,serif;color:var(--zloto2);margin:10px 0 6px}
+.bohPoziom b{color:#ffd34a;font-size:24px}
+.bohPD{position:relative;height:18px;background:#1a1008;border:1px solid #5a4220;border-radius:9px;overflow:hidden;margin:0 0 14px}
+.bohPD i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#6a3bb0,#a87bff)}
+.bohPD span{position:relative;font:600 12px "Alegreya Sans",serif;color:#fff;line-height:18px;text-shadow:0 1px 0 #000}
+.bohKarta .bestStaty{text-align:left}
+.bohNaglowek{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.bohNaglowek h2{margin:0}
+.bohNaglowek #bohPunkty{flex:1;font:600 16px "Alegreya Sans",serif;color:var(--tekst)}
+.bohNaglowek #bohPunkty b{color:#ffd34a;font-size:20px}
+.bohNaglowek .przycisk{margin:0}
+.bohGalezie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bohGalaz{border:1px solid #3a2a14;border-top:3px solid var(--k);border-radius:8px;padding:10px 8px;background:rgba(255,220,150,.03)}
+.bohGalaz h3{margin:0 0 10px;font:700 16px Cinzel,serif;color:var(--k);text-align:center}
+.bohGalaz h3 small{color:#bda97e;font-size:12px;margin-left:4px}
+.bohRzad{position:relative;display:flex;justify-content:center;gap:12px;padding:10px 0;border-top:1px dashed #2e2212}
+.bohRzad:first-of-type{border-top:0}
+.bohRzad.zabl .bohTal{filter:grayscale(1) brightness(.45)}
+.bohProg{position:absolute;right:2px;top:2px;font:600 10px "Alegreya Sans",serif;color:#8a7a5a}
+.bohTal{position:relative;width:58px;height:58px;border-radius:8px;border:2px solid #4a3418;background:#120c08;cursor:pointer;padding:0;overflow:hidden;transition:.12s}
+.bohTal img{width:100%;height:100%;object-fit:cover}
+.bohTal em{font:900 26px Cinzel,serif;font-style:normal;color:#5d5140}
+.bohTal span{position:absolute;right:2px;bottom:1px;font:700 11px "Alegreya Sans",serif;color:#cfc3a3;background:rgba(0,0,0,.7);padding:0 4px;border-radius:4px}
+.bohTal.moze{border-color:#3fbf4a;box-shadow:0 0 8px rgba(63,191,74,.5)}
+.bohTal.ma{border-color:var(--k)}
+.bohTal.ma em{color:var(--k)}
+.bohTal.pelny{border-color:#ffd34a;box-shadow:0 0 10px rgba(255,211,74,.55)}
+.bohTal.pelny span{color:#ffd34a}
+.bohTal.wyb{outline:2px solid #fff;outline-offset:2px}
+.bohTal:hover{transform:translateY(-2px)}
+.bohInfo{margin-top:12px;padding:10px 12px;border:1px solid #3a2a14;border-radius:8px;background:rgba(0,0,0,.35);font:500 15px "Alegreya Sans",serif;color:var(--tekst);min-height:52px}
+.kropka{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:#3fbf4a;color:#06200a;font:800 12px "Alegreya Sans",serif;line-height:20px;vertical-align:middle;animation:puls 1.4s infinite}
+.misjaPoziom{display:block;margin-top:10px;font:600 14px "Alegreya Sans",serif;color:var(--zloto2)}
+@media (max-width:820px){.bohUklad{grid-template-columns:1fr;height:auto;max-height:82vh;overflow:auto}.bohGalezie{grid-template-columns:1fr}}

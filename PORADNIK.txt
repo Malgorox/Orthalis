@@ -272,3 +272,23 @@ Opcje (Menu → Opcje): pełny ekran, trzęsienie ekranu, liczby obrażeń,
 paski zdrowia wrogów, jakość grafiki, licznik FPS.
 Statystyki w Bestiariuszu są zawsze czytane z wrogowie.js i bossowie.js
 — po zmianie zapisz plik (Ctrl+S) i odśwież grę (Ctrl+F5).
+
+
+---------------------------------------------------------------------
+ 15. POZIOMY, TALENTY I SZAŁ (dane/rozwoj.js, dane/bohaterowie.js)
+---------------------------------------------------------------------
+PD (doświadczenie): każdy wróg ma "doswiadczenie" w wrogowie.js,
+boss w bossowie.js. Misja ma "poziom" (zalecany). Jeśli bohater ma
+o więcej niż 2 poziomy więcej, dostaje coraz mniej PD (75%, 50%, 25%, 0%).
+Ustawienia: dane/rozwoj.js → ROZWOJ (maks. poziom, próg PD, kara, bonusy).
+
+Talenty: dane/rozwoj.js → TALENTY.redan (drzewko Redana; nowy bohater = nowy blok). 3 gałęzie × 5 talentów.
+Rząd 2 wymaga 3 punktów w gałęzi, rząd 3 — 6 punktów. 1 punkt na poziom,
+więc na poziomie 20 masz 19 punktów na 33 możliwe — trzeba wybrać build.
+"efekt" mówi, co daje jeden punkt (lista kluczy jest na górze pliku).
+Ikonę talentu wpisujesz w "ikona" (128×128). Puste = litera.
+Menu → Bohater: lewy klik dodaje punkt, prawy zabiera, jest też reset.
+
+Szał (zasób Wojownika): bohaterowie.js → zasob. Cięcie (Q) daje Szał,
+otrzymany cios też. Pozostałe umiejętności kosztują Szał (pole "koszt").
+Nowa klasa = nowy "zasob" (np. Mana) i nowe drzewko w TALENTY.
