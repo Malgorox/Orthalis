@@ -137,8 +137,10 @@ function namaluj(klucz) {
   if (klucz === 'kampania' || klucz === 'prolog') { g.fillStyle = 'rgba(10,8,16,.35)'; g.fillRect(0, 0, W, H); }
   return c.toDataURL('image/jpeg', .85);
 }
-async function ustawTlo(klucz) {
+// odRazu = podmiana pod czarną zasłoną, bez przenikania (żeby nie mignęło stare tło)
+async function ustawTlo(klucz, odRazu) {
   const url = await wczytaj(klucz), t = $('#tlo');
+  if (odRazu) { t.style.transition = 'none'; t.style.backgroundImage = `url("${url}")`; t.style.opacity = 1; void t.offsetWidth; t.style.transition = ''; return; }
   t.style.opacity = 0;
   setTimeout(() => { t.style.backgroundImage = `url("${url}")`; t.style.opacity = 1; }, 250);
 }
@@ -175,15 +177,16 @@ let aktualne = null;
 function pokaz(id) {
   if (id === aktualne) return;
   const z = $('#zaslona'); z.classList.add('on');
-  setTimeout(() => {
-    $$('.ekran').forEach(e => e.classList.toggle('on', e.id === id));
-    if (TLO_EKRANU[id] !== TLO_EKRANU[aktualne]) ustawTlo(TLO_EKRANU[id]);
+  setTimeout(async () => {
+    const zmianaTla = TLO_EKRANU[id] !== TLO_EKRANU[aktualne];
+    if (zmianaTla && id !== 'ekGra') await ustawTlo(TLO_EKRANU[id], !!aktualne);   // nowe tło gotowe, zanim zniknie zasłona
     aktualne = id; const sc = document.getElementById('scena'); sc.scrollTop = 0; sc.scrollLeft = 0; document.body.classList.toggle('login', id === 'ekLogin'); document.body.classList.toggle('menu', TLO_EKRANU[id] === 'menu'); document.body.classList.toggle('wgrze', id === 'ekGra'); ['#tlo', '#fx', '#winieta'].forEach(s => { $(s).style.display = id === 'ekGra' ? 'none' : ''; });
+    $$('.ekran').forEach(e => e.classList.toggle('on', e.id === id));
     if (id === 'ekKampania') rysujKampanie();
     if (id === 'ekOpcje') rysujOpcje();
     if (id === 'ekBestiariusz') rysujBestiariusz();
     z.classList.remove('on');
-  }, aktualne ? 420 : 0);
+  }, aktualne ? 470 : 0);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; audio(); klik();

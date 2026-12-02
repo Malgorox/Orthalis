@@ -173,3 +173,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #ekOpcje .ramka.okno,#ekSterowanie .ramka.okno{background:rgba(16,10,7,.97)!important;backdrop-filter:none}
 .opInfo{font:400 14px "Alegreya Sans",serif;color:#bda97e;margin:12px 0 0;text-align:center}
 .opcja .przycisk.maly{margin-top:0;min-width:110px}
+.ukryty{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
