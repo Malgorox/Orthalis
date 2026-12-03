@@ -57,7 +57,7 @@ BOSSOWIE.nadu = {
   postac: 'nadu',
   skala: 0.82,
   szerokoscCiala: 150,
-  zdrowie: 1100,
+  zdrowie: 900,
   doswiadczenie: 300,
   szybkosc: 200,
   aura: '#0a0406',                 // czarna, zła aura
@@ -81,7 +81,7 @@ BOSSOWIE.balkar = {
   postac: 'balkar',
   skala: 0.90,
   szerokoscCiala: 80,
-  zdrowie: 1500,
+  zdrowie: 1000,
   doswiadczenie: 500,
   szybkosc: 150,
   dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'], smierc: 'assets/dzwieki/garros/smierc.ogg' },
