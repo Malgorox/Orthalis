@@ -250,7 +250,7 @@ function trafWroga(e, dmg, dir, o = {}) {
 function dodajZasob(n) { const p = G.p, Z = ZAS(); if (!Z || !n) return; p.zas = clamp(p.zas + n, 0, Z.max); }
 // PD za wroga (osłabione, jeśli bohater ma za wysoki poziom na tę misję)
 function dajPD(ile, x, y) {
-  if (!window.ROZWOJ_API || !ile) return; const w = ROZWOJ_API.dodajPD(M.bohater || 'redan', ile, M.poziom || 1);
+  if (!window.ROZWOJ_API || !ile) return; const w = ROZWOJ_API.dodajPD(M.bohater || 'redan', Math.round(ile * (M.mnoznikPD || 1)), M.poziom || 1);
   if (w.dodane > 0) text(x, y - 20, '+' + w.dodane + ' PD', '#c9a6ff', 13);
   if (w.awans) { const staryMax = G.p.max; wczytajMody(); G.p.max = maxZdrowie(); G.p.hp = G.p.max; tytul('Poziom ' + w.poziom + '!', 'Nowy punkt talentu — naciśnij ' + (window.KLAW ? KLAW.nazwa('talenty') : 'T'), 2.6); graj(DZWIEKI_OGOLNE.fazaUkonczona, 'phase'); burst(G.p.x, G.p.y - 60, 40, '#ffd34a', 300, 1, 4, -200); G.fx.push({ k: 'ring', x: G.p.x, y: G.p.y - 60, r: 10, R: 160, t: 0, d: .7, col: '255,211,74' }); }
 }
@@ -426,19 +426,23 @@ function aktualizujFilm(dt) {
   if (p.x > R.kamX - 120) { p.vx = -210; p.face = -1; p.x += p.vx * dt; } else p.vx = 0; animujRedana(p, dt, G.t);
   const wrog = (typ, x, celX) => { const e = spawnEnemy(typ, x, false); const ee = G.enemies[G.enemies.length - 1]; ee.filmCel = celX; ee.film = 1; return ee; };
   if (s) {
-    const atakuje = () => { let e0 = null, b0 = 1e9; for (const e of G.enemies) if (!e.dead) { const d = Math.abs(e.x - s.x); if (d < b0) { b0 = d; e0 = e; } } if (e0) { e0.filmAtak = .55; graj(e0.def.snd.atak, 'swing'); } };
-    raz(6.1, atakuje); raz(8.1, atakuje); raz(12.1, atakuje); raz(12.3, atakuje);
-    raz(1.8, () => { s.face = 1; (F.wrogowie || ['bandit', 'zbir', 'nozownik', 'bandit', 'prochownik']).forEach((ty, i) => { const zl = i % 3 === 2; wrog(ty, zl ? R.kamX - 60 - i * 30 : R.kamX + W + 60 + i * 40, zl ? s.x - 110 - i * 15 : s.x + 100 + i * 45); }); });
+    // n najbliższych wrogów uderza w sojusznika (lekko po kolei)
+    const atakuje = n => { const ws = G.enemies.filter(e => !e.dead).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x)).slice(0, n); ws.forEach((e, k) => { e.filmAtak = .55 + k * .09; if (k < 2) graj(e.def.snd.atak, 'swing'); }); };
+    const rana = (sila) => { burst(s.x + rnd(-15, 15), s.y - 70, 10 + sila * 6, '#c33', 200 + sila * 30, .6, 3); shake(4 + sila * 3); graj(DZWIEKI_OGOLNE.obrazenia || null, 'hit'); s.flash = .15; };
+    raz(11.0, () => { G.enemies.filter(e => !e.dead && e.film).forEach(e => { const st = Math.sign(e.x - s.x) || 1, k = G.enemies.filter(q => !q.dead && q.film && Math.sign(q.x - s.x) === st && Math.abs(q.x - s.x) < Math.abs(e.x - s.x)).length; e.filmCel = s.x + st * (62 + k * 30); }); });
+    raz(5.9, () => atakuje(2)); raz(8.0, () => atakuje(3)); raz(9.3, () => atakuje(3)); raz(10.0, () => atakuje(2)); raz(11.9, () => atakuje(10)); raz(12.5, () => atakuje(6));
+    raz(1.8, () => { s.face = 1; const lista = F.wrogowie || ['bandit', 'zbir', 'nozownik', 'bandit', 'prochownik', 'zbir', 'bandit', 'nozownik', 'zbir', 'bandit'];
+      lista.forEach((ty, i) => { const zl = i % 2 === 1, rz = Math.floor(i / 2); wrog(ty, zl ? R.kamX - 60 - rz * 50 : R.kamX + W + 60 + rz * 50, zl ? s.x - 80 - rz * 48 : s.x + 80 + rz * 48); }); });
     raz(3.2, () => { s.stan = 'atak'; s.t = 0; s.hit = 0; });
     raz(4.4, () => { s.stan = 'pchniecie'; s.t = 0; s.hit = 0; });
     raz(5.6, () => { s.face = -1; s.stan = 'tarcza'; s.t = 0; s.hit = 0; });
-    raz(6.6, () => { s.face = 1; s.stan = 'trafiony'; s.t = 0; burst(s.x, s.y - 70, 14, '#c33', 200, .6, 3); shake(6); graj(DZWIEKI_OGOLNE.obrazenia || null, 'hit'); });
+    raz(6.5, () => { s.face = 1; s.stan = 'trafiony'; s.t = 0; rana(1); }); raz(6.7, () => rana(1));
     raz(7.4, () => { s.stan = 'atak'; s.t = 0; s.hit = 0; });
-    raz(8.6, () => { s.stan = 'trafiony'; s.t = 0; burst(s.x, s.y - 70, 18, '#c33', 220, .6, 3); shake(8); });
+    raz(8.6, () => { s.stan = 'trafiony'; s.t = 0; rana(2); }); raz(8.75, () => rana(1)); raz(8.9, () => rana(2)); raz(9.9, () => rana(1)); raz(10.3, () => rana(1));
     raz(9.0, () => { s.stan = 'kleczy'; s.t = 0; });
     raz(10.6, () => { s.stan = 'okrzyk'; s.t = 0; tytul(F.okrzyk || 'Za chwałę Valdoru!', '', 2.6); shake(10); graj(F.dzwiekOkrzyku || null, 'roar'); });
-    raz(12.6, () => { s.stan = 'trafiony'; s.t = 0; burst(s.x, s.y - 70, 26, '#c33', 260, .7, 4); shake(12); });
-    raz(13.0, () => { s.stan = 'smierc'; s.t = 0; });
+    raz(12.5, () => { s.stan = 'trafiony'; s.t = 0; rana(3); }); raz(12.62, () => rana(2)); raz(12.74, () => rana(3)); raz(12.86, () => rana(2)); raz(12.98, () => rana(3)); raz(13.2, () => rana(2));
+    raz(13.3, () => { s.stan = 'smierc'; s.t = 0; });
     if (s.stan === 'atak' || s.stan === 'pchniecie' || s.stan === 'tarcza' || s.stan === 'trafiony') aktualizujSojusznika(s, dt); else s.t += dt;
   }
   for (const e of G.enemies) if (!e.dead) { if (e.filmAtak > 0) { e.filmAtak -= dt; e.vx = 0; e.face = Math.sign(s.x - e.x) || 1; const nowy = e.filmAtak > .25 ? 'wind' : 'strike'; if (e.state !== nowy) { e.state = nowy; e.t = 0; } else e.t += dt; }
@@ -784,11 +788,11 @@ function rysuj(dt) {
   for (const d of G.drops) rysujKule(c, d);
   const cien = (x, y, r) => { c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(x, y + 3, r, 7, 0, 0, 7); c.fill(); };
   for (const n of G.npc) { cien(n.x, GROUND, 34); if (maKlatki(n.postac)) { const PN = POSTACIE[n.postac], idzie = Math.abs(n.vx) > 10 && PN.klatki.chod; rysujKlatke(c, n.postac, idzie ? 'chod' : 'stoi', n.x, n.y, n.face, n.sk || PN.skala || HB.skala, { i: idzie ? Math.floor(n.walk * 1.2) : Math.floor(G.t * 2) }); } else rysujRig(c, n.postac, n.x, n.y, n.face, n.sk || SKALA_RIG, n.anim); }
-  if (G.soj) rysujSojusznika(c, G.soj);
   if (G.dzialo && POSTACIE.dzialo) { const D = G.dzialo; rysujKlatke(c, 'dzialo', 'dzialo', D.x, GROUND + 6, -1, D.sc, { i: D.stan === 'lont' ? 1 : D.stan === 'strzal' && D.t < 1.3 ? 2 : 0, dx: D.stan === 'strzal' && D.t < .25 ? -8 : 0 }); }
   if (G.boss) { cien(G.boss.x, GROUND, 50); rysujBossa(c, G.boss); }
   for (const e of G.enemies) if (!e.dead) cien(e.x, GROUND, e.w * .6);
   for (const e of G.enemies) if (!e.dead && e.state !== 'strike') rysujWroga(c, e);
+  if (G.soj) rysujSojusznika(c, G.soj);   // sojusznik przed tłumem wrogów
   const p = G.p; const podl = G.platformy.find(pl => p.x > pl.x && p.x < pl.x + pl.w && p.y <= pl.y + 1); cien(p.x, podl ? podl.y - 4 : GROUND, 38 * Math.max(.4, 1 - ((podl ? podl.y : GROUND) - p.y) / 300));
   c.save(); if (p.iframes > 0 && !p.dead && !p.akcja && G.stan === 'gra' && Math.floor(G.t * 16) % 2) c.globalAlpha = .6; if (p.dead && !maKlatki(HB.postac)) c.globalAlpha = Math.max(0, 1.6 - p.dieT); rysujGracza(c, p); if (p.flash > 0 && Math.floor(G.t * 20) % 2 === 0) { c.globalCompositeOperation = 'lighter'; c.globalAlpha *= .5; rysujGracza(c, p); } c.restore();
   for (const e of G.enemies) if (!e.dead && e.state === 'strike') rysujWroga(c, e);   // atakujący wróg na pierwszym planie

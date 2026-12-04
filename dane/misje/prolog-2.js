@@ -12,7 +12,8 @@ MISJA('prolog-2', {
   cele: ['Przedrzyj się przez mroźne turnie', 'Pokonaj Nadu, Postrach Mroźnych Turni'],
 
   bohater: 'redan',
-  poziom: 3,                  // zalecany poziom bohatera
+  poziom: 4,                  // zalecany poziom bohatera
+  mnoznikPD: 1,
   muzyka: 'assets/muzyka/Prolog_1.mp3',
   muzykaBoss: '',
 

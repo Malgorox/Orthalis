@@ -21,6 +21,7 @@ MISJA('prolog-1', {
 
   bohater: 'redan',          // z dane/bohaterowie.js
   poziom: 1,                  // zalecany poziom bohatera (wpływa na zdobywane PD)
+  mnoznikPD: 1,               // mnożnik PD za wrogów i bossa w tej misji (plan w PORADNIK.txt, punkt 21)
   muzyka: 'assets/muzyka/Prolog_1.mp3',                                 // muzyka misji, np. 'assets/muzyka/prolog-1.mp3' ('' = muzyka z menu)
   muzykaBoss: '',                             // muzyka walki z bossem ('' = dalej muzyka misji)
 

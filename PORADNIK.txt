@@ -336,3 +336,26 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   (wrogowie = kto go otacza, okrzyk = napis na ekranie). X pomija scenę.
 - Kapitan Lorat: assets/postacie/lorat (postacie.js → lorat, skala = wielkość). Jest też w scenach Prologu.
 - Tło ekranu kampanii: pole tlo w dane/kampanie.js (Kampania Ludzi ma własne).
+
+21. PLAN POZIOMÓW (Redan ma mieć 20. poziom na koniec Kampanii Ludzi)
+- Każda misja ma: poziom (zalecany — od niego liczy się kara za farmienie) i mnoznikPD
+  (mnoży PD za wszystkich wrogów i bossa w tej misji).
+- Plan przy pierwszym przejściu (zabijając wszystko). „PD” = ile misja ma dać łącznie.
+    Misja        poziom   koniec na   PD       mnoznikPD (gdy wrogowie+boss dają ok. 2000 PD)
+    prolog-1       1         4         ~950    1
+    prolog-2       4         5        ~1150    1
+    prolog-3       5         6        ~1850    1
+    ludzie-1       6         8        ~2400    1
+    ludzie-2       8         9         2100    1.0
+    ludzie-3       9        10         2700    1.4
+    ludzie-4      10        11         3150    1.6
+    ludzie-5      11        12         3650    1.8
+    ludzie-6      12        13         4150    2.1
+    ludzie-7      13        14         4700    2.3
+    ludzie-8      14        15         5250    2.6
+    ludzie-9      15        16         5800    2.9
+    ludzie-10     16        17         6400    3.2
+    ludzie-11     17        18         7000    3.5
+    ludzie-12     18        20        15900    ~8 (finał: dużo PD z bossa)
+- Powtarzanie łatwiejszych misji daje coraz mniej PD (luzPoziomow / karaZaPoziom w dane/rozwoj.js),
+  więc farmienie pomaga dobić 1–2 poziomy, ale nie przeskoczyć kampanii.

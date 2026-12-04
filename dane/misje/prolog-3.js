@@ -13,6 +13,7 @@ MISJA('prolog-3', {
 
   bohater: 'redan',
   poziom: 5,                  // zalecany poziom bohatera
+  mnoznikPD: 1,
   muzyka: 'assets/muzyka/prolog_3.mp3',
   muzykaBoss: '',
 

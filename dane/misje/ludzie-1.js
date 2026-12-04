@@ -15,6 +15,7 @@ MISJA('ludzie-1', {
 
   bohater: 'redan',
   poziom: 6,                  // zalecany poziom bohatera
+  mnoznikPD: 1,
   muzyka: 'assets/muzyka/ludzie_1.mp3',
   muzykaBoss: '',
 
@@ -87,7 +88,7 @@ MISJA('ludzie-1', {
       ['Lorat', 'Niech Światło cię prowadzi, Redanie.']
     ],
     film: {
-      wrogowie: ['bandit', 'zbir', 'nozownik', 'bandit', 'prochownik', 'zbir'],
+      wrogowie: ['bandit', 'zbir', 'nozownik', 'bandit', 'prochownik', 'zbir', 'bandit', 'nozownik', 'zbir', 'bandit'],   // kto otacza Lorata (na zmianę z prawej i z lewej)
       okrzyk: 'Za chwałę Valdoru!'
     }
   }
