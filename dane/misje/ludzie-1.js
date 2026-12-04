@@ -26,16 +26,16 @@ MISJA('ludzie-1', {
 
   start: 320,
   fazy: [
-    { x: 1500, nazwa: 'Zrujnowana brama', fale: [['bandit', 'bandit', 'nozownik'], ['zbir', 'bandit'], ['prochownik', 'bandit', 'nozownik']],
+    { x: 1500, nazwa: 'Zrujnowana brama', fale: [['bandit', 'bandit', 'nozownik', 'bandit', 'bandit', 'nozownik'], ['zbir', 'bandit', 'zbir', 'bandit'], ['prochownik', 'bandit', 'nozownik', 'prochownik', 'bandit', 'nozownik']],
       dialog: [['Redan', 'Brama... nie ma już bramy. Tylko gruz i ogień.']] },
-    { x: 3700, nazwa: 'Płonący rynek', fale: [['bandit', 'bandit', 'prochownik'], ['nozownik', 'nozownik', 'zbir'], ['bandit', 'bandit', 'bandit', 'prochownik']],
+    { x: 3700, nazwa: 'Płonący rynek', fale: [['bandit', 'bandit', 'prochownik', 'bandit', 'bandit', 'prochownik'], ['nozownik', 'nozownik', 'zbir', 'nozownik', 'nozownik', 'zbir'], ['bandit', 'bandit', 'bandit', 'prochownik', 'bandit', 'bandit', 'bandit', 'prochownik']],
       dialog: [['Redan', 'Grabią wszystko, co nie spłonęło. Ludzie Balkara...']] },
-    { x: 5900, nazwa: 'Dzielnica rzemieślników', fale: [['zbir', 'prochownik', 'prochownik'], ['bandit', 'nozownik', 'nozownik', 'bandit'], ['zbir', 'zbir', 'prochownik']],
+    { x: 5900, nazwa: 'Dzielnica rzemieślników', fale: [['zbir', 'prochownik', 'prochownik', 'zbir', 'prochownik', 'prochownik'], ['bandit', 'nozownik', 'nozownik', 'bandit', 'bandit', 'nozownik', 'nozownik', 'bandit'], ['zbir', 'zbir', 'prochownik', 'zbir', 'zbir', 'prochownik']],
       dialog: [['Redan', 'Tu była kuźnia, w której kupiłem swój pierwszy hełm. Nic już nie zostało.']] },
-    { x: 8100, nazwa: 'Ulica Katedralna', fale: [['bandit', 'bandit', 'zbir', 'nozownik'], ['prochownik', 'prochownik', 'bandit', 'bandit'], ['zbir', 'zbir', 'nozownik', 'prochownik']],
+    { x: 8100, nazwa: 'Ulica Katedralna', fale: [['bandit', 'bandit', 'zbir', 'nozownik', 'bandit', 'bandit', 'zbir', 'nozownik'], ['prochownik', 'prochownik', 'bandit', 'bandit', 'prochownik', 'prochownik', 'bandit', 'bandit'], ['zbir', 'zbir', 'nozownik', 'prochownik', 'zbir', 'zbir', 'nozownik', 'prochownik']],
       dialog: [['Redan', 'Słyszę szczęk stali przy katedrze. Ktoś jeszcze walczy!']] }
   ],
-  wedrowcy: [[2400, 'bandit'], [2700, 'nozownik'], [4600, 'prochownik'], [4900, 'bandit'], [6800, 'zbir'], [7100, 'bandit'], [9000, 'nozownik'], [9300, 'prochownik']],
+  wedrowcy: [[2400, 'bandit'], [2550, 'bandit'], [2700, 'nozownik'], [2850, 'nozownik'], [4600, 'prochownik'], [4750, 'prochownik'], [4900, 'bandit'], [5050, 'bandit'], [6800, 'zbir'], [6950, 'zbir'], [7100, 'bandit'], [7250, 'bandit'], [9000, 'nozownik'], [9150, 'nozownik'], [9300, 'prochownik'], [9450, 'prochownik']],
 
   // Ostatnia barykada: zamiast bossa obrona z Loratem
   boss: {
@@ -46,8 +46,8 @@ MISJA('ludzie-1', {
       napis: 'Utrzymaj barykadę',
       tytul: 'Ostatnia barykada', podtytul: 'Utrzymaj pozycję razem z Loratem',
       wrogowie: ['bandit', 'bandit', 'nozownik', 'zbir', 'prochownik'],   // z kogo losują się kolejni napastnicy
-      co: 3.5,                                   // co ile sekund nadchodzą (z czasem coraz częściej)
-      limit: 6,                                  // maks. wrogów naraz
+      co: 1.75,                                  // co ile sekund nadchodzą (z czasem coraz częściej)
+      limit: 10,                                 // maks. wrogów naraz
       zPrawej: 0.75,                             // jaka część nadchodzi z prawej strony
       sojusznik: 'lorat', sojusznikX: 80,
       obrazeniaSojusznika: 22, odnowienieSojusznika: 1.2,
