@@ -32,7 +32,7 @@ const KAMPANIE = [
     tlo: 'assets/ekrany/kampania-ludzi.jpg',
     misje: [
       { id: 'ludzie-1',  nazwa: 'Rozdział 1: Ostatnie chwile Valdoru', dostepna: true, wymaga: 'prolog-3' },
-      { id: 'ludzie-2',  nazwa: 'Rozdział 2',  dostepna: false },
+      { id: 'ludzie-2',  nazwa: 'Rozdział 2: Wycie na szlaku', dostepna: true, wymaga: 'ludzie-1' },
       { id: 'ludzie-3',  nazwa: 'Rozdział 3',  dostepna: false },
       { id: 'ludzie-4',  nazwa: 'Rozdział 4',  dostepna: false },
       { id: 'ludzie-5',  nazwa: 'Rozdział 5',  dostepna: false },

@@ -51,5 +51,15 @@ const BESTIARIUSZ = [
     ikona: 'assets/bestiariusz/ikony/balkar.png', obraz: 'assets/bestiariusz/balkar.png',
     bron: 'Ciężki kowalski młot i bomby z czarnego prochu.',
     wyglad: 'Krępy, barczysty mężczyzna w okopconej zbroi, z grubymi rękawicami i pasem pełnym ładunków. Na twarzy ma ślady oparzeń.',
-    opis: 'Niegdyś królewski mistrz puszkarzy Valdoru. Gdy zaczął mieszać proch z zakazaną alchemią, rada królewska skazała go na wygnanie, a jego warsztat spalono. Balkar nie zapomniał. W górach zebrał wyrzutków, oswoił bestie i przez lata budował działo zdolne dosięgnąć stolicy. Garros i jego bandyci napadali na karawany, by zdobyć dla niego żelazo i proch. Wszystko po to, by pewnego dnia Valdor spłonął.' }
+    opis: 'Niegdyś królewski mistrz puszkarzy Valdoru. Gdy zaczął mieszać proch z zakazaną alchemią, rada królewska skazała go na wygnanie, a jego warsztat spalono. Balkar nie zapomniał. W górach zebrał wyrzutków, oswoił bestie i przez lata budował działo zdolne dosięgnąć stolicy. Garros i jego bandyci napadali na karawany, by zdobyć dla niego żelazo i proch. Wszystko po to, by pewnego dnia Valdor spłonął.' },
+  { id: 'wilkolak', nazwa: 'Wilkołak', ranga: 'Bestia nocy', trudnosc: 4,
+    ikona: 'assets/bestiariusz/ikony/wilkolak.png', obraz: 'assets/bestiariusz/wilkolak.png',
+    bron: 'Pazury i kły. Rzuca się na ofiarę skokiem.',
+    wyglad: 'Przygarbiony człekokształtny wilk o szarym futrze i żółtych ślepiach, w strzępach ludzkiego ubrania.',
+    opis: 'Ostatnio coraz częściej napadają na kupców na szlakach między Kazoranem a krasnoludzką Nerudią. Polują nocą, zawsze w grupach, i zostawiają po sobie tylko rozbite wozy i ślady pazurów na drzewach.' },
+  { id: 'vlad', nazwa: 'Vlad', ranga: 'Krwawy Kieł · Boss', boss: true, trudnosc: 5,
+    ikona: 'assets/bestiariusz/ikony/vlad.png', obraz: 'assets/bestiariusz/vlad.png',
+    bron: 'Długie czarne pazury. Skok na ofiarę, czerwona fala pazurów, skok w cień.',
+    wyglad: 'Ogromny wilkołak o czarnym futrze ze srebrnym pasem, w strzępach szlacheckiego płaszcza i z naszyjnikiem z kości i zębów.',
+    opis: 'Przywódca wilkołaków ze szlaków handlowych. Plotki mówią, że kiedyś był szlachcicem, zanim dopadła go klątwa. Gdy wschodzi krwawa pełnia, wyje, wzywając watahę, a rany goją mu się na oczach.' }
 ];

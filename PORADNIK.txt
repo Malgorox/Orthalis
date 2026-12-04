@@ -359,3 +359,12 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
     ludzie-12     18        20        15900    ~8 (finał: dużo PD z bossa)
 - Powtarzanie łatwiejszych misji daje coraz mniej PD (luzPoziomow / karaZaPoziom w dane/rozwoj.js),
   więc farmienie pomaga dobić 1–2 poziomy, ale nie przeskoczyć kampanii.
+
+22. KAMPANIA LUDZI — ROZDZIAŁ 2 (Wycie na szlaku)
+- Plik: dane/misje/ludzie-2.js. scenaStart.sceny = kilka scen po kolei, każda z własnym tłem:
+  { tlo: 'obrazek', tloZapas: 'gdy brak obrazka', postacie: [{ postac, x }], dialog: [...] }.
+  Komnata króla: wrzuć obrazek jako assets/tla/kazoran-komnata.jpg (do tego czasu scena używa tła bramy).
+- Nowy wróg WROGOWIE.wilkolak. Boss BOSSOWIE.vlad: ataki skok (ogłuszenie + seria ciosów), fala (czerwona fala po ziemi),
+  cien (znika i wyskakuje za plecami), przywolanie (wilkołaki; leczenieZaPomocnika = leczy się, póki żyją).
+  klatka = klatka z Nieznajomym na arenie (okrzyki w walce, otwiera się w scenie końcowej). tint = zabarwienie ekranu w fazie.
+- Nowe postacie do scen: mael, straznik_kazoranu, nieznajomy (skala w postacie.js).

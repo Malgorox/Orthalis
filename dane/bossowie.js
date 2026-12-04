@@ -20,6 +20,13 @@
 //    uderzenie   – uderzenie w ziemię, fale w obie strony (trzeba przeskoczyć, inaczej ogłuszają)
 //  dzialo: działo na arenie — w fazie z podpalaDzialo: true boss ogłusza bohatera i podpala lont,
 //          a działo strzela, gdy boss umiera (strzalPoLinii = po której linijce sceny końcowej)
+//    skok        – przyczajenie i skok na bohatera; trafienie = ogłuszenie + seria szybkich ciosów (ciosy, obrazeniaSzalu)
+//    fala        – pazur po ziemi: czerwona fala w przód (trzeba przeskoczyć)
+//    cien        – znika w czarnej mgle i wyskakuje za plecami bohatera
+//  leczenieZaPomocnika: boss leczy się (część życia na sekundę za każdego żywego przywołańca)
+//  klatka: klatka z więźniem na arenie (okrzyki w trakcie walki, otwiera się po linijce otworzPoLinii sceny końcowej)
+//  zostajeCialo: true = ciało bossa zostaje po walce
+//  faza → tint: kolor zabarwienia ekranu w tej fazie
 //  aura: kolor ciemnej aury wokół bossa ('' = brak);  szerokoscCiala: szerokość ciała do trafień
 //  Każdy atak ma swoje obrazenia i dzwiek. Nowy rodzaj ataku dopisuje Claude.
 // ============================================================
@@ -99,5 +106,38 @@ BOSSOWIE.balkar = {
     uderzenie:   { obrazenia: 25, ogluszenie: 1.0, predkoscFali: 520, zamach: 0.8, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
     przywolanie: { wrog: 'prochownik', ile: 1, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' },
     lont:        { obrazenia: 10, ogluszenie: 3.0, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg', dzwiekLontu: 'assets/dzwieki/balkar/lont.ogg' }
+  }
+};
+
+// Vlad „Krwawy Kieł” — boss rozdziału 2 (Wycie na szlaku)
+BOSSOWIE.vlad = {
+  nazwa: 'Vlad',
+  tytul: 'Krwawy Kieł',
+  postac: 'vlad',
+  skala: 1.0,
+  szerokoscCiala: 90,
+  zdrowie: 1500,
+  doswiadczenie: 400,
+  szybkosc: 190,
+  zostajeCialo: true,
+  leczenieZaPomocnika: 0.006,        // w fazie 2: 0,6% życia na sekundę za każdego żywego wilkołaka z wycia
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' },
+  klatka: {
+    odKrawedzi: 95, skala: 0.24, wiezien: 'nieznajomy', imie: 'Nieznajomy', podest: 18,
+    otworzPoLinii: 2, wyjscie: 120,
+    coIle: 14, pierwszyOkrzyk: 7,
+    okrzyki: ['Pomóż mi! Wyciągnij mnie stąd!', 'Uważaj, kiedy się przyczai — skacze!', 'Nie stój w miejscu, on poluje!', 'Klucz... nie, kłódkę trzeba wyłamać!']
+  },
+  fazy: [
+    { od: 1.0, ataki: ['ciecie', 'skok', 'fala', 'podejscie'] },
+    { od: 0.5, nazwa: 'Krwawa Pełnia', ataki: ['ciecie', 'skok', 'cien', 'przywolanie', 'fala'], poswiata: '#c0101a', przyspieszenie: 1.25, tint: 'rgba(140,0,10,.13)' }
+  ],
+  ataki: {
+    ciecie:      { obrazenia: 26, zasieg: 175, zamach: 0.45, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
+    skok:        { obrazenia: 20, ogluszenie: 1.6, ciosy: 3, obrazeniaSzalu: 10, zamach: 0.75, lot: 0.55, zasieg: 95, podwojnyWFazie2: 0.5,
+                   dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekSzalu: 'assets/dzwieki/nadu/ugryzienie.ogg' },
+    fala:        { obrazenia: 22, predkosc: 560, zamach: 0.55, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
+    cien:        { obrazenia: 28, ukrycie: 0.55, zamach: 0.32, zasieg: 160, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
+    przywolanie: { wrog: 'wilkolak', ile: 2, dzwiek: 'assets/dzwieki/wilk/wycie.ogg' }
   }
 };

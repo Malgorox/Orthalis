@@ -73,3 +73,12 @@ WROGOWIE.prochownik = {
              trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
              smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
+
+// Wilkołak — atakuje na szlakach między Kazoranem a Nerudią. Rzuca się skokiem jak wilk, ale jest dużo groźniejszy.
+WROGOWIE.wilkolak = {
+  nazwa: 'Wilkołak', typ: 'wilk', postac: 'wilkolak', skala: 0.68,
+  doswiadczenie: 30, zdrowie: 240, obrazenia: 26, szybkosc: 200, zasieg: 95, zamach: 0.45, odnowienie: 1.3,
+  szansaWycia: 0.3,
+  dzwieki: { atak: 'assets/dzwieki/nadu/ugryzienie.ogg', trafiony: 'assets/dzwieki/wilk/trafiony.ogg',
+             smierc: 'assets/dzwieki/wilk/smierc.ogg', wycie: 'assets/dzwieki/wilk/wycie.ogg' }
+};

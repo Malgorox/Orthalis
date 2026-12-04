@@ -228,5 +228,70 @@ const POSTACIE = {
       tarcza: ['tarcza1.png', 'tarcza2.png'],
       trafiony: ['trafiony1.png']
     }
+  },
+
+  // Wilkołak (Kampania Ludzi, rozdział 2). Klatki jak u wilka: szarza = przyczajenie, skok, lądowanie
+  wilkolak: {
+    folder: 'assets/postacie/wilkolak', patrzy: 'prawo', wysokosc: 218,
+    klatki: {
+      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
+      bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      szarza: ['szarza1.png', 'szarza2.png', 'szarza3.png'],
+      trafiony: ['trafiony1.png'],
+      wycie: ['wycie1.png']
+    }
+  },
+
+  // Vlad „Krwawy Kieł”, boss rozdziału 2. skok = przyczajenie/lot/lądowanie, szal = szybkie ciosy, fala = pazur po ziemi, mgla = znika w cieniu
+  vlad: {
+    folder: 'assets/postacie/vlad', patrzy: 'prawo', wysokosc: 186,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
+      fala: ['fala1.png', 'fala2.png'],
+      mgla: ['mgla1.png', 'mgla2.png'],
+      przywolanie: ['przywolanie1.png', 'przywolanie2.png'],
+      ryk: ['ryk1.png'],
+      skok: ['skok1.png', 'skok2.png', 'skok3.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      szal: ['szal1.png', 'szal2.png', 'szal3.png'],
+      trafiony: ['trafiony1.png']
+    }
+  },
+
+  // Nieznajomy (zakapturzony łotrzyk z klatki). siedzi / krzyk = w klatce
+  nieznajomy: {
+    folder: 'assets/postacie/nieznajomy', patrzy: 'prawo', wysokosc: 370, skala: 0.34,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      krzyk: ['krzyk1.png', 'krzyk2.png'],
+      siedzi: ['siedzi1.png', 'siedzi2.png'],
+      stoi: ['stoi1.png', 'stoi2.png']
+    }
+  },
+
+  // Król Valdoru Mael (sceny)
+  mael: {
+    folder: 'assets/postacie/mael', patrzy: 'prawo', wysokosc: 732, skala: 0.185,
+    klatki: {
+      stoi: ['stoi1.png', 'stoi2.png']
+    }
+  },
+
+  // Strażnik bramy Kazoranu (sceny)
+  straznik_kazoranu: {
+    folder: 'assets/postacie/straznik', patrzy: 'prawo', wysokosc: 908, skala: 0.19,
+    klatki: {
+      stoi: ['stoi1.png', 'stoi2.png']
+    }
+  },
+
+  // Klatka (1 = zamknięta, 2 = otwarta)
+  klatka: {
+    folder: 'assets/postacie/klatka',
+    klatki: { klatka: ['klatka1.png', 'klatka2.png'] }
   }
 };
