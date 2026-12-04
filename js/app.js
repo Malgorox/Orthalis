@@ -17,11 +17,12 @@ if (!OPC.v2) { OPC.muzyka = 10; OPC.v2 = 1; zapis.set('orthalis2_opcje', OPC); }
 OPC = Object.assign({ wstrzas: true, liczby: true, paski: 'trafieni' }, OPC);
 window.OPCJE = OPC;
 /* ---------- klawisze (gracz może je zmienić w Sterowaniu) ---------- */
-const DOMYSLNE_KL = { pomin: ['KeyX'], left: ['ArrowLeft'], right: ['ArrowRight'], down: ['ArrowDown'], jump: ['Space'], Q: ['KeyQ'], W: ['KeyW'], E: ['KeyE'], R: ['KeyR'], Shift: ['ShiftLeft', 'ShiftRight'], pauza: ['KeyP'] };
+const DOMYSLNE_KL = { pomin: ['KeyX'], left: ['ArrowLeft'], right: ['ArrowRight'], down: ['ArrowDown'], jump: ['Space'], Q: ['KeyQ'], W: ['KeyW'], E: ['KeyE'], R: ['KeyR'], Shift: ['ShiftLeft', 'ShiftRight'], pauza: ['KeyP'], talenty: ['KeyT'] };
 OPC.klawisze = Object.assign(JSON.parse(JSON.stringify(DOMYSLNE_KL)), OPC.klawisze || {});
 const NAZWY_KL = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Spacja', ShiftLeft: 'Shift', ShiftRight: 'Shift', ControlLeft: 'Ctrl', ControlRight: 'Ctrl', AltLeft: 'Alt', AltRight: 'Alt', Escape: 'Esc', Enter: 'Enter', Tab: 'Tab', Backspace: '⌫', CapsLock: 'Caps', Comma: ',', Period: '.', Slash: '/', Semicolon: ';', Quote: "'", BracketLeft: '[', BracketRight: ']', Backquote: '`', Minus: '-', Equal: '=' };
 const nazwaKodu = c => NAZWY_KL[c] || String(c || '?').replace(/^Key/, '').replace(/^Digit/, '').replace(/^Numpad/, 'Num ');
 if (!OPC.v3) { OPC.v3 = 1; OPC.klawisze.pauza = (OPC.klawisze.pauza || []).filter(k => k !== 'Escape'); if (!OPC.klawisze.pauza.length) OPC.klawisze.pauza = ['KeyP']; zapis.set('orthalis2_opcje', OPC); }   // Esc służy teraz do cofania w menu
+if (!OPC.klawisze.talenty) { OPC.klawisze.talenty = ['KeyT']; zapis.set('orthalis2_opcje', OPC); }
 window.KLAW = { kody: a => OPC.klawisze[a] || [], nazwa: a => nazwaKodu((OPC.klawisze[a] || [])[0]) };
 let USER = null;
 
@@ -146,8 +147,11 @@ function namaluj(klucz) {
   return c.toDataURL('image/jpeg', .85);
 }
 // odRazu = podmiana pod czarną zasłoną, bez przenikania (żeby nie mignęło stare tło)
+let tloKamp = null;   // własne tło wybranej kampanii (pole tlo w dane/kampanie.js)
+function tloKampanii() { const k = KAMPANIE.find(x => x.id === wybKamp), url = (k && k.tlo) || null; if (url === tloKamp) return; if (!url) { ustawTlo('kampania'); return; }
+  tloKamp = url; const t = $('#tlo'), im = new Image(); im.onload = () => { if (tloKamp !== url) return; t.style.opacity = 0; setTimeout(() => { t.style.backgroundImage = `url("${url}")`; t.style.opacity = 1; }, 250); }; im.src = url; }
 async function ustawTlo(klucz, odRazu) {
-  const url = await wczytaj(klucz), t = $('#tlo');
+  tloKamp = null; const url = await wczytaj(klucz), t = $('#tlo');
   if (odRazu) { t.style.transition = 'none'; t.style.backgroundImage = `url("${url}")`; t.style.opacity = 1; void t.offsetWidth; t.style.transition = ''; return; }
   t.style.opacity = 0;
   setTimeout(() => { t.style.backgroundImage = `url("${url}")`; t.style.opacity = 1; }, 250);
@@ -257,6 +261,7 @@ function rysujKampanie() {
       </button>
       ${k.id === wybKamp ? `<ul class="misje">${k.misje.map(m => { const s = stanMisji(m), uk = postep()[m.id]; return `<li><button data-misja="${esc(m.id)}" ${s === 'ok' || s === 'blad' ? '' : 'disabled'} class="${m.id === wybMisja ? 'on' : ''}">${uk ? '✓ ' : ''}${esc(m.nazwa)}${s === 'wkrotce' ? ' <small>(wkrótce)</small>' : s === 'zablokowana' ? ' <small>(zablokowana)</small>' : ''}</button></li>`; }).join('')}</ul>` : ''}
     </div>`; }).join('');
+  tloKampanii();
   $$('[data-kamp]').forEach(b => b.onclick = () => { wybKamp = b.dataset.kamp; const k = KAMPANIE.find(x => x.id === wybKamp); wybMisja = (k.misje.find(m => stanMisji(m) === 'ok') || {}).id || null; rysujKampanie(); });
   $$('[data-misja]').forEach(b => b.onclick = () => { wybMisja = b.dataset.misja; rysujKampanie(); });
   rysujOpis();
@@ -279,12 +284,12 @@ function rysujOpis() {
 
 /* ---------- sterowanie i opcje ---------- */
 const AKCJE = H => [['left', 'Ruch w lewo'], ['right', 'Ruch w prawo'], ['jump', 'Skok'], ['down', 'Zeskok z platformy'],
-  ...['Q', 'W', 'E', 'R', 'Shift'].filter(k => H.umiejetnosci && H.umiejetnosci[k]).map(k => [k, H.umiejetnosci[k].nazwa]), ['pauza', 'Pauza'], ['pomin', 'Pomiń rozmowę']];
+  ...['Q', 'W', 'E', 'R', 'Shift'].filter(k => H.umiejetnosci && H.umiejetnosci[k]).map(k => [k, H.umiejetnosci[k].nazwa]), ['pauza', 'Pauza'], ['pomin', 'Pomiń rozmowę'], ['talenty', 'Talenty (w misji)']];
 // opisy = ekran misji (tylko podgląd z opisami umiejętności); bez opisów = ekran Sterowanie (z przypisywaniem)
 function rysujKlawisze(sel, H, opisy) {
   if (opisy) {
     const um = Object.entries(H.umiejetnosci || {}).map(([k, u]) => [KLAW.nazwa(k), u.nazwa + (u.koszt && H.zasob ? ' (' + u.koszt + ' ' + H.zasob.nazwa + 'u)' : '') + (u.opis ? ' — ' + u.opis : '')]);
-    $(sel).innerHTML = [[KLAW.nazwa('left') + ' ' + KLAW.nazwa('right'), 'Ruch'], [KLAW.nazwa('jump'), 'Skok'], [KLAW.nazwa('down'), 'Zeskok z platformy'], ...um, [KLAW.nazwa('pauza'), 'Pauza'], [KLAW.nazwa('pomin'), 'Pomiń rozmowę']].map(([k, o]) => `<kbd>${esc(k)}</kbd><span>${esc(o)}</span>`).join('');
+    $(sel).innerHTML = [[KLAW.nazwa('left') + ' ' + KLAW.nazwa('right'), 'Ruch'], [KLAW.nazwa('jump'), 'Skok'], [KLAW.nazwa('down'), 'Zeskok z platformy'], ...um, [KLAW.nazwa('pauza'), 'Pauza'], [KLAW.nazwa('pomin'), 'Pomiń rozmowę'], [KLAW.nazwa('talenty'), 'Talenty (w misji)']].map(([k, o]) => `<kbd>${esc(k)}</kbd><span>${esc(o)}</span>`).join('');
     return;
   }
   $(sel).innerHTML = AKCJE(H).map(([a, o]) => `<button class="klPrzycisk${sluchaj === a ? ' czeka' : ''}" data-akcja="${a}"><kbd>${sluchaj === a ? 'naciśnij…' : esc(KLAW.nazwa(a))}</kbd></button><span>${esc(o)}</span>`).join('');
@@ -409,10 +414,21 @@ function rysujBohatera() {
   $$('#bohGalezie .bohTal').forEach(b => { const t = T(b.dataset.tal);
     b.onmouseenter = () => info(t);
     b.onclick = () => { talWyb = t.id; if (moznaDodac(id, t)) { st.talenty[t.id] = (st.talenty[t.id] || 0) + 1; zapis.set('orthalis2_konta', DB); } rysujBohatera(); info(t); };
-    b.oncontextmenu = e => { e.preventDefault(); talWyb = t.id; if (moznaZabrac(id, t)) { st.talenty[t.id]--; if (!st.talenty[t.id]) delete st.talenty[t.id]; zapis.set('orthalis2_konta', DB); } rysujBohatera(); info(t); }; });
+    b.oncontextmenu = e => { e.preventDefault(); talWyb = t.id; if (moznaZabrac(id, t) && (!wMisji || (st.talenty[t.id] || 0) > (wMisji.snap[t.id] || 0))) { st.talenty[t.id]--; if (!st.talenty[t.id]) delete st.talenty[t.id]; zapis.set('orthalis2_konta', DB); } rysujBohatera(); info(t); }; });
   if (talWyb) info(T(talWyb));
 }
-$('#bohReset').onclick = () => { if (!bohWyb) return; stanBoh(bohWyb).talenty = {}; zapis.set('orthalis2_konta', DB); talWyb = null; rysujBohatera(); };
+// Talenty w trakcie misji: to samo okno jako nakładka na grę. Bez resetu; prawy przycisk cofa tylko punkty dodane teraz.
+let wMisji = null;
+window.TALENTY_W_GRZE = (id, poZamknieciu) => {
+  bohWyb = id; talWyb = null; wMisji = { snap: Object.assign({}, stanBoh(id).talenty), fn: poZamknieciu };
+  const E = $('#ekBohater'); E.classList.add('nakladka', 'on'); $('#bohReset').style.display = 'none'; E.querySelector('.wstecz').textContent = 'Wróć do walki';
+  rysujBohatera(); $('#bohInfo').textContent = 'Lewy przycisk — dodaj punkt. Prawy — cofnij punkt dodany teraz. Resetować talenty można tylko w menu Bohater.';
+};
+function zamknijTalentyWGrze() { if (!wMisji) return; const f = wMisji.fn; wMisji = null; const E = $('#ekBohater'); E.classList.remove('nakladka', 'on'); $('#bohReset').style.display = ''; E.querySelector('.wstecz').textContent = 'Wróć'; kropkaPunktow(); if (f) f(); }
+document.addEventListener('click', e => { if (wMisji && e.target.closest('#ekBohater .wstecz')) { e.preventDefault(); e.stopImmediatePropagation(); zamknijTalentyWGrze(); } }, true);
+addEventListener('keydown', e => { if (!wMisji) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (!e.repeat && (e.code === 'Escape' || (OPC.klawisze.talenty || []).includes(e.code) || (OPC.klawisze.pauza || []).includes(e.code))) zamknijTalentyWGrze(); }, true);
+$('#bohReset').onclick = () => { if (!bohWyb || wMisji) return; stanBoh(bohWyb).talenty = {}; zapis.set('orthalis2_konta', DB); talWyb = null; rysujBohatera(); };
 const odkryte = () => (USER && DB.konta[USER].bestiariusz) || {};
 window.ODBLOKUJ = id => { if (!USER) return; const k = DB.konta[USER]; k.bestiariusz = k.bestiariusz || {}; if (!k.bestiariusz[id]) { k.bestiariusz[id] = Date.now(); zapis.set('orthalis2_konta', DB); } };
 let wybBest = null;

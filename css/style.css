@@ -227,3 +227,5 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .bohOpis dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 10px;font-size:15px}
 .bohOpis dt{font:700 13px Cinzel,serif;color:var(--zloto)}
 .bohOpis dd{margin:0}
+/* okno talentów w trakcie misji */
+#ekBohater.nakladka{position:fixed;z-index:30;background:rgba(5,3,8,.82);animation:none;overflow:auto;justify-content:flex-start}

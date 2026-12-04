@@ -212,5 +212,21 @@ const POSTACIE = {
   wybuch: {
     folder: 'assets/postacie/prochownik',
     klatki: { wybuch: ['wybuch1.png', 'wybuch2.png'] }
+  },
+
+  // Kapitan Lorat (NPC w scenach i sojusznik w obronie). skala = wielkość w grze
+  lorat: {
+    folder: 'assets/postacie/lorat', patrzy: 'prawo', wysokosc: 243, skala: 0.545,
+    klatki: {
+      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
+      blok: ['blok1.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      okrzyk: ['okrzyk1.png', 'okrzyk2.png'],
+      pchniecie: ['pchniecie1.png', 'pchniecie2.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      tarcza: ['tarcza1.png', 'tarcza2.png'],
+      trafiony: ['trafiony1.png']
+    }
   }
 };

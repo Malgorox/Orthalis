@@ -58,7 +58,7 @@ MISJA('prolog-1', {
 
   // Rozmowa na początku. postacie = kto stoi obok bohatera (x względem bohatera, minus = z lewej)
   scenaStart: {
-    postacie: [{ postac: 'kapitan', x: -170 }],
+    postacie: [{ postac: 'lorat', x: -170 }],
     dialog: [
       ['Kapitan', 'Rekrucie Redan. Dobrze, że jesteś. Nie ma czasu na powitania.'],
       ['Kapitan', 'Niedaleko stąd, na Czerwonej Przełęczy, bandyci założyli osadę. Napadają na karawany i działają na szkodę królestwa.'],
@@ -69,7 +69,7 @@ MISJA('prolog-1', {
   },
   // Rozmowa po pokonaniu bossa. wchodzi: true = postać wchodzi z lewej strony areny
   scenaKoniec: {
-    postacie: [{ postac: 'kapitan', wchodzi: true }],
+    postacie: [{ postac: 'lorat', wchodzi: true }],
     dialog: [
       ['Garros', 'To... jeszcze nie koniec. Myślisz, że działałem sam?'],
       ['Kapitan', 'Redan! Cały jesteś? Widzę, że Garros już nikomu nie zagrozi.'],

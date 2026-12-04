@@ -64,7 +64,8 @@ const STEROWANIE = {
 // albo ścieżka do obrazka portretu (np. 'assets/portrety/kapitan.png').
 const PORTRETY = {
   'Redan':   'redan',
-  'Kapitan': 'kapitan',
+  'Kapitan': 'assets/portrety/lorat.png',
+  'Lorat':   'assets/portrety/lorat.png',
   'Garros':  'garros',
   'Bandyta': 'bandyta',
   'Nadu':    'assets/bestiariusz/ikony/nadu.png',

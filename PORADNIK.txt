@@ -322,3 +322,17 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   (atak "lont"). strzalPoLinii = po której linijce sceny końcowej działo strzela,
   upadaPoLinii = kiedy Balkar pada.
 - Portrety w dialogach: PORTRETY w dane/ustawienia.js (Nadu i Balkar mają obrazki z Bestiariusza).
+
+19. TALENTY W TRAKCIE MISJI
+- Gdy bohater ma wolny punkt talentu, pod paskiem życia miga ikonka „Talent”. Klik albo klawisz T
+  (zmienisz go w Sterowaniu) otwiera drzewko i zatrzymuje grę. Esc / T / P albo „Wróć do walki” zamyka.
+- W misji nie da się resetować talentów. Prawy przycisk cofa tylko punkty dodane w tym oknie.
+- Dźwięk skoku: dane/bohaterowie.js → dzwieki.skok (lista = losowo jeden z kilku).
+
+20. KAMPANIA LUDZI — ROZDZIAŁ 1 (Ostatnie chwile Valdoru)
+- Plik: dane/misje/ludzie-1.js. Zamiast bossa jest boss.obrona: czas (sekundy), wrogowie (z kogo losować),
+  co (co ile sekund nadchodzą), limit, zPrawej, sojusznik ('lorat'), obrazeniaSojusznika, dialogi { sekunda: [...] }.
+- scenaKoniec.film = scena po rozmowie: bohater odchodzi, sojusznik zostaje i walczy do końca
+  (wrogowie = kto go otacza, okrzyk = napis na ekranie). X pomija scenę.
+- Kapitan Lorat: assets/postacie/lorat (postacie.js → lorat, skala = wielkość). Jest też w scenach Prologu.
+- Tło ekranu kampanii: pole tlo w dane/kampanie.js (Kampania Ludzi ma własne).

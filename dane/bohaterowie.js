@@ -46,7 +46,7 @@ BOHATEROWIE.redan = {
     obrazenia: ['assets/dzwieki/redan/obrazenia-1.ogg', 'assets/dzwieki/redan/obrazenia-2.ogg'],          // gdy Redan dostanie cios
     smierc: 'assets/dzwieki/redan/smierc.ogg',             // gdy Redan polegnie
     blok: 'assets/dzwieki/redan/blok.ogg',               // gdy tarcza zablokuje cios
-    skok: 'assets/dzwieki/redan/skok.ogg',               // skok Spacją
+    skok: ['assets/dzwieki/redan/skok-1.ogg', 'assets/dzwieki/redan/skok-2.ogg', 'assets/dzwieki/redan/skok-3.ogg'],               // skok Spacją
     ladowanie: 'assets/dzwieki/redan/ladowanie.ogg'           // lądowanie po skoku
   },
   umiejetnosci: {

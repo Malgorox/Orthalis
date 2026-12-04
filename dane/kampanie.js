@@ -6,6 +6,7 @@
 //  dostepna: false        -> misja na szaro z napisem "Wkrótce"
 //  wymaga: 'prolog-1'     -> misja odblokuje się dopiero po ukończeniu tamtej
 //  herb: 'gwiazda' | 'lew' | ścieżka do obrazka (np. 'assets/herby/orkowie.png')
+//  tlo: obrazek tła ekranu kampanii, gdy ta kampania jest wybrana (bez pola = tło domyślne)
 // ============================================================
 
 const KAMPANIE = [
@@ -28,8 +29,9 @@ const KAMPANIE = [
     nazwa: 'Kampania Ludzi',
     podtytul: '12 rozdziałów',
     herb: 'lew',
+    tlo: 'assets/ekrany/kampania-ludzi.jpg',
     misje: [
-      { id: 'ludzie-1',  nazwa: 'Rozdział 1: Królestwo Valdoru', dostepna: false },
+      { id: 'ludzie-1',  nazwa: 'Rozdział 1: Ostatnie chwile Valdoru', dostepna: true, wymaga: 'prolog-3' },
       { id: 'ludzie-2',  nazwa: 'Rozdział 2',  dostepna: false },
       { id: 'ludzie-3',  nazwa: 'Rozdział 3',  dostepna: false },
       { id: 'ludzie-4',  nazwa: 'Rozdział 4',  dostepna: false },
