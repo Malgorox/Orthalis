@@ -225,7 +225,7 @@ function rysujTowarzysza(c, w) {
   if (w.stan === 'smierc') { n = 'smierc'; i = Math.min(2, Math.floor(w.t / .18)); }
   else if (a) { if (a.n === 'atak' && !P.klatki.atak) { n = 'ciecie'; i = a.t < .18 ? 0 : a.t < .3 ? 1 : 2; } else if (a.n === 'tarcza') { n = 'tarcza'; i = a.t < .14 ? 0 : 1; } else if (a.n === 'szarza') { n = P.klatki.szarza ? 'szarza' : 'tarcza'; i = P.klatki.szarza ? 0 : 1; } else if (a.n === 'atak') { n = 'atak'; i = a.t < .14 ? 0 : a.t < .32 ? 1 : 2; } else if (a.n === 'rzut') { n = 'rzut'; i = a.t < .18 ? 0 : 1; } else if (a.n === 'trucizna') { n = 'trucizna'; i = Math.floor(a.t * 5) % 2; } else if (a.n === 'cien') { n = 'cien'; i = a.t < .2 ? 0 : a.t < .5 ? 1 : 2; } }
   else if (w.stan === 'chod') { n = 'chod'; i = Math.floor(w.walk * 1.2); }
-  if (!P.klatki[n]) n = 'stoi'; i = Math.min(Math.max(0, i), ile(n) - 1);
+  if (!P.klatki[n]) n = 'stoi'; i = (n === 'chod' || n === 'stoi') ? Math.max(0, i) % Math.max(1, ile(n)) : Math.min(Math.max(0, i), ile(n) - 1);
   c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(w.x, ((G.stan === 'scena' && G.podlogaSceny) || GROUND) + 3, 30, 6, 0, 0, 7); c.fill();
   const wy = (G.stan === 'scena' && G.podlogaSceny) || w.y; c.save(); c.globalAlpha *= w.alpha; rysujKlatke(c, w.postac, n, w.x, wy, w.face, w.sk, { i }); c.restore();
   if (w.buff > 0 && Math.random() < .5) G.parts.push({ x: w.x + w.face * rnd(10, 30), y: w.y - rnd(50, 80), vx: 0, vy: -30, life: .4, max: .4, col: '#7dff4a', size: 2.5, grav: 0 });
