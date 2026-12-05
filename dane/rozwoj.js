@@ -45,7 +45,9 @@ const ROZWOJ = {
 //    bastion      raz na misję śmiertelny cios zostawia 1 zdrowia
 //  (Łotrzyk) truciznaMn +X obrażeń trucizny, truciznaCzas +X s trucizny, energiaZaTrucizne +X Energii za tyknięcie trucizny,
 //    cienTruje Krok w cień zatruwa wrogów wokół, noze +X noży w Rzucie, znikniecieCzas +X s Zniknięcia,
-//    energiaRegen +X szybszego odnawiania Energii (0.15 = +15%), zaskoczenie +X obrażeń ciosu z ukrycia (i ogłuszenie)
+//    energiaRegen +X szybszego odnawiania Energii (0.15 = +15%), zaskoczenie +X obrażeń ciosu z ukrycia (i ogłuszenie),
+//    zatruciBonus +X obrażeń wobec zatrutych, cienMn +X obrażeń Kroku w cień, zwinnosc +X szybkości Cięcia sztyletami,
+//    energiaZaKryt +X Energii za kryt, przebijanie noże przebijają wrogów, znikniecieLeczy Zniknięcie leczy X zdrowia, unik X szansy na unik
 // ------------------------------------------------------------
 
 const TALENTY = {};
@@ -106,8 +108,8 @@ TALENTY.matrox = {
           opis: 'Trucizna zadaje +20% obrażeń za każdy punkt.' },
         { id: 'smiertelnyJad', nazwa: 'Śmiertelny jad', rzad: 1, max: 3, efekt: { truciznaCzas: 1 }, ikona: 'assets/ikony/talenty/matrox/smiertelnyJad.png',
           opis: 'Trucizna działa o 1 s dłużej za każdy punkt.' },
-        { id: 'egzekucja', nazwa: 'Egzekucja', rzad: 2, max: 2, efekt: { egzekutor: 0.25 }, ikona: 'assets/ikony/talenty/matrox/egzekucja.png',
-          opis: '+25% obrażeń wobec wrogów poniżej 30% zdrowia za każdy punkt.' },
+        { id: 'egzekucja', nazwa: 'Egzekucja', rzad: 2, max: 2, efekt: { zatruciBonus: 0.12 }, ikona: 'assets/ikony/talenty/matrox/egzekucja.png',
+          opis: 'Twoje ciosy zadają +12% obrażeń zatrutym wrogom za każdy punkt.' },
         { id: 'goraczka', nazwa: 'Gorączka krwi', rzad: 2, max: 2, efekt: { energiaZaTrucizne: 2 }, ikona: 'assets/ikony/talenty/matrox/goraczka.png',
           opis: 'Każde tyknięcie trucizny daje 2 Energii za każdy punkt.' },
         { id: 'zaraza', nazwa: 'Zaraza', rzad: 3, max: 1, efekt: { cienTruje: 1 }, ikona: 'assets/ikony/talenty/matrox/zaraza.png',
@@ -115,23 +117,23 @@ TALENTY.matrox = {
       ] },
     { id: 'ostrza', nazwa: 'Ostrza', kolor: '#d8b04a', opis: 'Szybkie sztylety i trafienia krytyczne.',
       talenty: [
-        { id: 'klingi', nazwa: 'Ostre klingi', rzad: 1, max: 3, efekt: { obrazenia: 0.04 }, ikona: 'assets/ikony/talenty/matrox/klingi.png',
-          opis: '+4% obrażeń za każdy punkt.' },
-        { id: 'szybkieRece', nazwa: 'Szybkie ręce', rzad: 1, max: 3, efekt: { odnowienia: 0.06 }, ikona: 'assets/ikony/talenty/matrox/szybkieRece.png',
-          opis: 'Odnowienie umiejętności krótsze o 6% za każdy punkt.' },
+        { id: 'klingi', nazwa: 'Ostre klingi', rzad: 1, max: 3, efekt: { cienMn: 0.2 }, ikona: 'assets/ikony/talenty/matrox/klingi.png',
+          opis: 'Krok w cień zadaje +20% obrażeń za każdy punkt.' },
+        { id: 'szybkieRece', nazwa: 'Szybkie ręce', rzad: 1, max: 3, efekt: { zwinnosc: 0.08 }, ikona: 'assets/ikony/talenty/matrox/szybkieRece.png',
+          opis: 'Cięcie sztyletami jest o 8% szybsze za każdy punkt.' },
         { id: 'wachlarz', nazwa: 'Wachlarz noży', rzad: 2, max: 2, efekt: { noze: 1 }, ikona: 'assets/ikony/talenty/matrox/wachlarz.png',
           opis: 'Rzut nożami wyrzuca o 1 nóż więcej za każdy punkt.' },
-        { id: 'instynkt', nazwa: 'Instynkt zabójcy', rzad: 2, max: 2, efekt: { kryt: 0.05 }, ikona: 'assets/ikony/talenty/matrox/instynkt.png',
-          opis: '+5% szansy na trafienie krytyczne za każdy punkt.' },
-        { id: 'taniec', nazwa: 'Taniec ostrzy', rzad: 3, max: 1, efekt: { rozplatanie: 0.6 }, ikona: 'assets/ikony/talenty/matrox/taniec.png',
-          opis: 'Trzeci cios serii Cięcia sztyletami zadaje +60% obrażeń.' }
+        { id: 'instynkt', nazwa: 'Instynkt zabójcy', rzad: 2, max: 2, efekt: { energiaZaKryt: 4 }, ikona: 'assets/ikony/talenty/matrox/instynkt.png',
+          opis: 'Każde trafienie krytyczne zwraca 4 Energii za każdy punkt.' },
+        { id: 'taniec', nazwa: 'Taniec ostrzy', rzad: 3, max: 1, efekt: { przebijanie: 1 }, ikona: 'assets/ikony/talenty/matrox/taniec.png',
+          opis: 'Noże z Rzutu nożami przebijają wrogów i lecą dalej, raniąc wszystkich na swojej drodze.' }
       ] },
     { id: 'cien', nazwa: 'Cień', kolor: '#8a7ad8', opis: 'Ukrycie, uniki i ataki z zaskoczenia.',
       talenty: [
-        { id: 'twardy', nazwa: 'Twardy jak cień', rzad: 1, max: 3, efekt: { zdrowie: 0.06 }, ikona: 'assets/ikony/talenty/matrox/twardy.png',
-          opis: '+6% maksymalnego zdrowia za każdy punkt.' },
-        { id: 'unik', nazwa: 'Unik', rzad: 1, max: 3, efekt: { pancerz: 0.04 }, ikona: 'assets/ikony/talenty/matrox/unik.png',
-          opis: 'Otrzymujesz o 4% mniej obrażeń za każdy punkt.' },
+        { id: 'twardy', nazwa: 'Twardy jak cień', rzad: 1, max: 3, efekt: { znikniecieLeczy: 0.05 }, ikona: 'assets/ikony/talenty/matrox/twardy.png',
+          opis: 'Zniknięcie leczy 5% maksymalnego zdrowia za każdy punkt.' },
+        { id: 'unik', nazwa: 'Unik', rzad: 1, max: 3, efekt: { unik: 0.04 }, ikona: 'assets/ikony/talenty/matrox/unik.png',
+          opis: '4% szansy na całkowite uniknięcie ciosu za każdy punkt.' },
         { id: 'gleboki', nazwa: 'Głęboki cień', rzad: 2, max: 2, efekt: { znikniecieCzas: 1 }, ikona: 'assets/ikony/talenty/matrox/gleboki.png',
           opis: 'Zniknięcie trwa o 1 s dłużej za każdy punkt.' },
         { id: 'oddech', nazwa: 'Oddech cienia', rzad: 2, max: 2, efekt: { energiaRegen: 0.15 }, ikona: 'assets/ikony/talenty/matrox/oddech.png',

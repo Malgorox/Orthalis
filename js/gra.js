@@ -291,7 +291,7 @@ function uzyj(k) {
   const f = p.face, akc = (dur, extra = {}) => { p.akcja = Object.assign({ k, u, typ: u.typ, t: 0, dur, hit: new Set() }, extra); };
   p.cd[k] = (u.odnowienie || 1) * Math.max(.3, 1 - (MOD().odnowienia || 0));
   switch (u.typ) {
-    case 'kombo': p.kombo = p.komboT > 0 ? (p.kombo + 1) % 3 : 0; p.komboT = .8; akc(CZAS.kombo[p.kombo], { kombo: p.kombo }); graj(u.dzwiek, 'swing'); break;
+    case 'kombo': p.kombo = p.komboT > 0 ? (p.kombo + 1) % 3 : 0; p.komboT = .8; akc(CZAS.kombo[p.kombo] / (1 + (MOD().zwinnosc || 0)), { kombo: p.kombo }); graj(u.dzwiek, 'swing'); break;
     case 'tarcza': akc(CZAS.tarcza); p.iframes = Math.max(p.iframes, .3); graj(u.dzwiek, 'swing'); break;
     case 'szarza': akc(CZAS.szarza); p.iframes = Math.max(p.iframes, .45); graj(u.dzwiek, 'dash'); break;
     case 'wir': akc(CZAS.wir, { tick: 0 }); break;   // dźwięk gra przy każdym obrocie
@@ -301,7 +301,7 @@ function uzyj(k) {
     case 'cien': { let cel = null, best = 1e9; for (const e of targets()) { const d = Math.abs(e.x - p.x) + ((e.x - p.x) * f < 0 ? 120 : 0); if (Math.abs(e.x - p.x) < (u.zasieg || 420) && Math.abs(e.y - p.y) < 160 && d < best) { best = d; cel = e; } }
       akc(.55, { cel, x0: p.x }); p.iframes = Math.max(p.iframes, .6); graj(u.dzwiek, 'dash'); for (let i = 0; i < 16; i++) G.parts.push({ x: p.x + rnd(-25, 25), y: p.y - rnd(0, 110), vx: rnd(-60, 60), vy: rnd(-60, 0), life: .5, max: .5, col: '#111', size: rnd(4, 8), grav: 0 }); break; }
     case 'trucizna': akc(.5); p.trucBuff = (u.czas || 8); graj(u.dzwiek, null); burst(p.x, p.y - 70, 18, '#7dff4a', 160, .6, 3, -100); break;
-    case 'znikniecie': akc(.4); p.niew = (u.czas || 3) + (MOD().znikniecieCzas || 0); p.zaskoczenie = true; graj(u.dzwiek, null); for (let i = 0; i < 26; i++) G.parts.push({ x: p.x + rnd(-30, 30), y: p.y - rnd(0, 120), vx: rnd(-50, 50), vy: rnd(-70, -10), life: .7, max: .7, col: Math.random() < .5 ? '#111' : '#2a2a35', size: rnd(4, 9), grav: 0 });
+    case 'znikniecie': akc(.4); p.niew = (u.czas || 3) + (MOD().znikniecieCzas || 0); p.zaskoczenie = true; if (MOD().znikniecieLeczy) heal(Math.round(p.max * MOD().znikniecieLeczy)); graj(u.dzwiek, null); for (let i = 0; i < 26; i++) G.parts.push({ x: p.x + rnd(-30, 30), y: p.y - rnd(0, 120), vx: rnd(-50, 50), vy: rnd(-70, -10), life: .7, max: .7, col: Math.random() < .5 ? '#111' : '#2a2a35', size: rnd(4, 9), grav: 0 });
       for (const e of G.enemies) if (!e.dead && (e.state === 'wind' || e.state === 'move')) { e.state = 'move'; e.cd = Math.max(e.cd, 1); } break;
   }
 }
@@ -315,9 +315,10 @@ function aktualizujTrucizny(dt) {
 function trafWroga(e, dmg, dir, o = {}) {
   if (e.dead || e.inv > 0) return;
   const gracz = !!o.u, m = MOD(), p = G.p;
-  if (gracz) { dmg *= m.obrazeniaMn || 1; if (m.egzekutor && e.hp / e.max < .3) dmg *= 1 + m.egzekutor; if (m.krwawaFuria && ZAS() && p.zas >= ZAS().max * .8) dmg *= 1 + .05 * m.krwawaFuria; if (o.u.typ === 'kombo' && p.akcja && p.akcja.kombo === 2 && m.rozplatanie) dmg *= 1 + m.rozplatanie; }
+  if (gracz) { dmg *= m.obrazeniaMn || 1; if (m.egzekutor && e.hp / e.max < .3) dmg *= 1 + m.egzekutor; if (m.krwawaFuria && ZAS() && p.zas >= ZAS().max * .8) dmg *= 1 + .05 * m.krwawaFuria; if (o.u.typ === 'kombo' && p.akcja && p.akcja.kombo === 2 && m.rozplatanie) dmg *= 1 + m.rozplatanie; if (m.zatruciBonus && e.trucT > 0) dmg *= 1 + m.zatruciBonus; if (m.cienMn && o.u.typ === 'cien') dmg *= 1 + m.cienMn; }
   let zUkrycia = false; if (gracz && p.niew > 0) { zUkrycia = true; dmg *= 2 + (m.zaskoczenie || 0); p.niew = 0; burst(p.x, p.y - 60, 14, '#222', 160, .5, 4, 0); if (m.zaskoczenie && !e.isBoss) o = Object.assign({}, o, { stun: 1.5 }); }
   dmg = Math.round(dmg * rnd(.9, 1.1)); const kryt = o.kryt || zUkrycia || Math.random() < .12 + (gracz ? m.kryt || 0 : 0); if (kryt) dmg = Math.round(dmg * 1.6);
+  if (gracz && kryt && m.energiaZaKryt) dodajZasob(m.energiaZaKryt);
   if (gracz && p.trucBuff > 0) zatruj(e);
   if (gracz && ZAS() && o.u.typ === 'kombo' && p.akcja && !p.akcja.szal) { p.akcja.szal = true; dodajZasob(ZAS().zaTrafienie + (m.gniew || 0)); }   // Szał raz na zamach, nie za każdego wroga
   if (gracz) p.walkaT = 0;
@@ -348,6 +349,7 @@ function wybuch(x, y, R, dmg, dzw) { G.fx.push({ k: 'wybuch', x, y, R, t: 0, d: 
 function ranRedan(dmg, srcX, o = {}) {
   const p = G.p; if (p.iframes > 0 || p.dead || G.stan !== 'gra') return false;
   if (p.akcja && p.akcja.typ === 'tarcza' && Math.sign(srcX - p.x) === p.face && !o.nieblok) { text(p.x, p.y - 130, 'Blok!', '#cfe8ff', 16); graj(HB.dzwieki.blok, 'shield'); return false; }
+  if (MOD().unik && Math.random() < MOD().unik) { text(p.x, p.y - 130, 'Unik!', '#d8d0ff', 16); p.iframes = Math.max(p.iframes, .25); return false; }
   dmg = Math.round(dmg * Math.max(.2, 1 - (MOD().pancerz || 0))); p.hp -= dmg; p.walkaT = 0; if (ZAS()) dodajZasob(ZAS().zaObrazenia + (MOD().odwet || 0));
   if (p.hp <= 0 && p.bastion) { p.hp = 1; p.bastion = false; p.bastionUzyty = true; p.iframes = 2; tytul('Ostatni bastion!', '', 1.4); burst(p.x, p.y - 70, 30, '#9cc8ff', 260, .8, 4, -150); } if (OPT('liczby', true)) text(p.x, p.y - 130, '-' + dmg, '#ff5a5a', 18);
   p.iframes = .75; p.flash = .3; if (!o.noKb) { p.vx = (p.x < srcX ? -1 : 1) * 280; p.vy = -260; p.onGround = false; p.kbT = .22; p.akcja = null; }
@@ -381,7 +383,7 @@ function aktualizujRedana(dt) {
     if (a.typ === 'skok') { if (!a.lad && p.onGround && a.t > .15) { a.lad = a.t; shake(14); graj(u.dzwiekTrafienia, 'boom'); burst(p.x + f * 50, p.y, 34, '#d8c8a0', 320, .7, 4, 500); G.fx.push({ k: 'ring', x: p.x + f * 40, y: p.y - 4, r: 10, R: 170, t: 0, d: .4, col: '255,220,150', flat: 1 }); for (const e of targets()) { if (Math.abs(e.x - p.x) < 170 + e.w / 2 && Math.abs(e.y - p.y) < 160) trafWroga(e, u.obrazenia, Math.sign(e.x - p.x) || 1, { kb: 380, stun: 1 }); } } if (a.lad && a.t > a.lad + .35) a.t = a.dur; }
     if (a.typ === 'pocisk' && !a.rzucil && a.t >= a.dur * .45) { a.rzucil = true; proj('p', 'pocisk', p.x + f * 40, p.y - 75, f * (u.predkosc || 700), 0, u.obrazenia, { r: 10, u, obraz: u.obrazPocisku }); }
     if (a.typ === 'noze' && !a.rzucil && a.t >= .15) { a.rzucil = true; const n = (u.ile || 3) + (MOD().noze || 0), PP = POSTACIE[HB.postac];
-      for (let i = 0; i < n; i++) { const ang = (i - (n - 1) / 2) * .09; proj('p', 'nozG', p.x + f * 30, p.y - 75, f * (u.predkosc || 900) * Math.cos(ang), (u.predkosc || 900) * Math.sin(ang), u.obrazenia, { r: 9, u, obraz: PP && PP.pocisk ? PP.folder + '/' + PP.pocisk : '', sc: .55, life: 1.2 }); } }
+      for (let i = 0; i < n; i++) { const ang = (i - (n - 1) / 2) * .09; proj('p', 'nozG', p.x + f * 30, p.y - 75, f * (u.predkosc || 900) * Math.cos(ang), (u.predkosc || 900) * Math.sin(ang), u.obrazenia, { r: 9, u, obraz: PP && PP.pocisk ? PP.folder + '/' + PP.pocisk : '', sc: .55, life: 1.2, przebija: !!MOD().przebijanie }); } }
     if (a.typ === 'cien') { const e = a.cel;
       if (!a.tp && a.t >= .2) { a.tp = 1; if (e && !e.dead) { const st = -(e.face || 1); p.x = e.x + st * 58; p.face = Math.sign(e.x - p.x) || 1; } else p.x += f * 200; p.vx = 0;
         if (MOD().cienTruje) for (const q of targets()) if (Math.abs(q.x - p.x) < 170) zatruj(q); for (let i = 0; i < 16; i++) G.parts.push({ x: p.x + rnd(-25, 25), y: p.y - rnd(0, 110), vx: rnd(-60, 60), vy: rnd(-60, 0), life: .5, max: .5, col: '#111', size: rnd(4, 8), grav: 0 }); }
@@ -690,7 +692,7 @@ function aktualizujReszte(dt) {
       if (Math.random() < .6) G.parts.push({ x: q.x + rnd(-3, 3), y: q.y - q.r - 4, vx: rnd(-40, 40), vy: rnd(-90, -30), life: .3, max: .3, col: Math.random() < .5 ? '#ffd34a' : '#ff7a2a', size: 2.5, grav: 200 });
       if ((q.lezy && (q.lont -= dt) <= 0) || (!q.lezy && rectHit(hb, box(p)) && p.iframes <= 0)) { wybuch(q.x, GROUND, q.R, q.dmg, q.dzw); q.life = 0; } continue; }
     if (q.from === 'e' && rectHit(hb, box(p))) { if (ranRedan(q.dmg, q.x - q.vx)) q.life = 0; }
-    if (q.from === 'p') for (const e of targets()) { if (!q.hitSet.has(e) && rectHit(hb, box(e))) { q.hitSet.add(e); trafWroga(e, q.dmg, Math.sign(q.vx), { u: q.u, kb: 220 }); q.life = 0; break; } }
+    if (q.from === 'p') for (const e of targets()) { if (!q.hitSet.has(e) && rectHit(hb, box(e))) { q.hitSet.add(e); trafWroga(e, q.dmg, Math.sign(q.vx), { u: q.u, kb: 220 }); if (!q.przebija) { q.life = 0; break; } } }
     if (q.x < G.camX - 200 || q.x > G.camX + W + 200 || q.y > H + 50) q.life = 0; }
   G.projs = G.projs.filter(q => q.life > 0);
   for (const f of G.fx) f.t += dt; G.fx = G.fx.filter(f => f.t < f.d);
