@@ -363,8 +363,33 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 22. KAMPANIA LUDZI — ROZDZIAŁ 2 (Wycie na szlaku)
 - Plik: dane/misje/ludzie-2.js. scenaStart.sceny = kilka scen po kolei, każda z własnym tłem:
   { tlo: 'obrazek', tloZapas: 'gdy brak obrazka', postacie: [{ postac, x }], dialog: [...] }.
+  podloga = na jakiej wysokości ekranu (px, domyślnie 505) stoją postacie na tle sceny.
   Komnata króla: wrzuć obrazek jako assets/tla/kazoran-komnata.jpg (do tego czasu scena używa tła bramy).
 - Nowy wróg WROGOWIE.wilkolak. Boss BOSSOWIE.vlad: ataki skok (ogłuszenie + seria ciosów), fala (czerwona fala po ziemi),
   cien (znika i wyskakuje za plecami), przywolanie (wilkołaki; leczenieZaPomocnika = leczy się, póki żyją).
   klatka = klatka z Nieznajomym na arenie (okrzyki w walce, otwiera się w scenie końcowej). tint = zabarwienie ekranu w fazie.
 - Nowe postacie do scen: mael, straznik_kazoranu, nieznajomy (skala w postacie.js).
+
+23. TOWARZYSZ (Matrox) I ROZDZIAŁ 3 (Czarnobór)
+- W pliku misji: towarzysze: ['matrox'] = przed misją można zaznaczyć, kogo zabrać. Towarzysz walczy sam,
+  nie ma paska życia, pada chwilę po bohaterze. Dostaje PD: 120% (150%, gdy ma 2+ poziomy mniej), nigdy nie
+  przeskoczy poziomu bohatera, którym grasz.
+- Siła towarzysza: dane/bohaterowie.js → BOHATEROWIE.matrox.towarzysz (mnoznik 0.25 = 25% obrażeń, oraz obrażenia
+  i odnowienia jego umiejętności: atak, rzut, cien, trucizna).
+- Sceny: { postac: 'matrox', towarzysz: true } = Matrox jako postać sceny tylko wtedy, gdy nie jest towarzyszem.
+  anim: 'czar' = postać odgrywa animację. bezBohatera: true = scena bez bohatera (np. pełnoekranowy dziennik).
+- Nowy wróg WROGOWIE.rozpruwacz. Boss BOSSOWIE.morgrim: korzenie, duchy (widmowe wilki), uscisk (łapie i wysysa
+  życie), mgla (trujące plamy).
+
+24. GRYWALNY MATROX (Łotrzyk) I WYBÓR BOHATERA
+- W pliku misji: grywalni: ['redan', 'matrox'] = przed misją wybierasz, kim grasz ("Grasz: ..."). Drugi bohater
+  może iść jako towarzysz (pole towarzysze nadal działa dla misji bez wyboru).
+- Statystyki i umiejętności: dane/bohaterowie.js → BOHATEROWIE.matrox. Zasób "Energia" sam się odnawia
+  (zasob.regen = ile na sekundę) i na starcie jest pełny.
+  Q Cięcie sztyletami (kombo), W Rzut nożami (typ 'noze', ile = liczba noży), E Krok w cień (typ 'cien': teleport
+  za plecy najbliższego wroga, pewny kryt), R Zatrute ostrza (typ 'trucizna': przez czas s ciosy zatruwają),
+  Shift Zniknięcie (typ 'znikniecie': wrogowie tracą cel, pierwszy cios z ukrycia = podwójne obrażenia).
+- Drzewko: dane/rozwoj.js → TALENTY.matrox (Zabójstwo, Ostrza, Cień; 15 talentów). Ikony to na razie zastępcze
+  litery: assets/ikony/talenty/matrox/<id>.png oraz assets/ikony/Matrox/Q,W,E,R,S.png — podmień plikami o tych nazwach.
+- Redan jako towarzysz: BOHATEROWIE.redan.towarzysz (cięcie, uderzenie tarczą z ogłuszeniem, szarża; mnoznik 0.25).
+- W scenach, gdy grasz Matroxem, w miejscu { postac: 'matrox', towarzysz: true } stoi Redan.

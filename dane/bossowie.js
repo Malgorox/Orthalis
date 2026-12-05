@@ -23,6 +23,10 @@
 //    skok        – przyczajenie i skok na bohatera; trafienie = ogłuszenie + seria szybkich ciosów (ciosy, obrazeniaSzalu)
 //    fala        – pazur po ziemi: czerwona fala w przód (trzeba przeskoczyć)
 //    cien        – znika w czarnej mgle i wyskakuje za plecami bohatera
+//    korzenie    – po kolei wyrastają kolce pod bohaterem (ile, co, dodatkoweWFazie2)
+//    duchy       – widmowe wilki przebiegają przez arenę (trzeba przeskoczyć)
+//    uscisk      – korzenie łapią bohatera i wysysają życie (leczenie = ile razy obrażeń boss odzyskuje)
+//    mgla        – trujące plamy na ziemi (czas, promien, obrazenia co pół sekundy)
 //  leczenieZaPomocnika: boss leczy się (część życia na sekundę za każdego żywego przywołańca)
 //  klatka: klatka z więźniem na arenie (okrzyki w trakcie walki, otwiera się po linijce otworzPoLinii sceny końcowej)
 //  zostajeCialo: true = ciało bossa zostaje po walce
@@ -114,10 +118,10 @@ BOSSOWIE.vlad = {
   nazwa: 'Vlad',
   tytul: 'Krwawy Kieł',
   postac: 'vlad',
-  skala: 1.0,
+  skala: 0.9,
   szerokoscCiala: 90,
-  zdrowie: 1500,
-  doswiadczenie: 400,
+  zdrowie: 1200,
+  doswiadczenie: 700,
   szybkosc: 190,
   zostajeCialo: true,
   leczenieZaPomocnika: 0.006,        // w fazie 2: 0,6% życia na sekundę za każdego żywego wilkołaka z wycia
@@ -133,11 +137,37 @@ BOSSOWIE.vlad = {
     { od: 0.5, nazwa: 'Krwawa Pełnia', ataki: ['ciecie', 'skok', 'cien', 'przywolanie', 'fala'], poswiata: '#c0101a', przyspieszenie: 1.25, tint: 'rgba(140,0,10,.13)' }
   ],
   ataki: {
-    ciecie:      { obrazenia: 26, zasieg: 175, zamach: 0.45, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
+    ciecie:      { obrazenia: 40, zasieg: 175, zamach: 0.45, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
     skok:        { obrazenia: 20, ogluszenie: 1.6, ciosy: 3, obrazeniaSzalu: 10, zamach: 0.75, lot: 0.55, zasieg: 95, podwojnyWFazie2: 0.5,
                    dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekSzalu: 'assets/dzwieki/nadu/ugryzienie.ogg' },
-    fala:        { obrazenia: 22, predkosc: 560, zamach: 0.55, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
-    cien:        { obrazenia: 28, ukrycie: 0.55, zamach: 0.32, zasieg: 160, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
+    fala:        { obrazenia: 25, predkosc: 600, zamach: 0.55, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
+    cien:        { obrazenia: 25, ukrycie: 0.80, zamach: 0.32, zasieg: 160, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
     przywolanie: { wrog: 'wilkolak', ile: 2, dzwiek: 'assets/dzwieki/wilk/wycie.ogg' }
+  }
+};
+
+// Morgrim, Szaman Czarnoboru — boss rozdziału 3
+BOSSOWIE.morgrim = {
+  nazwa: 'Morgrim',
+  tytul: 'Szaman Czarnoboru',
+  postac: 'morgrim',
+  skala: 1.0,
+  szerokoscCiala: 80,
+  zdrowie: 1500,
+  doswiadczenie: 700,
+  szybkosc: 150,
+  zostajeCialo: true,
+  aura: '#0c1a08',
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' },
+  fazy: [
+    { od: 1.0, ataki: ['ciecie', 'korzenie', 'duchy', 'podejscie'] },
+    { od: 0.5, nazwa: 'Gniew Czarnoboru', ataki: ['ciecie', 'korzenie', 'uscisk', 'mgla', 'duchy'], poswiata: '#4aff3a', przyspieszenie: 1.2, tint: 'rgba(30,90,10,.12)' }
+  ],
+  ataki: {
+    ciecie:   { obrazenia: 28, zasieg: 170, zamach: 0.5, dzwiek: 'assets/dzwieki/balkar/mlot.ogg' },
+    korzenie: { obrazenia: 20, ile: 3, co: 0.45, dodatkoweWFazie2: 2, coWFazie2: 0.32, ostrzezenie: 0.6, zamach: 0.6, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    duchy:    { obrazenia: 20, ile: 2, predkosc: 620, zamach: 0.8, dzwiek: 'assets/dzwieki/wilk/wycie.ogg' },
+    uscisk:   { obrazenia: 8, ticki: 4, czas: 1.8, leczenie: 3, zasieg: 60, ostrzezenie: 0.55, zamach: 0.5, dzwiek: '' },
+    mgla:     { obrazenia: 6, ile: 3, odstep: 140, promien: 70, czas: 5, zamach: 0.7, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' }
   }
 };

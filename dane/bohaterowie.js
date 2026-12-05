@@ -73,3 +73,59 @@ BOHATEROWIE.redan = {
          dzwiek: 'assets/dzwieki/redan/s-skok.ogg', dzwiekTrafienia: 'assets/dzwieki/redan/s-uderzenie.ogg' }
   }
 };
+
+// Gdy Redan idzie jako towarzysz (walczy sam, 25% obrażeń)
+BOHATEROWIE.redan.towarzysz = {
+  styl: 'wojownik', mnoznik: 0.25,
+  atak:   { obrazenia: 22, odnowienie: 0.7 },                 // cięcie mieczem
+  tarcza: { obrazenia: 10, ogluszenie: 1.0, odnowienie: 6 },   // uderzenie tarczą
+  szarza: { obrazenia: 30, odnowienie: 9 }                     // szarża przez wrogów
+};
+
+// Matrox — łotrzyk z Bractwa Szarego Kruka (Łotrzyk, zasób: Energia — sama się odnawia, pole regen = ile na sekundę)
+//  Nowe typy umiejętności: 'noze' (rzut kilkoma nożami: pole ile), 'cien' (teleport za plecy wroga, pewny kryt),
+//  'trucizna' (przez "czas" s ciosy zatruwają: obrazeniaNaSek, czasTrucizny), 'znikniecie' (niewidzialność na "czas" s;
+//  wrogowie tracą cel, pierwszy cios z ukrycia zadaje podwójne obrażenia)
+BOHATEROWIE.matrox = {
+  imie: 'Matrox',
+  klasa: 'Łotrzyk',
+  tytul: 'Cień Bractwa Szarego Kruka',
+  bron: 'Dwa sztylety, noże do rzucania i fiolki z trucizną.',
+  wyglad: 'Szczupły łotrzyk w czarnej skórzanej zbroi, z głębokim kapturem i maską zakrywającą dolną część twarzy.',
+  opis: 'Członek Bractwa Szarego Kruka — tajnej służby króla Kaza. Kruki potrafią wtopić się w tłum i uderzyć z cienia, zanim ktokolwiek zauważy, że tam byli. Matrox został wysłany na szlak, by zbadać ataki wilkołaków, i trafił do klatki Vlada. Od kiedy Redan go uwolnił, ma u niego dług, który zamierza spłacić.',
+  drzewko: 'matrox',
+  postac: 'matrox',
+  skala: 0.56,
+  zdrowie: 210,
+  szybkosc: 275,
+  skok: 760,
+  zasob: { nazwa: 'Energia', max: 100, kolor: '#e8c84a', regen: 16, zaTrafienie: 0, zaObrazenia: 0 },
+  dzwieki: {
+    obrazenia: ['assets/dzwieki/redan/obrazenia-1.ogg', 'assets/dzwieki/redan/obrazenia-2.ogg'],
+    smierc: 'assets/dzwieki/redan/smierc.ogg',
+    skok: ['assets/dzwieki/redan/skok-1.ogg', 'assets/dzwieki/redan/skok-2.ogg', 'assets/dzwieki/redan/skok-3.ogg'],
+    ladowanie: 'assets/dzwieki/redan/ladowanie.ogg'
+  },
+  umiejetnosci: {
+    Q: { nazwa: 'Cięcie sztyletami', typ: 'kombo', obrazenia: 15, odnowienie: 0.28,
+         opis: 'Szybka seria trzech ciosów sztyletami (trzymaj Q).', ikona: 'assets/ikony/Matrox/Q.png',
+         dzwiek: ['assets/dzwieki/redan/q-zamach-1.ogg', 'assets/dzwieki/redan/q-zamach-2.ogg'], dzwiekTrafienia: ['assets/dzwieki/redan/q-trafienie-1.ogg', 'assets/dzwieki/redan/q-trafienie-2.ogg'] },
+    W: { nazwa: 'Rzut nożami', typ: 'noze', obrazenia: 14, ile: 3, predkosc: 950, odnowienie: 3, koszt: 25,
+         opis: 'Wachlarz noży rzuconych przed siebie.', ikona: 'assets/ikony/Matrox/W.png',
+         dzwiek: 'assets/dzwieki/balkar/rzut.ogg' },
+    E: { nazwa: 'Krok w cień', typ: 'cien', obrazenia: 38, zasieg: 420, odnowienie: 7, koszt: 35,
+         opis: 'Znika i pojawia się za plecami najbliższego wroga — pewny cios krytyczny.', ikona: 'assets/ikony/Matrox/E.png',
+         dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
+    R: { nazwa: 'Zatrute ostrza', typ: 'trucizna', czas: 8, obrazeniaNaSek: 10, czasTrucizny: 4, odnowienie: 18, koszt: 30,
+         opis: 'Przez 8 s każdy cios zatruwa wroga (obrażenia co pół sekundy).', ikona: 'assets/ikony/Matrox/R.png' },
+    Shift: { nazwa: 'Zniknięcie', typ: 'znikniecie', czas: 3, odnowienie: 15, koszt: 40,
+         opis: 'Znika w cieniu na 3 s. Wrogowie tracą cel, a pierwszy cios z ukrycia zadaje podwójne obrażenia.', ikona: 'assets/ikony/Matrox/S.png' }
+  },
+  towarzysz: {
+    styl: 'lotrzyk', mnoznik: 0.25,
+    atak:     { obrazenia: 16, odnowienie: 0.6 },               // cięcie sztyletami (2 ciosy)
+    rzut:     { obrazenia: 14, ile: 2, odnowienie: 4 },          // rzut nożami
+    cien:     { obrazenia: 40, odnowienie: 9 },                  // krok w cień + cios w plecy
+    trucizna: { czas: 6, czasDot: 4, obrazeniaNaSek: 10, odnowienie: 16 }   // zatrute ostrza
+  }
+};

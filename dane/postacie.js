@@ -293,5 +293,71 @@ const POSTACIE = {
   klatka: {
     folder: 'assets/postacie/klatka',
     klatki: { klatka: ['klatka1.png', 'klatka2.png'] }
+  },
+
+  // Matrox — łotrzyk z Bractwa Szarego Kruka (towarzysz; później grywalny)
+  matrox: {
+    folder: 'assets/postacie/matrox', patrzy: 'prawo', wysokosc: 218, skala: 0.56, pocisk: 'noz_lot.png',
+    klatki: {
+      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      cien: ['cien1.png', 'cien2.png', 'cien3.png'],
+      rzut: ['rzut1.png', 'rzut2.png'],
+      skok: ['skok1.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      spadanie: ['spadanie1.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png'],
+      trucizna: ['trucizna1.png', 'trucizna2.png'],
+      znikniecie: ['znikniecie1.png', 'znikniecie2.png', 'znikniecie3.png']
+    }
+  },
+
+  // Król Kazoranu Kaz (sceny)
+  kaz: {
+    folder: 'assets/postacie/kaz', patrzy: 'prawo', wysokosc: 873, skala: 0.158,
+    klatki: {
+      stoi: ['stoi1.png', 'stoi2.png']
+    }
+  },
+
+  // Królewska Czarodziejka Kazoranu (sceny). czar = rzuca zaklęcie na dziennik
+  czarodziejka: {
+    folder: 'assets/postacie/czarodziejka', patrzy: 'prawo', wysokosc: 621, skala: 0.20,
+    klatki: {
+      czar: ['czar1.png', 'czar2.png'],
+      stoi: ['stoi1.png', 'stoi2.png']
+    }
+  },
+
+  // Rozpruwacz (ciężki wilkołak). zamach/atak = uderzenie obiema łapami w ziemię
+  rozpruwacz: {
+    folder: 'assets/postacie/rozpruwacz', patrzy: 'prawo', wysokosc: 282,
+    klatki: {
+      atak: ['atak1.png', 'atak2.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      powrot: ['powrot1.png', 'powrot2.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png'],
+      zamach: ['zamach1.png']
+    }
+  },
+
+  // Morgrim, Szaman Czarnoboru (boss). korzen = kolce z ziemi (efekt)
+  morgrim: {
+    folder: 'assets/postacie/morgrim', patrzy: 'prawo', wysokosc: 228,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
+      duchy: ['duchy1.png', 'duchy2.png'],
+      korzen: ['korzen1.png'],
+      korzenie: ['korzenie1.png', 'korzenie2.png'],
+      mgla: ['mgla1.png', 'mgla2.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png'],
+      uscisk: ['uscisk1.png', 'uscisk2.png']
+    }
   }
 };

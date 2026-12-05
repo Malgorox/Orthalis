@@ -61,5 +61,15 @@ const BESTIARIUSZ = [
     ikona: 'assets/bestiariusz/ikony/vlad.png', obraz: 'assets/bestiariusz/vlad.png',
     bron: 'Długie czarne pazury. Skok na ofiarę, czerwona fala pazurów, skok w cień.',
     wyglad: 'Ogromny wilkołak o czarnym futrze ze srebrnym pasem, w strzępach szlacheckiego płaszcza i z naszyjnikiem z kości i zębów.',
-    opis: 'Przywódca wilkołaków ze szlaków handlowych. Plotki mówią, że kiedyś był szlachcicem, zanim dopadła go klątwa. Gdy wschodzi krwawa pełnia, wyje, wzywając watahę, a rany goją mu się na oczach.' }
+    opis: 'Przywódca wilkołaków ze szlaków handlowych. Plotki mówią, że kiedyś był szlachcicem, zanim dopadła go klątwa. Gdy wschodzi krwawa pełnia, wyje, wzywając watahę, a rany goją mu się na oczach.' },
+  { id: 'rozpruwacz', nazwa: 'Rozpruwacz', ranga: 'Elitarna bestia', trudnosc: 4,
+    ikona: 'assets/bestiariusz/ikony/rozpruwacz.png', obraz: 'assets/bestiariusz/rozpruwacz.png',
+    bron: 'Ogromne łapy. Uderza obiema w ziemię.',
+    wyglad: 'Napuchnięty, ogromny wilkołak pokryty bliznami po ugryzieniach, z nienaturalnie długimi ramionami.',
+    opis: 'Mówi się, że to wilkołak, który przyjął zbyt wiele ugryzień, a każde kolejne odbierało mu resztki rozumu. Jest powolny, ale jeden cios jego łap potrafi zmiażdżyć tarczę razem z ręką.' },
+  { id: 'morgrim', nazwa: 'Morgrim', ranga: 'Szaman Czarnoboru · Boss', boss: true, trudnosc: 5,
+    ikona: 'assets/bestiariusz/ikony/morgrim.png', obraz: 'assets/bestiariusz/morgrim.png',
+    bron: 'Kościany kostur z zielonym kryształem. Korzenie, duchy wilków, trująca mgła.',
+    wyglad: 'Wysoki, wychudzony wilkołak zrośnięty z lasem: mech na futrze, korzenie przerastające ciało i rogi jak gałęzie.',
+    opis: 'Szaman, który dawno temu wszedł do Czarnoboru i nigdy z niego nie wyszedł. Las wrósł w jego ciało, a on nauczył się władać korzeniami i duchami zmarłych wilków. Pilnuje drogi w głąb puszczy.' }
 ];

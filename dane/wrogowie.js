@@ -82,3 +82,10 @@ WROGOWIE.wilkolak = {
   dzwieki: { atak: 'assets/dzwieki/nadu/ugryzienie.ogg', trafiony: 'assets/dzwieki/wilk/trafiony.ogg',
              smierc: 'assets/dzwieki/wilk/smierc.ogg', wycie: 'assets/dzwieki/wilk/wycie.ogg' }
 };
+
+// Rozpruwacz — ogromny wilkołak, który przyjął zbyt wiele ugryzień. Powolny, wytrzymały, wali obiema łapami w ziemię.
+WROGOWIE.rozpruwacz = {
+  nazwa: 'Rozpruwacz', typ: 'ciezki', postac: 'rozpruwacz', skala: 0.62, szerokosc: 0.85,
+  doswiadczenie: 45, zdrowie: 420, obrazenia: 34, szybkosc: 70, zasieg: 120, zamach: 0.9, odnowienie: 2.2,
+  dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' }
+};

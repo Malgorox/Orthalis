@@ -279,7 +279,7 @@ function rysujOpis() {
   box.innerHTML = `<div class="znacznik">${esc(k.nazwa.toUpperCase())}${uk ? ' · UKOŃCZONA' : ''}</div><h2>${esc(m.nazwa || wpis.nazwa)}</h2><div class="ilustracja" id="ilu"></div><p class="lore"></p>${m.cele && m.cele.length ? `<div class="maly">Cele misji</div><ul class="cele">${m.cele.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}<button class="przycisk" id="btnStart">Rozpocznij</button>`;
   box.querySelector('.lore').textContent = m.opis || '';
   $('#ilu').style.backgroundImage = m.ilustracja ? `url("${m.ilustracja}")` : '';
-  $('#btnStart').onclick = () => { $('#misjaZnacznik').textContent = k.nazwa.toUpperCase(); $('#misjaTytul').textContent = m.nazwa || wpis.nazwa; $('#misjaTekst').textContent = m.opis || ''; rysujKlawisze('#klawisze2', BOHATEROWIE[m.bohater] || BOHATEROWIE.redan, true); const PZ = poziomZPD(stanBoh(m.bohater || 'redan').pd).poziom; $('#misjaTekst').insertAdjacentHTML('beforeend', `<span class="misjaPoziom">Zalecany poziom: <b>${m.poziom || 1}</b> · ${esc((BOHATEROWIE[m.bohater] || {}).imie || 'Bohater')}: poziom <b>${PZ}</b></span>`); pokaz('ekMisja'); };
+  $('#btnStart').onclick = () => { $('#misjaZnacznik').textContent = k.nazwa.toUpperCase(); $('#misjaTytul').textContent = m.nazwa || wpis.nazwa; $('#misjaTekst').textContent = m.opis || ''; sterOtwarte = false; rysujTowarzyszy(m); $('#misjaTekst').insertAdjacentHTML('beforeend', '<span class="misjaPoziom"></span>'); odswiezBriefing(m); pokaz('ekMisja'); };
 }
 
 /* ---------- sterowanie i opcje ---------- */
@@ -343,10 +343,31 @@ function rysujOpcje() {
   });
 }
 
+/* ---------- towarzysz (pole towarzysze w pliku misji) ---------- */
+let wybTow = {};   // misja -> wybrany towarzysz ('' = bez)
+let wybGracz = {};  // misja -> kim grasz (pole grywalni w pliku misji)
+function grywalni(m) { return (m.grywalni || []).filter(id => BOHATEROWIE[id]); }
+function kimGrasz(m) { if (m.bohaterDomyslny === undefined) m.bohaterDomyslny = m.bohater || 'redan'; const g = grywalni(m), w = wybGracz[wybMisja]; return g.includes(w) ? w : m.bohaterDomyslny; }
+function listaTow(m) { const g = grywalni(m), boh = kimGrasz(m); return (g.length ? g.concat((m.towarzysze || []).filter(id => !g.includes(id))) : (m.towarzysze || [])).filter(id => BOHATEROWIE[id] && id !== boh); }
+function rysujTowarzyszy(m) {
+  const el = $('#towarzyszWybor'); if (!el) return; const lista = listaTow(m), g = grywalni(m), boh = kimGrasz(m);
+  const mid = wybMisja; if (!lista.length && g.length < 2) { el.innerHTML = ''; return; } if (wybTow[mid] === undefined || (wybTow[mid] && !lista.includes(wybTow[mid]))) wybTow[mid] = lista[0] || '';
+  const gr = g.length > 1 ? '<div class="towGracz">Grasz: ' + g.map(id => { const P = poziomZPD(stanBoh(id).pd).poziom; return `<label class="${id === boh ? 'on' : ''}"><input type="radio" name="kimGram" data-gracz="${id}" ${id === boh ? 'checked' : ''}> <b>${esc(BOHATEROWIE[id].imie)}</b> <span class="maly">(${esc(BOHATEROWIE[id].klasa || '')}, poz. ${P})</span></label>`; }).join('') + '</div>' : '';
+  el.innerHTML = gr + lista.map(id => { const P = poziomZPD(stanBoh(id).pd).poziom, on = wybTow[mid] === id; return `<label class="${on ? 'on' : ''}"><input type="checkbox" data-tow="${id}" ${on ? 'checked' : ''}> Towarzysz: <b>${esc(BOHATEROWIE[id].imie)}</b> <span class="maly">(poz. ${P})</span></label>`; }).join('');
+  $$('[data-tow]').forEach(c => c.onchange = () => { wybTow[mid] = c.checked ? c.dataset.tow : ''; rysujTowarzyszy(m); });
+  $$('[data-gracz]').forEach(c => c.onchange = () => { wybGracz[mid] = c.dataset.gracz; wybTow[mid] = undefined; rysujTowarzyszy(m); odswiezBriefing(m); });
+}
+// sterowanie w briefingu: rozwinięte tylko w pierwszej misji (albo gdy misja ma pole sterowanie: true); w pozostałych przycisk "Pokaż sterowanie"
+let sterOtwarte = false;
+function ustawSterowanie(m) { const pokaz = wybMisja === 'prolog-1' || m.sterowanie || sterOtwarte, P = $('#sterPrzel'), K = $('#klawisze2'); if (!P || !K) return;
+  K.style.display = pokaz ? '' : 'none'; P.style.display = (wybMisja === 'prolog-1' || m.sterowanie) ? 'none' : ''; P.textContent = sterOtwarte ? 'Ukryj sterowanie ▴' : 'Pokaż sterowanie ▾';
+  P.onclick = () => { sterOtwarte = !sterOtwarte; ustawSterowanie(m); }; }
+function odswiezBriefing(m) { const boh = kimGrasz(m); rysujKlawisze('#klawisze2', BOHATEROWIE[boh] || BOHATEROWIE.redan, true); ustawSterowanie(m); const PZ = poziomZPD(stanBoh(boh).pd).poziom, el = document.querySelector('#misjaTekst .misjaPoziom');
+  if (el) el.innerHTML = `Zalecany poziom: <b>${m.poziom || 1}</b> · ${esc((BOHATEROWIE[boh] || {}).imie || 'Bohater')}: poziom <b>${PZ}</b>`; }
 /* ---------- rozgrywka ---------- */
 $('#btnGraj').onclick = () => {
   const m = MISJE[wybMisja]; if (!m) return; const k = KAMPANIE.find(x => x.id === wybKamp);
-  m.kampaniaNazwa = k ? k.nazwa : ''; const id = wybMisja;
+  m.kampaniaNazwa = k ? k.nazwa : ''; const id = wybMisja; m.id = id; m.bohater = kimGrasz(m); const LT = listaTow(m); m.towarzysz = LT.length ? (wybTow[id] === undefined ? LT[0] : wybTow[id]) || null : null;
   document.activeElement && document.activeElement.blur(); pokaz('ekGra'); wGrze = true; muzyka(m.muzyka || MUZYKA_MENU);
   setTimeout(() => window.GRA.start(m, wygrana => {
     if (wygrana && USER) { DB.konta[USER].postep = DB.konta[USER].postep || {}; DB.konta[USER].postep[id] = Date.now(); zapis.set('orthalis2_konta', DB); }
@@ -387,10 +408,11 @@ function dodajPD(id, ile, poziomMisji) {
   return { dodane: d, awans: po.poziom > przed.poziom, poziom: po.poziom };
 }
 window.ROZWOJ_API = { mody: modyBoh, dodajPD, poziom: id => poziomZPD(stanBoh(id).pd), punkty: punktyBoh };
-function kropkaPunktow() { const k = $('#punktyKropka'); if (!k) return; const n = Object.keys(BOHATEROWIE).reduce((a, id) => a + Math.max(0, punktyBoh(id)), 0); k.textContent = n > 0 ? n : ''; k.style.display = n > 0 ? '' : 'none'; }
+function kropkaPunktow() { const k = $('#punktyKropka'); if (!k) return; const n = bohZDrzewkiem().reduce((a, id) => a + Math.max(0, punktyBoh(id)), 0); k.textContent = n > 0 ? n : ''; k.style.display = n > 0 ? '' : 'none'; }
 let bohWyb = null, talWyb = null;
+const bohZDrzewkiem = () => Object.keys(BOHATEROWIE).filter(i => BOHATEROWIE[i].drzewko && typeof TALENTY !== 'undefined' && TALENTY[BOHATEROWIE[i].drzewko]);
 function rysujBohatera() {
-  const ids = Object.keys(BOHATEROWIE); bohWyb = bohWyb && BOHATEROWIE[bohWyb] ? bohWyb : ids[0];
+  const ids = bohZDrzewkiem(); bohWyb = bohWyb && BOHATEROWIE[bohWyb] ? bohWyb : ids[0];
   const id = bohWyb, H = BOHATEROWIE[id], st = stanBoh(id), P = poziomZPD(st.pd), D = drzewkoBoh(id), m = modyBoh(id), pkt = punktyBoh(id);
   const zak = ids.length > 1 ? '<div class="bohZakladki">' + ids.map(i => `<button class="przycisk ciemny maly${i === id ? ' on' : ''}" data-boh="${i}">${esc(BOHATEROWIE[i].imie)}</button>`).join('') + '</div>' : '';
   const pr = P.doNast ? Math.round(P.wPoziomie / P.doNast * 100) : 100;
