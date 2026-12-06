@@ -247,7 +247,7 @@ BOSSOWIE.prorok = {
     { od: 1.0, nazwa: 'Kaznodzieja', ataki: ['krysztaly', 'ciecie', 'promien', 'przywolanie', 'podejscie'] },
     { od: 0.66, nazwa: 'Gniew Ziemi', ataki: ['stalaktyty', 'korzenie', 'ciecie', 'promien', 'przywolanie'], poswiata: '#e0a040', przyspieszenie: 1.1 },
     { od: 0.33, nazwa: 'Kamienny Pancerz', animacja: 'przemiana', czasAnimacji: 1.8,
-      klatki: { stoi: 'stoi_k', chod: 'stoi_k', ciecie: 'uderzenie', trafiony: 'stoi_k', czar: 'stoi_k' },
+      klatki: { stoi: 'stoi_k', chod: 'stoi_k', ciecie: 'uderzenie', trafiony: 'stoi_k', czar: 'stoi_k', strop: 'uderzenie' },
       ataki: ['uderzenie', 'stalaktyty', 'ciecie'], poswiata: '#c08030', przyspieszenie: 0.85, tint: 'rgba(90,60,10,.12)' }
   ],
   ataki: {

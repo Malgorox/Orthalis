@@ -465,7 +465,9 @@ const POSTACIE = {
       chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
       smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
       stoi: ['stoi1.png', 'stoi2.png'],
-      zamach: ['zamach1.png']
+      zamach: ['zamach1.png'],
+      czar: ['czar1.png', 'czar2.png'],           // rzucanie bursztynowej osłony
+      oslona: ['oslona1.png', 'oslona2.png']      // sama osłona na sojuszniku (cała / pęknięta)
     }
   },
   // Nawrócony wędrowiec — człowiek z przedmieść, którego sekta przeciągnęła na swoją stronę
@@ -477,7 +479,10 @@ const POSTACIE = {
       smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
       stoi: ['stoi1.png', 'stoi2.png'],
       trafiony: ['trafiony1.png'],
-      zamach: ['zamach1.png']
+      zamach: ['zamach1.png'],
+      bieg: ['bieg1.png'],          // biegnie ukraść kulę zdrowia
+      podnosi: ['podnosi1.png'],    // podnosi kulę
+      ucieka: ['ucieka1.png']       // ucieka z kulą
     }
   },
   // Odstępca — krasnoludzki górnik z kilofem, który przystał do sekty
@@ -489,7 +494,11 @@ const POSTACIE = {
       smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
       stoi: ['stoi1.png', 'stoi2.png'],
       trafiony: ['trafiony1.png'],
-      zamach: ['zamach1.png']
+      zamach: ['zamach1.png'],
+      kopiec: ['kopiec1.png', 'kopiec2.png'],   // ruchomy kopiec, gdy sunie pod ziemią
+      kopiec_wybuch: ['kopiec3.png'],          // ziemia wybucha tuż przed wyskokiem
+      kopanie: ['kopanie1.png', 'kopanie2.png', 'kopanie3.png'],   // zakopuje się
+      wyskok: ['wyskok1.png', 'atak1.png']                         // wyskakuje z ziemi i uderza
     }
   },
   // Mały żywiołak ziemi — sługa Matki Ziemi
@@ -518,7 +527,26 @@ const POSTACIE = {
       stoi: ['stoi1.png', 'stoi2.png'],
       stoi_k: ['stoi_k1.png', 'stoi_k2.png', 'stoi_k3.png', 'stoi_k4.png'],
       trafiony: ['trafiony1.png'],
-      uderzenie: ['uderzenie1.png', 'uderzenie2.png', 'uderzenie3.png', 'uderzenie4.png']
+      uderzenie: ['uderzenie1.png', 'uderzenie2.png', 'uderzenie3.png', 'uderzenie4.png'],
+      strop: ['strop1.png', 'strop2.png'],          // unosi kostur do stropu i uderza nim w ziemię (stalaktyty, kryształy)
+      zmeczony: ['zmeczony1.png', 'zmeczony2.png'], // kamienny pancerz: odpoczywa po tupnięciu (okno na kontrę)
+      stalaktyt: ['stalaktyt.png'], gruz: ['gruz.png']
     }
+  },
+  // Odłamek żywiołaka — mały, szybki kawałek skały
+  odlamek: {
+    folder: 'assets/postacie/odlamek', patrzy: 'prawo', wysokosc: 79, skala: 0.75,
+    klatki: {
+      stoi: ['stoi1.png', 'stoi2.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
+      zamach: ['zamach1.png'],
+      atak: ['atak1.png', 'atak2.png'],
+      smierc: ['smierc1.png']
+    }
+  },
+  // Bursztynowy kryształ Proroka
+  krysztal: {
+    folder: 'assets/postacie/krysztal', patrzy: 'prawo', wysokosc: 118, skala: 0.8,
+    klatki: { stoi: ['stoi1.png'], pekniety: ['pekniety1.png'], smierc: ['smierc1.png'] }
   }
 };

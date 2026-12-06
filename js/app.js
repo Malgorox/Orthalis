@@ -1,3 +1,5 @@
+// wersja plików (z index.html) — przeglądarka po aktualizacji pobiera świeże pliki zamiast starych z pamięci
+const WERSJA_PLIKOW = (((document.querySelector('script[src*="js/app.js"]') || {}).src || '').match(/\?v=[^&]+/) || [''])[0];
 // ============================================================
 //  ORTHALIS — ekrany, konta, tła i animacje
 // ============================================================
@@ -98,7 +100,7 @@ function wczytajMisje(gotowe) {
   // pliki misji wczytujemy po kolei, żeby wiedzieć, w którym jest ewentualny błąd
   const lista = []; KAMPANIE.forEach(k => k.misje.forEach(m => { if (m.dostepna) lista.push(m.id); }));
   const nastepna = () => { const id = lista.shift(); if (!id) return gotowe();
-    window.OSTATNI_BLAD = null; const s = document.createElement('script'); s.src = 'dane/misje/' + id + '.js';
+    window.OSTATNI_BLAD = null; const s = document.createElement('script'); s.src = 'dane/misje/' + id + '.js' + WERSJA_PLIKOW;
     s.onload = () => { const b = window.OSTATNI_BLAD; if (!MISJE[id]) bledyMisji[id] = 'Błąd w pliku dane/misje/' + id + '.js' + (b && b.linia ? ', linia ' + b.linia : '') + (b && b.msg && b.msg !== 'Script error.' ? ' (' + b.msg + ')' : '') + '. Plik musi zaczynać się od MISJA(\'' + id + '\', {'; nastepna(); };
     s.onerror = () => { bledyMisji[id] = 'Nie znaleziono pliku dane/misje/' + id + '.js'; nastepna(); };
     document.body.appendChild(s); };

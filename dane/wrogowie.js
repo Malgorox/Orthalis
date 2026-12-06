@@ -158,7 +158,7 @@ WROGOWIE.zywiolak = {
 
 // Odłamek żywiołaka — mały kawałek skały, który zostaje po rozbitym żywiołaku; szybki i nerwowy
 WROGOWIE.odlamek = {
-  nazwa: 'Odłamek żywiołaka', typ: 'wrecz', postac: 'zywiolak', skala: 0.48,
+  nazwa: 'Odłamek żywiołaka', typ: 'wrecz', postac: 'odlamek', skala: 0.75,
   doswiadczenie: 12, zdrowie: 100, obrazenia: 14, szybkosc: 250, zasieg: 70, zamach: 0.3, odnowienie: 0.9,
   dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
@@ -166,7 +166,7 @@ WROGOWIE.odlamek = {
 // Bursztynowy kryształ — przywoływany przez Proroka w fazie I; nie rusza się, ale dopóki stoi,
 // Prorok prawie nie odnosi obrażeń (BOSSOWIE.prorok.krysztaly.redukcja)
 WROGOWIE.krysztal = {
-  nazwa: 'Bursztynowy kryształ', typ: 'ciezki', postac: 'kultysta', wysokoscCiala: 95, szerokoscCiala: 44,
+  nazwa: 'Bursztynowy kryształ', typ: 'ciezki', postac: 'krysztal', skala: 0.8, wysokoscCiala: 92, szerokoscCiala: 44,
   doswiadczenie: 0, zdrowie: 220, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 9, odnowienie: 99,
   specjalne: { krysztal: true },
   dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
