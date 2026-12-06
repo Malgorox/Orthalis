@@ -435,5 +435,90 @@ const POSTACIE = {
       trafiony: ['trafiony1.png'],
       zamach: ['zamach1.png']
     }
+  },
+  // Krasnoludzki strażnik bramy Nerudii (NPC). mowi = gestykuluje, salut = salutuje halabardą
+  straznik_nerudii: {
+    folder: 'assets/postacie/straznik_nerudii', patrzy: 'prawo', wysokosc: 171, skala: 0.62,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
+      mowi: ['mowi1.png', 'mowi2.png'],
+      salut: ['salut1.png'],
+      stoi: ['stoi1.png', 'stoi2.png']
+    }
+  },
+  // Ondar Kamienna Broda — stary krasnoludzki mędrzec (NPC). mowi, kostur = unosi kostur, tablica = unosi kamienną tablicę
+  ondar: {
+    folder: 'assets/postacie/ondar', patrzy: 'prawo', wysokosc: 174, skala: 0.6,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png'],
+      kostur: ['kostur1.png'],
+      mowi: ['mowi1.png', 'mowi2.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      tablica: ['tablica1.png']
+    }
+  },
+  // Kultysta Dzieci Ziemi — krasnolud rzucający kamieniami
+  kultysta: {
+    folder: 'assets/postacie/kultysta', patrzy: 'prawo', wysokosc: 191, skala: 0.57, pocisk: 'glaz.png',
+    klatki: {
+      atak: ['atak1.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      zamach: ['zamach1.png']
+    }
+  },
+  // Nawrócony wędrowiec — człowiek z przedmieść, którego sekta przeciągnęła na swoją stronę
+  wedrowiec: {
+    folder: 'assets/postacie/wedrowiec', patrzy: 'prawo', wysokosc: 147, skala: 0.8, pocisk: 'glaz.png',
+    klatki: {
+      atak: ['atak1.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png'],
+      zamach: ['zamach1.png']
+    }
+  },
+  // Odstępca — krasnoludzki górnik z kilofem, który przystał do sekty
+  odstepca: {
+    folder: 'assets/postacie/odstepca', patrzy: 'prawo', wysokosc: 141, skala: 0.75,
+    klatki: {
+      atak: ['atak1.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png'],
+      zamach: ['zamach1.png']
+    }
+  },
+  // Mały żywiołak ziemi — sługa Matki Ziemi
+  zywiolak: {
+    folder: 'assets/postacie/zywiolak', patrzy: 'prawo', wysokosc: 127, skala: 0.95,
+    klatki: {
+      atak: ['atak1.png', 'atak2.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png', 'chod6.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png', 'smierc5.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png', 'trafiony2.png'],
+      zamach: ['zamach1.png', 'zamach2.png']
+    }
+  },
+  // Prorok Dzieci Ziemi (boss rozdziału 5). Faza 2: stoi_k = w kamiennym pancerzu, przemiana = zakładanie pancerza
+  prorok: {
+    folder: 'assets/postacie/prorok', patrzy: 'prawo', wysokosc: 141, skala: 1.1,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png', 'chod6.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
+      czar: ['czar1.png', 'czar2.png'],
+      promien: ['promien1.png'],
+      przemiana: ['przemiana1.png', 'przemiana2.png', 'przemiana3.png'],
+      przywolanie: ['przywolanie1.png', 'przywolanie2.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      stoi_k: ['stoi_k1.png', 'stoi_k2.png', 'stoi_k3.png', 'stoi_k4.png'],
+      trafiony: ['trafiony1.png'],
+      uderzenie: ['uderzenie1.png', 'uderzenie2.png', 'uderzenie3.png', 'uderzenie4.png']
+    }
   }
 };

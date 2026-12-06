@@ -417,3 +417,13 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - scenaKoniec.przedmiot = przedmiot przy bohaterze (kostur), scenaKoniec.sceny = sceny po walce (inne tło).
 - '@gracz' jako mówiący = bohater, którym grasz.
 - Nowi wrogowie: dzik (Pradawny dzik), niedzwiedz (Pradawny niedźwiedź). Nowe postacie: broks, wortes.
+
+27. ROZDZIAŁ 5: DZIECI ZIEMI — NOWE MOŻLIWOŚCI
+- Boss może zmienić wygląd w kolejnej fazie (bossowie.js → fazy):
+    animacja: 'przemiana', czasAnimacji: 1.8   — animacja przy wejściu w fazę (boss jest wtedy nietykalny)
+    klatki: { stoi: 'stoi_k', ciecie: 'uderzenie' } — w tej fazie zamiast klatek "stoi" używa "stoi_k" itd.
+- Nowe ataki bossów: promien (ładuje i strzela nisko promieniem przez arenę — trzeba przeskoczyć),
+  korzenie z kamien: true = kamienne kolce zamiast korzeni.
+- Nowi wrogowie: kultysta, wedrowiec (rzucają kamieniami), odstepca (kilof), zywiolak (żywiołak ziemi).
+- Nowe postacie do scen: straznik_nerudii (mowi, salut), ondar (mowi, kostur, tablica).
+- Muzyka misji: assets/muzyka/Ludzie_5.mp3 (wrzuć plik pod tą nazwą).

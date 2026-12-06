@@ -225,3 +225,31 @@ BOSSOWIE.bestia_matroxa = {
               dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekSzalu: 'assets/dzwieki/nadu/ugryzienie.ogg' }
   }
 };
+
+// Prorok Dzieci Ziemi — krasnoludzki fanatyk Matki Ziemi (Rozdział 5).
+// Faza 2: zakłada kamienny pancerz (animacja: 'przemiana'); klatki: { stoi: 'stoi_k', ... } = inne klatki w tej fazie.
+BOSSOWIE.prorok = {
+  nazwa: 'Prorok',
+  tytul: 'Głos Matki Ziemi',
+  postac: 'prorok',
+  skala: 1.1,
+  szerokoscCiala: 70,
+  zdrowie: 1700,
+  doswiadczenie: 750,
+  szybkosc: 120,
+  aura: '#e0a040',
+  dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' },
+  fazy: [
+    { od: 1.0, ataki: ['ciecie', 'korzenie', 'promien', 'przywolanie', 'podejscie'] },
+    { od: 0.5, nazwa: 'Kamienny Pancerz', animacja: 'przemiana', czasAnimacji: 1.8,
+      klatki: { stoi: 'stoi_k', chod: 'stoi_k', ciecie: 'uderzenie', trafiony: 'stoi_k' },
+      ataki: ['ciecie', 'uderzenie', 'korzenie', 'przywolanie'], poswiata: '#e0a040', przyspieszenie: 1.15, tint: 'rgba(90,60,10,.12)' }
+  ],
+  ataki: {
+    ciecie:      { obrazenia: 30, zasieg: 150, zamach: 0.5, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    korzenie:    { kamien: true, obrazenia: 22, ile: 3, co: 0.45, ostrzezenie: 0.7, zamach: 0.6, dodatkoweWFazie2: 2, coWFazie2: 0.35, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    promien:     { obrazenia: 28, zamach: 1.0, czas: 0.6, wysokosc: 40, dzwiek: 'assets/dzwieki/balkar/dzialo.ogg' },
+    przywolanie: { wrog: 'zywiolak', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' },
+    uderzenie:   { obrazenia: 24, zamach: 0.8, predkoscFali: 480, ogluszenie: 1.0, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' }
+  }
+};

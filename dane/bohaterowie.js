@@ -102,25 +102,27 @@ BOHATEROWIE.matrox = {
   skok: 760,
   zasob: { nazwa: 'Energia', max: 100, kolor: '#e8c84a', regen: 16, zaTrafienie: 0, zaObrazenia: 0 },
   dzwieki: {
-    obrazenia: ['assets/dzwieki/redan/obrazenia-1.ogg', 'assets/dzwieki/redan/obrazenia-2.ogg'],
-    smierc: 'assets/dzwieki/redan/smierc.ogg',
-    skok: ['assets/dzwieki/redan/skok-1.ogg', 'assets/dzwieki/redan/skok-2.ogg', 'assets/dzwieki/redan/skok-3.ogg'],
-    ladowanie: 'assets/dzwieki/redan/ladowanie.ogg'
+    obrazenia: ['assets/dzwieki/matrox/obrazenia-1.ogg', 'assets/dzwieki/matrox/obrazenia-2.ogg'],
+    smierc: 'assets/dzwieki/matrox/smierc.ogg',
+    skok: ['assets/dzwieki/matrox/skok-1.ogg', 'assets/dzwieki/matrox/skok-2.ogg', 'assets/dzwieki/matrox/skok-3.ogg'],
+    ladowanie: 'assets/dzwieki/matrox/ladowanie.ogg'
   },
   umiejetnosci: {
     Q: { nazwa: 'Cięcie sztyletami', typ: 'kombo', obrazenia: 15, odnowienie: 0.28,
          opis: 'Szybka seria trzech ciosów sztyletami (trzymaj Q).', ikona: 'assets/ikony/Matrox/Q.png',
-         dzwiek: ['assets/dzwieki/redan/q-zamach-1.ogg', 'assets/dzwieki/redan/q-zamach-2.ogg'], dzwiekTrafienia: ['assets/dzwieki/redan/q-trafienie-1.ogg', 'assets/dzwieki/redan/q-trafienie-2.ogg'] },
+         dzwiek: ['assets/dzwieki/matrox/q-zamach-1.ogg', 'assets/dzwieki/matrox/q-zamach-2.ogg', 'assets/dzwieki/matrox/q-zamach-3.ogg'], dzwiekTrafienia: ['assets/dzwieki/matrox/q-trafienie-1.ogg', 'assets/dzwieki/matrox/q-trafienie-2.ogg', 'assets/dzwieki/matrox/q-trafienie-3.ogg'] },
     W: { nazwa: 'Rzut nożami', typ: 'noze', obrazenia: 14, ile: 3, predkosc: 950, odnowienie: 3, koszt: 25,
          opis: 'Wachlarz noży rzuconych przed siebie.', ikona: 'assets/ikony/Matrox/W.png',
-         dzwiek: 'assets/dzwieki/balkar/rzut.ogg' },
+         dzwiek: 'assets/dzwieki/matrox/w-noze.ogg', dzwiekTrafienia: 'assets/dzwieki/matrox/q-trafienie-2.ogg' },
     E: { nazwa: 'Krok w cień', typ: 'cien', obrazenia: 38, zasieg: 420, odnowienie: 7, koszt: 35,
          opis: 'Znika i pojawia się za plecami najbliższego wroga — pewny cios krytyczny.', ikona: 'assets/ikony/Matrox/E.png',
-         dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
+         dzwiek: 'assets/dzwieki/matrox/e-cien.ogg', dzwiekTrafienia: 'assets/dzwieki/matrox/q-trafienie-3.ogg' },
     R: { nazwa: 'Zatrute ostrza', typ: 'trucizna', czas: 8, obrazeniaNaSek: 10, czasTrucizny: 4, odnowienie: 18, koszt: 30,
-         opis: 'Przez 8 s każdy cios zatruwa wroga (obrażenia co pół sekundy).', ikona: 'assets/ikony/Matrox/R.png' },
+         opis: 'Przez 8 s każdy cios zatruwa wroga (obrażenia co pół sekundy).', ikona: 'assets/ikony/Matrox/R.png',
+         dzwiek: 'assets/dzwieki/matrox/r-trucizna.ogg' },
     Shift: { nazwa: 'Zniknięcie', typ: 'znikniecie', czas: 3, odnowienie: 15, koszt: 40,
-         opis: 'Znika w cieniu na 3 s. Wrogowie tracą cel, a pierwszy cios z ukrycia zadaje podwójne obrażenia.', ikona: 'assets/ikony/Matrox/S.png' }
+         opis: 'Znika w cieniu na 3 s. Wrogowie tracą cel, a pierwszy cios z ukrycia zadaje podwójne obrażenia.', ikona: 'assets/ikony/Matrox/S.png',
+         dzwiek: 'assets/dzwieki/matrox/s-znikniecie.ogg' }
   },
   towarzysz: {
     styl: 'lotrzyk', mnoznik: 0.25,

@@ -103,3 +103,43 @@ WROGOWIE.niedzwiedz = {
   doswiadczenie: 50, zdrowie: 520, obrazenia: 38, szybkosc: 75, zasieg: 130, zamach: 0.9, odnowienie: 2.2,
   dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' }
 };
+
+// ============================================================
+//  Rozdział 5: Dzieci Ziemi — sekta Matki Ziemi w kopalniach Nerudii
+// ============================================================
+
+// Kultysta Dzieci Ziemi — krasnolud, który ciska rozgrzanymi magią kamieniami z dystansu
+WROGOWIE.kultysta = {
+  nazwa: 'Kultysta Dzieci Ziemi', typ: 'dystans', postac: 'kultysta', skala: 0.57,
+  doswiadczenie: 26, zdrowie: 130, obrazenia: 20, szybkosc: 120, zasieg: 520, zamach: 0.6, odnowienie: 2.2,
+  dystans: 300, predkoscPocisku: 520,
+  dzwieki: { atak: 'assets/dzwieki/balkar/rzut.ogg',
+             trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
+             smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+
+// Nawrócony wędrowiec — człowiek z przedmieść, przeciągnięty przez proroków; rzadszy, słabszy od kultysty
+WROGOWIE.wedrowiec = {
+  nazwa: 'Nawrócony wędrowiec', typ: 'dystans', postac: 'wedrowiec', skala: 0.8,
+  doswiadczenie: 20, zdrowie: 110, obrazenia: 17, szybkosc: 140, zasieg: 480, zamach: 0.65, odnowienie: 2.4,
+  dystans: 280, predkoscPocisku: 500,
+  dzwieki: { atak: 'assets/dzwieki/balkar/rzut.ogg',
+             trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
+             smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+
+// Odstępca — krasnoludzki górnik z kilofem, który przystał do sekty
+WROGOWIE.odstepca = {
+  nazwa: 'Odstępca', typ: 'wrecz', postac: 'odstepca', skala: 0.75,
+  doswiadczenie: 30, zdrowie: 230, obrazenia: 28, szybkosc: 145, zasieg: 110, zamach: 0.55, odnowienie: 1.4,
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg',
+             trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
+             smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+
+// Mały żywiołak ziemi — sługa Matki Ziemi; uderza pięściami w ziemię (fala wokół)
+WROGOWIE.zywiolak = {
+  nazwa: 'Żywiołak ziemi', typ: 'ciezki', postac: 'zywiolak', skala: 0.95,
+  doswiadczenie: 45, zdrowie: 430, obrazenia: 34, szybkosc: 80, zasieg: 120, zamach: 0.8, odnowienie: 2.0,
+  dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' }
+};
