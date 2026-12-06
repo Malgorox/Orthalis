@@ -237,7 +237,7 @@ BOSSOWIE.prorok = {
   postac: 'prorok',
   skala: 1.1,
   szerokoscCiala: 70,
-  zdrowie: 1900,
+  zdrowie: 1800,
   doswiadczenie: 800,
   szybkosc: 120,
   aura: '#e0a040',
@@ -256,7 +256,7 @@ BOSSOWIE.prorok = {
     korzenie:    { kamien: true, obrazenia: 22, ile: 4, co: 0.4, ostrzezenie: 0.7, zamach: 0.6, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
     promien:     { obrazenia: 28, zamach: 1.0, czas: 0.6, wysokosc: 40, dzwiek: 'assets/dzwieki/balkar/dzialo.ogg' },
     przywolanie: { wrog: 'kultysta', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' },
-    stalaktyty:  { ile: 5, co: 0.22, ostrzezenie: 0.9, obrazenia: 24, promien: 42, zamach: 0.7, dodatkoweWFazie3: 3, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    stalaktyty:  { ile: 5, co: 0.22, ostrzezenie: 0.9, obrazenia: 20, promien: 42, zamach: 0.7, dodatkoweWFazie3: 3, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
     uderzenie:   { obrazenia: 26, zamach: 0.9, predkoscFali: 480, ogluszenie: 1.0, odpoczynek: 1.6, bonusObrazen: 1.5, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' }
   }
 };

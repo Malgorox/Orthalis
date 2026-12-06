@@ -197,7 +197,6 @@ function pokaz(id) {
     if (id === 'ekKampania') rysujKampanie();
     if (id === 'ekOpcje') rysujOpcje();
     if (id === 'ekSterowanie') { sluchaj = null; rysujKlawisze('#klawisze', bohSter(), false); }
-    if (id === 'ekBestiariusz') rysujBestiariusz();
     if (id === 'ekKronika') rysujKronike();
     if (id === 'ekBohater') rysujBohatera();
     if (id === 'ekMenu') kropkaPunktow();
@@ -506,9 +505,10 @@ const tekstWpisu = w => [w.opis].concat((w.dodatki || []).filter(kronOdkryty).ma
 function rysujKronike() {
   if (typeof KRONIKA === 'undefined') return; const K = KRONIKA, dz = K.dzialy || [];
   if (!kronDzial) kronDzial = (dz[0] || {}).id || 'mapa';
-  $('#kronZakladki').innerHTML = dz.map(d => `<button class="przycisk ciemny maly${d.id === kronDzial ? ' on' : ''}" data-kdz="${d.id}">${esc(d.nazwa)}</button>`).join('') + `<button class="przycisk ciemny maly${kronDzial === 'mapa' ? ' on' : ''}" data-kdz="mapa">Mapa świata</button>`;
+  $('#kronZakladki').innerHTML = dz.map(d => `<button class="przycisk ciemny maly${d.id === kronDzial ? ' on' : ''}" data-kdz="${d.id}">${esc(d.nazwa)}</button>`).join('') + `<button class="przycisk ciemny maly${kronDzial === 'bestiariusz' ? ' on' : ''}" data-kdz="bestiariusz">Bestiariusz</button><button class="przycisk ciemny maly${kronDzial === 'mapa' ? ' on' : ''}" data-kdz="mapa">Mapa świata</button>`;
   $$('[data-kdz]').forEach(b => b.onclick = () => { kronDzial = b.dataset.kdz; kronWpis = null; kronPunkt = null; rysujKronike(); });
-  const mapa = kronDzial === 'mapa'; $('#kronUklad').style.display = mapa ? 'none' : ''; $('#kronMapa').style.display = mapa ? '' : 'none';
+  const mapa = kronDzial === 'mapa', best = kronDzial === 'bestiariusz'; $('#kronUklad').style.display = mapa || best ? 'none' : ''; $('#kronMapa').style.display = mapa ? '' : 'none'; $('#kronBest').style.display = best ? '' : 'none';
+  if (best) return rysujBestiariusz();
   if (mapa) { const M = K.mapa || {}, pk = (M.punkty || []).filter(kronOdkryty), el = $('#kronMapa');
     if (!M.obraz) { el.innerHTML = '<h2>Mapa świata</h2><p class="lore">Kartografowie wciąż szkicują tę mapę. Wkrótce pojawi się tutaj.</p>' + (pk.length ? '<p class="lore">Znane miejsca: ' + pk.map(p => '<b>' + esc(p.nazwa) + '</b>').join(', ') + '.</p>' : ''); return; }
     // "Tu jesteś": misja do zrobienia (pierwsza dostępna, nieukończona) albo ostatnia ukończona
