@@ -427,3 +427,25 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Nowi wrogowie: kultysta, wedrowiec (rzucają kamieniami), odstepca (kilof), zywiolak (żywiołak ziemi).
 - Nowe postacie do scen: straznik_nerudii (mowi, salut), ondar (mowi, kostur, tablica).
 - Muzyka misji: assets/muzyka/Ludzie_5.mp3 (wrzuć plik pod tą nazwą).
+
+28. RÓŻNORODNI WROGOWIE, BOSS 3-FAZOWY, KRONIKA Z DODATKAMI
+- Wróg może mieć pole specjalne (dane/wrogowie.js) — zachowanie inne niż zwykłe "podejdź i uderz":
+    kopanie:  { co, predkosc, ostrzezenie, obrazenia, zasieg, odleglosc }  — zakopuje się, sunie jako kopiec
+              i wyskakuje spod bohatera (pękająca ziemia ostrzega). Pod ziemią nie da się go trafić. (odstepca)
+    oslona:   { co, wytrzymalosc, czas, zasieg }  — okrywa najbliższego sojusznika bursztynową osłoną,
+              która pochłania obrażenia. Warto zabić go pierwszego. (kultysta)
+    zlodziej: { zasieg, predkosc }  — biegnie ukraść kulę zdrowia; zabity oddaje wszystkie skradzione. (wedrowiec)
+    rozpad:   { wrog, ile }  — po śmierci rozpada się na mniejsze stwory. (zywiolak → 2× odlamek)
+    krysztal: true  — nieruchomy kryształ; dopóki stoi, boss dostaje mniej obrażeń (krysztaly.redukcja).
+- Bossy mają dowolną liczbę faz (pole od = przy jakim % życia się zaczyna). Prorok ma trzy:
+  Kaznodzieja (kryształy osłony), Gniew Ziemi (stalaktyty), Kamienny Pancerz (wolniejszy, odpoczywa po tupnięciu).
+- Nowe ataki bossów: krysztaly (przywołuje kryształy osłony), stalaktyty (spadają ze stropu, cień ostrzega;
+  dodatkoweWFazie3 = więcej w fazie III). Każdy atak może mieć odpoczynek: X (sekundy) i bonusObrazen —
+  po takim ataku boss stoi odsłonięty i dostaje więcej obrażeń.
+- dialogFazy w misji: { 2: [...], 3: [...] } — kwestia bossa przy wejściu w daną fazę.
+- Poziom a przeciwnicy: wrogowie i bossy NIE skalują się do poziomu bohatera. Mają stałe statystyki ustawione
+  pod zalecany poziom misji (pole poziom w misji). Ty rośniesz (+6% życia, +3% obrażeń na poziom), a za
+  przechodzenie misji dużo poniżej twojego poziomu dostajesz mniej doświadczenia.
+- Kronika: wpis może mieć dodatki: [{ odblokowanie: 'id-misji', tekst: '...' }] — kolejne akapity pojawiają się
+  po ukończeniu danej misji (np. śmierć Lorata dopiero po Rozdziale 1). Linia zaczynająca się od '## ' to śródtytuł.
+- Postacie w kronice mają ikony w assets/kronika/ikony/p_<imie>.png.

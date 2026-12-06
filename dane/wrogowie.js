@@ -108,38 +108,66 @@ WROGOWIE.niedzwiedz = {
 //  Rozdział 5: Dzieci Ziemi — sekta Matki Ziemi w kopalniach Nerudii
 // ============================================================
 
-// Kultysta Dzieci Ziemi — krasnolud, który ciska rozgrzanymi magią kamieniami z dystansu
+// Kultysta Dzieci Ziemi — krasnoludzki kapłan-wspierający: okrywa najbliższego sojusznika bursztynową
+// kamienną osłoną (pochłania obrażenia), trzyma się z dala i cofa, gdy podejdziesz; kamieniem rzuca rzadko.
+//  specjalne.oslona: co ile sekund, wytrzymalosc = ile obrażeń pochłonie, czas = ile trwa, zasieg = jak daleko sięga
 WROGOWIE.kultysta = {
   nazwa: 'Kultysta Dzieci Ziemi', typ: 'dystans', postac: 'kultysta', skala: 0.57,
-  doswiadczenie: 26, zdrowie: 130, obrazenia: 20, szybkosc: 120, zasieg: 520, zamach: 0.6, odnowienie: 2.2,
-  dystans: 300, predkoscPocisku: 520,
+  doswiadczenie: 28, zdrowie: 120, obrazenia: 18, szybkosc: 150, zasieg: 560, zamach: 0.7, odnowienie: 4.8,
+  dystans: 400, predkoscPocisku: 500,
+  specjalne: { oslona: { co: 6.5, wytrzymalosc: 110, czas: 9, zasieg: 650, zamach: 0.7 } },
   dzwieki: { atak: 'assets/dzwieki/balkar/rzut.ogg',
              trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
              smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
 
-// Nawrócony wędrowiec — człowiek z przedmieść, przeciągnięty przez proroków; rzadszy, słabszy od kultysty
+// Nawrócony wędrowiec — człowiek z przedmieść, przeciągnięty przez proroków. Zwinny złodziej:
+// gdy na ziemi leży kula zdrowia, biegnie ją ukraść, zanim ją podniesiesz. Zabity — oddaje łup.
+//  specjalne.zlodziej: zasieg = z jak daleka widzi kulę, predkosc = jak szybko po nią biegnie
 WROGOWIE.wedrowiec = {
   nazwa: 'Nawrócony wędrowiec', typ: 'dystans', postac: 'wedrowiec', skala: 0.8,
-  doswiadczenie: 20, zdrowie: 110, obrazenia: 17, szybkosc: 140, zasieg: 480, zamach: 0.65, odnowienie: 2.4,
+  doswiadczenie: 22, zdrowie: 100, obrazenia: 16, szybkosc: 170, zasieg: 480, zamach: 0.65, odnowienie: 2.6,
   dystans: 280, predkoscPocisku: 500,
+  specjalne: { zlodziej: { zasieg: 750, predkosc: 270 } },
   dzwieki: { atak: 'assets/dzwieki/balkar/rzut.ogg',
              trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
              smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
 
-// Odstępca — krasnoludzki górnik z kilofem, który przystał do sekty
+// Odstępca — krasnoludzki górnik z kilofem, który przystał do sekty. Kopie się pod ziemię, sunie
+// jako ruchomy kopiec i wyskakuje spod nóg bohatera (pękająca ziemia ostrzega o miejscu wyskoku).
+//  specjalne.kopanie: co = co ile sekund się zakopuje, predkosc pod ziemią, ostrzezenie = czas pękania ziemi,
+//                     obrazenia / zasieg wyskoku, odleglosc = kopie się tylko, gdy bohater jest dalej niż tyle
 WROGOWIE.odstepca = {
   nazwa: 'Odstępca', typ: 'wrecz', postac: 'odstepca', skala: 0.75,
-  doswiadczenie: 30, zdrowie: 230, obrazenia: 28, szybkosc: 145, zasieg: 110, zamach: 0.55, odnowienie: 1.4,
-  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg',
+  doswiadczenie: 32, zdrowie: 220, obrazenia: 26, szybkosc: 135, zasieg: 110, zamach: 0.55, odnowienie: 1.5,
+  specjalne: { kopanie: { co: 6, predkosc: 240, ostrzezenie: 0.65, obrazenia: 30, zasieg: 62, odleglosc: 170, podrzut: 650 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', kopanie: 'assets/dzwieki/balkar/uderzenie.ogg',
              trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
              smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
 
-// Mały żywiołak ziemi — sługa Matki Ziemi; uderza pięściami w ziemię (fala wokół)
+// Mały żywiołak ziemi — sługa Matki Ziemi; uderza pięściami w ziemię (fala wokół).
+// Po śmierci rozpada się na dwa małe, szybkie odłamki.  specjalne.rozpad: wrog = kto powstaje, ile
 WROGOWIE.zywiolak = {
   nazwa: 'Żywiołak ziemi', typ: 'ciezki', postac: 'zywiolak', skala: 0.95,
-  doswiadczenie: 45, zdrowie: 430, obrazenia: 34, szybkosc: 80, zasieg: 120, zamach: 0.8, odnowienie: 2.0,
+  doswiadczenie: 40, zdrowie: 380, obrazenia: 34, szybkosc: 80, zasieg: 120, zamach: 0.8, odnowienie: 2.0,
+  specjalne: { rozpad: { wrog: 'odlamek', ile: 2 } },
   dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' }
+};
+
+// Odłamek żywiołaka — mały kawałek skały, który zostaje po rozbitym żywiołaku; szybki i nerwowy
+WROGOWIE.odlamek = {
+  nazwa: 'Odłamek żywiołaka', typ: 'wrecz', postac: 'zywiolak', skala: 0.48,
+  doswiadczenie: 10, zdrowie: 75, obrazenia: 12, szybkosc: 250, zasieg: 70, zamach: 0.3, odnowienie: 0.9,
+  dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+
+// Bursztynowy kryształ — przywoływany przez Proroka w fazie I; nie rusza się, ale dopóki stoi,
+// Prorok prawie nie odnosi obrażeń (BOSSOWIE.prorok.krysztaly.redukcja)
+WROGOWIE.krysztal = {
+  nazwa: 'Bursztynowy kryształ', typ: 'ciezki', postac: 'kultysta', wysokoscCiala: 95, szerokoscCiala: 44,
+  doswiadczenie: 0, zdrowie: 170, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 9, odnowienie: 99,
+  specjalne: { krysztal: true },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
 };

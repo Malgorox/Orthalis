@@ -46,7 +46,8 @@ MISJA('ludzie-5', {
     dialogStart: [['Prorok', 'Obcy w sercu góry... Matka Ziemia czuje wasze kroki.'],
                   ['Prorok', 'Krasnoludy zapomniały, czyimi są dziećmi. My pamiętamy!'],
                   ['@gracz', 'Kradniecie własnemu ludowi i wzywacie siły, których nie rozumiecie. To się kończy tutaj.']],
-    dialogFazy: { 2: [['Prorok', 'Matko, okryj mnie skałą! Niech poznają twój gniew!']] }
+    dialogFazy: { 2: [['Prorok', 'Rozbiliście kryształy? Więc niech strop góry spadnie wam na głowy!']],
+                  3: [['Prorok', 'Matko, okryj mnie skałą! Niech poznają twój gniew!']] }
   },
 
   scenaStart: {

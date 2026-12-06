@@ -494,14 +494,15 @@ function rysujBestiariusz() {
   const w = BESTIARIUSZ.find(x => x.id === wybBest), box = $('#bestOpis');
   if (!w) { box.innerHTML = '<h2>Księga przeciwników</h2><p class="lore">Każdy wróg, którego pokonasz, trafia do tej księgi. Wpis odblokowuje się po przejściu fazy, w której go spotkałeś. Bossowie pojawiają się po zwycięstwie nad nimi.</p><p class="lore">Gwiazdki pokazują, jak groźny jest przeciwnik: od ★ (łatwy) do ★★★★★ (śmiertelnie niebezpieczny).</p>'; return; }
   if (!od[w.id]) { box.innerHTML = '<div class="znacznik">' + (w.boss ? 'BOSS' : 'PRZECIWNIK') + '</div><h2>???</h2><div class="bestObraz" id="bestIlu"></div><p class="lore">Jeszcze nie spotkałeś tego przeciwnika. Przejdź etap, w którym się pojawia, aby odkryć wpis.</p>'; const im = obrazWpisu(w, true); im.style.filter = 'brightness(0) opacity(.7)'; $('#bestIlu').appendChild(im); return; }
-  box.innerHTML = `<div class="znacznik">${w.boss ? 'BOSS' : 'PRZECIWNIK'}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.ranga || '')}</div>${w.trudnosc ? `<div class="bestTrud">Trudność ${gwiazdki(w.trudnosc)}</div>` : ''}<div class="bestObraz" id="bestIlu"></div>${statystyki(w)}${w.bron || w.wyglad ? `<dl>${w.bron ? `<dt>Broń</dt><dd>${esc(w.bron)}</dd>` : ''}${w.wyglad ? `<dt>Wygląd</dt><dd>${esc(w.wyglad)}</dd>` : ''}</dl>` : ''}<div class="maly">Historia</div><p class="lore">${esc(w.opis)}</p>`;
+  box.innerHTML = `<div class="znacznik">${w.boss ? 'BOSS' : 'PRZECIWNIK'}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.ranga || '')}</div>${w.trudnosc ? `<div class="bestTrud">Trudność ${gwiazdki(w.trudnosc)}</div>` : ''}<div class="bestObraz" id="bestIlu"></div>${statystyki(w)}${w.bron || w.wyglad ? `<dl>${w.bron ? `<dt>Broń</dt><dd>${esc(w.bron)}</dd>` : ''}${w.wyglad ? `<dt>Wygląd</dt><dd>${esc(w.wyglad)}</dd>` : ''}</dl>` : ''}<div class="maly">Historia</div>${akapity(w.opis)}`;
   $('#bestIlu').appendChild(obrazWpisu(w, true));
 }
 
 /* ---------- Kronika świata (dane/kronika.js) ---------- */
 let kronDzial = null, kronWpis = null, kronPunkt = null;
 const kronOdkryty = w => { if (!w.odblokowanie) return true; const P = USER && DB.konta[USER] && DB.konta[USER].postep || {}; return !!P[w.odblokowanie]; };
-const akapity = t => String(t || '').split(/\n\n+/).map(a => '<p class="lore">' + esc(a) + '</p>').join('');
+const akapity = t => String(t || '').split(/\n\n+/).map(a => a.startsWith('## ') ? '<h3 class="kronSrod">' + esc(a.slice(3)) + '</h3>' : '<p class="lore">' + esc(a) + '</p>').join('');
+const tekstWpisu = w => [w.opis].concat((w.dodatki || []).filter(kronOdkryty).map(d => d.tekst)).join('\n\n');
 function rysujKronike() {
   if (typeof KRONIKA === 'undefined') return; const K = KRONIKA, dz = K.dzialy || [];
   if (!kronDzial) kronDzial = (dz[0] || {}).id || 'mapa';
@@ -526,7 +527,7 @@ function rysujKronike() {
   const w = wp.find(x => x.id === kronWpis), box = $('#kronOpis');
   if (!w) { box.innerHTML = `<h2>${esc(D.nazwa)}</h2>${akapity(D.opis)}<p class="lore">Nowe wpisy odkrywasz, przechodząc kolejne misje.</p>`; return; }
   if (!kronOdkryty(w)) { box.innerHTML = '<h2>???</h2><p class="lore">Ten fragment historii jest jeszcze ukryty. Graj dalej, aby go odkryć.</p>'; return; }
-  box.innerHTML = `${!w.obraz && w.ikona ? `<img class="kronIkonaDuza" src="${esc(w.ikona)}" alt="">` : ''}<div class="znacznik">${esc(D.nazwa.toUpperCase())}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.podtytul || '')}</div>${w.obraz ? `<div class="bestObraz"><img src="${esc(w.obraz)}" alt=""></div>` : ''}${akapity(w.opis)}`;
+  box.innerHTML = `${!w.obraz && w.ikona ? `<img class="kronIkonaDuza" src="${esc(w.ikona)}" alt="">` : ''}<div class="znacznik">${esc(D.nazwa.toUpperCase())}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.podtytul || '')}</div>${w.obraz ? `<div class="bestObraz"><img src="${esc(w.obraz)}" alt=""></div>` : ''}${akapity(tekstWpisu(w))}`;
 }
 
 /* ---------- start ---------- */

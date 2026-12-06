@@ -226,30 +226,37 @@ BOSSOWIE.bestia_matroxa = {
   }
 };
 
-// Prorok Dzieci Ziemi — krasnoludzki fanatyk Matki Ziemi (Rozdział 5).
-// Faza 2: zakłada kamienny pancerz (animacja: 'przemiana'); klatki: { stoi: 'stoi_k', ... } = inne klatki w tej fazie.
+// Prorok Dzieci Ziemi — krasnoludzki fanatyk Matki Ziemi (Rozdział 5). Trzy fazy:
+//  I  Kaznodzieja      — wznosi dwa bursztynowe kryształy (dopóki stoją, prawie nie odnosi obrażeń), przywołuje kultystów
+//  II Gniew Ziemi      — ze stropu spadają stalaktyty (cień ostrzega), kamienne kolce, przywołuje żywiołaka
+//  III Kamienny Pancerz — przemiana (animacja 'przemiana'), tupnięcia z falą, gęstsze stalaktyty; jest wolniejszy,
+//                        a po każdym tupnięciu odpoczywa (odpoczynek) i przyjmuje więcej obrażeń (bonusObrazen)
 BOSSOWIE.prorok = {
   nazwa: 'Prorok',
   tytul: 'Głos Matki Ziemi',
   postac: 'prorok',
   skala: 1.1,
   szerokoscCiala: 70,
-  zdrowie: 1700,
-  doswiadczenie: 750,
+  zdrowie: 1900,
+  doswiadczenie: 800,
   szybkosc: 120,
   aura: '#e0a040',
+  krysztaly: { redukcja: 0.85 },
   dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' },
   fazy: [
-    { od: 1.0, ataki: ['ciecie', 'korzenie', 'promien', 'przywolanie', 'podejscie'] },
-    { od: 0.5, nazwa: 'Kamienny Pancerz', animacja: 'przemiana', czasAnimacji: 1.8,
-      klatki: { stoi: 'stoi_k', chod: 'stoi_k', ciecie: 'uderzenie', trafiony: 'stoi_k' },
-      ataki: ['ciecie', 'uderzenie', 'korzenie', 'przywolanie'], poswiata: '#e0a040', przyspieszenie: 1.15, tint: 'rgba(90,60,10,.12)' }
+    { od: 1.0, nazwa: 'Kaznodzieja', ataki: ['krysztaly', 'ciecie', 'promien', 'przywolanie', 'podejscie'] },
+    { od: 0.66, nazwa: 'Gniew Ziemi', ataki: ['stalaktyty', 'korzenie', 'ciecie', 'promien', 'przywolanie'], poswiata: '#e0a040', przyspieszenie: 1.1 },
+    { od: 0.33, nazwa: 'Kamienny Pancerz', animacja: 'przemiana', czasAnimacji: 1.8,
+      klatki: { stoi: 'stoi_k', chod: 'stoi_k', ciecie: 'uderzenie', trafiony: 'stoi_k', czar: 'stoi_k' },
+      ataki: ['uderzenie', 'stalaktyty', 'ciecie'], poswiata: '#c08030', przyspieszenie: 0.85, tint: 'rgba(90,60,10,.12)' }
   ],
   ataki: {
+    krysztaly:   { ile: 2, odleglosc: 200, zamach: 0.9, odnowienie: 11, wrog: 'krysztal', dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
     ciecie:      { obrazenia: 30, zasieg: 150, zamach: 0.5, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
-    korzenie:    { kamien: true, obrazenia: 22, ile: 3, co: 0.45, ostrzezenie: 0.7, zamach: 0.6, dodatkoweWFazie2: 2, coWFazie2: 0.35, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    korzenie:    { kamien: true, obrazenia: 22, ile: 4, co: 0.4, ostrzezenie: 0.7, zamach: 0.6, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
     promien:     { obrazenia: 28, zamach: 1.0, czas: 0.6, wysokosc: 40, dzwiek: 'assets/dzwieki/balkar/dzialo.ogg' },
-    przywolanie: { wrog: 'zywiolak', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' },
-    uderzenie:   { obrazenia: 24, zamach: 0.8, predkoscFali: 480, ogluszenie: 1.0, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' }
+    przywolanie: { wrog: 'kultysta', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' },
+    stalaktyty:  { ile: 5, co: 0.22, ostrzezenie: 0.9, obrazenia: 24, promien: 42, zamach: 0.7, dodatkoweWFazie3: 3, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    uderzenie:   { obrazenia: 26, zamach: 0.9, predkoscFali: 480, ogluszenie: 1.0, odpoczynek: 1.6, bonusObrazen: 1.5, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' }
   }
 };
