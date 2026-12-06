@@ -517,12 +517,12 @@ function rysujKronike() {
     const bw = $('#mapaWpis'); if (bw) bw.onclick = () => { const d = dz.find(d => (d.wpisy || []).some(w => w.id === wyb.wpis)); kronDzial = d.id; kronWpis = wyb.wpis; kronPunkt = null; rysujKronike(); }; return; }
   const D = dz.find(d => d.id === kronDzial) || dz[0]; if (!D) return; const wp = D.wpisy || [];
   $('#kronDzial').textContent = D.nazwa; $('#kronLicznik').textContent = 'Odkryto ' + wp.filter(kronOdkryty).length + ' z ' + wp.length;
-  $('#kronLista').innerHTML = wp.map(w => { const o = kronOdkryty(w); return `<button class="kronPoz${o ? '' : ' cien'}${kronWpis === w.id ? ' on' : ''}" data-kw="${w.id}">${w.ikona && o ? `<img src="${esc(w.ikona)}" alt="">` : '<i></i>'}<span><b>${o ? esc(w.nazwa) : '???'}</b><small>${o ? esc(w.podtytul || '') : 'Nieodkryte'}</small></span></button>`; }).join('');
+  $('#kronLista').innerHTML = wp.map(w => { const o = kronOdkryty(w); return `<button class="kronPoz${o ? '' : ' cien'}${kronWpis === w.id ? ' on' : ''}" data-kw="${w.id}">${o && (w.ikona || K.ikonaDomyslna) ? `<img src="${esc(w.ikona || K.ikonaDomyslna)}" alt="">` : '<i></i>'}<span><b>${o ? esc(w.nazwa) : '???'}</b><small>${o ? esc(w.podtytul || '') : 'Nieodkryte'}</small></span></button>`; }).join('');
   $$('[data-kw]').forEach(b => b.onclick = () => { kronWpis = b.dataset.kw; rysujKronike(); });
   const w = wp.find(x => x.id === kronWpis), box = $('#kronOpis');
   if (!w) { box.innerHTML = `<h2>${esc(D.nazwa)}</h2>${akapity(D.opis)}<p class="lore">Nowe wpisy odkrywasz, przechodząc kolejne misje.</p>`; return; }
   if (!kronOdkryty(w)) { box.innerHTML = '<h2>???</h2><p class="lore">Ten fragment historii jest jeszcze ukryty. Graj dalej, aby go odkryć.</p>'; return; }
-  box.innerHTML = `<div class="znacznik">${esc(D.nazwa.toUpperCase())}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.podtytul || '')}</div>${w.obraz ? `<div class="bestObraz"><img src="${esc(w.obraz)}" alt=""></div>` : ''}${akapity(w.opis)}`;
+  box.innerHTML = `${!w.obraz && w.ikona ? `<img class="kronIkonaDuza" src="${esc(w.ikona)}" alt="">` : ''}<div class="znacznik">${esc(D.nazwa.toUpperCase())}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.podtytul || '')}</div>${w.obraz ? `<div class="bestObraz"><img src="${esc(w.obraz)}" alt=""></div>` : ''}${akapity(w.opis)}`;
 }
 
 /* ---------- start ---------- */

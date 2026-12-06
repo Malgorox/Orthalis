@@ -106,8 +106,8 @@ body.login #tlo{background-position:center 42%}
 .loginLogo{position:absolute;top:7vh;left:0;right:0}
 /* menu: grafika z napisem ORTHALIS, przyciski w pasku na dole */
 #ekMenu{justify-content:flex-end;align-items:center;padding:0 24px 4vh}
-.menuPasek{display:flex;gap:12px;width:min(860px,94vw);padding:14px;background:rgba(14,9,6,.78);border:2px solid var(--ramka);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:wejscieDol .7s ease both}
-.menuPasek .przycisk{flex:1;font-size:16px;padding:12px 10px}
+.menuPasek{display:flex;gap:10px;width:min(1000px,96vw);padding:14px;background:rgba(14,9,6,.78);border:2px solid var(--ramka);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:wejscieDol .7s ease both}
+.menuPasek .przycisk{width:auto;flex:1 0 auto;font-size:clamp(12px,1.5vw,15px);padding:12px clamp(6px,.9vw,12px);white-space:nowrap}
 body.menu #tlo{background-position:center 40%}
 #kto{text-shadow:0 1px 4px #000;color:var(--tekst)}
 @media (max-width:640px){.menuPasek{flex-wrap:wrap}.menuPasek .przycisk{flex:1 1 45%}}
@@ -261,3 +261,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .mapaPunkt.krol{width:20px;height:20px;background:radial-gradient(circle,#fff3c4,#d8b04a 60%,#8a6420)}
 .mapaPunkt.krol span{font-size:17px;top:21px;color:#ffe9a8;letter-spacing:.06em;text-transform:uppercase}
 .mapaOpis h3{font:700 20px Cinzel,serif;color:var(--zloto);margin:0 0 4px}
+.kronIkonaDuza{float:right;width:110px;height:110px;border-radius:8px;border:2px solid #4a3418;margin:0 0 10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
