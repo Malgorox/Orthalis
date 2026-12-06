@@ -262,3 +262,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .mapaPunkt.krol span{font-size:17px;top:21px;color:#ffe9a8;letter-spacing:.06em;text-transform:uppercase}
 .mapaOpis h3{font:700 20px Cinzel,serif;color:var(--zloto);margin:0 0 4px}
 .kronIkonaDuza{float:right;width:110px;height:110px;border-radius:8px;border:2px solid #4a3418;margin:0 0 10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.mapaTytul{margin:0 0 10px;text-align:center}

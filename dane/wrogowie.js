@@ -89,3 +89,17 @@ WROGOWIE.rozpruwacz = {
   doswiadczenie: 45, zdrowie: 420, obrazenia: 34, szybkosc: 70, zasieg: 120, zamach: 0.9, odnowienie: 2.2,
   dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' }
 };
+
+// Pradawny dzik — zwierzę z Wymiaru Natury. Szarżuje na kłach z rozpędu (zachowanie jak wilk: skok do celu).
+WROGOWIE.dzik = {
+  nazwa: 'Pradawny dzik', typ: 'wilk', postac: 'dzik', skala: 0.62,
+  doswiadczenie: 32, zdrowie: 270, obrazenia: 26, szybkosc: 230, zasieg: 100, zamach: 0.5, odnowienie: 1.4,
+  dzwieki: { atak: 'assets/dzwieki/nadu/ugryzienie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wilk/smierc.ogg' }
+};
+
+// Pradawny niedźwiedź — olbrzym z Wymiaru Natury, porośnięty mchem i gałęziami. Powolny i bardzo wytrzymały.
+WROGOWIE.niedzwiedz = {
+  nazwa: 'Pradawny niedźwiedź', typ: 'ciezki', postac: 'niedzwiedz', skala: 0.78, szerokosc: 0.9,
+  doswiadczenie: 50, zdrowie: 520, obrazenia: 38, szybkosc: 75, zasieg: 130, zamach: 0.9, odnowienie: 2.2,
+  dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' }
+};

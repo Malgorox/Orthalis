@@ -21,7 +21,10 @@ const KRONIKA = {
       wpisy: [
         { id: 'wortes', nazwa: 'Wortes', podtytul: 'Bóg Natury w postaci wilka', odblokowanie: 'ludzie-3',
           ikona: 'assets/kronika/ikony/wortes.png', obraz: '',
-          opis: 'Bóstwo Natury, które ukazuje się pod postacią ogromnego wilka o oczach jak dwa księżyce. Myśliwi z pogranicza zostawiają mu na skraju lasu pierwszy upolowany kawałek mięsa, a pasterze wierzą, że to on decyduje, która wataha przeżyje zimę.\n\nWortes strzeże praw, którymi rządzi się dzika przyroda. Według dziennika odnalezionego przy Vladzie pierwszy z ludzi, który pogwałcił te prawa, ściągnął na siebie jego klątwę. Przeklęty zmienił się w bestię — pół człowieka, pół wilka — i zaczął zarażać innych. Tak narodziły się wilkołaki, które dziś nękają szlaki między Kazoranem a Nerudią.\n\nCzy klątwę można zdjąć? Dziennik wspomina o kimś, kto podobno zna lekarstwo — o tajemniczym Panu X.' }
+          opis: 'Bóstwo Natury, które ukazuje się pod postacią ogromnego wilka o oczach jak dwa księżyce. Myśliwi z pogranicza zostawiają mu na skraju lasu pierwszy upolowany kawałek mięsa, a pasterze wierzą, że to on decyduje, która wataha przeżyje zimę.\n\nWortes strzeże praw, którymi rządzi się dzika przyroda. Według dziennika odnalezionego przy Vladzie pierwszy z ludzi, który pogwałcił te prawa, ściągnął na siebie jego klątwę. Przeklęty zmienił się w bestię — pół człowieka, pół wilka — i zaczął zarażać innych. Tak narodziły się wilkołaki, które dziś nękają szlaki między Kazoranem a Nerudią.\n\nCzy klątwę można zdjąć? Dziennik wspomina o kimś, kto podobno zna lekarstwo — o tajemniczym Panu X.' },
+        { id: 'proba_wortesa', nazwa: 'Próba Wortesa', podtytul: 'Bestia, którą każdy nosi w sobie', odblokowanie: 'ludzie-4',
+          ikona: 'assets/kronika/ikony/wortes.png', obraz: '',
+          opis: 'Wortes nie zjawia się na każde wezwanie. Trzeba przyjść do jego kapliczki w noc pełni i mieć naprawdę ważny powód. Gdy bóg uzna prośbę za godną, otwiera portal do Wymiaru Natury i wystawia proszących na próbę.\n\nPróba jest podwójna. Najpierw trzeba przetrwać dzikie bestie Wymiaru, które bronią swojego świata przed intruzami. Potem — z każdym krokiem — budzi się coś znacznie groźniejszego: bestia, którą każdy nosi w sobie. Na końcu staje przed nami jej wcielenie, nasze własne odbicie.\n\nRedan i Matrox stanęli naprzeciw swoich bestii w postaci wilkołaków. Wortes wyjaśnił, że wybrał tę postać celowo — bo z wilkołakami ostatnio walczyli i chciał sprawdzić, czy potrafią stawić czoła takim wersjom samych siebie. Przeszli. W nagrodę otrzymali Kostur Księżycowego Kwiatu.' }
       ] },
 
     { id: 'krolestwa', nazwa: 'Królestwa', opis: 'Państwa i ludy Orthalis — ich władcy, sojusze i rany, które wciąż się nie zagoiły.',
@@ -42,6 +45,9 @@ const KRONIKA = {
 
     { id: 'krainy', nazwa: 'Krainy', opis: 'Góry, lasy i szlaki, przez które prowadzi droga bohaterów.',
       wpisy: [
+        { id: 'trzy_korony', nazwa: 'Kraina Trzech Koron', podtytul: 'Ziemie Valdoru, Kazoranu i Nerudii', odblokowanie: '',
+          ikona: 'assets/kronika/ikony/ksiega.png', obraz: '',
+          opis: 'Tak nazywa się ziemie, na których od wieków stoją trzy królestwa: ludzki Valdor na zachodnich równinach, ludzki Kazoran w sercu krainy i krasnoludzka Nerudia w górach północnego wschodu. Trzy korony — trzy ludy, które przez pokolenia żyły w zgodzie, handlowały ze sobą i razem stawały przeciw zagrożeniom.\n\nOd zachodu krainę zamykają Mroźne Turnie, od wschodu i południa morze, a od północy dzikie ziemie za rzeką, dokąd rzadko zapuszczają się nawet kupcy. Wielka rzeka przecina krainę na pół i oddziela Valdor od Kazoranu.\n\nKraina Trzech Koron to tylko skrawek Orthalis. Co leży za morzem i za górami, wiedzą jedynie najstarsze księgi — i ci, którzy z tamtych stron nie wrócili.' },
         { id: 'czerwona_przelecz', nazwa: 'Czerwona Przełęcz', podtytul: 'Rdzawe góry na południe od Valdoru', odblokowanie: '',
           ikona: 'assets/kronika/ikony/czerwona_przelecz.png', obraz: '',
           opis: 'Pasmo gór o skałach koloru zaschniętej krwi, przez które biegnie najkrótsza droga z Valdoru na południowe wybrzeże. Kupcy przez lata płacili tu myto armii króla, dopóki po wojnie przełęczy nie zajęli bandyci.\n\nGarros zbudował w sercu przełęczy osadę otoczoną palisadą i ozdobioną czaszkami. Jego ludzie łupili karawany z żelazem i prochem — nikt w Valdorze nie zastanawiał się, po co bandytom tyle prochu.\n\nTu Redan stoczył swoją pierwszą prawdziwą walkę.' },
@@ -56,7 +62,30 @@ const KRONIKA = {
           opis: 'Kamienny trakt łączący Kazoran z krasnoludzką Nerudią. Jeszcze niedawno ciągnęły nim karawany, a w przydrożnych obozach paliły się ogniska kupców.\n\nDziś szlak jest pusty. Wozy stoją porzucone, płótna podarte, a na pniach drzew widać ślady pazurów. Wilkołaki pod wodzą Vlada, Krwawego Kła, polowały tu nocą, a jeńców trzymały w klatkach. W jednej z nich Redan znalazł Matroxa.' },
         { id: 'czarnobor', nazwa: 'Czarnobór', podtytul: 'Przeklęta puszcza na wschodzie', odblokowanie: 'ludzie-3',
           ikona: 'assets/kronika/ikony/czarnobor.png', obraz: '',
-          opis: 'Ogromny, wiecznie mroczny las na wschód od szlaku do Nerudii, ciągnący się aż do morza. Drzewa są tu czarne i powykręcane, mgła nie znika nawet w południe, a świecące grzyby dają jedyne światło. Legendy mówią, że kto wejdzie do Czarnoboru, nie wraca żywy.\n\nW głębi puszczy rośnie drzewo o czerwonej koronie, widoczne nawet na mapach kartografów. Nikt nie wie, co się przy nim kryje.\n\nDrogi strzegł szaman Morgrim, w którego ciało wrósł las. Według mapy z dziennika gdzieś za nim kryje się Pan X.' }
+          opis: 'Ogromny, wiecznie mroczny las na wschód od szlaku do Nerudii, ciągnący się aż do morza. Drzewa są tu czarne i powykręcane, mgła nie znika nawet w południe, a świecące grzyby dają jedyne światło. Legendy mówią, że kto wejdzie do Czarnoboru, nie wraca żywy.\n\nW głębi puszczy rośnie drzewo o czerwonej koronie, widoczne nawet na mapach kartografów. Nikt nie wie, co się przy nim kryje.\n\nDrogi strzegł szaman Morgrim, w którego ciało wrósł las. Według mapy z dziennika gdzieś za nim kryje się Pan X.' },
+        { id: 'chata_broksa', nazwa: 'Chata Broksa', podtytul: 'Dom uczonego w sercu Czarnoboru', odblokowanie: 'ludzie-4',
+          ikona: 'assets/kronika/ikony/chata_broksa.png', obraz: '',
+          opis: 'Krzywa drewniana chata ukryta głęboko w Czarnoborze, w miejscu, do którego nie dociera prawie nikt. Pod okapem suszą się zioła i wiszą fiolki, a w małym ogródku rosną rośliny świecące w ciemności.\n\nTu, z dala od ludzi, Broks przez lata badał wilkołaki. Światło w jego oknie było pierwszym ciepłym światłem, jakie Redan i Matrox zobaczyli w przeklętym lesie.' },
+        { id: 'kapliczka_wortesa', nazwa: 'Kapliczka Wortesa', podtytul: 'Krąg kamieni w Czarnoborze', odblokowanie: 'ludzie-4',
+          ikona: 'assets/kronika/ikony/kapliczka_wortesa.png', obraz: '',
+          opis: 'Krąg omszałych menhirów na polanie niedaleko chaty Broksa. W środku stoi kamienny posąg wyjącego wilka, otoczony kośćmi i kwiatami zostawianymi jako ofiary. W noce pełni między kamieniami tańczą niebieskie płomyki.\n\nTo jedno z niewielu miejsc na Orthalis, w których można wezwać boga Natury. Broks odnalazł je dzięki starej legendzie o pierwszym wilkołaku.' },
+        { id: 'wymiar_natury', nazwa: 'Wymiar Natury', podtytul: 'Świat nieskalany przez żadną rasę', odblokowanie: 'ludzie-4',
+          ikona: 'assets/kronika/ikony/wymiar_natury.png', obraz: '',
+          opis: 'Zewnętrzny wymiar, do którego prowadzą wyłącznie portale otwierane przez bogów Natury. Nie ma tu miast, dróg ani śladów żadnej rasy — tylko pradawne drzewa, świecące rzeki, olbrzymie kwiaty i zorza nad wodospadami.\n\nWymiar jest piękny, ale dziki. Jego zwierzęta — pradawne dziki, niedźwiedzie porośnięte korą i wilki — nie znają ludzi i bronią swojego świata przed każdym intruzem. Skały mają tu kształt śpiących wilków, jakby sam Wortes czuwał nad każdym krokiem.\n\nIm głębiej się wchodzi, tym głośniej odzywa się bestia ukryta w każdym z nas.' }
+      ] },
+
+    { id: 'postacie', nazwa: 'Postacie', opis: 'Ludzie, których spotkasz na swojej drodze.',
+      wpisy: [
+        { id: 'broks', nazwa: 'Broks', podtytul: 'Uczony zielarz z Czarnoboru · „Pan X”', odblokowanie: 'ludzie-4',
+          ikona: 'assets/kronika/ikony/broks.png', obraz: '',
+          opis: 'Uczony w okrągłych okularach i szerokim kapeluszu, z płaszczem pełnym kieszeni na zioła i fiolki. W swoim dzienniku podpisywał się tylko literą X — stąd w Kazoranie nazwano go Panem X.\n\nBroks latami badał wilkołaki: ich zwyczaje, pełnie i to, jak przenosi się klątwa. Prawdziwym powodem był jego syn, ugryziony na polowaniu. Broks znał legendę o powstaniu wilkołaków, odnalazł kapliczkę Wortesa i w noc pełni błagał boga o pomoc. Wortes zlitował się nad nim — a Broks uleczył syna.\n\nTo on zaprowadził Redana i Matroxa do kapliczki i pomógł im przywołać Wortesa.' }
+      ] },
+
+    { id: 'artefakty', nazwa: 'Artefakty', opis: 'Przedmioty o niezwykłej mocy.',
+      wpisy: [
+        { id: 'kostur_wortesa', nazwa: 'Kostur Księżycowego Kwiatu', podtytul: 'Dar Wortesa', odblokowanie: 'ludzie-4',
+          ikona: 'assets/kronika/ikony/kostur_wortesa.png', obraz: '',
+          opis: 'Sękaty, drewniany kostur owinięty żywymi pnączami. Na jego szczycie rośnie srebrzystobiały kwiat, który świeci łagodnym, niebieskim światłem — jak księżyc w pełni.\n\nTo właśnie jest lekarstwo, o którym mówił Broks: roślina zdobywana w próbie Wortesa. Bóg podarował ją Redanowi i Matroxowi w postaci kostura. Wystarczy dotknąć nim wilkołaka, by klątwa ustąpiła, a bestia wróciła do ludzkiej postaci.\n\nBohaterowie przysięgli zanieść kostur do Kazoranu, aby wilkołaki z całej krainy mogły zostać uleczone.' }
       ] },
 
     { id: 'frakcje', nazwa: 'Frakcje', opis: 'Bractwa, bandy i tajne organizacje, które pociągają za sznurki na Orthalis.',
@@ -77,7 +106,8 @@ const KRONIKA = {
   //  MAPA ŚWIATA. punkty: x, y = położenie w procentach obrazka (0–100).
   //  typ: 'krolestwo' (duży napis) albo 'miejsce' (mały napis). wpis: id wpisu w kronice (przycisk "Czytaj w kronice").
   //
-  //  Układ kontynentu (do pilnowania spójności przy nowych krainach):
+  //  Obecna mapa = KRAINA TRZECH KORON, tylko fragment Orthalis. Gdy fabuła wyjdzie poza nią, dojdzie mapa całego świata
+//  (z mgłą) i mapy kolejnych regionów. Układ Krainy Trzech Koron (do pilnowania spójności przy nowych krainach):
   //   zachód: Mroźne Turnie z Twierdzą Balkara · środek-zachód: Valdor (równiny, pola)
   //   na południe od Valdoru: Czerwona Przełęcz · wielka rzeka oddziela Valdor od Kazoranu
   //   środek: Kazoran (okrągła twierdza na skrzyżowaniu szlaków) · północny wschód: góry Nerudii
@@ -88,7 +118,8 @@ const KRONIKA = {
   // ----------------------------------------------------------
   mapa: {
     obraz: 'assets/kronika/mapa.jpg',
-    opis: 'Mapa zachodniej części Orthalis, kreślona przez kartografów Kazoranu. Miejsca pojawiają się na niej w miarę, jak poznajesz świat.',
+    nazwa: 'Kraina Trzech Koron',
+    opis: 'Kraina Trzech Koron — ziemie Valdoru, Kazoranu i Nerudii, zaledwie skrawek Orthalis. Mapę kreślili kartografowie Kazoranu, a miejsca pojawiają się na niej w miarę, jak poznajesz świat.',
     punkty: [
       { nazwa: 'Valdor', typ: 'krolestwo', x: 34.5, y: 37, odblokowanie: '', wpis: 'valdor',
         opis: 'Ludzkie królestwo króla Maela na żyznych równinach zachodu. Stolica o czerwonych dachach przez pokolenia uchodziła za nie do zdobycia.' },
@@ -104,6 +135,8 @@ const KRONIKA = {
         opis: 'Krasnoludzkie królestwo wykute w górach północnego wschodu. Jego bramy są zamknięte, odkąd na szlaku grasują wilkołaki.' },
       { nazwa: 'Szlak do Nerudii', typ: 'miejsce', x: 65, y: 33, odblokowanie: 'ludzie-2', wpis: 'szlak_nerudii',
         opis: 'Trakt handlowy z Kazoranu do Nerudii. Tu polowała wataha Vlada, Krwawego Kła.' },
+      { nazwa: 'Chata Broksa', typ: 'miejsce', x: 72.5, y: 61.5, odblokowanie: 'ludzie-4', wpis: 'chata_broksa',
+        opis: 'Ukryta chata uczonego Broksa w głębi Czarnoboru. Nieopodal stoi kapliczka Wortesa, przy której w noc pełni można przywołać boga Natury.' },
       { nazwa: 'Czarnobór', typ: 'miejsce', x: 78, y: 54, odblokowanie: 'ludzie-3', wpis: 'czarnobor',
         opis: 'Przeklęta puszcza na wschodzie, ciągnąca się aż do morza. Gdzieś w jej głębi ukrywa się Pan X.' }
     ]

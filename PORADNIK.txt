@@ -404,3 +404,16 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Pasek postępu: dane/ustawienia.js → PASEK_POSTEPU (szerokosc na ekranie, położenie toru, tabliczki i kółka
   z procentem w pikselach obrazka ramki). Stare grafiki paska i tła Prologu leżą w folderach "stare".
 - Pauza → "Opcje": głośność i ustawienia w trakcie misji. Sceny w innym miejscu przechodzą przez ściemnienie.
+
+26. ROZDZIAŁ 4: PRÓBA WORTESA — NOWE MOŻLIWOŚCI MISJI
+- Dwóch bossów naraz: w boss dajesz wgBohatera: { redan: 'bestia_redana', matrox: 'bestia_matroxa' } i
+  drugiZTowarzyszem: true — grasz sam = 1 bestia, z towarzyszem = obie. zdrowieWParze = mnożnik zdrowia w parze.
+- boss.obserwator: postać patrząca na walkę w tle (np. Wortes, alfa = przezroczystość).
+- zewBestii: pasek "Zew bestii" pod panelem bohatera. Rośnie z postępem misji; więcej zadajesz i więcej dostajesz.
+  Komunikaty = myśli bohatera przy progach.
+- Nowe ataki bossów: tarcza (doskok + ogłuszenie), pazury (wachlarz pazurów-pocisków).
+- Sceny: portal: { x } (otwiera się po linii z { portal: true }), linie dialogu mogą mieć
+  { anim: { wortes: 'wycie' }, wstrzas: 8, blysk: '200,240,255', przedmiot: true }.
+- scenaKoniec.przedmiot = przedmiot przy bohaterze (kostur), scenaKoniec.sceny = sceny po walce (inne tło).
+- '@gracz' jako mówiący = bohater, którym grasz.
+- Nowi wrogowie: dzik (Pradawny dzik), niedzwiedz (Pradawny niedźwiedź). Nowe postacie: broks, wortes.

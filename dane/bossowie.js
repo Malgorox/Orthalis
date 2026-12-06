@@ -171,3 +171,57 @@ BOSSOWIE.morgrim = {
     mgla:     { obrazenia: 6, ile: 3, odstep: 140, promien: 70, czas: 5, zamach: 0.7, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' }
   }
 };
+
+// ============================================================
+//  Rozdział 4: Próba Wortesa — bestie ukryte w bohaterach.
+//  W misji walczysz z bestią swojego bohatera; z towarzyszem wychodzą obie naraz (boss.wgBohatera w pliku misji).
+// ============================================================
+
+// Bestia Redana — wilkołacze odbicie Redana: pazury, tarcza, szarża, wir i skok
+BOSSOWIE.bestia_redana = {
+  nazwa: 'Bestia Redana',
+  tytul: 'Odbicie z Wymiaru Natury',
+  postac: 'bestia_redana',
+  skala: 1.25,
+  szerokoscCiala: 85,
+  zdrowie: 1400,
+  doswiadczenie: 650,
+  szybkosc: 175,
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' },
+  fazy: [
+    { od: 1.0, ataki: ['ciecie', 'tarcza', 'szarza', 'podejscie'] },
+    { od: 0.5, nazwa: 'Furia Bestii', ataki: ['ciecie', 'tarcza', 'szarza', 'tornado', 'skok'], poswiata: '#c0101a', przyspieszenie: 1.25, tint: 'rgba(140,0,10,.12)' }
+  ],
+  ataki: {
+    ciecie:  { obrazenia: 36, zasieg: 175, zamach: 0.45, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
+    tarcza:  { obrazenia: 22, ogluszenie: 1.0, zamach: 0.45, doskok: 520, zasieg: 130, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    szarza:  { obrazenia: 34, zamach: 0.7, predkosc: 780, dzwiek: 'assets/dzwieki/nadu/ryk.ogg' },
+    tornado: { obrazenia: 20, ostrzezenie: 0.8, czas: 2.2, promien: 135, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' },
+    skok:    { obrazenia: 28, ogluszenie: 0.8, ciosy: 2, obrazeniaSzalu: 8, zamach: 0.7, lot: 0.55, zasieg: 95,
+               dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekSzalu: 'assets/dzwieki/nadu/ugryzienie.ogg' }
+  }
+};
+
+// Bestia Matroxa — wilkołacze odbicie Matroxa: szybkie pazury, rzut pazurami, krok w cień, skok
+BOSSOWIE.bestia_matroxa = {
+  nazwa: 'Bestia Matroxa',
+  tytul: 'Odbicie z Wymiaru Natury',
+  postac: 'bestia_matroxa',
+  skala: 1.05,
+  szerokoscCiala: 75,
+  zdrowie: 1150,
+  doswiadczenie: 650,
+  szybkosc: 230,
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' },
+  fazy: [
+    { od: 1.0, ataki: ['ciecie', 'pazury', 'cien', 'podejscie'] },
+    { od: 0.5, nazwa: 'Głód Cienia', ataki: ['ciecie', 'pazury', 'cien', 'skok'], poswiata: '#1a6a40', przyspieszenie: 1.3, tint: 'rgba(0,40,20,.14)' }
+  ],
+  ataki: {
+    ciecie: { obrazenia: 30, zasieg: 165, zamach: 0.32, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
+    pazury: { obrazenia: 16, ile: 3, predkosc: 640, zamach: 0.45, dzwiek: 'assets/dzwieki/balkar/rzut.ogg' },
+    cien:   { obrazenia: 28, ukrycie: 0.7, zamach: 0.3, zasieg: 160, dzwiek: 'assets/dzwieki/nadu/ugryzienie.ogg' },
+    skok:   { obrazenia: 24, ogluszenie: 0.6, ciosy: 3, obrazeniaSzalu: 7, zamach: 0.55, lot: 0.45, zasieg: 95,
+              dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekSzalu: 'assets/dzwieki/nadu/ugryzienie.ogg' }
+  }
+};

@@ -359,5 +359,81 @@ const POSTACIE = {
       trafiony: ['trafiony1.png'],
       uscisk: ['uscisk1.png', 'uscisk2.png']
     }
+  },
+  // Broks — uczony zielarz z Czarnoboru (NPC). mowi = gestykuluje, wskaz = wskazuje drogę, lampa = unosi latarnię
+  broks: {
+    folder: 'assets/postacie/broks', patrzy: 'prawo', wysokosc: 346, skala: 0.36,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      lampa: ['lampa1.png', 'lampa2.png'],
+      mowi: ['mowi1.png', 'mowi2.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      wskaz: ['wskaz1.png']
+    }
+  },
+  // Wortes — bóg Natury w postaci wilka (NPC w scenach i obserwator walki). mowi, wycie, pojaw = wyłania się z mgły
+  wortes: {
+    folder: 'assets/postacie/wortes', patrzy: 'lewo', wysokosc: 161, skala: 0.95,
+    klatki: {
+      mowi: ['mowi1.png', 'mowi2.png', 'mowi3.png', 'mowi4.png'],
+      pojaw: ['pojaw1.png', 'pojaw2.png', 'pojaw3.png', 'pojaw4.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      wycie: ['wycie1.png', 'wycie2.png']
+    }
+  },
+  // Bestia Redana — wilkołacze odbicie Redana (boss rozdziału 4). tornado = wir pazurów, tarcza = uderzenie tarczą, skok = przyczajenie/lot/lądowanie
+  bestia_redana: {
+    folder: 'assets/postacie/bestia_redana', patrzy: 'prawo', wysokosc: 117, skala: 1.25,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
+      skok: ['szarza1.png', 'skok1.png', 'skok2.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      szarza: ['szarza1.png', 'szarza2.png'],
+      tarcza: ['tarcza1.png', 'tarcza2.png'],
+      tornado: ['wir1.png', 'wir2.png', 'wir3.png']
+    }
+  },
+  // Bestia Matroxa — wilkołacze odbicie Matroxa (boss rozdziału 4). mgla = znika w cieniu, pazury = rzut pazurami, skok = przyczajenie/skok
+  bestia_matroxa: {
+    folder: 'assets/postacie/bestia_matroxa', patrzy: 'prawo', wysokosc: 128, skala: 1.05,
+    klatki: {
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
+      cien: ['cien1.png', 'cien2.png', 'cien3.png'],
+      mgla: ['cien1.png', 'cien2.png'],
+      oslona: ['mgla1.png'],
+      pazury: ['rzut1.png', 'rzut2.png'],
+      skok: ['skok1.png', 'skok2.png', 'skok3.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png']
+    }
+  },
+  // Pradawny dzik z Wymiaru Natury
+  dzik: {
+    folder: 'assets/postacie/dzik', patrzy: 'prawo', wysokosc: 135, skala: 0.62,
+    klatki: {
+      atak: ['atak1.png', 'atak2.png'],
+      bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      szarza: ['szarza1.png', 'szarza2.png'],
+      trafiony: ['trafiony1.png']
+    }
+  },
+  // Pradawny niedźwiedź z Wymiaru Natury
+  niedzwiedz: {
+    folder: 'assets/postacie/niedzwiedz', patrzy: 'prawo', wysokosc: 167, skala: 0.78,
+    klatki: {
+      atak: ['atak1.png', 'atak2.png'],
+      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ryk: ['ryk1.png', 'ryk2.png'],
+      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+      stoi: ['stoi1.png', 'stoi2.png'],
+      trafiony: ['trafiony1.png'],
+      zamach: ['zamach1.png']
+    }
   }
 };

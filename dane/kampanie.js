@@ -34,7 +34,7 @@ const KAMPANIE = [
       { id: 'ludzie-1',  nazwa: 'Rozdział 1: Ostatnie chwile Valdoru', dostepna: true, wymaga: 'prolog-3' },
       { id: 'ludzie-2',  nazwa: 'Rozdział 2: Wycie na szlaku', dostepna: true, wymaga: 'ludzie-1' },
       { id: 'ludzie-3',  nazwa: 'Rozdział 3: Czarnobór', dostepna: true, wymaga: 'ludzie-2' },
-      { id: 'ludzie-4',  nazwa: 'Rozdział 4',  dostepna: false },
+      { id: 'ludzie-4',  nazwa: 'Rozdział 4: Próba Wortesa', dostepna: true, wymaga: 'ludzie-3' },
       { id: 'ludzie-5',  nazwa: 'Rozdział 5',  dostepna: false },
       { id: 'ludzie-6',  nazwa: 'Rozdział 6',  dostepna: false },
       { id: 'ludzie-7',  nazwa: 'Rozdział 7',  dostepna: false },
