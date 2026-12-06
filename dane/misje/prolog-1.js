@@ -28,8 +28,8 @@ MISJA('prolog-1', {
   // Tło rozgrywki: szeroka panorama. Lewa krawędź = początek misji, prawa = arena bossa.
   tlo: {
     obraz: 'assets/tla/prolog-1.jpg',
-    kolorDrogi: '#ab7846',                    // kolor ziemi, po której chodzą postacie
-    kolorTrawy: '#5c4b24'                     // kolor pasa pod drogą
+    kolorDrogi: '#5d4230',                    // kolor ziemi, po której chodzą postacie
+    kolorTrawy: '#3a3422'                     // kolor pasa pod drogą
   },
 
   start: 320,                                 // gdzie startuje bohater

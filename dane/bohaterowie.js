@@ -94,6 +94,7 @@ BOHATEROWIE.matrox = {
   wyglad: 'Szczupły łotrzyk w czarnej skórzanej zbroi, z głębokim kapturem i maską zakrywającą dolną część twarzy.',
   opis: 'Członek Bractwa Szarego Kruka — tajnej służby króla Kaza. Kruki potrafią wtopić się w tłum i uderzyć z cienia, zanim ktokolwiek zauważy, że tam byli. Matrox został wysłany na szlak, by zbadać ataki wilkołaków, i trafił do klatki Vlada. Od kiedy Redan go uwolnił, ma u niego dług, który zamierza spłacić.',
   drzewko: 'matrox',
+  odblokowanie: 'ludzie-2',   // pojawia się w menu Bohater dopiero po ukończeniu tej misji (uwolnienie z klatki)
   postac: 'matrox',
   skala: 0.56,
   zdrowie: 210,

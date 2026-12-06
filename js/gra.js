@@ -164,7 +164,12 @@ function nowaGra() {
 // kilka scen po kolei (każda może mieć własne tło, np. brama miasta, komnata króla)
 // gdy grasz innym bohaterem niż domyślny, jego miejsce w scenach zajmuje bohater domyślny (np. Redan zamiast Matroxa)
 function zamienPostac(n) { const D = BOHATEROWIE[M.bohaterDomyslny || 'redan']; if (n.towarzysz && D && D !== HB && n.postac === HB.postac) return Object.assign({}, n, { postac: D.postac }); return n; }
-function scenyKolejno(lista, i) {
+// płynne przejście (ściemnienie) między scenami z różnym tłem
+function przejscie(fn, d = .9) { G.przej = { t: fn ? 0 : d / 2, d, fn, zrob: !fn }; if (fn) G.stan = 'przejscie'; }
+function scenyKolejno(lista, i, juz) {
+  const zmiana = i > 0 && (i >= lista.length ? !!lista[i - 1].tlo : (lista[i].tlo || null) !== (lista[i - 1].tlo || null) || !!lista[i].bezBohatera !== !!lista[i - 1].bezBohatera);
+  if (zmiana && !juz) { przejscie(() => scenyKolejno(lista, i, true)); return; }
+  if (i === 0) przejscie(null);
   if (i >= lista.length) { G.ukryjBohatera = false; G.tloSceny = null; G.podlogaSceny = null; G.p.y = GROUND; G.npc = []; G.p.face = 1; tytul(M.kampaniaNazwa || M.nazwa, M.kampaniaNazwa ? M.nazwa : '', 3); return; }
   const S = lista[i]; G.ukryjBohatera = !!S.bezBohatera; G.tloSceny = S.tlo || null; G.podlogaSceny = S.tlo ? (S.podloga || 505) : null; G.p.y = G.podlogaSceny || GROUND; G.tloScenyZapas = S.tloZapas || null; if (S.tloZapas) obraz(S.tloZapas); G.npc = [];
   (S.postacie || []).map(zamienPostac).forEach(n => { if (n.towarzysz && G.tow && G.tow.postac === n.postac) { G.tow.x = M.start + (n.x != null ? n.x : 200); G.tow.face = n.patrzy || -1; return; } const x = M.start + (n.x != null ? n.x : 200); G.npc.push({ klatka: n.anim, postac: n.postac, x, y: G.podlogaSceny || GROUND, face: n.patrzy || (x > G.p.x ? -1 : 1), anim: {}, walk: 0, vx: 0, sk: n.skala }); });
@@ -914,18 +919,22 @@ function rysujHUD(c) {
   else if (!G.bossStart) { const kon = M.boss.x - 320 - M.start, pct = clamp((G.maxX - M.start) / kon, 0, 1), nap = M.kampaniaNazwa + ' · ' + M.nazwa;
     const PP = typeof PASEK_POSTEPU !== 'undefined' ? PASEK_POSTEPU : {}, rm = PP.ramka && obraz(PP.ramka), wp = PP.wypelnienie && obraz(PP.wypelnienie);
     let x, w, y, h, ty, tx;
-    if (rm) {   // ozdobna ramka (1054×321): pasek w środku, tabliczka na napis u góry
-      const fw = 400, s = fw / rm.naturalWidth, fx = W / 2 - fw / 2, fy = 2; c.drawImage(rm, fx, fy, fw, rm.naturalHeight * s);
-      x = fx + 231 * s; y = fy + 155.5 * s; w = 621.5 * s; h = 38 * s; tx = fx + 549 * s; ty = fy + 90 * s;
+    if (rm) {   // ozdobna ramka; współrzędne w pikselach obrazka z dane/ustawienia.js (PASEK_POSTEPU)
+      const fw = PP.szerokosc || 400, s = fw / rm.naturalWidth, fx = W / 2 - fw / 2, fy = 4, PS = PP.pasek || [231, 155.5, 621.5, 38], NP = PP.napis || [549, 90], PR = PP.procent; c.drawImage(rm, fx, fy, fw, rm.naturalHeight * s);
+      x = fx + PS[0] * s; y = fy + PS[1] * s; w = PS[2] * s; h = PS[3] * s; tx = fx + NP[0] * s; ty = fy + NP[1] * s;
       if (wp) { const sw = wp.naturalWidth * pct; if (sw > 1) c.drawImage(wp, 0, 0, sw, wp.naturalHeight, x, y, w * pct, h); } else { c.fillStyle = '#b0202a'; c.fillRect(x, y, w * pct, h); }
-      c.textAlign = 'center'; c.font = '700 12px Cinzel,serif'; c.fillStyle = '#000'; c.fillText(nap, tx + 1, ty + 1); c.fillStyle = '#f3dd92'; c.fillText(nap, tx, ty);
-      c.font = '700 10px Cinzel,serif'; c.textAlign = 'right'; c.fillStyle = '#000'; c.fillText(Math.round(pct * 100) + '%', x + w - 5, y + h / 2 + 4); c.fillStyle = '#fff'; c.fillText(Math.round(pct * 100) + '%', x + w - 6, y + h / 2 + 3); c.textAlign = 'center';
+      const tekst = PP.tylkoMisja ? M.nazwa : nap, maxW = (PP.napisSzer || 9999) * s; let fs = 12; c.font = '700 ' + fs + 'px Cinzel,serif'; while (fs > 8 && c.measureText(tekst).width > maxW) { fs--; c.font = '700 ' + fs + 'px Cinzel,serif'; }
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#000'; c.fillText(tekst, tx + 1, ty + 1); c.fillStyle = '#f3dd92'; c.fillText(tekst, tx, ty);
+      const ptxt = Math.round(pct * 100) + '%'; c.font = '700 10px Cinzel,serif';
+      if (PR) { c.fillStyle = '#000'; c.fillText(ptxt, fx + PR[0] * s + 1, fy + PR[1] * s + 1); c.fillStyle = '#ffd88a'; c.fillText(ptxt, fx + PR[0] * s, fy + PR[1] * s); }
+      else { c.textAlign = 'right'; c.fillStyle = '#000'; c.fillText(ptxt, x + w - 5, y + h / 2 + 1); c.fillStyle = '#fff'; c.fillText(ptxt, x + w - 6, y + h / 2); }
+      c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     } else {
       x = 300; w = 360; y = 26; h = 10; c.textAlign = 'center'; c.font = '700 13px Cinzel,serif'; c.fillStyle = '#000'; c.fillText(nap, W / 2 + 1, y - 7); c.fillStyle = '#f3dd92'; c.fillText(nap, W / 2, y - 8);
       bar(c, x, y, w, h, pct, '#d8b04a'); c.font = '700 14px Cinzel,serif'; c.fillStyle = '#fff'; c.fillText('Postęp: ' + Math.round(pct * 100) + '%', W / 2, y + 30);
     }
     G.fazy.forEach(f => { const fx2 = x + w * clamp((f.x - M.start) / kon, 0, 1); c.save(); c.translate(fx2, y + h / 2); c.rotate(Math.PI / 4); c.fillStyle = f.done ? '#ffd34a' : '#3a2a14'; c.strokeStyle = '#000'; c.lineWidth = 2; c.fillRect(-5, -5, 10, 10); c.strokeRect(-5, -5, 10, 10); c.restore(); });
-    if (G.faza >= 0) { const f = G.fazy[G.faza]; c.textAlign = 'center'; c.font = '600 13px "Alegreya Sans"'; c.fillStyle = '#000'; const ft = 'Faza ' + (G.faza + 1) + ': ' + f.nazwa + ' — fala ' + Math.max(1, G.fala) + '/' + f.fale.length; c.fillText(ft, W / 2 + 1, (rm ? 104 : 72) + 1); c.fillStyle = '#ffb070'; c.fillText(ft, W / 2, rm ? 104 : 72); }
+    if (G.faza >= 0) { const f = G.fazy[G.faza]; c.textAlign = 'center'; c.font = '600 13px "Alegreya Sans"'; c.fillStyle = '#000'; const ft = 'Faza ' + (G.faza + 1) + ': ' + f.nazwa + ' — fala ' + Math.max(1, G.fala) + '/' + f.fale.length; c.fillText(ft, W / 2 + 1, (rm ? 84 : 72) + 1); c.fillStyle = '#ffb070'; c.fillText(ft, W / 2, rm ? 84 : 72); }
     c.textAlign = 'left'; }
   KLAWISZE.forEach((k, i) => { const u = U(k); if (!u.typ) return; const x = W / 2 - 160 + i * 64, y = H - 66, cd = p.cd[k], max = u.odnowienie || 1; c.fillStyle = 'rgba(16,10,6,.85)'; c.strokeStyle = cd <= 0 ? '#d8b04a' : '#5a4220'; c.lineWidth = 2; c.beginPath(); rr(c, x, y, 54, 54, 7); c.fill(); c.stroke();
     const im = obraz(u.ikona); if (im) { const s = Math.min(58 / im.naturalWidth, 58 / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s; c.drawImage(im, x + 27 - iw / 2, y + 27 - ih / 2, iw, ih); } else ikonaTypu(c, u.typ, x + 27, y + 28);
@@ -998,6 +1007,7 @@ let last = 0, FPS = 60;
 function petla(now) {
   if (!wlaczona) return;
   const dt = Math.min(.05, (now - last) / 1000); FPS = FPS * .95 + (1 / Math.max(.001, (now - last) / 1000 || .016)) * .05; last = now;
+  if (G.przej && G.stan !== 'pauza') { const P = G.przej; P.t += dt; if (!P.zrob && P.t >= P.d / 2) { P.zrob = true; if (G.stan === 'przejscie') G.stan = 'gra'; P.fn(); } if (P.t >= P.d) G.przej = null; }
   if (G.stan === 'gra') {
     if (tap('pomin') && (G.dlg || G.dq.length)) { G.dlg = null; G.dq = []; glos(null); }
     if (tap('talenty')) otworzTalenty();
@@ -1010,9 +1020,10 @@ function petla(now) {
     else if (tap('dalej')) { if (!pelna) S.t = 99; else { S.i++; S.t = 0; graj(DZWIEKI_OGOLNE.dalejDialog, null); if (S.i >= S.linie.length) { glos(null); G.stan = 'gra'; const f = S.poKoncu; G.scena = null; if (f) f(); } else glos(S.linie[S.i]); } }
     const p = G.p; p.vx = 0; if (!p.onGround) { p.vy += 2100 * dt; fizyka(p, dt); } animujRedana(p, dt, G.t); aktualizujNpc(dt); if (G.boss) aktualizujBossa(G.boss, dt); aktualizujReszte(dt); aktualizujKamere(dt); G.shake = Math.max(0, G.shake - dt * 30);
   } else if (G.stan === 'film') { G.t += dt; if (tap('pomin') && G.film.t < 17) { G.film.t = Math.max(G.film.t, 16.5); } aktualizujFilm(dt); for (const e of G.enemies) if (!e.dead && !e.def.wolf) animujWroga(e, dt); aktualizujReszte(dt); aktualizujKamere(dt); G.shake = Math.max(0, G.shake - dt * 30);
-  } else if (G.stan === 'pauza' && !G.talentyOkno && tap('pauza')) wznow();
+  } else if (G.stan === 'pauza' && !G.talentyOkno && !G.opcjeOkno && tap('pauza')) wznow();
   else if (G.stan === 'smierc' || G.stan === 'wygrana') animujRedana(G.p, dt, G.t);
   rysuj(dt);
+  if (G.przej) { const a = clamp(1 - Math.abs(G.przej.t / G.przej.d * 2 - 1) * 1.15, 0, 1); ctx.setTransform(K, 0, 0, K, OX, OY); ctx.fillStyle = 'rgba(0,0,0,' + a + ')'; ctx.fillRect(0, 0, W, H); }
   for (const k in pressed) delete pressed[k];
   requestAnimationFrame(petla);
 }
@@ -1020,7 +1031,7 @@ function petla(now) {
 /* ---------- panele (pauza / śmierć / wygrana) ---------- */
 const panel = document.getElementById('graPanel');
 function pokazPanel(typ) {
-  const P = { pauza: ['Pauza', '', [['Wznów', wznow], ['Od punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
+  const P = { pauza: ['Pauza', '', [['Wznów', wznow], ['Opcje', otworzOpcje], ['Od punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     smierc: ['Poległeś', G.bossStart ? 'Wrócisz na arenę bossa z pełnym zdrowiem.' : G.cp > 0 ? 'Wrócisz na koniec fazy ' + G.cp + '.' : 'Wrócisz na początek misji.', [['Wróć do punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     wygrana: ['Misja ukończona', M.nazwa + ' · Pokonani wrogowie: ' + G.zabici + ' · Czas: ' + Math.floor(G.t / 60) + ':' + String(Math.floor(G.t % 60)).padStart(2, '0') + ' · Śmierci: ' + G.smierci, [['Wróć do kampanii', () => zakoncz(true)]]] }[typ];
   panel.innerHTML = `<div class="ramka okno"><h2></h2><p class="maly"></p><div class="graPrzyciski"></div></div>`;
@@ -1031,6 +1042,7 @@ function pokazPanel(typ) {
 // okno talentów w trakcie misji (gra stoi; resetować talentów tu nie można)
 function otworzTalenty() { if (G.stan !== 'gra' || !window.TALENTY_W_GRZE) return; G.stan = 'pauza'; G.talentyOkno = true;
   window.TALENTY_W_GRZE(M.bohater || 'redan', () => { G.talentyOkno = false; const r = G.p.hp / G.p.max; wczytajMody(); G.p.max = maxZdrowie(); G.p.hp = Math.min(G.p.max, Math.max(1, Math.round(G.p.max * r))); wznow(); }); }
+function otworzOpcje() { if (!window.OPCJE_W_GRZE) return; panel.classList.remove('on'); G.opcjeOkno = true; window.OPCJE_W_GRZE(() => { G.opcjeOkno = false; pokazPanel('pauza'); }); }
 function pauza() { if (G.stan !== 'gra') return; G.stan = 'pauza'; pokazPanel('pauza'); }
 function wznow() { panel.classList.remove('on'); G.stan = 'gra'; last = performance.now(); }
 function odrodz() {

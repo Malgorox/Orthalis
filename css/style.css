@@ -228,7 +228,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .bohOpis dt{font:700 13px Cinzel,serif;color:var(--zloto)}
 .bohOpis dd{margin:0}
 /* okno talentów w trakcie misji */
-#ekBohater.nakladka{position:fixed;z-index:30;background:rgba(5,3,8,.82);animation:none;overflow:auto;justify-content:flex-start}
+#ekBohater.nakladka,#ekOpcje.nakladka{position:fixed;z-index:30;background:rgba(5,3,8,.82);animation:none;overflow:auto;justify-content:flex-start}
 /* wybór towarzysza przed misją */
 .towWybor{margin:6px 0 10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .towWybor:empty{display:none}
@@ -240,3 +240,24 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #ekBohater.nakladka .bohZakladki{display:none}
 .sterPrzel{display:block;margin:2px auto 8px;background:none;border:1px solid #6b5530;border-radius:6px;color:#e8d49a;font:700 13px Cinzel,serif;padding:5px 14px;cursor:pointer}
 .sterPrzel:hover{border-color:#d8b04a;background:rgba(80,60,20,.35)}
+/* Kronika świata */
+#ekKronika{flex-direction:column;gap:12px}
+.kronZakladki{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.kronZakladki .on{border-color:var(--zloto);color:#fff3c4;box-shadow:0 0 12px rgba(216,176,74,.35)}
+.kronLista{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.kronPoz{display:flex;align-items:center;gap:10px;text-align:left;background:#120c08;border:2px solid #4a3418;border-radius:8px;padding:8px 10px;cursor:pointer;color:inherit}
+.kronPoz img,.kronPoz i{width:44px;height:44px;border-radius:6px;flex:none;object-fit:cover;background:radial-gradient(circle,#3a2a18,#0e0a07);border:1px solid #000}
+.kronPoz span{display:flex;flex-direction:column}
+.kronPoz b{font:700 14px Cinzel,serif;color:var(--zloto2)}
+.kronPoz small{font-size:13px;opacity:.75}
+.kronPoz.cien b{color:#6d6253}.kronPoz.on{border-color:var(--zloto);box-shadow:0 0 14px rgba(216,176,74,.35)}
+.kronMapa{width:min(1100px,96vw);max-height:80vh;overflow:auto;background:rgba(14,9,6,.85)}
+.kronMapa:before,.kronMapa:after{display:none}
+.mapaObraz{position:relative}.mapaObraz img{width:100%;display:block;border-radius:6px;border:1px solid #000}
+.mapaPunkt{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#d8b04a;border:2px solid #2a1a08;box-shadow:0 0 10px #000;cursor:pointer;padding:0}
+.mapaPunkt span{position:absolute;left:50%;top:18px;transform:translateX(-50%);white-space:nowrap;font:700 12px Cinzel,serif;color:#f3dd92;text-shadow:0 0 4px #000,0 0 4px #000}
+.mapaPunkt.on{background:#fff3c4;box-shadow:0 0 14px #d8b04a}
+.mapaOpis{margin-top:10px;font-size:16px}
+.mapaPunkt.krol{width:20px;height:20px;background:radial-gradient(circle,#fff3c4,#d8b04a 60%,#8a6420)}
+.mapaPunkt.krol span{font-size:17px;top:21px;color:#ffe9a8;letter-spacing:.06em;text-transform:uppercase}
+.mapaOpis h3{font:700 20px Cinzel,serif;color:var(--zloto);margin:0 0 4px}

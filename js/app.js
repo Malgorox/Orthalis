@@ -184,7 +184,7 @@ function klatka(t) {
 requestAnimationFrame(klatka);
 
 /* ---------- przejścia między ekranami ---------- */
-const TLO_EKRANU = { ekLogin: 'logowanie', ekMenu: 'menu', ekOpcje: 'menu', ekSterowanie: 'menu', ekBestiariusz: 'kampania', ekBohater: 'kampania', ekKampania: 'kampania', ekMisja: 'kampania', ekGra: 'kampania' };
+const TLO_EKRANU = { ekLogin: 'logowanie', ekMenu: 'menu', ekOpcje: 'menu', ekSterowanie: 'menu', ekBestiariusz: 'kampania', ekKronika: 'kampania', ekBohater: 'kampania', ekKampania: 'kampania', ekMisja: 'kampania', ekGra: 'kampania' };
 let aktualne = null;
 function pokaz(id) {
   if (id === aktualne) return;
@@ -198,6 +198,7 @@ function pokaz(id) {
     if (id === 'ekOpcje') rysujOpcje();
     if (id === 'ekSterowanie') { sluchaj = null; rysujKlawisze('#klawisze', bohSter(), false); }
     if (id === 'ekBestiariusz') rysujBestiariusz();
+    if (id === 'ekKronika') rysujKronike();
     if (id === 'ekBohater') rysujBohatera();
     if (id === 'ekMenu') kropkaPunktow();
     z.classList.remove('on');
@@ -307,7 +308,7 @@ addEventListener('keydown', e => {
   sluchaj = null; rysujKlawisze('#klawisze', bohSter(), false);
 }, true);
 // Esc = „Wróć” w menu
-const WSTECZ = { ekBohater: 'ekMenu', ekSterowanie: 'ekMenu', ekOpcje: 'ekMenu', ekBestiariusz: 'ekMenu', ekKampania: 'ekMenu', ekMisja: 'ekKampania' };
+const WSTECZ = { ekBohater: 'ekMenu', ekSterowanie: 'ekMenu', ekOpcje: 'ekMenu', ekBestiariusz: 'ekMenu', ekKronika: 'ekMenu', ekKampania: 'ekMenu', ekMisja: 'ekKampania' };
 addEventListener('keydown', e => { if (e.code === 'Escape' && !sluchaj && WSTECZ[aktualne]) { e.preventDefault(); pokaz(WSTECZ[aktualne]); } });
 $('#klDomyslne').onclick = () => { OPC.klawisze = JSON.parse(JSON.stringify(DOMYSLNE_KL)); sluchaj = null; zapis.set('orthalis2_opcje', OPC); rysujKlawisze('#klawisze', bohSter(), false); };
 rysujKlawisze('#klawisze', bohSter(), false);
@@ -346,9 +347,9 @@ function rysujOpcje() {
 /* ---------- towarzysz (pole towarzysze w pliku misji) ---------- */
 let wybTow = {};   // misja -> wybrany towarzysz ('' = bez)
 let wybGracz = {};  // misja -> kim grasz (pole grywalni w pliku misji)
-function grywalni(m) { return (m.grywalni || []).filter(id => BOHATEROWIE[id]); }
+function grywalni(m) { return (m.grywalni || []).filter(id => BOHATEROWIE[id] && odblokowany(id)); }
 function kimGrasz(m) { if (m.bohaterDomyslny === undefined) m.bohaterDomyslny = m.bohater || 'redan'; const g = grywalni(m), w = wybGracz[wybMisja]; return g.includes(w) ? w : m.bohaterDomyslny; }
-function listaTow(m) { const g = grywalni(m), boh = kimGrasz(m); return (g.length ? g.concat((m.towarzysze || []).filter(id => !g.includes(id))) : (m.towarzysze || [])).filter(id => BOHATEROWIE[id] && id !== boh); }
+function listaTow(m) { const g = grywalni(m), boh = kimGrasz(m); return (g.length ? g.concat((m.towarzysze || []).filter(id => !g.includes(id))) : (m.towarzysze || [])).filter(id => BOHATEROWIE[id] && odblokowany(id) && id !== boh); }
 function rysujTowarzyszy(m) {
   const el = $('#towarzyszWybor'); if (!el) return; const lista = listaTow(m), g = grywalni(m), boh = kimGrasz(m);
   const mid = wybMisja; if (!lista.length && g.length < 2) { el.innerHTML = ''; return; } if (wybTow[mid] === undefined || (wybTow[mid] && !lista.includes(wybTow[mid]))) wybTow[mid] = lista[0] || '';
@@ -410,7 +411,9 @@ function dodajPD(id, ile, poziomMisji) {
 window.ROZWOJ_API = { mody: modyBoh, dodajPD, poziom: id => poziomZPD(stanBoh(id).pd), punkty: punktyBoh };
 function kropkaPunktow() { const k = $('#punktyKropka'); if (!k) return; const n = bohZDrzewkiem().reduce((a, id) => a + Math.max(0, punktyBoh(id)), 0); k.textContent = n > 0 ? n : ''; k.style.display = n > 0 ? '' : 'none'; }
 let bohWyb = null, talWyb = null;
-const bohZDrzewkiem = () => Object.keys(BOHATEROWIE).filter(i => BOHATEROWIE[i].drzewko && typeof TALENTY !== 'undefined' && TALENTY[BOHATEROWIE[i].drzewko]);
+// bohater z polem odblokowanie: 'id-misji' pojawia się dopiero po jej ukończeniu (bez spoilerów)
+const odblokowany = id => { const B = BOHATEROWIE[id]; if (!B || !B.odblokowanie) return !!B; const P = USER && DB.konta[USER] && DB.konta[USER].postep || {}; return !!P[B.odblokowanie]; };
+const bohZDrzewkiem = () => Object.keys(BOHATEROWIE).filter(i => odblokowany(i) && BOHATEROWIE[i].drzewko && typeof TALENTY !== 'undefined' && TALENTY[BOHATEROWIE[i].drzewko]);
 function rysujBohatera() {
   const ids = bohZDrzewkiem(); bohWyb = bohWyb && BOHATEROWIE[bohWyb] ? bohWyb : ids[0];
   const id = bohWyb, H = BOHATEROWIE[id], st = stanBoh(id), P = poziomZPD(st.pd), D = drzewkoBoh(id), m = modyBoh(id), pkt = punktyBoh(id);
@@ -441,6 +444,12 @@ function rysujBohatera() {
 }
 // Talenty w trakcie misji: to samo okno jako nakładka na grę. Bez resetu; prawy przycisk cofa tylko punkty dodane teraz.
 let wMisji = null;
+// Opcje otwierane z pauzy w trakcie misji
+let wOpcjach = null;
+window.OPCJE_W_GRZE = poZamknieciu => { wOpcjach = { fn: poZamknieciu }; const E = $('#ekOpcje'); E.classList.add('nakladka', 'on'); rysujOpcje(); E.querySelector('[data-idz=ekMenu]').textContent = 'Wróć do pauzy'; };
+function zamknijOpcjeWGrze() { if (!wOpcjach) return; const f = wOpcjach.fn; wOpcjach = null; const E = $('#ekOpcje'); E.classList.remove('nakladka', 'on'); E.querySelector('[data-idz=ekMenu]').textContent = 'Wróć'; if (f) f(); }
+document.addEventListener('click', e => { if (wOpcjach && e.target.closest('#ekOpcje [data-idz=ekMenu]')) { e.preventDefault(); e.stopImmediatePropagation(); zamknijOpcjeWGrze(); } }, true);
+addEventListener('keydown', e => { if (!wOpcjach) return; if (e.code === 'KeyF') return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && (e.code === 'Escape' || (OPC.klawisze.pauza || []).includes(e.code))) zamknijOpcjeWGrze(); }, true);
 window.TALENTY_W_GRZE = (id, poZamknieciu) => {
   bohWyb = id; talWyb = null; wMisji = { snap: Object.assign({}, stanBoh(id).talenty), fn: poZamknieciu };
   const E = $('#ekBohater'); E.classList.add('nakladka', 'on'); $('#bohReset').style.display = 'none'; E.querySelector('.wstecz').textContent = 'Wróć do walki';
@@ -487,6 +496,33 @@ function rysujBestiariusz() {
   if (!od[w.id]) { box.innerHTML = '<div class="znacznik">' + (w.boss ? 'BOSS' : 'PRZECIWNIK') + '</div><h2>???</h2><div class="bestObraz" id="bestIlu"></div><p class="lore">Jeszcze nie spotkałeś tego przeciwnika. Przejdź etap, w którym się pojawia, aby odkryć wpis.</p>'; const im = obrazWpisu(w, true); im.style.filter = 'brightness(0) opacity(.7)'; $('#bestIlu').appendChild(im); return; }
   box.innerHTML = `<div class="znacznik">${w.boss ? 'BOSS' : 'PRZECIWNIK'}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.ranga || '')}</div>${w.trudnosc ? `<div class="bestTrud">Trudność ${gwiazdki(w.trudnosc)}</div>` : ''}<div class="bestObraz" id="bestIlu"></div>${statystyki(w)}${w.bron || w.wyglad ? `<dl>${w.bron ? `<dt>Broń</dt><dd>${esc(w.bron)}</dd>` : ''}${w.wyglad ? `<dt>Wygląd</dt><dd>${esc(w.wyglad)}</dd>` : ''}</dl>` : ''}<div class="maly">Historia</div><p class="lore">${esc(w.opis)}</p>`;
   $('#bestIlu').appendChild(obrazWpisu(w, true));
+}
+
+/* ---------- Kronika świata (dane/kronika.js) ---------- */
+let kronDzial = null, kronWpis = null, kronPunkt = null;
+const kronOdkryty = w => { if (!w.odblokowanie) return true; const P = USER && DB.konta[USER] && DB.konta[USER].postep || {}; return !!P[w.odblokowanie]; };
+const akapity = t => String(t || '').split(/\n\n+/).map(a => '<p class="lore">' + esc(a) + '</p>').join('');
+function rysujKronike() {
+  if (typeof KRONIKA === 'undefined') return; const K = KRONIKA, dz = K.dzialy || [];
+  if (!kronDzial) kronDzial = (dz[0] || {}).id || 'mapa';
+  $('#kronZakladki').innerHTML = dz.map(d => `<button class="przycisk ciemny maly${d.id === kronDzial ? ' on' : ''}" data-kdz="${d.id}">${esc(d.nazwa)}</button>`).join('') + `<button class="przycisk ciemny maly${kronDzial === 'mapa' ? ' on' : ''}" data-kdz="mapa">Mapa świata</button>`;
+  $$('[data-kdz]').forEach(b => b.onclick = () => { kronDzial = b.dataset.kdz; kronWpis = null; kronPunkt = null; rysujKronike(); });
+  const mapa = kronDzial === 'mapa'; $('#kronUklad').style.display = mapa ? 'none' : ''; $('#kronMapa').style.display = mapa ? '' : 'none';
+  if (mapa) { const M = K.mapa || {}, pk = (M.punkty || []).filter(kronOdkryty), el = $('#kronMapa');
+    if (!M.obraz) { el.innerHTML = '<h2>Mapa świata</h2><p class="lore">Kartografowie wciąż szkicują tę mapę. Wkrótce pojawi się tutaj.</p>' + (pk.length ? '<p class="lore">Znane miejsca: ' + pk.map(p => '<b>' + esc(p.nazwa) + '</b>').join(', ') + '.</p>' : ''); return; }
+    const wyb = kronPunkt != null && pk[kronPunkt], wpisOk = wyb && wyb.wpis && dz.some(d => (d.wpisy || []).some(w => w.id === wyb.wpis && kronOdkryty(w)));
+    el.innerHTML = `<div class="mapaObraz"><img src="${esc(M.obraz)}" alt="Mapa świata">${pk.map((p, i) => `<button class="mapaPunkt ${p.typ === 'krolestwo' ? 'krol' : ''}${kronPunkt === i ? ' on' : ''}" data-mp="${i}" style="left:${p.x}%;top:${p.y}%" title="${esc(p.nazwa)}"><span>${esc(p.nazwa)}</span></button>`).join('')}</div>`
+      + `<div class="mapaOpis">${wyb ? '<h3>' + esc(wyb.nazwa) + '</h3><p class="lore">' + esc(wyb.opis || '') + '</p>' + (wpisOk ? '<button class="przycisk ciemny maly" id="mapaWpis">Czytaj w kronice</button>' : '') : '<p class="lore">' + esc(M.opis || '') + ' Kliknij miejsce na mapie, aby dowiedzieć się więcej.</p>'}</div>`;
+    $$('[data-mp]').forEach(b => b.onclick = () => { kronPunkt = +b.dataset.mp; rysujKronike(); });
+    const bw = $('#mapaWpis'); if (bw) bw.onclick = () => { const d = dz.find(d => (d.wpisy || []).some(w => w.id === wyb.wpis)); kronDzial = d.id; kronWpis = wyb.wpis; kronPunkt = null; rysujKronike(); }; return; }
+  const D = dz.find(d => d.id === kronDzial) || dz[0]; if (!D) return; const wp = D.wpisy || [];
+  $('#kronDzial').textContent = D.nazwa; $('#kronLicznik').textContent = 'Odkryto ' + wp.filter(kronOdkryty).length + ' z ' + wp.length;
+  $('#kronLista').innerHTML = wp.map(w => { const o = kronOdkryty(w); return `<button class="kronPoz${o ? '' : ' cien'}${kronWpis === w.id ? ' on' : ''}" data-kw="${w.id}">${w.ikona && o ? `<img src="${esc(w.ikona)}" alt="">` : '<i></i>'}<span><b>${o ? esc(w.nazwa) : '???'}</b><small>${o ? esc(w.podtytul || '') : 'Nieodkryte'}</small></span></button>`; }).join('');
+  $$('[data-kw]').forEach(b => b.onclick = () => { kronWpis = b.dataset.kw; rysujKronike(); });
+  const w = wp.find(x => x.id === kronWpis), box = $('#kronOpis');
+  if (!w) { box.innerHTML = `<h2>${esc(D.nazwa)}</h2>${akapity(D.opis)}<p class="lore">Nowe wpisy odkrywasz, przechodząc kolejne misje.</p>`; return; }
+  if (!kronOdkryty(w)) { box.innerHTML = '<h2>???</h2><p class="lore">Ten fragment historii jest jeszcze ukryty. Graj dalej, aby go odkryć.</p>'; return; }
+  box.innerHTML = `<div class="znacznik">${esc(D.nazwa.toUpperCase())}</div><h2>${esc(w.nazwa)}</h2><div class="maly">${esc(w.podtytul || '')}</div>${w.obraz ? `<div class="bestObraz"><img src="${esc(w.obraz)}" alt=""></div>` : ''}${akapity(w.opis)}`;
 }
 
 /* ---------- start ---------- */

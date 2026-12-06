@@ -1,0 +1,110 @@
+// ============================================================
+//  ORTHALIS — KRONIKA ŚWIATA (lore: Moce, Bóstwa, Królestwa, Krainy, Frakcje, Mapa)
+//  Każdy dział ma listę wpisów. Kolejność tutaj = kolejność w księdze.
+//  odblokowanie: id misji, po której ukończeniu wpis się odkrywa ('' = widoczny od początku).
+//               Dzięki temu gracz nie dostaje spoilerów.
+//  ikona:  kwadratowy obrazek w kafelku (np. 256×256), obraz: duża grafika w opisie ('' = brak)
+//  podtytul: krótki dopisek pod nazwą, opis: tekst wpisu (akapity rozdziel znakiem \n\n)
+// ============================================================
+
+const KRONIKA = {
+  dzialy: [
+    { id: 'moce', nazwa: 'Moce', opis: 'Pierwotne siły, z których czerpie magia Orthalis. Mieszkańcy świata znają je tylko z legend, modlitw i skutków — mało kto rozumie, czym naprawdę są.',
+      wpisy: [
+        { id: 'natura', nazwa: 'Natura', podtytul: 'Moc życia i dzikiej przyrody', odblokowanie: 'ludzie-3',
+          ikona: '', obraz: '',
+          opis: 'Najstarsza z Mocy, jakie znają mieszkańcy Orthalis. Płynie w lasach i rzekach, w zwierzętach i w każdej żywej istocie. Druidzi i zielarze mówią o niej jak o oddechu świata — czymś, co było przed królestwami i będzie po nich.\n\nNatura nie jest ani dobra, ani zła. Ma jednak swoje prawa: łowca bierze tyle, ile potrzebuje, las odbiera to, co mu zabrano, a krew przelana bez potrzeby woła o odpłatę. Kto łamie te prawa, ściąga na siebie gniew jej strażników.\n\nNajstraszniejszym dowodem tego gniewu jest klątwa wilkołactwa. Uczeni z Kazoranu długo uważali ją za chorobę. Dopiero dziennik odnaleziony na szlaku do Nerudii pokazał, że to wyrok — wydany przez samą Naturę.' }
+      ] },
+
+    { id: 'bostwa', nazwa: 'Bóstwa', opis: 'Istoty, które władają Mocami. Ludzie oddają im cześć, boją się ich albo nie wierzą w nie wcale — aż do dnia, w którym zobaczą skutki ich woli.',
+      wpisy: [
+        { id: 'wortes', nazwa: 'Wortes', podtytul: 'Bóg Natury w postaci wilka', odblokowanie: 'ludzie-3',
+          ikona: '', obraz: '',
+          opis: 'Bóstwo Natury, które ukazuje się pod postacią ogromnego wilka o oczach jak dwa księżyce. Myśliwi z pogranicza zostawiają mu na skraju lasu pierwszy upolowany kawałek mięsa, a pasterze wierzą, że to on decyduje, która wataha przeżyje zimę.\n\nWortes strzeże praw, którymi rządzi się dzika przyroda. Według dziennika odnalezionego przy Vladzie pierwszy z ludzi, który pogwałcił te prawa, ściągnął na siebie jego klątwę. Przeklęty zmienił się w bestię — pół człowieka, pół wilka — i zaczął zarażać innych. Tak narodziły się wilkołaki, które dziś nękają szlaki między Kazoranem a Nerudią.\n\nCzy klątwę można zdjąć? Dziennik wspomina o kimś, kto podobno zna lekarstwo — o tajemniczym Panu X.' }
+      ] },
+
+    { id: 'krolestwa', nazwa: 'Królestwa', opis: 'Państwa i ludy Orthalis — ich władcy, sojusze i rany, które wciąż się nie zagoiły.',
+      wpisy: [
+        { id: 'valdor', nazwa: 'Valdor', podtytul: 'Królestwo ludzi · władca: król Mael', odblokowanie: '',
+          ikona: '', obraz: '',
+          opis: 'Ludzkie królestwo leżące na żyznych równinach zachodniej części kontynentu, między Mroźnymi Turniami a wielką rzeką. Jego stolica — zamek o czerwonych dachach otoczony polami i wioskami — przez pokolenia uchodziła za nie do zdobycia.\n\nValdor słynął z dyscypliny swojej armii i z królewskich puszkarzy, którzy jako pierwsi na Orthalis nauczyli się okiełznać proch. To właśnie w szeregach tej armii zaczyna służbę młody rekrut Redan, pod okiem kapitana Lorata.\n\nKrólestwem władał król Mael — rozważny, lecz zbyt ufny wobec spokoju, który trwał za długo.' },
+        { id: 'valdor_upadek', nazwa: 'Upadek Valdoru', podtytul: 'Dzień, w którym przemówiło działo', odblokowanie: 'ludzie-1',
+          ikona: '', obraz: '',
+          opis: 'Balkar, wygnany mistrz puszkarzy, latami budował w górach działo zdolne dosięgnąć stolicy. Gdy Redan dotarł do jego twierdzy, było już za późno — umierający Balkar zdążył odpalić lont.\n\nPocisk spadł na Valdor, a gdy mury jeszcze płonęły, ludzie Balkara wdarli się do miasta, by grabić wszystko, co nie spłonęło. Kapitan Lorat i resztki straży bronili się przy ostatniej barykadzie. Lorat kazał Redanowi wyprowadzić cywilów do Kazoranu, a sam został, by osłonić ich ucieczkę. Zginął z okrzykiem na ustach: „Za chwałę Valdoru!”.\n\nKról Mael ocalał — wyruszył do Kazoranu jeszcze przed szturmem. Valdor nie ma dziś stolicy, lecz ma króla i ludzi, którzy przysięgli ją odzyskać.' },
+        { id: 'kazoran', nazwa: 'Kazoran', podtytul: 'Królestwo ludzi · władca: król Kaz', odblokowanie: 'ludzie-2',
+          ikona: '', obraz: '',
+          opis: 'Ludzkie królestwo w samym sercu kontynentu, za wielką rzeką na wschód od Valdoru. Jego stolica to okrągła twierdza o potrójnych murach, zbudowana na skrzyżowaniu najważniejszych szlaków handlowych Orthalis. Przez jej bramy przechodzi krasnoludzkie żelazo z Nerudii, zboże z zachodu i towary z portów na południu.\n\nKról Kaz jest kupcem równie dobrym, co władcą — wie, że siła Kazoranu leży w otwartych drogach. Na jego dworze służy królewska Czarodziejka, a w cieniu działa Bractwo Szarego Kruka.\n\nTo tu schronili się ocaleni z Valdoru. Kaz obiecał pomóc odzyskać utracone królestwo, ale postawił warunek: najpierw szlaki do Nerudii muszą znów być bezpieczne.' },
+        { id: 'nerudia', nazwa: 'Nerudia', podtytul: 'Królestwo krasnoludów', odblokowanie: 'ludzie-2',
+          ikona: '', obraz: '',
+          opis: 'Krasnoludzkie królestwo wykute w górach na północnym wschodzie. Jego bramy otwierają się prosto w skałę, a za nimi ciągną się kopalnie, kuźnie i podziemne hale, do których obcy rzadko mają wstęp.\n\nNerudia od pokoleń handluje z Kazoranem — oddaje żelazo, stal i broń w zamian za zboże, drewno i sól. Szlak łączący oba królestwa jest dla nich jak żyła, którą płynie życie.\n\nOdkąd na szlaku grasują wilkołaki, karawany przestały docierać do celu. Krasnoludy zamknęły bramy i czekają. Nikt nie wie, jak długo ich cierpliwość wytrzyma.' }
+      ] },
+
+    { id: 'krainy', nazwa: 'Krainy', opis: 'Góry, lasy i szlaki, przez które prowadzi droga bohaterów.',
+      wpisy: [
+        { id: 'czerwona_przelecz', nazwa: 'Czerwona Przełęcz', podtytul: 'Rdzawe góry na południe od Valdoru', odblokowanie: '',
+          ikona: '', obraz: '',
+          opis: 'Pasmo gór o skałach koloru zaschniętej krwi, przez które biegnie najkrótsza droga z Valdoru na południowe wybrzeże. Kupcy przez lata płacili tu myto armii króla, dopóki po wojnie przełęczy nie zajęli bandyci.\n\nGarros zbudował w sercu przełęczy osadę otoczoną palisadą i ozdobioną czaszkami. Jego ludzie łupili karawany z żelazem i prochem — nikt w Valdorze nie zastanawiał się, po co bandytom tyle prochu.\n\nTu Redan stoczył swoją pierwszą prawdziwą walkę.' },
+        { id: 'mrozne_turnie', nazwa: 'Mroźne Turnie', podtytul: 'Ośnieżone góry na zachodzie', odblokowanie: 'prolog-2',
+          ikona: '', obraz: '',
+          opis: 'Najwyższe góry zachodu, na których śnieg nie topnieje nawet latem. Wąskie ścieżki biegną tu nad przepaściami, a mosty linowe kołyszą się na wietrze, który potrafi zrzucić człowieka ze skały.\n\nPasterze opowiadają o wilkach górskich większych niż gdziekolwiek indziej i o Nadu — bestii z żelazną obrożą, która pilnowała szlaku lepiej niż jakikolwiek oddział. Ktoś celowo uczynił z tych gór mur, przez który nie miał się przedostać nikt nieproszony.' },
+        { id: 'twierdza_balkara', nazwa: 'Twierdza Balkara', podtytul: 'Stara warownia pośród mgieł', odblokowanie: 'prolog-3',
+          ikona: '', obraz: '',
+          opis: 'Zapomniana warownia wysoko w Mroźnych Turniach, ukryta wśród mgieł i lodu. Kiedyś strzegła zachodniej granicy Valdoru, potem przez lata stała pusta.\n\nBalkar zamienił ją w kuźnię zemsty. Gromadził tu proch, żelazo i wyrzutków, a na najwyższym murze ustawił działo wymierzone prosto w stolicę. Z twierdzy widać Valdor — maleńki w oddali, ale wystarczająco blisko.' },
+        { id: 'szlak_nerudii', nazwa: 'Szlak do Nerudii', podtytul: 'Droga handlowa Kazoranu', odblokowanie: 'ludzie-2',
+          ikona: '', obraz: '',
+          opis: 'Kamienny trakt łączący Kazoran z krasnoludzką Nerudią. Jeszcze niedawno ciągnęły nim karawany, a w przydrożnych obozach paliły się ogniska kupców.\n\nDziś szlak jest pusty. Wozy stoją porzucone, płótna podarte, a na pniach drzew widać ślady pazurów. Wilkołaki pod wodzą Vlada, Krwawego Kła, polowały tu nocą, a jeńców trzymały w klatkach. W jednej z nich Redan znalazł Matroxa.' },
+        { id: 'czarnobor', nazwa: 'Czarnobór', podtytul: 'Przeklęta puszcza na wschodzie', odblokowanie: 'ludzie-3',
+          ikona: '', obraz: '',
+          opis: 'Ogromny, wiecznie mroczny las na wschód od szlaku do Nerudii, ciągnący się aż do morza. Drzewa są tu czarne i powykręcane, mgła nie znika nawet w południe, a świecące grzyby dają jedyne światło. Legendy mówią, że kto wejdzie do Czarnoboru, nie wraca żywy.\n\nW głębi puszczy rośnie drzewo o czerwonej koronie, widoczne nawet na mapach kartografów. Nikt nie wie, co się przy nim kryje.\n\nDrogi strzegł szaman Morgrim, w którego ciało wrósł las. Według mapy z dziennika gdzieś za nim kryje się Pan X.' }
+      ] },
+
+    { id: 'frakcje', nazwa: 'Frakcje', opis: 'Bractwa, bandy i tajne organizacje, które pociągają za sznurki na Orthalis.',
+      wpisy: [
+        { id: 'bandyci_garrosa', nazwa: 'Bandyci z Czerwonej Przełęczy', podtytul: 'Banda Garrosa', odblokowanie: 'prolog-1',
+          ikona: '', obraz: '',
+          opis: 'Po wojnie, która spustoszyła pogranicze, wielu ludzi zostało bez domu i pracy. Część z nich znalazła miejsce pod czerwonym sztandarem Garrosa: dawni chłopi, złodzieje, dezerterzy i najemnicy.\n\nBanda trzymała w garści całą Czerwoną Przełęcz. Bandyci rabowali, Nożownicy pilnowali leśnych ścieżek, a Zbiry zastraszały kupców. Garros, ze swoim tasakiem zwanym Długiem Krwi, rządził nimi strachem.\n\nDopiero list w jego sakwie zdradził prawdę: banda była tylko zasłoną, a rozkazy przychodziły od Balkara.' },
+        { id: 'ludzie_balkara', nazwa: 'Ludzie Balkara', podtytul: 'Armia z górskiej twierdzy', odblokowanie: 'prolog-3',
+          ikona: '', obraz: '',
+          opis: 'Wyrzutki, które Balkar zebrał w Mroźnych Turniach: najemnicy, bandyci i jego najwierniejsi — Prochownicy, szaleńcy rzucający garnkami z prochem, gotowi spłonąć razem z wrogiem.\n\nBalkar był niegdyś królewskim mistrzem puszkarzy Valdoru. Wygnany za mieszanie prochu z zakazaną alchemią, poprzysiągł zemstę. Jego ludzie wierzyli w nią tak samo jak on — nawet po jego śmierci ruszyli na płonącą stolicę.' },
+        { id: 'bractwo_kruka', nazwa: 'Bractwo Szarego Kruka', podtytul: 'Tajna służba króla Kaza', odblokowanie: 'ludzie-3',
+          ikona: '', obraz: '',
+          opis: 'Tajna organizacja, która służy królowi Kazowi jako jego oczy, uszy i — gdy trzeba — ostrze. Kruki potrafią wtopić się w tłum, zniknąć w cieniu i uderzyć, zanim ktokolwiek zauważy, że tam byli.\n\nO Bractwie mówi się szeptem nawet na dworze Kazoranu. Jego członkowie nie noszą herbów, a ich imion nie zapisuje się w żadnych księgach. Gdy któryś zginie, król mówi tylko, że „stracił kolejnego Kruka”.\n\nJednym z nich jest Matrox, wysłany na szlak do Nerudii, by zbadać ataki wilkołaków. Trafił do klatki Vlada i zawdzięcza życie Redanowi.' }
+      ] }
+  ],
+
+  // ----------------------------------------------------------
+  //  MAPA ŚWIATA. punkty: x, y = położenie w procentach obrazka (0–100).
+  //  typ: 'krolestwo' (duży napis) albo 'miejsce' (mały napis). wpis: id wpisu w kronice (przycisk "Czytaj w kronice").
+  //
+  //  Układ kontynentu (do pilnowania spójności przy nowych krainach):
+  //   zachód: Mroźne Turnie z Twierdzą Balkara · środek-zachód: Valdor (równiny, pola)
+  //   na południe od Valdoru: Czerwona Przełęcz · wielka rzeka oddziela Valdor od Kazoranu
+  //   środek: Kazoran (okrągła twierdza na skrzyżowaniu szlaków) · północny wschód: góry Nerudii
+  //   wschód: Czarnobór aż do morza (z drzewem o czerwonej koronie)
+  //  WOLNE MIEJSCA na przyszłe krainy: osada na północy nad rzeką (ok. x 30, y 18), jezioro na północy (x 44, y 30),
+  //   nadmorskie miasteczko na południu (x 56, y 87), półwysep na południu (x 45, y 80), wyspy na południowym wschodzie
+  //   (x 70, y 82 i x 76, y 66), niziny na zachodnim wybrzeżu (x 12, y 75), dalekie ziemie za morzem.
+  // ----------------------------------------------------------
+  mapa: {
+    obraz: 'assets/kronika/mapa.jpg',
+    opis: 'Mapa zachodniej części Orthalis, kreślona przez kartografów Kazoranu. Miejsca pojawiają się na niej w miarę, jak poznajesz świat.',
+    punkty: [
+      { nazwa: 'Valdor', typ: 'krolestwo', x: 34.5, y: 37, odblokowanie: '', wpis: 'valdor',
+        opis: 'Ludzkie królestwo króla Maela na żyznych równinach zachodu. Stolica o czerwonych dachach przez pokolenia uchodziła za nie do zdobycia.' },
+      { nazwa: 'Czerwona Przełęcz', typ: 'miejsce', x: 34, y: 66, odblokowanie: '', wpis: 'czerwona_przelecz',
+        opis: 'Rdzawe góry na południe od Valdoru. Siedlisko bandy Garrosa, przez które biegnie droga na południowe wybrzeże.' },
+      { nazwa: 'Mroźne Turnie', typ: 'miejsce', x: 12, y: 52, odblokowanie: 'prolog-2', wpis: 'mrozne_turnie',
+        opis: 'Ośnieżone góry zachodu z wąskimi ścieżkami nad przepaściami. Tu grasował Nadu.' },
+      { nazwa: 'Twierdza Balkara', typ: 'miejsce', x: 14, y: 30, odblokowanie: 'prolog-3', wpis: 'twierdza_balkara',
+        opis: 'Stara warownia wysoko w Mroźnych Turniach. Z jej murów działo Balkara zbombardowało Valdor.' },
+      { nazwa: 'Kazoran', typ: 'krolestwo', x: 56.5, y: 46, odblokowanie: 'ludzie-2', wpis: 'kazoran',
+        opis: 'Okrągła twierdza króla Kaza na skrzyżowaniu szlaków handlowych. Schronienie ocalałych z Valdoru.' },
+      { nazwa: 'Nerudia', typ: 'krolestwo', x: 68, y: 21, odblokowanie: 'ludzie-2', wpis: 'nerudia',
+        opis: 'Krasnoludzkie królestwo wykute w górach północnego wschodu. Jego bramy są zamknięte, odkąd na szlaku grasują wilkołaki.' },
+      { nazwa: 'Szlak do Nerudii', typ: 'miejsce', x: 65, y: 33, odblokowanie: 'ludzie-2', wpis: 'szlak_nerudii',
+        opis: 'Trakt handlowy z Kazoranu do Nerudii. Tu polowała wataha Vlada, Krwawego Kła.' },
+      { nazwa: 'Czarnobór', typ: 'miejsce', x: 78, y: 54, odblokowanie: 'ludzie-3', wpis: 'czarnobor',
+        opis: 'Przeklęta puszcza na wschodzie, ciągnąca się aż do morza. Gdzieś w jej głębi ukrywa się Pan X.' }
+    ]
+  }
+};

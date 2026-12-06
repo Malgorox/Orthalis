@@ -39,7 +39,10 @@ const PLATFORMY = {
 };
 
 // Pasek postępu misji u góry ekranu ('' = prosty pasek rysowany przez grę)
-const PASEK_POSTEPU = { ramka: 'assets/ekrany/pasek-postepu.png', wypelnienie: 'assets/ekrany/pasek-wypelnienie.png' };
+//  szerokosc = szerokość na ekranie (px); pasek = [x, y, szerokość, wysokość] toru w pikselach obrazka ramki;
+//  napis = [x, y] środek tabliczki z nazwą, napisSzer = jej szerokość; procent = [x, y] środek kółka z procentem
+const PASEK_POSTEPU = { ramka: 'assets/ekrany/pasek-postepu.png', wypelnienie: 'assets/ekrany/pasek-wypelnienie.png',
+  szerokosc: 430, pasek: [194, 128, 2128, 66], napis: [1263, 46], napisSzer: 720, procent: [90, 163], tylkoMisja: false };
 
 // Kula zdrowia — wypada czasem z pokonanych wrogów
 const PRZEDMIOTY = {

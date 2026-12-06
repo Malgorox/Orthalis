@@ -393,3 +393,14 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   litery: assets/ikony/talenty/matrox/<id>.png oraz assets/ikony/Matrox/Q,W,E,R,S.png — podmień plikami o tych nazwach.
 - Redan jako towarzysz: BOHATEROWIE.redan.towarzysz (cięcie, uderzenie tarczą z ogłuszeniem, szarża; mnoznik 0.25).
 - W scenach, gdy grasz Matroxem, w miejscu { postac: 'matrox', towarzysz: true } stoi Redan.
+
+25. KRONIKA ŚWIATA, ODBLOKOWANIE BOHATERÓW, PASEK POSTĘPU
+- Menu → "Kronika świata": działy Moce, Bóstwa, Królestwa, Frakcje + Mapa świata. Treść w dane/kronika.js.
+  Każdy wpis ma pole odblokowanie: 'id-misji' — odkrywa się dopiero po jej ukończeniu (bez spoilerów).
+  Nowy dział = nowy blok w KRONIKA.dzialy. Mapa: wpisz obraz (np. 'assets/kronika/mapa.jpg'), a punkty
+  ustaw polami x, y w procentach (0–100) szerokości i wysokości mapy.
+- Bohater z polem odblokowanie: 'id-misji' (dane/bohaterowie.js) pojawia się w menu Bohater i w wyborze przed
+  misją dopiero po ukończeniu tej misji. Matrox: 'ludzie-2'.
+- Pasek postępu: dane/ustawienia.js → PASEK_POSTEPU (szerokosc na ekranie, położenie toru, tabliczki i kółka
+  z procentem w pikselach obrazka ramki). Stare grafiki paska i tła Prologu leżą w folderach "stare".
+- Pauza → "Opcje": głośność i ustawienia w trakcie misji. Sceny w innym miejscu przechodzą przez ściemnienie.

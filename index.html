@@ -41,6 +41,7 @@
       <button class="przycisk" data-idz="ekKampania">Kampania</button>
       <button class="przycisk ciemny" data-idz="ekBohater">Bohater <span class="kropka" id="punktyKropka"></span></button>
       <button class="przycisk ciemny" data-idz="ekBestiariusz">Bestiariusz</button>
+      <button class="przycisk ciemny" data-idz="ekKronika">Kronika świata</button>
       <button class="przycisk ciemny" data-idz="ekSterowanie">Sterowanie</button>
       <button class="przycisk ciemny" data-idz="ekOpcje">Opcje</button>
       <button class="przycisk ciemny" id="btnWyloguj">Wyloguj</button>
@@ -106,6 +107,16 @@
     <button class="przycisk ciemny wstecz" data-idz="ekMenu">Wróć</button>
   </section>
 
+  <section id="ekKronika" class="ekran">
+    <div class="kronZakladki" id="kronZakladki"></div>
+    <div class="bestUklad" id="kronUklad">
+      <div class="ramka bestLista"><h2 id="kronDzial">Kronika świata</h2><div class="maly" id="kronLicznik"></div><div class="kronLista" id="kronLista"></div></div>
+      <div class="ramka bestOpis" id="kronOpis"></div>
+    </div>
+    <div class="ramka kronMapa" id="kronMapa"></div>
+    <button class="przycisk ciemny wstecz" data-idz="ekMenu">Wróć</button>
+  </section>
+
   <!-- BRIEFING / ROZPOCZĘCIE MISJI -->
   <section id="ekMisja" class="ekran">
     <div class="ramka okno szerokie">
@@ -145,6 +156,7 @@ window.SPRAWDZ = function (plik, ok) {
 <script src="dane/bossowie.js"></script><script>SPRAWDZ('dane/bossowie.js', typeof BOSSOWIE !== 'undefined')</script>
 <script src="dane/kampanie.js"></script><script>SPRAWDZ('dane/kampanie.js', typeof KAMPANIE !== 'undefined')</script>
 <script src="dane/bestiariusz.js"></script><script>SPRAWDZ('dane/bestiariusz.js', typeof BESTIARIUSZ !== 'undefined')</script>
+<script src="dane/kronika.js"></script><script>SPRAWDZ('dane/kronika.js', typeof KRONIKA !== 'undefined')</script>
 <script src="dane/rozwoj.js"></script><script>SPRAWDZ('dane/rozwoj.js', typeof ROZWOJ !== 'undefined' && typeof TALENTY !== 'undefined')</script>
 <script src="js/app.js"></script>
 <script src="js/gra.js"></script>
