@@ -180,3 +180,53 @@ WROGOWIE.kaplan_oltarza = {
   specjalne: { nietykalny: { napis: 'Tarcza ołtarza' } },
   dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
 };
+
+// ===================== Rozdział 7: Wymiar Żywiołów =====================
+// Toczygłaz (Próba Ziemi) — zwija się w kamienną kulę i toczy przez arenę, odbijając się od krawędzi.
+// Przeskocz go; gdy się zatrzyma, jest oszołomiony i dostaje podwójne obrażenia (podczas toczenia prawie nie).
+//  specjalne.toczenie: co, predkosc, obrazenia, odbicia (ile razy odbije się od krawędzi), czas, oszolomienie, bonusObrazen
+WROGOWIE.toczyglaz = {
+  nazwa: 'Toczygłaz', typ: 'wrecz', postac: 'toczyglaz', skala: 1,
+  doswiadczenie: 42, zdrowie: 380, obrazenia: 28, szybkosc: 110, zasieg: 100, zamach: 0.5, odnowienie: 1.6,
+  specjalne: { toczenie: { co: 5, predkosc: 460, obrazenia: 36, odbicia: 2, czas: 3.5, oszolomienie: 2, bonusObrazen: 2 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/uderzenie.ogg', toczenie: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' }
+};
+// Magnetyt (Próba Ziemi) — przyciąga bohatera magnetyzmem i uderza; wyrwiesz się biegiem w drugą stronę albo skokiem.
+//  specjalne.magnes: co, sila (jak mocno ciągnie), czas, zasieg
+WROGOWIE.magnetyt = {
+  nazwa: 'Magnetyt', typ: 'wrecz', postac: 'magnetyt', skala: 1,
+  doswiadczenie: 50, zdrowie: 480, obrazenia: 38, szybkosc: 90, zasieg: 115, zamach: 0.6, odnowienie: 1.8,
+  specjalne: { magnes: { co: 6, sila: 210, czas: 1.8, zasieg: 480 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' }
+};
+// Meduza (Próba Wody) — unosi się w powietrzu i parzy; po śmierci zostawia kałużę, która spowalnia.
+//  specjalne.lot: wysokosc, predkosc, obrazenia, zasiegAtaku, odnowienie, kaluza { czas, szerokosc, spowolnienie }
+WROGOWIE.meduza = {
+  nazwa: 'Meduza', typ: 'wrecz', postac: 'meduza', skala: 1,
+  doswiadczenie: 30, zdrowie: 140, obrazenia: 18, szybkosc: 100, zasieg: 80, zamach: 0.3, odnowienie: 1.6,
+  specjalne: { lot: { wysokosc: 70, predkosc: 100, obrazenia: 18, zasiegAtaku: 80, odnowienie: 1.6, kaluza: { czas: 7, szerokosc: 55, spowolnienie: 0.55 } } },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Krab pancerny (Próba Wody) — od przodu zasłania się szczypcami (ciosy z przodu prawie nie ranią); obraca się powoli.
+//  specjalne.pancerz: redukcja (ile obrażeń z przodu pochłania), obrot (ile sekund potrzebuje, by się odwrócić)
+WROGOWIE.krab = {
+  nazwa: 'Krab pancerny', typ: 'wrecz', postac: 'krab', skala: 1,
+  doswiadczenie: 36, zdrowie: 260, obrazenia: 26, szybkosc: 80, zasieg: 95, zamach: 0.55, odnowienie: 1.4,
+  specjalne: { pancerz: { redukcja: 0.85, obrot: 1.0 } },
+  dzwieki: { atak: 'assets/dzwieki/nadu/ugryzienie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Topielica (Próba Wody) — znika w kałuży i wyłania się za plecami bohatera (zmarszczka na wodzie ostrzega).
+//  specjalne.nurkowanie: co, pod (ile sekund pod wodą), za (jak daleko za plecami się wynurza)
+WROGOWIE.topielica = {
+  nazwa: 'Topielica', typ: 'wrecz', postac: 'topielica', skala: 1,
+  doswiadczenie: 34, zdrowie: 200, obrazenia: 26, szybkosc: 120, zasieg: 95, zamach: 0.35, odnowienie: 1.2,
+  specjalne: { nurkowanie: { co: 5, pod: 1.0, za: 85 } },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Odbicie Awatara Wody — fałszywa kopia bossa; trafiona rozpryskuje się i rani stojących blisko
+WROGOWIE.odbicie_wody = {
+  nazwa: 'Wodne odbicie', typ: 'ciezki', postac: 'awatar_wody', skala: 1.1,
+  doswiadczenie: 0, zdrowie: 60, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 9, odnowienie: 99,
+  specjalne: { odbicie: { obrazenia: 22, zasieg: 130, czas: 9 } },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
+};

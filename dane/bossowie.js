@@ -260,3 +260,59 @@ BOSSOWIE.prorok = {
     uderzenie:   { obrazenia: 26, zamach: 0.9, predkoscFali: 480, ogluszenie: 1.0, odpoczynek: 1.6, bonusObrazen: 1.5, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' }
   }
 };
+
+// ===================== Rozdział 7: Wymiar Żywiołów =====================
+// Awatar Ziemi — jedna faza, wiele mechanik. Okryty skałą (pancerzSkaly = ile obrażeń pochłania).
+// Wznosi filary; jego taran rozbija filar i wtedy stoi ogłuszony — tylko wtedy dostaje pełne obrażenia.
+// Rzuca głazy, które toczą się po arenie, i tupie, posyłając fale.
+BOSSOWIE.awatar_ziemi = {
+  nazwa: 'Awatar Ziemi',
+  tytul: 'Próba Matki Ziemi',
+  postac: 'awatar_ziemi',
+  skala: 1,
+  szerokoscCiala: 110,
+  zdrowie: 2600,
+  doswiadczenie: 850,
+  szybkosc: 85,
+  aura: '#e0a040',
+  pancerzSkaly: 0.75,
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' },
+  fazy: [
+    { od: 1.0, ataki: ['filary', 'taran', 'glaz', 'uderzenie', 'podejscie'] }
+  ],
+  ataki: {
+    filary:    { zamach: 0.9, maks: 3, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    taran:     { zamach: 0.9, predkosc: 580, obrazenia: 40, ogluszenie: 3.2, czas: 2.2, dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekFilar: 'assets/dzwieki/balkar/wybuch.ogg' },
+    glaz:      { zamach: 0.9, predkosc: 360, obrazenia: 30, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    uderzenie: { obrazenia: 30, zamach: 0.9, predkoscFali: 480, ogluszenie: 0.8, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' }
+  }
+};
+
+// Awatar Wody — dwie fazy:
+//  I  Przypływ — woda zalewa połowę areny, odbicia (trzy kopie, tylko prawdziwy lśni), bańki, cięcie
+//  II Wir      — staje się wirem, wciąga bohatera i ostrzeliwuje bańkami; po wirze słabnie (odpoczynek = okno na kontrę)
+BOSSOWIE.awatar_wody = {
+  nazwa: 'Awatar Wody',
+  tytul: 'Próba Pana Wody',
+  postac: 'awatar_wody',
+  skala: 1.1,
+  szerokoscCiala: 80,
+  zdrowie: 2600,
+  doswiadczenie: 850,
+  szybkosc: 140,
+  aura: '#7fe0ff',
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/nadu/smierc.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Przypływ', ataki: ['ciecie', 'przyplyw', 'odbicia', 'banki', 'podejscie'] },
+    { od: 0.5, nazwa: 'Wir', animacja: 'przemiana', czasAnimacji: 1.2,
+      klatki: { stoi: 'wir', chod: 'wir', trafiony: 'wir', banki: 'wir', zamach: 'wir', ciecie: 'wir', rozdziela: 'wir' },
+      ataki: ['wir', 'banki', 'przyplyw'], poswiata: '#7fe0ff', przyspieszenie: 1.1 }
+  ],
+  ataki: {
+    ciecie:   { obrazenia: 34, zasieg: 170, zamach: 0.5, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    przyplyw: { zamach: 0.8, ostrzezenie: 1.6, czas: 4.5, obrazenia: 13, co: 0.6, spowolnienie: 0.55 },
+    odbicia:  { zamach: 0.9, wrog: 'odbicie_wody' },
+    banki:    { ile: 5, co: 0.25, obrazenia: 16 },
+    wir:      { czas: 4, sila: 180, banki: 0.8, obrazenia: 18, obrazeniaBanki: 14, odpoczynek: 2.5, bonusObrazen: 1.5 }
+  }
+};

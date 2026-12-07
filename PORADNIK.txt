@@ -466,3 +466,20 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
     { zabij: ['kultysta'] } — kamienne kolce przebijają te postacie
     { znika: true } — bohaterowie znikają w portalu
 - Nowe postacie: thorvald (król Nerudii), aranshe (Matka Ziemia), oltarz. Tło: assets/tla/tron-nerudii.jpg.
+
+30. ROZDZIAŁ 7: MISJA Z ETAPAMI, MOBY I AWATARY ŻYWIOŁÓW
+- Misja może mieć ETAPY (pole etapy w pliku misji, przykład: dane/misje/ludzie-7.js). Każdy etap ma własne:
+  nazwaEtapu, podtytulEtapu, tlo, muzyka, start, fazy, wedrowcy, boss, scenaStart, scenaKoniec.
+  Po bossie etapu i jego scenie końcowej gra płynnie przechodzi do następnego etapu (bohater wraca do pełni
+  zdrowia, gra się nowa muzyka). Każdy etap musi mieć te same pola.
+- Muzyka Rozdziału 7: assets/muzyka/Ludzie_7_Ziemia.mp3 i Ludzie_7_Woda.mp3.
+- Nowe pola specjalne mobów (dane/wrogowie.js):
+    toczenie:   { co, predkosc, obrazenia, odbicia, czas, oszolomienie, bonusObrazen } — Toczygłaz toczy się jako kula
+    magnes:     { co, sila, czas, zasieg } — Magnetyt przyciąga bohatera (bieg w drugą stronę albo skok = ucieczka)
+    lot:        { wysokosc, predkosc, obrazenia, zasiegAtaku, odnowienie, kaluza { czas, szerokosc, spowolnienie } } — Meduza
+    pancerz:    { redukcja, obrot } — Krab: ciosy od przodu prawie nie ranią, obraca się powoli
+    nurkowanie: { co, pod, za } — Topielica znika w kałuży i wychodzi za plecami
+    odbicie:    { obrazenia, zasieg, czas } — fałszywe odbicie Awatara Wody (rozpryskuje się przy trafieniu)
+- Nowe ataki bossów: filary, taran (zwabiony w filar = ogłuszony), glaz (toczący się głaz), przyplyw (zalana połowa
+  areny), odbicia, banki, wir (wciąga). Pole bossa pancerzSkaly = ile obrażeń pochłania skała, gdy boss nie jest ogłuszony.
+- Portal w scenach może mieć kolor: 'bursztyn' albo 'woda' (bez koloru = zielony).

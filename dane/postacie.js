@@ -565,4 +565,34 @@ const POSTACIE = {
     folder: 'assets/postacie/aranshe', patrzy: 'prawo', wysokosc: 326, skala: 1, tempoRaz: 2.5, cienSkala: 2, poswiata: 'rgba(255,170,60,.22)',
     klatki: { wylania: ['wylania1.png', 'wylania2.png', 'wylania3.png'], stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], portal: ['portal1.png'] }
   }
+  ,
+  // ===== Rozdział 7: Wymiar Żywiołów =====
+  // Władcy żywiołów (sceny): Naquil (woda), Wazzum (wiatr), Ajris (ogień) — Aranshe jest wyżej
+  naquil: { folder: 'assets/postacie/naquil', patrzy: 'prawo', wysokosc: 314, skala: 1, cienSkala: 2, poswiata: 'rgba(90,200,255,.2)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
+  wazzum: { folder: 'assets/postacie/wazzum', patrzy: 'prawo', wysokosc: 322, skala: 1, cienSkala: 1.2, poswiata: 'rgba(220,230,255,.18)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
+  ajris: { folder: 'assets/postacie/ajris', patrzy: 'prawo', wysokosc: 320, skala: 1, cienSkala: 2, poswiata: 'rgba(255,120,40,.25)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
+  // Moby prób
+  toczyglaz: { folder: 'assets/postacie/toczyglaz', patrzy: 'prawo', wysokosc: 100, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['stoi1.png'], atak: ['atak1.png'], zwija: ['zwija1.png', 'zwija2.png'], kula: ['kula1.png', 'kula2.png', 'kula3.png'], oszolom: ['oszolom1.png', 'oszolom2.png'], smierc: ['smierc1.png'] } },
+  magnetyt: { folder: 'assets/postacie/magnetyt', patrzy: 'prawo', wysokosc: 143, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], przyciaga: ['przyciaga1.png', 'przyciaga2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], smierc: ['smierc1.png'] } },
+  meduza: { folder: 'assets/postacie/meduza', patrzy: 'prawo', wysokosc: 122, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png', 'stoi3.png'], chod: ['stoi1.png', 'stoi2.png', 'stoi3.png'], atak: ['atak1.png'], smierc: ['smierc1.png'], kaluza: ['kaluza.png'] } },
+  krab: { folder: 'assets/postacie/krab', patrzy: 'prawo', wysokosc: 67, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], blok: ['blok1.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], smierc: ['smierc1.png'] } },
+  topielica: { folder: 'assets/postacie/topielica', patrzy: 'prawo', wysokosc: 145, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['chod2.png'], atak: ['atak1.png'], zanurza: ['zanurza1.png'], wynurza: ['wynurza1.png'], smierc: ['smierc1.png'] } },
+  // Bossowie prób
+  awatar_ziemi: { folder: 'assets/postacie/awatar_ziemi', patrzy: 'prawo', wysokosc: 277, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['stoi1.png'], zamach: ['zamach1.png'], szarza: ['szarza1.png'], oszolom: ['oszolom1.png'],
+              filary: ['filary1.png'], podnosi: ['podnosi1.png'], rzut: ['rzut1.png'], uderzenie: ['stoi1.png', 'uderzenie1.png', 'uderzenie1.png', 'stoi1.png'], smierc: ['smierc1.png'] } },
+  awatar_wody: { folder: 'assets/postacie/awatar_wody', patrzy: 'prawo', wysokosc: 238, skala: 1.1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['trafiony1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'],
+              rozdziela: ['rozdziela1.png'], przemiana: ['przemiana1.png'], wir: ['wir1.png', 'wir2.png'], banki: ['banki1.png'], zmeczony: ['przemiana1.png'], smierc: ['smierc1.png'] } },
+  // Rekwizyty walk z awatarami (filary, głaz, bańka, kałuża, fala przypływu)
+  rekwizyty: { folder: 'assets/postacie/rekwizyty', patrzy: 'prawo', wysokosc: 195, skala: 1,
+    klatki: { filar: ['filar.png'], filar_peka: ['filar_peka.png'], glaz: ['glaz.png'], banka: ['banka.png'], kaluza: ['kaluza.png'], fala: ['fala.png'], stoi: ['filar.png'] } }
 };

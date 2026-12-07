@@ -109,9 +109,8 @@ MISJA('ludzie-6', {
 
   // Po obronie: budzi się Aranshe, karze sektę i wysyła bohaterów do Wymiaru Żywiołów
   scenaKoniec: {
-    postacie: [{ postac: 'kultysta', stoi: true, odKrawedzi: 470, patrzy: 1, anim: 'czar' },
-               { postac: 'kultysta', stoi: true, odKrawedzi: 425, patrzy: 1, anim: 'czar' },
-               { postac: 'aranshe', stoi: true, odKrawedzi: 335, patrzy: -1, ukryty: true }],
+    // kapłan zostaje z obrony (ten sam, który podtrzymywał ołtarz); Aranshe wyłania się między nim a bohaterami
+    postacie: [{ postac: 'aranshe', stoi: true, odKrawedzi: 360, patrzy: -1, ukryty: true }],
     portal: { odKrawedzi: 470, kolor: 'bursztyn' },
     dialog: [
       ['Kapłan Dzieci Ziemi', 'Matko! Twoje dzieci wołają! Przyjdź do nas!', { wstrzas: 10 }],
