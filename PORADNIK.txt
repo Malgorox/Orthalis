@@ -449,3 +449,20 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Kronika: wpis może mieć dodatki: [{ odblokowanie: 'id-misji', tekst: '...' }] — kolejne akapity pojawiają się
   po ukończeniu danej misji (np. śmierć Lorata dopiero po Rozdziale 1). Linia zaczynająca się od '## ' to śródtytuł.
 - Postacie w kronice mają ikony w assets/kronika/ikony/p_<imie>.png.
+
+29. ROZDZIAŁ 6: OBRONA PRZY OŁTARZU, SCENY Z BOGINIĄ
+- Obrona (boss.obrona) ma nowe pola — przykład w dane/misje/ludzie-6.js:
+    oltarz:   { postac: 'oltarz', odKrawedzi: 150, budzenie: 4 } — ołtarz przy prawej krawędzi areny
+              (uśpiony → budzi się → aktywny, gdy zaczyna się obrona)
+    kaplan:   { wrog: 'kaplan_oltarza', przed: 100 } — nietykalny kapłan przed ołtarzem (bursztynowa tarcza)
+    zOltarza: 0.5 — jaka część wrogów wychodzi z pęknięć przy ołtarzu
+    fala:     { pierwsza, co, obrazenia, predkosc, slabsza, zasieg } — ołtarz pulsuje i posyła falę po ziemi
+              (przeskocz ją); gdy przy ołtarzu nie ma żywiołaków, fala jest słaba (obrazenia × slabsza)
+    koniecTytul / koniecPodtytul — napis, gdy czas obrony minie
+- Po obronie działa ta sama scena końcowa co po bossie: scenaKoniec.postacie, dialog, portal { odKrawedzi, kolor: 'bursztyn' }.
+- Nowe efekty w liniach dialogu (trzeci element linii):
+    { anim: { aranshe: 'wylania!' } } — wykrzyknik = animacja zagrana raz (zatrzymuje się na ostatniej klatce)
+    ukryty: true (w postaciach sceny) — postać pojawia się dopiero, gdy któraś linia da jej animację
+    { zabij: ['kultysta'] } — kamienne kolce przebijają te postacie
+    { znika: true } — bohaterowie znikają w portalu
+- Nowe postacie: thorvald (król Nerudii), aranshe (Matka Ziemia), oltarz. Tło: assets/tla/tron-nerudii.jpg.

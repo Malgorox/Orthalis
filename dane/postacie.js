@@ -549,4 +549,20 @@ const POSTACIE = {
     folder: 'assets/postacie/krysztal', patrzy: 'prawo', wysokosc: 118, skala: 0.8,
     klatki: { stoi: ['stoi1.png'], pekniety: ['pekniety1.png'], smierc: ['smierc1.png'] }
   }
+  ,
+  // Thorvald Żelaznooki — król Nerudii (żelazna opaska na lewym oku)
+  thorvald: {
+    folder: 'assets/postacie/thorvald', patrzy: 'prawo', wysokosc: 172, skala: 0.66,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi2.png'], wita: ['wita1.png'], toast: ['toast1.png'], rozkaz: ['rozkaz1.png'] }
+  },
+  // Ołtarz Matki Ziemi (rekwizyt w obronie Rozdziału 6): uśpiony → budzi się → aktywny
+  oltarz: {
+    folder: 'assets/postacie/oltarz', patrzy: 'prawo', wysokosc: 232, skala: 1,
+    klatki: { uspiony: ['uspiony1.png'], budzi: ['budzi1.png'], aktywny: ['aktywny1.png'], stoi: ['aktywny1.png'] }
+  },
+  // Aranshe — Matka Ziemia (scena końcowa Rozdziału 6). wylania = wyłania się z ziemi (grane raz: 'wylania!')
+  aranshe: {
+    folder: 'assets/postacie/aranshe', patrzy: 'prawo', wysokosc: 326, skala: 1, tempoRaz: 2.5, cienSkala: 2, poswiata: 'rgba(255,170,60,.22)',
+    klatki: { wylania: ['wylania1.png', 'wylania2.png', 'wylania3.png'], stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], portal: ['portal1.png'] }
+  }
 };

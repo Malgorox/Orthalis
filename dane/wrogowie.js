@@ -171,3 +171,12 @@ WROGOWIE.krysztal = {
   specjalne: { krysztal: true },
   dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
 };
+
+// Kapłan ołtarza — kultysta, który podtrzymuje ołtarz Matki Ziemi (obrona w Rozdziale 6).
+// Bursztynowa tarcza czyni go nietykalnym; nie atakuje, tylko trwa w modlitwie.
+WROGOWIE.kaplan_oltarza = {
+  nazwa: 'Kapłan Dzieci Ziemi', typ: 'dystans', postac: 'kultysta', skala: 0.57,
+  doswiadczenie: 0, zdrowie: 999, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 9, odnowienie: 99,
+  specjalne: { nietykalny: { napis: 'Tarcza ołtarza' } },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
+};
