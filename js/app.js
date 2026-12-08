@@ -427,7 +427,7 @@ function rysujBohatera() {
     <div class="bestStaty">${st2.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
     <div class="bohOpis">${H.tytul ? `<div class="maly">${esc(H.tytul)}</div>` : ''}${H.bron || H.wyglad ? `<dl>${H.bron ? `<dt>Broń</dt><dd>${esc(H.bron)}</dd>` : ''}${H.wyglad ? `<dt>Wygląd</dt><dd>${esc(H.wyglad)}</dd>` : ''}</dl>` : ''}${H.opis ? `<div class="maly">Historia</div><p class="lore">${esc(H.opis)}</p>` : ''}</div>`;
   $$('#bohKarta [data-boh]').forEach(b => b.onclick = () => { bohWyb = b.dataset.boh; talWyb = null; rysujBohatera(); });
-  const im = new Image(), PP = POSTACIE[H.postac]; if (PP && PP.klatki) { im.src = PP.folder + '/' + [].concat(PP.klatki.stoi)[0]; $('#bohPortret').appendChild(im); }
+  const im = new Image(), PP = POSTACIE[H.postac]; if (PP && PP.klatki) { im.src = PP.folder + '/' + [].concat(PP.klatki.stoi)[0] + WERSJA_PLIKOW; $('#bohPortret').appendChild(im); }
   $('#bohPunkty').innerHTML = `Punkty do wydania: <b>${Math.max(0, pkt)}</b> <span class="maly">· wydane ${wydane(st)}</span>`;
   if (!D) { $('#bohGalezie').innerHTML = '<p class="lore">Ten bohater nie ma jeszcze drzewka talentów.</p>'; return; }
   $('#bohGalezie').innerHTML = D.galezie.map(g => { const w = wGalezi(D, st, g.id, 99);
@@ -466,7 +466,7 @@ window.ODBLOKUJ = id => { if (!USER) return; const k = DB.konta[USER]; k.bestiar
 let wybBest = null;
 function obrazWpisu(w, duzy) {
   const src = duzy ? (w.obrazDuzy || w.obraz) : (w.ikona || w.obraz);
-  if (src) { const i = new Image(); i.src = src; i.alt = ''; return i; }
+  if (src) { const i = new Image(); i.src = /^(data:|blob:|https?:)/.test(src) ? src : src + WERSJA_PLIKOW; i.alt = ''; return i; }
   const c = document.createElement('canvas'); c.width = 240; c.height = 300;
   const rysuj = () => window.GRA && window.GRA.portretWroga(c, w.id); rysuj(); setTimeout(rysuj, 400); return c;
 }

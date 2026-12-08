@@ -23,7 +23,8 @@ function winieta() { if (WIN) return WIN; WIN = document.createElement('canvas')
 
 /* ---------- obrazki ---------- */
 const obrazy = {};
-function obraz(src) { if (!src) return null; if (!obrazy[src]) { const i = new Image(); i.src = src; obrazy[src] = i; } const i = obrazy[src]; return i.complete && i.naturalWidth ? i : null; }
+const WERSJA_OBR = (((document.querySelector('script[src*="js/gra.js"]') || {}).src || '').match(/\?v=[^&]+/) || [''])[0];
+function obraz(src) { if (!src) return null; if (!obrazy[src]) { const i = new Image(); i.src = /^(data:|blob:|https?:)/.test(src) ? src : src + WERSJA_OBR; obrazy[src] = i; } const i = obrazy[src]; return i.complete && i.naturalWidth ? i : null; }
 function postac(n) { const p = POSTACIE[n]; if (!p) return null; if (p.jak) { const b = POSTACIE[p.jak]; return Object.assign({}, b, p, { czesci: b.czesci, kolejnosc: b.kolejnosc, srodek: b.srodek, szkielet: b.szkielet, portret: b.portret }); } return p; }
 for (const n in POSTACIE) { const p = postac(n); for (const k in (p.czesci || {})) obraz(p.folder + '/' + k + '.png'); for (const k in (p.klatki || {})) [].concat(p.klatki[k]).forEach(f => obraz(p.folder + '/' + f)); }
 // Postać z klatek (osobne obrazki póz). Stopy na dole obrazka, środek w poziomie.
