@@ -380,3 +380,37 @@ BOSSOWIE.awatar_wiatru = {
     burza:   { zbiega: 3.5, trzyma: 3, cofa: 1.2, szczelina: 170, obrazenia: 12, piorunCo: 1.2, obrazeniaPioruna: 24, odpoczynek: 2.5, dzwiek: 'assets/dzwieki/garros/tornado.ogg' }
   }
 };
+
+// Wiązacz — arkaniczny mag, pan stoczni w Brennie. Walka w dwóch fazach:
+//  I  Pęta     — Wiązacz stoi w arkanicznej barierze, którą trzymają runiczne kotwice (pole kotwice). Spętany Kolos wody
+//               (pole kolos) atakuje falą (przeskocz) i strumieniem (spycha). Każda rozbita kotwica zrywa jeden łańcuch.
+//               Gdy padną wszystkie, Kolos się uwalnia, uderza w Wiązacza (zdrowie spada do zdrowiePo) i odchodzi.
+//  II Gniew Wiązacza — bez bariery: salwy, runiczne pułapki, odskoki i arkaniczna klatka (rozbij ją ciosami, zanim wystrzeli).
+BOSSOWIE.wiazacz = {
+  nazwa: 'Wiązacz',
+  tytul: 'Pan stoczni w Brennie',
+  postac: 'wiazacz',
+  skala: 1.1,
+  szerokoscCiala: 60,
+  zdrowie: 3000,
+  doswiadczenie: 950,
+  szybkosc: 110,
+  aura: '#b67cff',
+  dzwieki: { ryk: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-1.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' },
+  zostajeCialo: true,
+  kotwice: { wrog: 'kotwica', pozycje: [0.14, 0.36, 0.58] },
+  kolos: { odKrawedzi: 70, skala: 1,
+           fala: { pierwsza: 4, co: 6, predkosc: 440, obrazenia: 30, ogluszenie: 0.6 },
+           strumien: { pierwszy: 8, co: 10, czas: 2.4, sila: 380, obrazenia: 9, zasieg: 700 } },
+  fazy: [
+    { od: 1.0, nazwa: 'Pęta', ataki: ['salwa', 'runa', 'odskok'] },
+    { od: 0.7, nazwa: 'Gniew Wiązacza', animacja: 'zatacza', czasAnimacji: 1.0, ataki: ['salwa', 'runa', 'klatka', 'odskok'], poswiata: '#c89bff', przyspieszenie: 1.25 }
+  ],
+  ataki: {
+    salwa:      { zamach: 0.5, ile: 4, co: 0.15, predkosc: 580, obrazenia: 26 },
+    runa:       { zamach: 0.5, ile: 3, odstep: 120, ostrzezenie: 0.9, obrazenia: 30, promien: 52, zwiazanie: 0.9 },
+    odskok:     { dystans: 420 },
+    klatka:     { zamach: 0.5, wytrzymalosc: 4, ladowanie: 2.2, obrazenia: 48, odpoczynek: 2.2 },
+    uwolnienie: { zdrowiePo: 0.68, dzwiek: 'assets/dzwieki/balkar/wybuch.ogg' }
+  }
+};

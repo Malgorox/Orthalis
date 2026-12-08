@@ -283,3 +283,47 @@ WROGOWIE.chmurnik = {
   specjalne: { burza: { wysokosc: 80, co: 3.6, ostrzezenie: 1.0, promien: 48, obrazenia: 30, dystans: 170 } },
   dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
 };
+
+// ===================== Rozdział 9: okupanci Brenny =====================
+// Zaklinacz — renegat-mag arkaniczny; trzyma dystans i ciska arkanicznymi pociskami. Gdy bohater podejdzie,
+// znika w runach i pojawia się dalej. Trzyma na łańcuchu Spętanego żywiołaka — zabity uwalnia go.
+//  specjalne.wiez: zasieg (z jak bliska ucieka), dystans (jak daleko się przenosi), co
+WROGOWIE.zaklinacz = {
+  nazwa: 'Zaklinacz', typ: 'dystans', postac: 'zaklinacz', skala: 1,
+  doswiadczenie: 42, zdrowie: 300, obrazenia: 32, szybkosc: 130, zasieg: 560, zamach: 0.6, odnowienie: 2.0,
+  dystans: 380, predkoscPocisku: 520,
+  specjalne: { wiez: { zasieg: 140, dystans: 380, co: 4.5 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/rzut.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Spętany żywiołak wody — walczy w kajdanach, smaga wodnym biczem. Gdy jego Zaklinacz zginie, kajdany pękają
+// i żywiołak wraca do swojego wymiaru. Nadzorca może go doprowadzić do szału (szybsze ataki).
+WROGOWIE.spetany = {
+  nazwa: 'Spętany żywiołak wody', typ: 'wrecz', postac: 'spetany', skala: 1,
+  doswiadczenie: 34, zdrowie: 380, obrazenia: 34, szybkosc: 135, zasieg: 150, zamach: 0.55, odnowienie: 1.5,
+  specjalne: { spetany: {} },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Nadzorca — okupant z biczem i pałką; smaga spętane żywiołaki, wpędzając je w szał. Zabij go pierwszego.
+//  specjalne.bicz: co, zasieg, czas (jak długo trwa szał)
+WROGOWIE.nadzorca = {
+  nazwa: 'Nadzorca', typ: 'wrecz', postac: 'nadzorca', skala: 1,
+  doswiadczenie: 36, zdrowie: 420, obrazenia: 40, szybkosc: 130, zasieg: 110, zamach: 0.6, odnowienie: 1.6,
+  specjalne: { bicz: { co: 6, zasieg: 320, czas: 5 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-1.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Smolarz — szkutnik ze stoczni; rzuca wiadro smoły (lepka plama spowalnia), a potem pochodnię, która ją podpala.
+//  specjalne.smola: co, zasieg, minZasieg, zapalenie (ile czeka z pochodnią), czas (ile leży smoła), plonie (ile płonie),
+//                   obrazenia (od ognia co ok. 0,8 s), szer, spowolnienie
+WROGOWIE.smolarz = {
+  nazwa: 'Smolarz', typ: 'wrecz', postac: 'smolarz', skala: 1,
+  doswiadczenie: 34, zdrowie: 320, obrazenia: 28, szybkosc: 120, zasieg: 100, zamach: 0.5, odnowienie: 1.8,
+  specjalne: { smola: { co: 5, zasieg: 420, minZasieg: 90, zapalenie: 0.7, czas: 7, plonie: 3.5, obrazenia: 16, szer: 75, spowolnienie: 0.55 } },
+  dzwieki: { rzut: 'assets/dzwieki/balkar/rzut.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Runiczna kotwica — trzyma łańcuch Kolosa wody i arkaniczną barierę Wiązacza (walka z bossem). Nie atakuje.
+WROGOWIE.kotwica = {
+  nazwa: 'Runiczna kotwica', typ: 'ciezki', postac: 'kotwica', skala: 1,
+  doswiadczenie: 0, zdrowie: 520, obrazenia: 0, szybkosc: 0, zasieg: 10, zamach: 1, odnowienie: 99,
+  specjalne: { kotwica: {} },
+  dzwieki: { trafiony: 'assets/dzwieki/balkar/mlot.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' }
+};

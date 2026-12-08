@@ -511,3 +511,30 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Portal w scenach może mieć kolor: 'bursztyn', 'woda', 'ogien' albo 'wiatr'.
 - Nowe tła: assets/tla/wymiar-ognia.jpg i wymiar-wiatru.jpg. Rekwizyty (assets/postacie/rekwizyty): slup_ognia,
   szczelina, lawa, kula_ognia, plomienie, tornado, sciana_burzy, strzala_wiatru, piorun.
+
+32. ROZDZIAŁ 9: SOJUSZNICZKA, ZAKLINACZE I WIĄZACZ
+- Misja może mieć sojuszniczkę walczącą u boku bohatera przez całą misję (przykład: dane/misje/ludzie-9.js):
+    sojuszniczka: { postac: 'nadina', obrazenia, odnowienie, fala: { co, ile, obrazenia }, leczenie: { co, prog, ile } }
+  Nadina strzela wodnymi pociskami, odpycha falą, gdy przy niej jest co najmniej „ile” wrogów, leczy bohatera,
+  gdy jego zdrowie spadnie poniżej „prog” (ile = część maks. zdrowia), i osłania się lodową tarczą. Jest nieśmiertelna.
+  Jeśli scena w świecie gry ma w postaciach 'nadina', na czas sceny pokazuje się ta z dialogu (z animacjami).
+- Muzyka Rozdziału 9: assets/muzyka/Ludzie_9.mp3.
+- Nowe pola specjalne mobów (dane/wrogowie.js):
+    wiez:    { zasieg, dystans, co } — Zaklinacz: gdy bohater podejdzie, znika w runach i pojawia się dalej
+    spetany: {} — Spętany żywiołak przypina się do najbliższego Zaklinacza; gdy Zaklinacz zginie, kajdany pękają
+             i żywiołak wraca do domu (liczy się jako pokonany)
+    bicz:    { co, zasieg, czas } — Nadzorca wpędza spętane żywiołaki w szał (szybsze ataki)
+    smola:   { co, zasieg, minZasieg, zapalenie, czas, plonie, obrazenia, szer, spowolnienie } — Smolarz: wiadro smoły,
+             potem pochodnia, która ją podpala
+    kotwica: {} — Runiczna kotwica (stoi w miejscu, trzyma barierę bossa i łańcuch Kolosa)
+- Boss Wiązacz (dane/bossowie.js) ma nowe pola:
+    kotwice: { wrog, pozycje: [0.14, 0.36, 0.58] } — kotwice ustawiane na arenie (pozycje = część szerokości areny);
+             dopóki stoją, boss ma barierę i nie da się go zranić
+    kolos:   { odKrawedzi, skala, fala { pierwsza, co, predkosc, obrazenia, ogluszenie }, strumien { pierwszy, co, czas, sila,
+             obrazenia, zasieg } } — spętany olbrzym przy prawej krawędzi areny
+  Gdy padnie ostatnia kotwica, Kolos się uwalnia (boss.dialogUwolnienie w misji), uderza w bossa
+  (ataki.uwolnienie.zdrowiePo = do ilu procent spada jego zdrowie) i odchodzi.
+- Nowe ataki: salwa, runa (pułapki wybuchają i wiążą), odskok, klatka (arkaniczna klatka — rozbij ją ciosami,
+  zanim boss wystrzeli; wytrzymalosc = ile ciosów).
+- Nowe postacie: nadina, zwiadowca (Tomir), zaklinacz, spetany, nadzorca, smolarz, wiazacz, kolos.
+  Tła: brenna.jpg, valdor-twierdza.jpg, notatnik-balkara.jpg.

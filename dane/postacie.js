@@ -597,7 +597,11 @@ const POSTACIE = {
     klatki: { filar: ['filar.png'], filar_peka: ['filar_peka.png'], glaz: ['glaz.png'], banka: ['banka.png'], kaluza: ['kaluza.png'], fala: ['fala.png'], stoi: ['filar.png'],
               // Rozdział 8: ogień i wiatr
               slup_ognia: ['slup_ognia.png'], szczelina: ['szczelina.png'], lawa: ['lawa.png'], kula_ognia: ['kula_ognia.png'], plomienie: ['plomienie.png'],
-              tornado: ['tornado.png'], sciana_burzy: ['sciana_burzy.png'], strzala_wiatru: ['strzala_wiatru.png'], piorun: ['piorun.png'] } }
+              tornado: ['tornado.png'], sciana_burzy: ['sciana_burzy.png'], strzala_wiatru: ['strzala_wiatru.png'], piorun: ['piorun.png'],
+              // Rozdział 9: stocznia w Brennie
+              wiadro: ['wiadro.png'], smola: ['smola.png'], smola_plonie: ['smola_plonie.png'], pochodnia: ['pochodnia.png'], lancuch: ['lancuch.png'], runa: ['runa.png'],
+              kotwica: ['kotwica.png'], kotwica_peka: ['kotwica_peka.png'], kotwica_zniszczona: ['kotwica_zniszczona.png'], bariera: ['bariera.png'], klatka: ['klatka.png'],
+              fala_morska: ['fala_morska.png'], pocisk_arkan: ['pocisk_arkan.png'] } }
   ,
   // ===== Rozdział 8: Próby Ognia i Wiatru =====
   salamandra: { folder: 'assets/postacie/salamandra', patrzy: 'prawo', wysokosc: 100, skala: 1, cienSkala: 1.6,
@@ -621,5 +625,30 @@ const POSTACIE = {
   awatar_wiatru: { folder: 'assets/postacie/awatar_wiatru', patrzy: 'prawo', wysokosc: 251, skala: 1, poswiata: 'rgba(210,230,255,.15)',
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['trafiony1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'pchniecie1.png', 'pchniecie1.png'],
               znika: ['znika1.png'], pojawia: ['pojawia1.png'], pchniecie: ['pchniecie1.png'], wiatr: ['pojawia1.png'], tornada: ['tornado1.png'], pioruny: ['piorun1.png'],
-              oko: ['oko1.png'], zmeczony: ['trafiony1.png'], smierc: ['smierc1.png'] } }
+              oko: ['oko1.png'], zmeczony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  // ===== Rozdział 9: Łańcuchy żywiołów =====
+  // Nadina — krasnoludzka czarodziejka wody (sojuszniczka; klatki przygotowane pod przyszłą grywalną postać)
+  nadina: { folder: 'assets/postacie/nadina', patrzy: 'prawo', wysokosc: 108, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['bieg1.png'], mowi: ['mowi1.png'], czar: ['czar1.png'], pocisk: ['pocisk1.png'],
+              fala: ['fala1.png'], leczy: ['leczy1.png'], tarcza: ['tarcza1.png'], wyczuwa: ['wyczuwa1.png'], trafiona: ['trafiona1.png'], kleczy: ['kleczy1.png'] } },
+  zwiadowca: { folder: 'assets/postacie/zwiadowca', patrzy: 'prawo', wysokosc: 132, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png'], kleka: ['kleka1.png'], wskazuje: ['wskazuje1.png'], bieg: ['bieg1.png'] } },
+  zaklinacz: { folder: 'assets/postacie/zaklinacz', patrzy: 'prawo', wysokosc: 126, skala: 1, pocisk: 'pocisk.png',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['czar1.png'], atak: ['atak1.png'], znika: ['znika1.png'], pojawia: ['pojawia1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  spetany: { folder: 'assets/postacie/spetany', patrzy: 'prawo', wysokosc: 125, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], szal: ['szal1.png'], trafiony: ['trafiony1.png'], zrywa: ['zrywa1.png'], smierc: ['uwolniony1.png'] } },
+  nadzorca: { folder: 'assets/postacie/nadzorca', patrzy: 'prawo', wysokosc: 122, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], bicz: ['bicz1.png', 'bicz2.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  smolarz: { folder: 'assets/postacie/smolarz', patrzy: 'prawo', wysokosc: 122, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['rzut1.png'], rzut: ['rzut1.png', 'rzut2.png'], pochodnia: ['pochodnia1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  kotwica: { folder: 'assets/postacie/rekwizyty', patrzy: 'prawo', wysokosc: 149, skala: 1,
+    klatki: { stoi: ['kotwica.png'], peka: ['kotwica_peka.png'], trafiony: ['kotwica_peka.png'], smierc: ['kotwica_zniszczona.png'] } },
+  // Wiązacz: bariera = w kopule (gdy trzymają ją kotwice), zatacza = bariera pęka
+  wiazacz: { folder: 'assets/postacie/wiazacz', patrzy: 'prawo', wysokosc: 128, skala: 1, poswiata: 'rgba(200,140,255,.15)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['trafiony1.png'], zamach: ['czar1.png'], czar: ['czar1.png'], salwa: ['czar1.png', 'salwa1.png'],
+              runa: ['runa1.png'], klatka: ['klatka1.png'], znika: ['znika1.png'], pojawia: ['pojawia1.png'], bariera: ['bariera1.png'], zatacza: ['zatacza1.png'], zmeczony: ['zatacza1.png'], smierc: ['smierc1.png'] } },
+  // Kolos wody — spętany olbrzym przy nabrzeżu (rysowany przez silnik, nie walczy jak zwykły boss)
+  kolos: { folder: 'assets/postacie/kolos', patrzy: 'prawo', wysokosc: 301, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], zamach: ['zamach1.png'], uderzenie: ['uderzenie1.png'], strumien: ['strumien1.png'], szarpie: ['szarpie1.png'], peka: ['peka1.png'],
+              zrywa: ['zrywa1.png'], spokoj: ['spokoj1.png'], chwyta: ['chwyta1.png'], odchodzi: ['odchodzi1.png'] } }
 };
