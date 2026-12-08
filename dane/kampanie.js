@@ -38,7 +38,7 @@ const KAMPANIE = [
       { id: 'ludzie-5',  nazwa: 'Rozdział 5: Dzieci Ziemi', dostepna: true, wymaga: 'ludzie-4' },
       { id: 'ludzie-6',  nazwa: 'Rozdział 6: Gniew Aranshe', dostepna: true, wymaga: 'ludzie-5' },
       { id: 'ludzie-7',  nazwa: 'Rozdział 7: Przed obliczem Czterech', dostepna: true, wymaga: 'ludzie-6' },
-      { id: 'ludzie-8',  nazwa: 'Rozdział 8',  dostepna: false },
+      { id: 'ludzie-8',  nazwa: 'Rozdział 8: Godni Czterech', dostepna: true, wymaga: 'ludzie-7' },
       { id: 'ludzie-9',  nazwa: 'Rozdział 9',  dostepna: false },
       { id: 'ludzie-10', nazwa: 'Rozdział 10', dostepna: false },
       { id: 'ludzie-11', nazwa: 'Rozdział 11', dostepna: false },

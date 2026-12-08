@@ -316,3 +316,67 @@ BOSSOWIE.awatar_wody = {
     wir:      { czas: 4, sila: 180, banki: 0.8, obrazenia: 18, obrazeniaBanki: 14, odpoczynek: 2.5, bonusObrazen: 1.5 }
   }
 };
+
+// Awatar Ognia — trzy fazy:
+//  I   Żar     — słupy ognia ze świecących szczelin, kule ognia łukiem (zostawiają płomienie), cięcie
+//  II  Lawa    — część areny zalewa lawa (parzy i spowalnia), bezpiecznego miejsca ubywa
+//  III Feniks  — lata poza zasięgiem miecza i pikuje (czerwony krąg); po uderzeniu siedzi na ziemi = okno na kontrę.
+//      Gdy życie spadnie do zera, zamienia się w JAJO Z POPIOŁU (pole jajo): rozbij je w czasie, inaczej odrodzi się.
+//  fazy[].lot = na jakiej wysokości lata w danej fazie
+BOSSOWIE.awatar_ognia = {
+  nazwa: 'Awatar Ognia',
+  tytul: 'Próba Bogini Ognia',
+  postac: 'awatar_ognia',
+  skala: 1,
+  szerokoscCiala: 90,
+  zdrowie: 2900,
+  doswiadczenie: 900,
+  szybkosc: 100,
+  aura: '#ff7a30',
+  jajo: { odFazy: 3, zdrowie: 0.1, czas: 6, odrodzenie: 0.25 },
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Żar', ataki: ['ciecie', 'slupy', 'kule', 'podejscie'] },
+    { od: 0.66, nazwa: 'Lawa', animacja: 'uderzenie', czasAnimacji: 1.2, ataki: ['ciecie', 'lawa', 'slupy', 'kule'], poswiata: '#ff6a20', przyspieszenie: 1.05 },
+    { od: 0.33, nazwa: 'Feniks', animacja: 'przemiana', czasAnimacji: 1.4, lot: 200, poswiata: '#ffb030', przyspieszenie: 1.1,
+      klatki: { stoi: 'feniks', chod: 'feniks', trafiony: 'feniks', zamach: 'feniks', ciecie: 'feniks', kule: 'feniks', slupy: 'feniks' },
+      ataki: ['pikowanie', 'kule', 'slupy'] }
+  ],
+  ataki: {
+    ciecie:    { obrazenia: 36, zasieg: 180, zamach: 0.5, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    slupy:     { zamach: 0.8, ile: 4, co: 0.2, odstep: 150, ostrzezenie: 0.9, czas: 0.7, obrazenia: 32, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    kule:      { zamach: 0.6, ile: 3, dodatkoweWFazie3: 1, rozrzut: 140, promien: 70, obrazenia: 26, ogien: { czas: 3, obrazenia: 8 }, dzwiek: 'assets/dzwieki/balkar/rzut.ogg', dzwiekWybuchu: 'assets/dzwieki/balkar/wybuch.ogg' },
+    lawa:      { zamach: 0.9, maks: 2, szerokosc: 190, ostrzezenie: 1.2, czas: 10, obrazenia: 12, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    pikowanie: { zamach: 0.9, lot: 0.4, promien: 120, obrazenia: 38, odpoczynek: 2.2, ogien: { czas: 2.5, obrazenia: 8 }, dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekUderzenia: 'assets/dzwieki/balkar/wybuch.ogg' }
+  }
+};
+
+// Awatar Wiatru — dwie fazy:
+//  I  Wichura    — wiatr spycha bohatera i co chwilę zmienia kierunek (strzałki), trąby powietrzne wędrują po arenie,
+//                  znika w podmuchu i wyłania się za plecami (cien), pchnięcie włócznią
+//  II Oko burzy  — staje na środku, ściany burzy zaciskają się z obu stron (rani każdego poza okiem), pioruny;
+//                  po oku burzy słabnie (odpoczynek = okno na kontrę)
+BOSSOWIE.awatar_wiatru = {
+  nazwa: 'Awatar Wiatru',
+  tytul: 'Próba Władcy Wichrów',
+  postac: 'awatar_wiatru',
+  skala: 1,
+  szerokoscCiala: 80,
+  zdrowie: 2900,
+  doswiadczenie: 900,
+  szybkosc: 150,
+  aura: '#cfe6ff',
+  dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Wichura', ataki: ['ciecie', 'wiatr', 'tornada', 'cien', 'podejscie'] },
+    { od: 0.45, nazwa: 'Oko burzy', animacja: 'oko', czasAnimacji: 1.2, ataki: ['burza', 'pioruny', 'tornada', 'cien', 'ciecie'], poswiata: '#bcd8ff', przyspieszenie: 1.1 }
+  ],
+  ataki: {
+    ciecie:  { obrazenia: 34, zasieg: 230, zamach: 0.55, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    wiatr:   { zamach: 0.7, czas: 7, co: 2.4, sila: 175, dzwiek: 'assets/dzwieki/garros/tornado.ogg' },
+    tornada: { zamach: 0.8, ile: 2, predkosc: 150, czas: 8, obrazenia: 22, dzwiek: 'assets/dzwieki/garros/tornado.ogg' },
+    cien:    { ukrycie: 0.5, zamach: 0.35, zasieg: 190, obrazenia: 30, kolor: '#eef6ff', kolor2: '#9fb8d8', dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    pioruny: { zamach: 0.7, ile: 5, co: 0.4, ostrzezenie: 0.85, obrazenia: 24, promien: 48 },
+    burza:   { zbiega: 3.5, trzyma: 3, cofa: 1.2, szczelina: 170, obrazenia: 12, piorunCo: 1.2, obrazeniaPioruna: 24, odpoczynek: 2.5, dzwiek: 'assets/dzwieki/garros/tornado.ogg' }
+  }
+};

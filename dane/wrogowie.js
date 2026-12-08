@@ -230,3 +230,56 @@ WROGOWIE.odbicie_wody = {
   specjalne: { odbicie: { obrazenia: 22, zasieg: 130, czas: 9 } },
   dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
 };
+
+// ===================== Rozdział 8: Próby Ognia i Wiatru =====================
+// Salamandra (Próba Ognia) — szybka; biegnąc, zostawia za sobą płonący ślad, który parzy.
+//  specjalne.slad: co (co ile sekund płomień), czas (ile płonie), obrazenia (co ok. 0,8 s), szer
+WROGOWIE.salamandra = {
+  nazwa: 'Salamandra', typ: 'wrecz', postac: 'salamandra', skala: 1,
+  doswiadczenie: 40, zdrowie: 300, obrazenia: 28, szybkosc: 190, zasieg: 115, zamach: 0.45, odnowienie: 1.5,
+  wysokoscCiala: 80, szerokoscCiala: 110,
+  specjalne: { slad: { co: 0.13, czas: 2.2, obrazenia: 8, szer: 26 } },
+  dzwieki: { atak: 'assets/dzwieki/nadu/ugryzienie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Iskrzak (Próba Ognia) — mały ognik; dobiega, rozżarza się i wybucha. Zabity wcześniej gaśnie.
+//  specjalne.wybuch: zasieg (z jakiej odległości zaczyna się żarzyć), zar (ile sekund do wybuchu), promien, obrazenia
+WROGOWIE.iskrzak = {
+  nazwa: 'Iskrzak', typ: 'wrecz', postac: 'iskrzak', skala: 1,
+  doswiadczenie: 20, zdrowie: 90, obrazenia: 0, szybkosc: 230, zasieg: 40, zamach: 0.5, odnowienie: 99,
+  specjalne: { wybuch: { zasieg: 70, zar: 0.8, promien: 100, obrazenia: 36 } },
+  dzwieki: { wybuch: 'assets/dzwieki/balkar/wybuch.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Żarowiec (Próba Ognia) — obsydianowy strażnik; każdy cios go rozgrzewa (pasek żaru),
+// przegrzany wybucha falą ognia wokół siebie. Bij seriami i odskakuj.
+//  specjalne.zar: max (ile ciosów do przegrzania), ostrzezenie, promien, obrazenia, stygniecie (co ile s spada o 1)
+WROGOWIE.zarowiec = {
+  nazwa: 'Żarowiec', typ: 'wrecz', postac: 'zarowiec', skala: 1,
+  doswiadczenie: 58, zdrowie: 560, obrazenia: 40, szybkosc: 80, zasieg: 120, zamach: 0.7, odnowienie: 1.9,
+  specjalne: { zar: { max: 6, ostrzezenie: 0.9, promien: 155, obrazenia: 34, stygniecie: 2.5 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', wybuch: 'assets/dzwieki/balkar/wybuch.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' }
+};
+// Wichrzyk (Próba Wiatru) — duch wiru; nabiera powietrza i zdmuchuje bohatera do tyłu.
+//  specjalne.podmuch: co, wdech (ostrzeżenie), czas, sila (jak mocno spycha), zasieg, obrazenia
+WROGOWIE.wichrzyk = {
+  nazwa: 'Wichrzyk', typ: 'wrecz', postac: 'wichrzyk', skala: 1,
+  doswiadczenie: 30, zdrowie: 180, obrazenia: 16, szybkosc: 120, zasieg: 80, zamach: 0.4, odnowienie: 1.6,
+  specjalne: { podmuch: { co: 4.5, wdech: 0.7, czas: 0.6, sila: 620, zasieg: 420, obrazenia: 10 } },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Harpia burzy (Próba Wiatru) — krąży wysoko (poza zasięgiem miecza), pikuje na bohatera;
+// po ataku ląduje na chwilę i wtedy można ją bić. Jasny krąg pokazuje, gdzie spadnie.
+//  specjalne.pikowanie: wysokosc, co, celowanie, predkosc, obrazenia, ladowanie (ile s siedzi na ziemi), dystans
+WROGOWIE.harpia = {
+  nazwa: 'Harpia burzy', typ: 'wrecz', postac: 'harpia', skala: 1,
+  doswiadczenie: 38, zdrowie: 220, obrazenia: 28, szybkosc: 220, zasieg: 100, zamach: 0.35, odnowienie: 1.0,
+  specjalne: { pikowanie: { wysokosc: 190, co: 3.2, celowanie: 0.65, predkosc: 720, obrazenia: 30, ladowanie: 1.9, dystans: 170 } },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Chmurnik (Próba Wiatru) — burzowa chmurka; dryfuje nad areną, zaznacza miejsce na ziemi i uderza tam piorunem.
+//  specjalne.burza: wysokosc, co, ostrzezenie, promien, obrazenia, dystans
+WROGOWIE.chmurnik = {
+  nazwa: 'Chmurnik', typ: 'wrecz', postac: 'chmurnik', skala: 1,
+  doswiadczenie: 30, zdrowie: 160, obrazenia: 0, szybkosc: 110, zasieg: 40, zamach: 0.5, odnowienie: 99,
+  specjalne: { burza: { wysokosc: 80, co: 3.6, ostrzezenie: 1.0, promien: 48, obrazenia: 30, dystans: 170 } },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};

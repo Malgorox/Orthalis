@@ -483,3 +483,31 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Nowe ataki bossów: filary, taran (zwabiony w filar = ogłuszony), glaz (toczący się głaz), przyplyw (zalana połowa
   areny), odbicia, banki, wir (wciąga). Pole bossa pancerzSkaly = ile obrażeń pochłania skała, gdy boss nie jest ogłuszony.
 - Portal w scenach może mieć kolor: 'bursztyn' albo 'woda' (bez koloru = zielony).
+
+31. ROZDZIAŁ 8: PRÓBY OGNIA I WIATRU
+- Misja z etapami jak w Rozdziale 7 (dane/misje/ludzie-8.js): Próba Ognia i Próba Wiatru, a na końcu dwie sceny:
+  Serce Wymiaru (pochwała i tajemnice żywiołów) i sala tronowa Nerudii.
+- Muzyka Rozdziału 8: assets/muzyka/Ludzie_7_Ogień.mp3 i Ludzie_7_Wiatr.mp3.
+- Nowe pola specjalne mobów (dane/wrogowie.js):
+    slad:       { co, czas, obrazenia, szer } — Salamandra zostawia za sobą płonący ślad
+    wybuch:     { zasieg, zar, promien, obrazenia } — Iskrzak rozżarza się przy bohaterze i wybucha (zabity wcześniej gaśnie)
+    zar:        { max, ostrzezenie, promien, obrazenia, stygniecie } — Żarowiec: każdy cios go rozgrzewa (pasek żaru),
+                przy max ciosów wybucha falą ognia; co „stygniecie” sekund żar spada o jeden
+    podmuch:    { co, wdech, czas, sila, zasieg, obrazenia } — Wichrzyk zdmuchuje bohatera do tyłu
+    pikowanie:  { wysokosc, co, celowanie, predkosc, obrazenia, ladowanie, dystans } — Harpia krąży poza zasięgiem
+                miecza, pikuje (jasny krąg na ziemi) i po ataku siedzi chwilę na ziemi
+    burza:      { wysokosc, co, ostrzezenie, promien, obrazenia, dystans } — Chmurnik zaznacza miejsce i bije tam piorunem
+- Nowe ataki bossów (dane/bossowie.js):
+    Awatar Ognia: slupy (słupy ognia ze szczelin), kule (kule ognia, zostawiają płomienie), lawa (kałuże lawy:
+                  parzą i spowalniają, maks = ile naraz), pikowanie (feniks spada z wysoka; po nim siedzi na ziemi)
+    Awatar Wiatru: wiatr (wichura spycha bohatera, co „co” sekund zmienia kierunek), tornada (trąby powietrzne
+                  podrzucają), pioruny (seria piorunów), burza (oko burzy: ściany zaciskają się z obu stron),
+                  cien z polami kolor / kolor2 (kolor podmuchu, w którym znika)
+- Faza bossa może mieć pole lot: 200 — boss lata na tej wysokości (poza zasięgiem miecza) i schodzi na ziemię
+  tylko po ataku pikowanie (na czas „odpoczynek”).
+- Pole bossa jajo: { odFazy, zdrowie, czas, odrodzenie } — gdy boss w tej fazie „zginie”, zamienia się w jajo z popiołu
+  o zdrowiu = zdrowie × maks. zdrowie. Rozbij je w „czas” sekund, inaczej odrodzi się z odrodzenie × maks. zdrowia
+  (tylko raz). W misji: boss.dialogJajo i boss.dialogOdrodzenie.
+- Portal w scenach może mieć kolor: 'bursztyn', 'woda', 'ogien' albo 'wiatr'.
+- Nowe tła: assets/tla/wymiar-ognia.jpg i wymiar-wiatru.jpg. Rekwizyty (assets/postacie/rekwizyty): slup_ognia,
+  szczelina, lawa, kula_ognia, plomienie, tornado, sciana_burzy, strzala_wiatru, piorun.

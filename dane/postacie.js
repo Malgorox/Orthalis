@@ -594,5 +594,32 @@ const POSTACIE = {
               rozdziela: ['rozdziela1.png'], przemiana: ['przemiana1.png'], wir: ['wir1.png', 'wir2.png'], banki: ['banki1.png'], zmeczony: ['przemiana1.png'], smierc: ['smierc1.png'] } },
   // Rekwizyty walk z awatarami (filary, głaz, bańka, kałuża, fala przypływu)
   rekwizyty: { folder: 'assets/postacie/rekwizyty', patrzy: 'prawo', wysokosc: 195, skala: 1,
-    klatki: { filar: ['filar.png'], filar_peka: ['filar_peka.png'], glaz: ['glaz.png'], banka: ['banka.png'], kaluza: ['kaluza.png'], fala: ['fala.png'], stoi: ['filar.png'] } }
+    klatki: { filar: ['filar.png'], filar_peka: ['filar_peka.png'], glaz: ['glaz.png'], banka: ['banka.png'], kaluza: ['kaluza.png'], fala: ['fala.png'], stoi: ['filar.png'],
+              // Rozdział 8: ogień i wiatr
+              slup_ognia: ['slup_ognia.png'], szczelina: ['szczelina.png'], lawa: ['lawa.png'], kula_ognia: ['kula_ognia.png'], plomienie: ['plomienie.png'],
+              tornado: ['tornado.png'], sciana_burzy: ['sciana_burzy.png'], strzala_wiatru: ['strzala_wiatru.png'], piorun: ['piorun.png'] } }
+  ,
+  // ===== Rozdział 8: Próby Ognia i Wiatru =====
+  salamandra: { folder: 'assets/postacie/salamandra', patrzy: 'prawo', wysokosc: 100, skala: 1, cienSkala: 1.6,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['bieg1.png', 'bieg2.png', 'bieg3.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], smierc: ['smierc1.png'] } },
+  iskrzak: { folder: 'assets/postacie/iskrzak', patrzy: 'prawo', wysokosc: 70, skala: 1, poswiata: 'rgba(255,150,40,.25)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], bieg: ['bieg1.png', 'bieg2.png'], zar: ['zar1.png'], wybuch: ['wybuch1.png'], smierc: ['smierc1.png'] } },
+  zarowiec: { folder: 'assets/postacie/zarowiec', patrzy: 'prawo', wysokosc: 159, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png', 'zamach2.png'], atak: ['atak1.png'], rozgrzany: ['rozgrzany1.png'], wybuch: ['wybuch1.png'], smierc: ['smierc1.png'] } },
+  wichrzyk: { folder: 'assets/postacie/wichrzyk', patrzy: 'lewo', wysokosc: 106, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png', 'stoi3.png'], chod: ['stoi1.png', 'stoi2.png', 'stoi3.png'], zamach: ['wdech1.png'], atak: ['podmuch1.png'], wdech: ['wdech1.png'], podmuch: ['podmuch1.png'], smierc: ['smierc1.png'] } },
+  harpia: { folder: 'assets/postacie/harpia', patrzy: 'lewo', wysokosc: 86, skala: 1,
+    klatki: { stoi: ['laduje1.png'], chod: ['lot1.png', 'nurkuje1.png'], lot: ['lot1.png', 'nurkuje1.png'], nurkuje: ['lot2.png'], laduje: ['laduje1.png'], zamach: ['laduje1.png'], atak: ['atak1.png'], smierc: ['smierc1.png'] } },
+  chmurnik: { folder: 'assets/postacie/chmurnik', patrzy: 'prawo', wysokosc: 74, skala: 1, cienSkala: .6,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['stoi1.png', 'stoi2.png'], laduje: ['laduje1.png'], piorun: ['piorun1.png'], trafiony: ['deszcz1.png'], smierc: ['smierc1.png'] } },
+  // Awatar Ognia: feniks = lot w III fazie, jajo = jajo z popiołu (odrodzenie)
+  awatar_ognia: { folder: 'assets/postacie/awatar_ognia', patrzy: 'prawo', wysokosc: 262, skala: 1, poswiata: 'rgba(255,120,40,.18)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['stoi1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'], rzut: ['rzut1.png'],
+              kule: ['zamach1.png', 'rzut1.png'], slupy: ['zamach1.png', 'uderzenie1.png'], lawa: ['zamach1.png', 'uderzenie1.png'], uderzenie: ['uderzenie1.png'],
+              przemiana: ['przemiana1.png'], feniks: ['feniks1.png', 'feniks2.png'], nurkuje: ['nurkuje1.png'], zmeczony: ['przemiana1.png'], jajo: ['jajo1.png', 'jajo2.png'], smierc: ['smierc1.png'] } },
+  // Awatar Wiatru: znika/pojawia = teleport w podmuchu, oko = oko burzy (II faza)
+  awatar_wiatru: { folder: 'assets/postacie/awatar_wiatru', patrzy: 'prawo', wysokosc: 251, skala: 1, poswiata: 'rgba(210,230,255,.15)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['trafiony1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'pchniecie1.png', 'pchniecie1.png'],
+              znika: ['znika1.png'], pojawia: ['pojawia1.png'], pchniecie: ['pchniecie1.png'], wiatr: ['pojawia1.png'], tornada: ['tornado1.png'], pioruny: ['piorun1.png'],
+              oko: ['oko1.png'], zmeczony: ['trafiony1.png'], smierc: ['smierc1.png'] } }
 };
