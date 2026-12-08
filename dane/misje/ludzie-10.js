@@ -201,7 +201,7 @@ MISJA('ludzie-10', {
                        { postac: 'matrox', ekranX: 80, patrzy: 1, skala: 0.56, gdy: 'zamek' },
                        { postac: 'mael', ekranX: 430, patrzy: 1 }, { postac: 'kaz', ekranX: 510, patrzy: 1 }, { postac: 'thorvald', ekranX: 590, patrzy: 1, anim: 'stoi' },
                        { postac: 'czarodziejka', ekranX: 660, patrzy: 1, anim: 'stoi' },
-                       { postac: 'korag', ekranX: 676, ekranY: 250, skala: 0.55, patrzy: -1, ukryty: true, bezCienia: true }],
+                       { postac: 'korag', ekranX: 722, ekranY: 236, skala: 0.42, patrzy: -1, ukryty: true, bezCienia: true, zaslonaY: 213 }],
             dialog: [
               ['Korag', 'Trzy korony pod moją bramą. Balkar by się uśmiał.', { anim: { korag: 'stoi' } }],
               ['Mael', 'Korag! Zejdź i odpowiedz za to, co zrobiłeś mojemu miastu!'],

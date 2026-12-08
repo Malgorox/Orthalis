@@ -634,8 +634,8 @@ const POSTACIE = {
   // Nadina — krasnoludzka czarodziejka wody (sojuszniczka; klatki przygotowane pod przyszłą grywalną postać)
   // Rozdział 10: grywalna — bieg (4 klatki), skok, spadanie, śmierć, Lodowy odłamek, Lodowe więzienie, Lodowy ślizg, Lecząca mgła
   nadina: { folder: 'assets/postacie/nadina', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 108, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], mowi: ['mowi1.png'], czar: ['czar1.png'], pocisk: ['pocisk1.png'],
-              fala: ['fala1.png', 'fala2.png'], leczy: ['leczy1.png'], tarcza: ['tarcza1.png'], wyczuwa: ['wyczuwa1.png'], trafiona: ['trafiona1.png'], trafiony: ['trafiona1.png'], kleczy: ['kleczy1.png'],
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], mowi: ['mowi1.png'], czar: ['wiezienie1.png'], pocisk: ['odlamek2.png'],
+              fala: ['fala1.png', 'fala2.png'], leczy: ['mgla1.png'], tarcza: ['wiezienie2.png'], wyczuwa: ['wyczuwa1.png'], trafiona: ['trafiona1.png'], trafiony: ['trafiona1.png'], kleczy: ['kleczy1.png'],
               skok: ['skok1.png'], spadanie: ['spadanie1.png'], smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
               odlamek: ['odlamek1.png', 'odlamek2.png'], wiezienie: ['wiezienie1.png', 'wiezienie2.png'], slizg: ['slizg1.png', 'slizg2.png'], mgla: ['mgla1.png'] } },
   // efekty zaklęć Nadiny (rysowane przez silnik)

@@ -420,16 +420,50 @@ let bohWyb = null, talWyb = null;
 // bohater z polem odblokowanie: 'id-misji' pojawia się dopiero po jej ukończeniu (bez spoilerów)
 const odblokowany = id => { const B = BOHATEROWIE[id]; if (!B || !B.odblokowanie) return !!B; const P = USER && DB.konta[USER] && DB.konta[USER].postep || {}; return !!P[B.odblokowanie]; };
 const bohZDrzewkiem = () => Object.keys(BOHATEROWIE).filter(i => odblokowany(i) && BOHATEROWIE[i].drzewko && typeof TALENTY !== 'undefined' && TALENTY[BOHATEROWIE[i].drzewko]);
+// statystyki w zakładce Bohater — każdy bohater ma własną listę (pole "staty" w dane/bohaterowie.js)
+const STATY_OGOLNE = {
+  zdrowie:    (H, m) => ['Zdrowie', Math.round(H.zdrowie * m.zdrowieMn)],
+  obrazenia:  (H, m) => ['Obrażenia', '+' + Math.round((m.obrazeniaMn - 1) * 100) + '%'],
+  kryt:       (H, m) => ['Trafienie krytyczne', Math.round((.12 + (m.kryt || 0)) * 100) + '%'],
+  odnowienia: (H, m) => ['Odnowienia', '-' + Math.round((m.odnowienia || 0) * 100) + '%'],
+  pancerz:    (H, m) => ['Redukcja obrażeń', Math.round((m.pancerz || 0) * 100) + '%'],
+  zasob:      (H, m) => [H.zasob ? H.zasob.nazwa : 'Zasób', H.zasob ? H.zasob.max : '—']
+};
+function statyBohatera(H, m) {
+  const lista = H.staty || ['zdrowie', 'obrazenia', 'kryt', 'odnowienia', 'pancerz', 'zasob'];
+  return lista.map(s => {
+    if (typeof s === 'string') return STATY_OGOLNE[s] ? STATY_OGOLNE[s](H, m) : [s, '—'];
+    const v = (s.baza || 0) + (m[s.klucz] || 0);   // format: '+%' (np. +20%), '%' (np. 8%), 's' (sekundy), '' (liczba)
+    const txt = s.format === '+%' ? '+' + Math.round(v * 100) + '%' : s.format === '%' ? Math.round(v * 100) + '%' : s.format === 's' ? (Math.round(v * 10) / 10).toString().replace('.', ',') + ' s' : String(Math.round(v * 10) / 10);
+    return [s.nazwa, txt];
+  });
+}
+// umiejętności w zakładce Bohater: opis + obrażenia na obecnym poziomie (z talentami)
+const TALENT_UMIEJ = { fala: 'falaMn', cien: 'cienMn', trucizna: 'truciznaMn' };   // talent, który wzmacnia daną umiejętność
+function umiejetnosciBohatera(H, m) {
+  const U = H.umiejetnosci || {}, zas = H.zasob ? H.zasob.nazwa : '';
+  const liczba = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+  return Object.keys(U).map(k => {
+    const u = U[k], mn = m.obrazeniaMn * (1 + (m[TALENT_UMIEJ[u.typ]] || 0)), info = [];
+    if (u.typ === 'trucizna' && u.obrazeniaNaSek) info.push('Trucizna: ' + Math.round(u.obrazeniaNaSek * mn) + ' obrażeń na sekundę');
+    else if (u.typ === 'mgla' && u.leczenie) info.push('Leczy: ' + Math.round(H.zdrowie * m.zdrowieMn * u.leczenie * (1 + (m.mglaLeczy || 0))) + ' zdrowia');
+    else if (u.obrazenia) { const o = Math.round(u.obrazenia * mn); info.push('Obrażenia: ' + (u.uderzenia ? o + ' × ' + u.uderzenia : u.ile ? o + ' × ' + u.ile : u.typ === 'kombo' ? o + ' za cios' : o)); }
+    if (u.odnowienie) info.push('Odnowienie: ' + liczba(u.odnowienie * (1 - (m.odnowienia || 0))) + ' s');
+    if (u.koszt) info.push('Koszt: ' + u.koszt + (zas ? ' ' + zas : ''));
+    return `<div class="bohUm">${u.ikona ? `<img src="${esc(u.ikona)}${WERSJA_PLIKOW}" alt="">` : ''}<div><b><span class="klawisz">${esc(k)}</span> ${esc(u.nazwa || k)}</b><p>${esc(u.opis || '')}</p><small>${esc(info.join(' · '))}</small></div></div>`;
+  }).join('');
+}
 function rysujBohatera() {
   wyrownajPD(); const ids = bohZDrzewkiem(); bohWyb = bohWyb && BOHATEROWIE[bohWyb] ? bohWyb : ids[0];
   const id = bohWyb, H = BOHATEROWIE[id], st = stanBoh(id), P = poziomZPD(st.pd), D = drzewkoBoh(id), m = modyBoh(id), pkt = punktyBoh(id);
   const zak = ids.length > 1 ? '<div class="bohZakladki">' + ids.map(i => `<button class="przycisk ciemny maly${i === id ? ' on' : ''}" data-boh="${i}">${esc(BOHATEROWIE[i].imie)}</button>`).join('') + '</div>' : '';
   const pr = P.doNast ? Math.round(P.wPoziomie / P.doNast * 100) : 100;
-  const st2 = [['Zdrowie', Math.round(H.zdrowie * m.zdrowieMn)], ['Obrażenia', '+' + Math.round((m.obrazeniaMn - 1) * 100) + '%'], ['Trafienie krytyczne', Math.round((.12 + (m.kryt || 0)) * 100) + '%'], ['Odnowienia', '-' + Math.round((m.odnowienia || 0) * 100) + '%'], ['Redukcja obrażeń', Math.round((m.pancerz || 0) * 100) + '%'], [H.zasob ? H.zasob.nazwa : 'Zasób', H.zasob ? H.zasob.max : '—']];
+  const st2 = statyBohatera(H, m);
   $('#bohKarta').innerHTML = `${zak}<div class="bohPortret" id="bohPortret"></div><h2>${esc(H.imie)}</h2><div class="maly">${esc(H.klasa || '')}</div>
     <div class="bohPoziom">Poziom <b>${P.poziom}</b>${P.poziom >= RW().maxPoziom ? ' (maks.)' : ''}</div>
     <div class="bohPD"><i style="width:${pr}%"></i><span>${P.doNast ? P.wPoziomie + ' / ' + P.doNast + ' PD' : 'Maksymalny poziom'}</span></div>
     <div class="bestStaty">${st2.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+    <div class="bohUmiejetnosci"><div class="maly">Umiejętności (poziom ${P.poziom})</div>${umiejetnosciBohatera(H, m)}</div>
     <div class="bohOpis">${H.tytul ? `<div class="maly">${esc(H.tytul)}</div>` : ''}${H.bron || H.wyglad ? `<dl>${H.bron ? `<dt>Broń</dt><dd>${esc(H.bron)}</dd>` : ''}${H.wyglad ? `<dt>Wygląd</dt><dd>${esc(H.wyglad)}</dd>` : ''}</dl>` : ''}${H.opis ? `<div class="maly">Historia</div><p class="lore">${esc(H.opis)}</p>` : ''}</div>`;
   $$('#bohKarta [data-boh]').forEach(b => b.onclick = () => { bohWyb = b.dataset.boh; talWyb = null; rysujBohatera(); });
   const im = new Image(), PP = POSTACIE[H.postac]; if (PP && PP.klatki) { im.src = PP.folder + '/' + [].concat(PP.klatki.stoi)[0] + WERSJA_PLIKOW; $('#bohPortret').appendChild(im); }

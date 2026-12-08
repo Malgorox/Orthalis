@@ -198,7 +198,7 @@ function scenyKolejno(lista, i, juz) {
   if (i >= lista.length && lista.poKoncu) { G.ukryjBohatera = false; G.tloSceny = null; G.podlogaSceny = null; G.p.y = GROUND; G.npc = []; G.portal = null; lista.poKoncu(); return; }
   if (i >= lista.length) { G.ukryjBohatera = false; G.portal = null; G.tloSceny = null; G.podlogaSceny = null; G.p.y = GROUND; G.npc = []; G.p.face = 1; tytulStartu(); return; }
   const S = lista[i], BAZA = lista.baza != null ? lista.baza : M.start; if (S.przedmiot) G.przedmiot = { obraz: S.przedmiot.obraz, skala: S.przedmiot.skala || .12, on: S.przedmiot.odRazu ? 1 : 0, t: 0 }; else if (!lista.poKoncu) G.przedmiot = null; G.portal = S.portal ? { x: BAZA + (S.portal.x || 150), t: 0, poLinii: S.portal.poLinii || 0 } : null; G.ukryjBohatera = !!S.bezBohatera; G.tloSceny = S.tlo || null; G.podlogaSceny = S.tlo ? (S.podloga || 505) : null; G.p.y = G.podlogaSceny || GROUND; G.tloScenyZapas = S.tloZapas || null; if (S.tloZapas) obraz(S.tloZapas); G.npc = []; if (S.graczEkranX != null) G.p.x = G.camX + S.graczEkranX;
-  (S.postacie || []).filter(n => (!n.gdy || n.gdy === M._wybor) && (!n.gracz || n.gracz === M.bohater) && (!n.bezGracza || ![].concat(n.bezGracza).includes(M.bohater))).map(n => n.postac === '@tow' ? (M.towarzysz ? Object.assign({}, n, { postac: BOHATEROWIE[M.towarzysz].postac, towarzysz: !!G.tow }) : null) : n).filter(Boolean).map(zamienPostac).forEach(n => { if (n.towarzysz && G.tow && G.tow.postac === n.postac) { G.tow.x = n.ekranX != null ? G.camX + n.ekranX : BAZA + (n.x != null ? n.x : 200); G.tow.face = n.patrzy || -1; return; } const x = n.ekranX != null ? G.camX + n.ekranX : BAZA + (n.x != null ? n.x : 200); G.npc.push({ klatka: n.anim, ukryty: !!n.ukryty, postac: n.postac, x, y: n.ekranY != null ? n.ekranY : (G.podlogaSceny || GROUND), face: n.patrzy || (x > G.p.x ? -1 : 1), anim: {}, walk: 0, vx: 0, sk: n.skala, bezCienia: !!n.bezCienia }); });
+  (S.postacie || []).filter(n => (!n.gdy || n.gdy === M._wybor) && (!n.gracz || n.gracz === M.bohater) && (!n.bezGracza || ![].concat(n.bezGracza).includes(M.bohater))).map(n => n.postac === '@tow' ? (M.towarzysz ? Object.assign({}, n, { postac: BOHATEROWIE[M.towarzysz].postac, towarzysz: !!G.tow }) : null) : n).filter(Boolean).map(zamienPostac).forEach(n => { if (n.towarzysz && G.tow && G.tow.postac === n.postac) { G.tow.x = n.ekranX != null ? G.camX + n.ekranX : BAZA + (n.x != null ? n.x : 200); G.tow.face = n.patrzy || -1; return; } const x = n.ekranX != null ? G.camX + n.ekranX : BAZA + (n.x != null ? n.x : 200); G.npc.push({ klatka: n.anim, ukryty: !!n.ukryty, postac: n.postac, x, y: n.ekranY != null ? n.ekranY : (G.podlogaSceny || GROUND), face: n.patrzy || (x > G.p.x ? -1 : 1), anim: {}, walk: 0, vx: 0, sk: n.skala, bezCienia: !!n.bezCienia, zaslonaY: n.zaslonaY }); });
   G.p.face = G.npc.length ? Math.sign(G.npc[0].x - G.p.x) || 1 : 1;
   scena(S.dialog || [], () => S.wybor ? wyborDruzyny(S.wybor, () => scenyKolejno(lista, i + 1)) : scenyKolejno(lista, i + 1));
 }
@@ -492,6 +492,7 @@ function aktualizujRedana(dt) {
   const lo = G.arena ? G.arena[0] + 25 : Math.max(40, G.camX + 10), hi = G.arena ? G.arena[1] - 25 : M.boss.x + W / 2 - 30; p.x = clamp(p.x, lo, hi);
   G.maxX = Math.max(G.maxX, p.x);
   if (p.onGround && Math.abs(p.vx) > 10) p.walk += dt * Math.abs(p.vx) / 34;
+  if (p.onGround && Math.abs(p.vx) > 40 && HB.dzwieki && HB.dzwieki.kroki) { const kr = Math.floor(p.walk * .6); if (kr !== p.krokI) { p.krokI = kr; graj(HB.dzwieki.kroki); } }   // kroki (dźwięki.kroki w bohaterowie.js)
   for (const d of G.drops) if (!d.got && d.t > .35 && Math.abs(d.x - p.x) < 44 && Math.abs(d.y - (p.y - 40)) < 70) { d.got = 1; heal(p.max * KULA().leczy); graj(DZWIEKI_OGOLNE.leczenie, 'heal'); burst(d.x, d.y, 22, '#ff6a50', 220, .7, 3, -150); burst(d.x, d.y, 12, '#ffe08a', 160, .8, 2, -200); G.fx.push({ k: 'ring', x: p.x, y: p.y - 60, r: 10, R: 90, t: 0, d: .45, col: '255,120,90' }); }
 }
 
@@ -899,7 +900,7 @@ function zamroz(e, czas) { if (!e || e.dead || odpornyNaLod(e)) return; e.chlod 
   if (e.isBoss) { e.mrozT = czas * .8; text(e.x, e.y - e.h - 26, 'Skuty mrozem!', '#bfefff', 16); burst(e.x, e.y - e.h * .5, 24, '#cfefff', 220, .5, 3); return; }
   e.zamrozT = czas; e.vx = 0; if (e.state !== 'skokP') { e.state = 'move'; e.t = 0; } text(e.x, e.y - e.h - 16, 'Zamrożony!', '#bfefff', 15); burst(e.x, e.y - e.h * .5, 18, '#cfefff', 200, .5, 3);
   if (MOD().rosa && HB.zasob && HB.zasob.regenKaluza) dodajZasob(MOD().rosa); }
-function roztrzaskaj(e, dmg) { e.zamrozT = 0; G.efN.push({ klatka: 'roztrzaskanie', x: e.x, y: e.y + 6, wys: e.h * 1.1, t: 0, d: .45 }); shake(5); graj(DZWIEKI_OGOLNE.blok, 'shield'); text(e.x, e.y - e.h - 32, 'Roztrzaskany!', '#e8fbff', 17);
+function roztrzaskaj(e, dmg) { e.zamrozT = 0; G.efN.push({ klatka: 'roztrzaskanie', x: e.x, y: e.y + 6, wys: e.h * 1.1, t: 0, d: .45 }); shake(5); graj((HB.dzwieki && HB.dzwieki.roztrzaskanie) || DZWIEKI_OGOLNE.blok, 'shield'); text(e.x, e.y - e.h - 32, 'Roztrzaskany!', '#e8fbff', 17);
   const m = MOD(); if (m.odlamki) for (const q of targets()) if (q !== e && !q.isBoss && Math.abs(q.x - e.x) < 140) { trafWroga(q, Math.round(dmg * m.odlamki), Math.sign(q.x - e.x) || 1, { kb: 160 }); dodajChlod(q, 1); } }
 function wKaluzy(x) { return (G.kaluzeN || []).some(k => Math.abs(x - k.x) < k.szer * .5); }
 function wMgle(x) { return (G.mglyN || []).find(m => Math.abs(x - m.x) < m.r); }
@@ -1962,7 +1963,9 @@ function rysuj(dt) {
   for (const n of G.npc) { if (n.ukryty) continue; if (maKlatki(n.postac)) { const PN = POSTACIE[n.postac], idzie = Math.abs(n.vx) > 10 && PN.klatki.chod; const st = idzie ? 'chod' : (n.klatka && PN.klatki[n.klatka] ? n.klatka : 'stoi'); if (PN.cien !== false && !n.bezCienia) cien(n.x, n.y, 34 * (PN.cienSkala || 1));
       const iR = n.razT != null ? Math.min([].concat(PN.klatki[st]).length - 1, Math.floor((G.t - n.razT) * (PN.tempoRaz || 4))) : null;
       if (PN.poswiata) glow(c, n.x, n.y - wzrost(n.postac, n.sk || PN.skala, .5), wzrost(n.postac, n.sk || PN.skala, .75), PN.poswiata);
-      rysujKlatke(c, n.postac, st, n.x, n.y, n.face, n.sk || PN.skala || HB.skala, { i: idzie ? Math.floor(n.walk * 1.2) : iR != null ? iR : Math.floor(G.t * (st === 'stoi' ? 2 : 4)) }); }
+      if (n.zaslonaY != null) { c.save(); c.beginPath(); c.rect(n.x - 600, -2000, 1200, n.zaslonaY + 2000); c.clip(); }
+      rysujKlatke(c, n.postac, st, n.x, n.y, n.face, n.sk || PN.skala || HB.skala, { i: idzie ? Math.floor(n.walk * 1.2) : iR != null ? iR : Math.floor(G.t * (st === 'stoi' ? 2 : 4)) });
+      if (n.zaslonaY != null) c.restore(); }
     else { cien(n.x, n.y, 34); rysujRig(c, n.postac, n.x, n.y, n.face, n.sk || SKALA_RIG, n.anim); } }
   for (const m of (G.mgly || [])) { const a = Math.min(1, m.t * 2, (m.czas - m.t) * 1.5); const g = c.createRadialGradient(m.x, GROUND - 15, 5, m.x, GROUND - 15, m.r * 1.2); g.addColorStop(0, `rgba(110,230,60,${.45 * a})`); g.addColorStop(1, 'rgba(40,120,30,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(m.x, GROUND - 15, m.r * 1.25, 45, 0, 0, 7); c.fill(); }
   for (const k of (G.korzenie || [])) { if (k.t < k.war) { const pul = .5 + .5 * Math.sin(G.t * 20); c.strokeStyle = k.kamien ? `rgba(255,180,60,${.4 + .4 * pul})` : `rgba(150,255,90,${.4 + .4 * pul})`; c.lineWidth = 3; c.beginPath(); c.ellipse(k.x, GROUND, 46, 10, 0, 0, 7); c.stroke(); }

@@ -551,7 +551,7 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   Postacie w scenach: postac: '@tow' = towarzysz; gdy: 'armia' = postać tylko przy tym wyborze.
   Kronika: dodatek z polem wybor: { 'ludzie-10': 'armia' } pokazuje się tylko temu, kto tak wybrał.
 - NADINA GRYWALNA (dane/bohaterowie.js, drzewko w dane/rozwoj.js — Przypływ, Szron, Mgła):
-    zasób Źródło (odnawia się samo, w kałuży szybciej — regenKaluza), Chłód: lodowe zaklęcia dokładają wrogowi ładunki,
+    zasób Mana (odnawia się sama, w kałuży szybciej — regenKaluza), Chłód: lodowe zaklęcia dokładają wrogowi ładunki,
     przy 3 wróg zamarza (boss jest tylko spowolniony), Fala roztrzaskuje zamrożonych (podwójne obrażenia).
     Typy umiejętności: 'odlamek', 'fala', 'mgla', 'wiezienie', 'slizg'. Klatki i efekty: assets/postacie/nadina (i /efekty).
     Pole dolaczaZ: 'redan' = przy pierwszym wejściu dostaje tyle PD, ile ma Redan (nie zaczyna od 1 poziomu).
@@ -582,3 +582,14 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   cios, czuwa, wyrywa (odsłonięty: bonusObrazen), a w II fazie szarza, pazury (pchnięcie), uderzenie (fale).
 - Muzyka: Ludzie_10.mp3 (misja), Ludzie_10_2.mp3 (Bez odwrotu i ratunek).
   Tła: valdor-oboz.jpg, valdor-przedpole.jpg, valdor-ulice.jpg, valdor-most.jpg.
+
+- Zakładka Bohater: każdy bohater pokazuje własne statystyki — pole "staty" w dane/bohaterowie.js.
+  Gotowe nazwy: 'zdrowie', 'obrazenia', 'kryt', 'odnowienia', 'pancerz', 'zasob'.
+  Własna statystyka: { nazwa: 'Czas zamrożenia', klucz: 'zamrozCzas', baza: 3, format: 's' }
+  (klucz = efekt talentu z rozwoj.js; format: '+%', '%', 's' albo '' dla zwykłej liczby).
+- Postać w scenie może stać za balustradą: zaslonaY (wysokość na ekranie) — wszystko poniżej jest ucięte,
+  więc tło (np. balustrada balkonu) „zasłania” nogi. Przykład: Korag na balkonie w ludzie-10.js.
+- Dźwięki bohatera (dzwieki w bohaterowie.js) mogą mieć też:
+  kroki: ['...kroki-1.ogg', ...] — grają przy chodzie i biegu (losowo z listy),
+  roztrzaskanie: '...' — gdy zamrożony wróg pęka (Nadina).
+- Zakładka Bohater pokazuje każdą umiejętność z opisem, obrażeniami na obecnym poziomie (z talentami), odnowieniem i kosztem.

@@ -48,11 +48,11 @@ const ROZWOJ = {
 //    energiaRegen +X szybszego odnawiania Energii (0.15 = +15%), zaskoczenie +X obrażeń ciosu z ukrycia (i ogłuszenie),
 //    zatruciBonus +X obrażeń wobec zatrutych, cienMn +X obrażeń Kroku w cień, zwinnosc +X szybkości Cięcia sztyletami,
 //    energiaZaKryt +X Energii za kryt, przebijanie noże przebijają wrogów, znikniecieLeczy Zniknięcie leczy X zdrowia, unik X szansy na unik
-//  (Czarodziejka wody) falaMn +X obrażeń Fali, kaluzaMn +X wielkości i czasu kałuż, glebia +X odnawiania Źródła w kałuży,
+//  (Czarodziejka wody) falaMn +X obrażeń Fali, kaluzaMn +X wielkości i czasu kałuż, glebia +X odnawiania Many w kałuży,
 //    drugaFala Fala wraca i uderza drugi raz (X obrażeń pierwszej), tsunami co trzecia Fala jest ogromna,
 //    roztrzaskanie +X obrażeń roztrzaskania, zamrozCzas +X s zamrożenia, odlamki roztrzaskany wróg rani lodem wrogów obok (X obrażeń),
 //    wiezienieZasieg +X zasięgu Lodowego więzienia, zmarzlinaSlad ślad ślizgu zamraża wrogów, mglaLeczy +X leczenia mgły,
-//    rosa +X Źródła za każde zamrożenie, mglaPudlo X szansy, że wróg w mgle chybi, para ślizg zostawia oślepiający obłok (X s),
+//    rosa +X Many za każde zamrożenie, mglaPudlo X szansy, że wróg w mgle chybi, para ślizg zostawia oślepiający obłok (X s),
 //    skorupa mgła daje tarczę lodu, która pękając zamraża wrogów obok
 // ------------------------------------------------------------
 
@@ -161,7 +161,7 @@ TALENTY.nadina = {
         { id: 'rozlewisko', nazwa: 'Rozlewisko', rzad: 1, max: 3, efekt: { kaluzaMn: 0.3 }, ikona: 'assets/ikony/talenty/nadina/rozlewisko.png',
           opis: 'Kałuże są o 30% większe i trwają o 30% dłużej za każdy punkt.' },
         { id: 'glebia', nazwa: 'Głębia', rzad: 2, max: 2, efekt: { glebia: 0.5 }, ikona: 'assets/ikony/talenty/nadina/glebia.png',
-          opis: 'W kałuży Źródło odnawia się jeszcze o 50% szybciej za każdy punkt.' },
+          opis: 'W kałuży Mana odnawia się jeszcze o 50% szybciej za każdy punkt.' },
         { id: 'drugaFala', nazwa: 'Druga fala', rzad: 2, max: 2, efekt: { drugaFala: 0.35 }, ikona: 'assets/ikony/talenty/nadina/drugaFala.png',
           opis: 'Fala wraca i uderza drugi raz, zadając 35% obrażeń pierwszej za każdy punkt.' },
         { id: 'tsunami', nazwa: 'Tsunami', rzad: 3, max: 1, efekt: { tsunami: 1 }, ikona: 'assets/ikony/talenty/nadina/tsunami.png',
@@ -185,7 +185,7 @@ TALENTY.nadina = {
         { id: 'kojacaMgla', nazwa: 'Kojąca mgła', rzad: 1, max: 3, efekt: { mglaLeczy: 0.25 }, ikona: 'assets/ikony/talenty/nadina/kojacaMgla.png',
           opis: 'Lecząca mgła leczy o 25% więcej za każdy punkt.' },
         { id: 'rosa', nazwa: 'Rosa', rzad: 1, max: 3, efekt: { rosa: 3 }, ikona: 'assets/ikony/talenty/nadina/rosa.png',
-          opis: 'Każde zamrożenie wroga zwraca 3 Źródła za każdy punkt.' },
+          opis: 'Każde zamrożenie wroga zwraca 3 Many za każdy punkt.' },
         { id: 'gestaMgla', nazwa: 'Gęsta mgła', rzad: 2, max: 2, efekt: { mglaPudlo: 0.2 }, ikona: 'assets/ikony/talenty/nadina/gestaMgla.png',
           opis: 'Wrogowie w leczącej mgle chybiają: 20% szansy za każdy punkt.' },
         { id: 'para', nazwa: 'Para', rzad: 2, max: 2, efekt: { para: 1.5 }, ikona: 'assets/ikony/talenty/nadina/para.png',

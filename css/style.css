@@ -268,3 +268,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .mapaTuJestes span{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);white-space:nowrap;font:700 13px Cinzel,serif;color:#fff;background:rgba(120,20,10,.85);border:1px solid #ff9a7a;border-radius:4px;padding:2px 8px;box-shadow:0 2px 8px #000}
 @keyframes tuPuls{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
 .kronSrod{font:700 17px Cinzel,serif;color:var(--zloto);margin:16px 0 4px;border-bottom:1px solid rgba(216,176,74,.3);padding-bottom:3px}
+.bohUmiejetnosci{text-align:left;margin:4px 0 8px}
+.bohUm{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid #3a2a14}
+.bohUm img{width:38px;height:38px;border-radius:6px;border:1px solid #5a4020;flex:none}
+.bohUm b{font:700 13px Cinzel,serif;color:var(--zloto)}
+.bohUm .klawisz{display:inline-block;min-width:18px;padding:0 4px;margin-right:4px;border:1px solid #6a5028;border-radius:4px;font:700 11px "Alegreya Sans",serif;color:var(--tekst);text-align:center}
+.bohUm p{margin:2px 0 3px;font-size:14px;line-height:1.3}
+.bohUm small{font-size:13px;color:#cfa86a}
+
