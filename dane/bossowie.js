@@ -449,3 +449,55 @@ BOSSOWIE.general = {
     uderzenie: { zamach: 0.9, predkoscFali: 520, obrazenia: 26, ogluszenie: 1.0, odpoczynek: 1.6, bonusObrazen: 1.5 }
   }
 };
+
+// ===================== Rozdział 11: Korag =====================
+// Walka w dwóch etapach misji. Sala tronowa (korag): faza I gra Redan, faza II Matrox (pole bohater + dialogZmiany
+//  w fazie = zmiana bohatera w trakcie walki; po zmianie śmierć wraca do początku tej fazy). Na koniec Korag ucieka (ucieka: true).
+// Najwyższa sala (korag_szczyt): gra Nadina. Korag wiąże żywiołaki wody (wiaz: ile), które go osłaniają (tarczaZywiolakow),
+//  rozdziera zasłonę (szczeliny), a arena się zwęża (zwezenie: o ile z każdej strony).
+// Nowe ataki: odwet (runa odwetu — odbija ciosy), iluzje, lancuchy (gorne = trzeba zostać na ziemi), szczeliny, wiazanie.
+// klatki11: true = klatki i wybór ataków Koraga z silnika (rozdział 11)
+BOSSOWIE.korag = {
+  nazwa: 'Korag', tytul: 'Pan okupowanego Valdoru', postac: 'korag_boj', skala: 1, szerokoscCiala: 64,
+  zdrowie: 4000, doswiadczenie: 900, szybkosc: 125, aura: '', klatki11: true, ucieka: true,
+  dzwieki: { ryk: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Rzeźnik z Turni', ataki: ['ciecie', 'uderzenie', 'szarza', 'odwet', 'podejscie'] },
+    { od: 0.5, nazwa: 'Cień arkanów', bohater: 'matrox', poswiata: '#b67cff', przyspieszenie: 1.1, ataki: ['ciecie', 'szarza', 'iluzje', 'lancuchy', 'odwet', 'podejscie'],
+      dialogZmiany: [
+        ['Korag', 'Na kolana, rycerzu. Twój kapitan też klęczał, zanim zginął.'],
+        ['Redan', 'Nie... jeszcze... nie...'],
+        ['Matrox', 'Redan, odsuń się! Teraz moja kolej.'],
+        ['Korag', 'Kruk z Kazoranu. Lubisz cienie? To pokażę ci, co w nich mieszka.'],
+        ['Matrox', 'Iluzje i łańcuchy... Prawdziwy rzuca cień. Kopie nie.']
+      ] }
+  ],
+  ataki: {
+    ciecie:    { zamach: 0.55, obrazenia: 34, zasieg: 200 },
+    uderzenie: { zamach: 0.85, predkoscFali: 500, obrazenia: 26, ogluszenie: 1.0, odpoczynek: 1.2, bonusObrazen: 1.4 },
+    szarza:    { zamach: 0.7, predkosc: 800, obrazenia: 34 },
+    odwet:     { dzwiek: 'assets/dzwieki/korag/runa.ogg', zamach: 0.6, czas: 2.6, odbicie: 0.8, maks: 40, odnowienie: 10 },
+    iluzje:    { dzwiek: 'assets/dzwieki/korag/iluzje.ogg', zamach: 0.8, czas: 6, odnowienie: 11, obrazenia: 18, predkosc: 520, wrog: 'iluzja' },
+    lancuchy:  { dzwiek: 'assets/dzwieki/korag/lancuch.ogg', zamach: 0.7, ile: 3, predkosc: 430, odstep: 1.2, obrazenia: 22 }
+  }
+};
+BOSSOWIE.korag_szczyt = {
+  nazwa: 'Korag', tytul: 'Ten, który rozdziera zasłonę', postac: 'korag_boj', skala: 1, szerokoscCiala: 64,
+  zdrowie: 2600, doswiadczenie: 1300, szybkosc: 130, aura: '', klatki11: true, zostajeCialo: true, tarczaZywiolakow: 0.85,
+  dzwieki: { ryk: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Spętane żywiołaki', wiaz: 2, ataki: ['ciecie', 'uderzenie', 'szczeliny', 'podejscie'] },
+    { od: 0.66, nazwa: 'Rozdarta zasłona', wiaz: 2, zwezenie: 110, poswiata: '#b67cff', przyspieszenie: 1.1, ataki: ['ciecie', 'szarza', 'szczeliny', 'odwet', 'podejscie'] },
+    { od: 0.33, nazwa: 'Ostatni szew', wiaz: 3, zwezenie: 190, poswiata: '#d08cff', przyspieszenie: 1.2, ataki: ['ciecie', 'uderzenie', 'szarza', 'szczeliny', 'odwet', 'lancuchy', 'podejscie'] }
+  ],
+  ataki: {
+    ciecie:    { zamach: 0.55, obrazenia: 32, zasieg: 200 },
+    uderzenie: { zamach: 0.85, predkoscFali: 500, obrazenia: 24, ogluszenie: 1.0, odpoczynek: 1.2, bonusObrazen: 1.4 },
+    szarza:    { zamach: 0.7, predkosc: 800, obrazenia: 32 },
+    odwet:     { dzwiek: 'assets/dzwieki/korag/runa.ogg', zamach: 0.6, czas: 2.4, odbicie: 0.8, maks: 36, odnowienie: 11 },
+    lancuchy:  { dzwiek: 'assets/dzwieki/korag/lancuch.ogg', zamach: 0.7, ile: 2, predkosc: 400, odstep: 1.3, obrazenia: 20, gorne: false },
+    szczeliny: { dzwiek: 'assets/dzwieki/korag/szczelina.ogg', zamach: 0.8, ile: 3, ostrzezenie: 1.1, czas: 6, co: 2, obrazenia: 26 },
+    wiazanie:  { dzwiek: 'assets/dzwieki/korag/wiazanie.ogg', zamach: 0.9, wrog: 'skuty' }
+  }
+};
+

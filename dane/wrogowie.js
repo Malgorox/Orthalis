@@ -9,6 +9,7 @@
 //                    wrecz: { zasieg, obrazenia } = z bliska bije bronią zamiast rzucać
 //        'ciezki'  – wolny, uderza w ziemię z falą, nie da się go przewrócić ciosem
 //        'wilk'    – zwierzę rzucające się na bohatera (skacze z pazurami, czasem wyje)
+//  ciezki: true (przy typie 'wrecz') = ciosy go nie przewracają ani nie odrzucają, ale walczy zwykłą bronią
 //  skala:      wielkość na ekranie;  szerokosc: zwężenie postaci (1 = bez zmian, 0.8 = węższa)
 //  doswiadczenie: ile PD daje pokonanie wroga
 //  zasieg:     z jakiej odległości atakuje
@@ -377,3 +378,38 @@ WROGOWIE.sztandar = {
   specjalne: { sztandar: { zasieg: 300, redukcja: 0.5, redukcjaGenerala: 0.75 } },
   dzwieki: { trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg' }
 };
+
+// ===================== Rozdział 11: elita Koraga =====================
+// Czarny Gwardzista — wieżowa tarcza blokuje ciosy z przodu (pancerz). Trzeba zajść od tyłu, przeskoczyć go,
+//  ogłuszyć (np. Uderzenie tarczą Redana) albo zamrozić. Dwóch obok siebie tworzy mur tarcz: blok jest pełny, a mur spycha bohatera.
+//  specjalne.gwardia: mur (odległość, przy której dwóch tworzy mur), pchniecie (obrażenia od muru)
+WROGOWIE.gwardzista = {
+  nazwa: 'Czarny Gwardzista', typ: 'wrecz', postac: 'gwardzista', skala: 1, ciezki: true,
+  doswiadczenie: 60, zdrowie: 460, obrazenia: 28, szybkosc: 95, zasieg: 130, zamach: 0.65, odnowienie: 1.9,
+  specjalne: { pancerz: { redukcja: 0.85, ogluszalny: true, tekst: 'Tarcza! Zajdź od tyłu, ogłusz albo zamroź' }, gwardia: { mur: 150, pchniecie: 10 } },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Łowca magów — nakłada piętno; po 3 s przyciąga bohatera łańcuchem, rani i kradnie zasób (Szał, Energię, Manę).
+//  Przed piętnem: uciec poza zasięg albo zabić Łowcę.  specjalne.pietno: co, zasieg, czas, kradnie, obrazenia
+WROGOWIE.lowca = {
+  nazwa: 'Łowca magów', typ: 'wrecz', postac: 'lowca', skala: 1,
+  doswiadczenie: 52, zdrowie: 320, obrazenia: 22, szybkosc: 150, zasieg: 120, zamach: 0.45, odnowienie: 1.4,
+  specjalne: { pietno: { co: 8, zasieg: 520, czas: 3, kradnie: 35, obrazenia: 12, dzwiek: 'assets/dzwieki/korag/pietno.ogg' } },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-1.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Iluzja Koraga — kopia z arkanów. Trafiona wybucha (obrażenia w promieniu). Znika, gdy oberwie prawdziwy Korag.
+WROGOWIE.iluzja = {
+  nazwa: 'Iluzja Koraga', typ: 'wrecz', postac: 'korag_boj', skala: 1, ciezki: true, bezBestiariusza: true,
+  doswiadczenie: 0, zdrowie: 1, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 9, odnowienie: 9,
+  specjalne: { iluzja: { czas: 7, promien: 140, obrazenia: 22 } },
+  dzwieki: {}
+};
+// Spętany żywiołak (najwyższa sala) — przykuty do Koraga, osłania go. Zwykłe ciosy nic mu nie robią:
+//  trzeba go zamrozić (Chłód) i trafić — łańcuch pęka, a uwolniony żywiołak uderza w Koraga.
+WROGOWIE.skuty = {
+  nazwa: 'Spętany żywiołak', typ: 'wrecz', postac: 'spetany', skala: 1, ciezki: true, bezBestiariusza: true,
+  doswiadczenie: 0, zdrowie: 999, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 9, odnowienie: 9,
+  specjalne: { skuty: { co: 3.2, obrazenia: 14, predkosc: 430, cios: 160, ogluszenie: 1.3, pd: 40 } },
+  dzwieki: { atak: 'assets/dzwieki/nadina/w-fala.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
+};
+

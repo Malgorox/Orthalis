@@ -593,3 +593,20 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   kroki: ['...kroki-1.ogg', ...] — grają przy chodzie i biegu (losowo z listy),
   roztrzaskanie: '...' — gdy zamrożony wróg pęka (Nadina).
 - Zakładka Bohater pokazuje każdą umiejętność z opisem, obrażeniami na obecnym poziomie (z talentami), odnowieniem i kosztem.
+
+34. ROZDZIAŁ 11: TRON VALDORU — ZMIANA BOHATERA W WALCE, KORAG
+- Etap misji może mieć bohater / towarzysz (w tym etapie gra konkretny bohater, np. bohater: 'redan', towarzysz: null)
+  oraz bohaterBossa (kim zaczyna się walkę z bossem po śmierci).
+- Faza bossa z polem bohater: 'matrox' i dialogZmiany: [...] = w trakcie walki zaczyna grać inny bohater
+  (poprzedni klęczy przy krawędzi areny). Po śmierci walka wraca do początku tej fazy, a nie do początku walki.
+- Boss z ucieka: true nie ginie, tylko znika w dymie (potem scenaKoniec i kolejny etap).
+- Boss Korag (klatki11: true): ataki ciecie, uderzenie, szarza, podejscie oraz:
+    odwet     { zamach, czas, odbicie, maks, odnowienie } — runa odwetu: ciosy wracają do bohatera
+    iluzje    { zamach, czas, odnowienie, obrazenia, predkosc, wrog } — dwie kopie Koraga, trafiona kopia wybucha
+    lancuchy  { zamach, ile, predkosc, odstep, obrazenia, gorne } — łańcuchy po arenie: niski = skacz, wysoki = nie skacz
+    szczeliny { zamach, ile, ostrzezenie, czas, co, obrazenia } — pęknięcia w posadzce wybuchające co chwilę
+    wiazanie  { zamach, wrog } — przykuwa żywiołaki (ilu: pole wiaz w fazie); tarczaZywiolakow = o ile mniej obrażeń
+  Faza może mieć zwezenie: 110 — arena zwęża się o tyle z każdej strony (ściany zasłony ranią).
+- Wrogowie: gwardzista (specjalne.pancerz z ogluszalny i tekst + gwardia { mur, pchniecie }), lowca (specjalne.pietno),
+  iluzja i skuty (tylko do walki z Koragiem). ciezki: true przy typie 'wrecz' = ciosy go nie odrzucają.
+- Linia dialogu { bossZnika: true } — boss wchodzi w portal i znika. Portal w scenie: { x, kolor: 'arkana', otwarty: true }.

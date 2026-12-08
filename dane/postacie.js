@@ -693,8 +693,21 @@ const POSTACIE = {
     klatki: { stoi: ['stoi1.png'], chod: ['szarza1.png', 'szarza2.png'], szarza: ['szarza1.png', 'szarza2.png'], cios: ['cios1.png'], zwyciestwo: ['zwyciestwo1.png'] } },
   thorvald_boj: { folder: 'assets/postacie/thorvald_boj', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 112, skala: 1,
     klatki: { stoi: ['zwyciestwo1.png'], chod: ['szarza1.png', 'szarza2.png'], szarza: ['szarza1.png', 'szarza2.png'], cios: ['cios1.png'], zwyciestwo: ['zwyciestwo1.png'] } },
-  korag: { folder: 'assets/postacie/korag', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
+  korag: { folder: 'assets/postacie/korag', skalaObrazkow: 0.75, patrzy: 'prawo', wysokosc: 150, skala: 1,
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png'], grozi: ['grozi1.png'], odchodzi: ['odchodzi1.png'] } },
+  // Korag w walce (Rozdział 11): nowe klatki w tym samym folderze, inna skala obrazków
+  korag_boj: { folder: 'assets/postacie/korag', skalaObrazkow: 0.75, patrzy: 'prawo', wysokosc: 150, skala: 1, poswiata: 'rgba(180,120,255,.10)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], uderzenie: ['uderzenie1.png'], ciecie: ['ciecie1.png'], szarza: ['szarza1.png'],
+              runa: ['runa1.png'], trafiony: ['trafiony1.png'], czar: ['czar1.png'], iluzje: ['iluzje1.png'], znika: ['znika1.png'], rozdziera: ['rozdziera1.png'],
+              kleczy: ['kleczy1.png'], smierc: ['kleczy1.png'], mowi: ['mowi1.png'], grozi: ['grozi1.png'], odchodzi: ['odchodzi1.png'] } },
+  // Elita Koraga (Rozdział 11)
+  gwardzista: { folder: 'assets/postacie/gwardzista', skalaObrazkow: 0.6, patrzy: 'prawo', wysokosc: 128, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['tarcza1.png'], atak: ['pchniecie1.png'], blok: ['blok1.png'], trafiony: ['trafiony1.png'], smierc: ['trafiony1.png', 'smierc1.png'] } },
+  lowca: { folder: 'assets/postacie/lowca', skalaObrazkow: 0.52, patrzy: 'prawo', wysokosc: 122, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['stoi1.png'], atak: ['ciecie1.png'], pietno: ['pietno1.png'], przyciaga: ['przyciaga1.png'], trafiony: ['trafiony1.png'], smierc: ['trafiony1.png', 'smierc1.png'] } },
+  // efekty Koraga: runa odwetu, piętno, łańcuch, szczelina, wybuch, portal
+  korag_fx: { folder: 'assets/postacie/korag_fx', patrzy: 'prawo', wysokosc: 100, skala: 1,
+    klatki: { stoi: ['portal.png'], runa_odwetu: ['runa_odwetu.png'], pietno: ['pietno.png'], lancuch: ['lancuch.png'], szczelina: ['szczelina.png'], impuls: ['impuls.png'], portal: ['portal.png'] } },
   // Żołnierze trzech koron (scena ratunku) — te same obrazki rysuje też bitwa w tle
   zolnierz_valdor: { folder: 'assets/postacie/oddzialy', skalaObrazkow: 0.7, patrzy: 'prawo', wysokosc: 119, skala: 1,
     klatki: { stoi: ['valdor1.png'], chod: ['valdor1.png', 'valdor2.png'], cios: ['valdor2.png'] } },
