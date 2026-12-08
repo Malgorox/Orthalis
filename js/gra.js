@@ -189,6 +189,7 @@ function nowaGra(kolejnyEtap) {
 }
 // kilka scen po kolei (każda może mieć własne tło, np. brama miasta, komnata króla)
 // gdy grasz innym bohaterem niż domyślny, jego miejsce w scenach zajmuje bohater domyślny (np. Redan zamiast Matroxa)
+const skalaBohSceny = n => n.skala != null ? n.skala : (Object.values(BOHATEROWIE).find(B => B.postac === n.postac) || {}).skala;
 function zamienPostac(n) { const D = BOHATEROWIE[M.bohaterDomyslny || 'redan']; if (n.towarzysz && D && D !== HB && n.postac === HB.postac) return Object.assign({}, n, { postac: D.postac }); return n; }
 // płynne przejście (ściemnienie) między scenami z różnym tłem
 function przejscie(fn, d = .9) { G.przej = { t: fn ? 0 : d / 2, d, fn, zrob: !fn }; if (fn) G.stan = 'przejscie'; }
@@ -200,7 +201,7 @@ function scenyKolejno(lista, i, juz) {
   if (i >= lista.length && lista.poKoncu) { G.ukryjBohatera = false; G.tloSceny = null; G.podlogaSceny = null; G.p.y = GROUND; G.npc = []; G.portal = null; lista.poKoncu(); return; }
   if (i >= lista.length) { G.ukryjBohatera = false; G.portal = null; G.tloSceny = null; G.podlogaSceny = null; G.p.y = GROUND; G.npc = []; G.p.face = 1; tytulStartu(); return; }
   const S = lista[i], BAZA = lista.baza != null ? lista.baza : M.start; if (S.przedmiot) G.przedmiot = { obraz: S.przedmiot.obraz, skala: S.przedmiot.skala || .12, on: S.przedmiot.odRazu ? 1 : 0, t: 0 }; else if (!lista.poKoncu) G.przedmiot = null; G.portal = S.portal ? { x: S.portal.ekranX != null ? G.camX + S.portal.ekranX : BAZA + (S.portal.x || 150), t: 0, poLinii: S.portal.poLinii || 0, kolor: S.portal.kolor, on: S.portal.otwarty ? 1 : 0 } : null; G.ukryjBohatera = !!S.bezBohatera; G.tloSceny = S.tlo || null; G.podlogaSceny = S.tlo ? (S.podloga || 505) : null; G.p.y = G.podlogaSceny || GROUND; G.tloScenyZapas = S.tloZapas || null; if (S.tloZapas) obraz(S.tloZapas); G.npc = []; if (S.graczEkranX != null) G.p.x = G.camX + S.graczEkranX;
-  (S.postacie || []).filter(n => (!n.gdy || n.gdy === M._wybor) && (!n.gracz || n.gracz === M.bohater) && (!n.bezGracza || ![].concat(n.bezGracza).includes(M.bohater))).map(n => n.postac === '@tow' ? (M.towarzysz ? Object.assign({}, n, { postac: BOHATEROWIE[M.towarzysz].postac, towarzysz: !!G.tow }) : null) : n).filter(Boolean).map(zamienPostac).forEach(n => { if (n.towarzysz && G.tow && G.tow.postac === n.postac) { G.tow.x = n.ekranX != null ? G.camX + n.ekranX : BAZA + (n.x != null ? n.x : 200); G.tow.face = n.patrzy || -1; return; } const x = n.ekranX != null ? G.camX + n.ekranX : BAZA + (n.x != null ? n.x : 200); G.npc.push({ klatka: n.anim, ukryty: !!n.ukryty, postac: n.postac, x, y: n.ekranY != null ? n.ekranY : (G.podlogaSceny || GROUND), face: n.patrzy || (x > G.p.x ? -1 : 1), anim: {}, walk: 0, vx: 0, sk: n.skala, bezCienia: !!n.bezCienia, zaslonaY: n.zaslonaY }); });
+  (S.postacie || []).filter(n => (!n.gdy || n.gdy === M._wybor) && (!n.gracz || n.gracz === M.bohater) && (!n.bezGracza || ![].concat(n.bezGracza).includes(M.bohater))).map(n => n.postac === '@tow' ? (M.towarzysz ? Object.assign({}, n, { postac: BOHATEROWIE[M.towarzysz].postac, towarzysz: !!G.tow }) : null) : n).filter(Boolean).map(zamienPostac).forEach(n => { if (n.towarzysz && G.tow && G.tow.postac === n.postac) { G.tow.x = n.ekranX != null ? G.camX + n.ekranX : BAZA + (n.x != null ? n.x : 200); G.tow.face = n.patrzy || -1; return; } const x = n.ekranX != null ? G.camX + n.ekranX : BAZA + (n.x != null ? n.x : 200); G.npc.push({ klatka: n.anim, ukryty: !!n.ukryty, postac: n.postac, x, y: n.ekranY != null ? n.ekranY : (G.podlogaSceny || GROUND), face: n.patrzy || (x > G.p.x ? -1 : 1), anim: {}, walk: 0, vx: 0, sk: skalaBohSceny(n), bezCienia: !!n.bezCienia, zaslonaY: n.zaslonaY }); });
   G.p.face = G.npc.length ? Math.sign(G.npc[0].x - G.p.x) || 1 : 1;
   scena(S.dialog || [], () => S.wybor ? wyborDruzyny(S.wybor, () => scenyKolejno(lista, i + 1)) : scenyKolejno(lista, i + 1));
 }
@@ -1167,7 +1168,7 @@ function trafWroga11(e, dmg, dir, o) { const S = (e.def && e.def.spec) || {};
 function pick11(b, p) { const B = BOSS(), F = fazaBossa(b), adx = Math.abs(p.x - b.x), o = [], A = B.ataki;
   if (F.wiaz && b.wiazFaza !== b.faza) { b.wiazFaza = b.faza; return 'wiazanie'; }
   F.ataki.forEach(a => { if (!AI[a]) return;
-    if (a === 'ciecie') { if (adx < 240) o.push(a, a, a); }
+    if (a === 'ciecie') { if (adx < 260) o.push(a, a, a, a, a); }
     else if (a === 'podejscie') { if (adx > 210) o.push(a, a, a); }
     else if (a === 'odwet') { if (b.last !== 'odwet' && G.t - (b.runaT || -99) > ((A.odwet || {}).odnowienie || 9)) o.push(a, a); }
     else if (a === 'iluzje') { if (b.last !== 'iluzje' && G.t - (b.ilT || -99) > ((A.iluzje || {}).odnowienie || 11)) o.push(a, a, a); }
@@ -1225,8 +1226,7 @@ function faza11(b, F) {
   if (F.zwezenie) { G.arena0 = G.arena0 || G.arena.slice(); G.arena = [G.arena0[0] + F.zwezenie, G.arena0[1] - F.zwezenie]; text(G.p.x, GROUND - 220, 'Zasłona się zaciska!', '#e0b0ff', 18); shake(10); }
   if (F.bohater && F.bohater !== M.bohater) { const kto = F.bohater, stary = M.bohater; M._kp11 = { boss: M.boss.id, bohater: kto, hp: b.hp, faza: b.faza };
     b.act = null; b.vx = 0; b.odwet = false; b.poza = null; G.lancuchy11 = []; G.projs = []; G.enemies.forEach(e => { if (!e.dead && (e.def.spec || {}).iluzja) e.dead = true; });
-    const dalej = () => { const px = G.p.x; ustawBohatera(kto, null); const Sb = BOHATEROWIE[stary], pk = Sb && (KLECZY[Sb.postac] ? Sb.postac : POSTACIE[Sb.postac + '_klatki'] ? Sb.postac + '_klatki' : Sb.postac), K = KLECZY[pk] || ['stoi', 0];
-      if (Sb) G.npc.push({ postac: pk, klatka: K[0], idx: K[1], x: b.x > (G.arena[0] + G.arena[1]) / 2 ? G.arena[0] + 40 : G.arena[1] - 40, y: GROUND, face: 1, anim: {}, walk: 0, vx: 0, kleczy11: 1 });
+    const dalej = () => { const px = G.p.x; ustawBohatera(kto, null); 
       G.p.x = clamp(px, G.arena[0] + 60, G.arena[1] - 60); if (Math.abs(G.p.x - b.x) < 220) G.p.x = clamp(b.x - Math.sign(b.x - G.p.x || 1) * 260, G.arena[0] + 60, G.arena[1] - 60);
       G.p.face = Math.sign(b.x - G.p.x) || 1; G.p.iframes = 1.5; b.inv = 1; b.gap = 1.4; tytul(IMIE(kto), F.nazwa || '', 2); };
     if (F.dialogZmiany && F.dialogZmiany.length) scena(F.dialogZmiany, dalej); else dalej(); }
@@ -1327,10 +1327,10 @@ function bossPokonany(b) {
   setTimeout(() => { if (!G) return; scenaPoWalce(b.x); }, 1400);
 }
 // scena po wygranej walce (boss albo obrona): postacie z scenaKoniec, dialog, potem kolejne sceny i panel wygranej
-function scenaPoWalce(xPatrz) { const sc = M.scenaKoniec || {}; G.filary = []; G.glazy = []; G.banki = []; G.przyplyw = null; G.kaluze = []; G.ognie = []; G.lawy = []; G.slupy = []; G.tornada = []; G.pioruny = []; G.wiatr = null; G.burza = null; G.smoly = []; G.rzuty9 = []; G.runy = []; G.klatkaR = null; G.enemies.forEach(e => { if ((e.def.spec || {}).odbicie || (e.def.spec || {}).kotwica) e.dead = true; });
+function scenaPoWalce(xPatrz) { const sc = M.scenaKoniec || {}; if (BOSS().klatki11 && G.boss && G.arena) { const b = G.boss, sr = (G.arena[0] + G.arena[1]) / 2; b.x = sr + 170; b.face = -1; G.p.x = sr - 70; xPatrz = b.x; G.npc = G.npc.filter(n => !n.kleczy11); } G.filary = []; G.glazy = []; G.banki = []; G.przyplyw = null; G.kaluze = []; G.ognie = []; G.lawy = []; G.slupy = []; G.tornada = []; G.pioruny = []; G.wiatr = null; G.burza = null; G.smoly = []; G.rzuty9 = []; G.runy = []; G.klatkaR = null; G.enemies.forEach(e => { if ((e.def.spec || {}).odbicie || (e.def.spec || {}).kotwica) e.dead = true; });
     const stojacy = (sc.postacie || []).find(n => n.stoi && n.odKrawedzi != null); if (stojacy && G.arena) { G.p.x = Math.min(G.p.x, G.arena[1] - stojacy.odKrawedzi - 230); G.p.face = 1; }
     if (G.tow) { G.tow.akcja = null; G.tow.alpha = 1; G.tow.stan = 'stoi'; G.tow.x = G.p.x - G.p.face * 90; G.tow.face = G.p.face; }
-    (sc.postacie || []).map(zamienPostac).filter(n => !(n.towarzysz && G.tow && G.tow.postac === n.postac)).forEach((n, i) => G.npc.push(n.stoi ? { postac: n.postac, klatka: n.anim, ukryty: !!n.ukryty, x: n.odKrawedzi != null && G.arena ? G.arena[1] - n.odKrawedzi : G.p.x + (n.x || 200), y: GROUND, face: n.patrzy || -1, anim: {}, walk: 0, vx: 0, sk: n.skala } : { postac: n.postac, x: n.wchodzi ? G.arena[0] - 60 - i * 70 : G.p.x + (n.x || -150), y: GROUND, face: 1, anim: {}, walk: 0, vx: 0, cel: G.p.x - 150 - i * 90 }));
+    (sc.postacie || []).map(zamienPostac).filter(n => !(n.towarzysz && G.tow && G.tow.postac === n.postac)).forEach((n, i) => G.npc.push(n.stoi ? { postac: n.postac, klatka: n.anim, ukryty: !!n.ukryty, x: n.odKrawedzi != null && G.arena ? G.arena[1] - n.odKrawedzi : G.p.x + (n.x || 200), y: GROUND, face: n.patrzy || -1, anim: {}, walk: 0, vx: 0, sk: skalaBohSceny(n) } : { postac: n.postac, x: n.wchodzi ? G.arena[0] - 60 - i * 70 : G.p.x + (n.x || -150), y: GROUND, face: 1, anim: {}, walk: 0, vx: 0, cel: G.p.x - 150 - i * 90 }));
     G.przedmiot = sc.przedmiot ? { obraz: sc.przedmiot.obraz, skala: sc.przedmiot.skala || .12, on: 0, t: 0 } : null;
     G.portal = sc.portal ? { x: sc.portal.odKrawedzi != null && G.arena ? G.arena[1] - sc.portal.odKrawedzi : G.p.x + (sc.portal.x || 200), t: 0, kolor: sc.portal.kolor } : null;
     G.p.face = Math.sign(xPatrz - G.p.x) || 1;
@@ -1722,7 +1722,7 @@ function aktualizujBossa(b, dt) {
   if (BB.leczenieZaPomocnika) { const zyw = G.enemies.filter(e => !e.dead && e.przywolany).length; if (zyw && b.hp < b.max) { b.hp = Math.min(b.max, b.hp + b.max * BB.leczenieZaPomocnika * zyw * dt); if (Math.random() < dt * 12) G.parts.push({ x: b.x + rnd(-30, 30), y: b.y - rnd(20, b.h), vx: 0, vy: -60, life: .6, max: .6, col: '#ff3040', size: 3, grav: 0 }); } }
   if (b.oszolom > 0) { b.oszolom -= dt; b.vx = 0; b.act = null; if (Math.random() < dt * 8) G.parts.push({ x: b.x + rnd(-30, 30), y: b.y - b.h - rnd(0, 20), vx: rnd(-30, 30), vy: -30, life: .6, max: .6, col: '#ffe27a', size: 3, grav: 0 }); }
   else if (!b.act) { b.gap -= s; b.vx *= Math.pow(.05, dt); if (!b.sztandar) b.face = Math.sign(p.x - b.x) || 1; b.poza = null; if (b.gap <= 0 && !p.dead) { const n = AI.pick(b, p); b.last = n; b.act = { n, t: 0 }; } }
-  else { b.act.t += s; const Aa = BOSS().ataki[b.act.n] || {}; if (AI[b.act.n](b, b.act, s, p, Aa)) { b.act = null; b.poza = null; b.gap = .75 / b.przysp + Math.random() * .3; if (Aa.odpoczynek) { b.gap += Aa.odpoczynek; b.oslabiony = Aa.odpoczynek; text(b.x, b.y - b.h - 20, 'Odsłonięty!', '#ffd34a', 18); } } }
+  else { b.act.t += s; const Aa = BOSS().ataki[b.act.n] || {}; if (AI[b.act.n](b, b.act, s, p, Aa)) { b.act = null; b.poza = null; b.gap = (BOSS().przerwa || .75) / b.przysp + Math.random() * .3; if (Aa.odpoczynek) { b.gap += Aa.odpoczynek; b.oslabiony = Aa.odpoczynek; text(b.x, b.y - b.h - 20, 'Odsłonięty!', '#ffd34a', 18); } } }
   b.x += b.vx * dt; if (G.arena) b.x = clamp(b.x, G.arena[0] + 50, G.arena[1] - 50);
   { const Fl = fazaBossa(b).lot, an = b.act && b.act.n; if (Fl && b.stan === 'walka' && an !== 'pikowanie' && an !== 'jajo' && an !== 'przemiana') { b.naZiemi = (b.naZiemi || 0) - dt; const cy = b.naZiemi > 0 ? GROUND : GROUND - Fl + Math.sin(b.t2 * 2.4) * 10; b.y += (cy - b.y) * Math.min(1, dt * 3); if (b.naZiemi <= 0 && Math.random() < dt * 20) G.parts.push({ x: b.x + rnd(-60, 60), y: b.y - rnd(0, 60), vx: rnd(-30, 30), vy: rnd(10, 80), life: .5, max: .5, col: Math.random() < .5 ? '#ffcf4a' : '#ff6a20', size: 3, grav: 0 }); } }
   if (Math.abs(b.vx) > 5) b.walk += dt * Math.abs(b.vx) / 32;

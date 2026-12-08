@@ -136,7 +136,7 @@ MISJA('ludzie-11', {
       },
       fazy: [],
       wedrowcy: [],
-      boss: { id: 'korag_szczyt', x: 1000, platformy: [],
+      boss: { id: 'korag_szczyt', x: 620, platformy: [],
               dialogStart: [['Korag', 'No dalej, czarodziejko. Uratuj ich.'],
                             ['Nadina', 'Trzy odłamki, żeby zamrozić... i jeden cios, żeby rozbić łańcuch.']] },
       scenaKoniec: {

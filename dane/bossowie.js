@@ -456,10 +456,10 @@ BOSSOWIE.general = {
 // Najwyższa sala (korag_szczyt): gra Nadina. Korag wiąże żywiołaki wody (wiaz: ile), które go osłaniają (tarczaZywiolakow),
 //  rozdziera zasłonę (szczeliny), a arena się zwęża (zwezenie: o ile z każdej strony).
 // Nowe ataki: odwet (runa odwetu — odbija ciosy), iluzje, lancuchy (gorne = trzeba zostać na ziemi), szczeliny, wiazanie.
-// klatki11: true = klatki i wybór ataków Koraga z silnika (rozdział 11)
+// klatki11: true = klatki i wybór ataków Koraga z silnika (rozdział 11); przerwa = odpoczynek między atakami (domyślnie 0.75 s)
 BOSSOWIE.korag = {
   nazwa: 'Korag', tytul: 'Pan okupowanego Valdoru', postac: 'korag_boj', skala: 1, szerokoscCiala: 64,
-  zdrowie: 4000, doswiadczenie: 900, szybkosc: 125, aura: '', klatki11: true, ucieka: true,
+  zdrowie: 4000, doswiadczenie: 900, szybkosc: 125, aura: '', klatki11: true, ucieka: true, przerwa: 0.4,
   dzwieki: { ryk: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' },
   fazy: [
     { od: 1.0, nazwa: 'Rzeźnik z Turni', ataki: ['ciecie', 'uderzenie', 'szarza', 'odwet', 'podejscie'] },
@@ -483,7 +483,7 @@ BOSSOWIE.korag = {
 };
 BOSSOWIE.korag_szczyt = {
   nazwa: 'Korag', tytul: 'Ten, który rozdziera zasłonę', postac: 'korag_boj', skala: 1, szerokoscCiala: 64,
-  zdrowie: 2600, doswiadczenie: 1300, szybkosc: 130, aura: '', klatki11: true, zostajeCialo: true, tarczaZywiolakow: 0.85,
+  zdrowie: 2600, doswiadczenie: 1300, szybkosc: 130, aura: '', klatki11: true, zostajeCialo: true, tarczaZywiolakow: 0.85, przerwa: 0.4,
   dzwieki: { ryk: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' },
   fazy: [
     { od: 1.0, nazwa: 'Spętane żywiołaki', wiaz: 2, ataki: ['ciecie', 'uderzenie', 'szczeliny', 'podejscie'] },
