@@ -132,3 +132,49 @@ BOHATEROWIE.matrox = {
     trucizna: { czas: 6, czasDot: 4, obrazeniaNaSek: 10, odnowienie: 16 }   // zatrute ostrza
   }
 };
+
+// Nadina — krasnoludzka czarodziejka wody z Nerudii (grywalna od Rozdziału 10). Zasób: Źródło — samo się odnawia,
+//  a dużo szybciej, gdy Nadina stoi we własnej kałuży (regenKaluza = mnożnik).
+//  Chłód: lodowe zaklęcia (pole chlod) dokładają wrogowi ładunki Chłodu (każdy spowalnia). Przy 3 ładunkach wróg zamarza
+//  (czasZamrozenia z R). Boss nie zamarza — zamiast tego jest mocno spowolniony. Fala roztrzaskuje zamrożonych (podwójne obrażenia).
+//  Nowe typy umiejętności: 'odlamek' (lodowy pocisk; trzymaj klawisz = seria), 'fala' (odpycha, zostawia kałużę),
+//  'mgla' (lecząca mgła wokół Nadiny: leczy ją, spowalnia wrogów w środku), 'wiezienie' (wybuch mrozu: zamraża wszystkich w promieniu),
+//  'slizg' (ślizg po lodzie przez wrogów, zostawia lodowy ślad)
+BOHATEROWIE.nadina = {
+  imie: 'Nadina',
+  klasa: 'Czarodziejka wody',
+  tytul: 'Najlepsza czarodziejka wody w Nerudii',
+  bron: 'Woda w każdej postaci: strumień, lód i lecząca mgła.',
+  wyglad: 'Niska, krępa krasnoludka z rudymi warkoczami ze srebrnymi pierścieniami, w granatowo-stalowej szacie ze żłobionymi runami.',
+  opis: 'Najzdolniejsza czarodziejka wody w królestwie Thorvalda. Czuje żywiołaki wody tak, jak inni czują wiatr na twarzy — wie, kiedy są szczęśliwe, a kiedy cierpią. Gdy w Brennie zobaczyła spętane żywiołaki, przysięgła, że nie spocznie, dopóki ostatni łańcuch nie pęknie. Mówi, co myśli, nie lubi, gdy ktoś się dziwi krasnoludce, która woli wodę od kamienia, i potrafi przemienić strumień w lód szybciej, niż wróg zdąży unieść broń.',
+  drzewko: 'nadina',
+  odblokowanie: 'ludzie-9',   // widoczna w menu Bohater po Rozdziale 9 (można rozdać talenty przed Rozdziałem 10)
+  dolaczaZ: 'redan',          // pierwszy raz dołącza z takim doświadczeniem, jakie ma Redan (nie zaczyna od 1 poziomu)
+  postac: 'nadina',
+  skala: 1,
+  zdrowie: 210,
+  szybkosc: 228,
+  skok: 690,
+  zasob: { nazwa: 'Źródło', max: 100, kolor: '#3fa9ff', regen: 9, regenKaluza: 2.4 },
+  dzwieki: {
+    obrazenia: ['assets/dzwieki/matrox/obrazenia-1.ogg'],
+    smierc: 'assets/dzwieki/matrox/smierc.ogg',
+    skok: ['assets/dzwieki/matrox/skok-1.ogg'],
+    ladowanie: 'assets/dzwieki/matrox/ladowanie.ogg'
+  },
+  umiejetnosci: {
+    Q: { nazwa: 'Lodowy odłamek', typ: 'odlamek', obrazenia: 19, odnowienie: 0.4, predkosc: 820, chlod: 1,
+         opis: 'Szybki pocisk z lodu (trzymaj Q). Każde trafienie dokłada wrogowi 1 ładunek Chłodu.', ikona: 'assets/ikony/Nadina/Q.png' },
+    W: { nazwa: 'Fala', typ: 'fala', obrazenia: 28, zasieg: 240, odrzut: 430, odnowienie: 5, koszt: 25, kaluza: { czas: 6, szer: 95 },
+         opis: 'Fala odpycha wrogów przed Nadiną i roztrzaskuje zamrożonych (podwójne obrażenia). Zostawia kałużę, w której Źródło odnawia się szybciej.', ikona: 'assets/ikony/Nadina/W.png' },
+    E: { nazwa: 'Lecząca mgła', typ: 'mgla', leczenie: 0.24, czas: 4, promien: 135, spowolnienie: 0.5, odnowienie: 14, koszt: 30,
+         opis: 'Obłok mgły wokół Nadiny. Przez 4 s leczy ją (razem 24% zdrowia), a wrogów w środku spowalnia o połowę.', ikona: 'assets/ikony/Nadina/E.png' },
+    R: { nazwa: 'Lodowe więzienie', typ: 'wiezienie', obrazenia: 30, promien: 230, czasZamrozenia: 3, odnowienie: 18, koszt: 45,
+         opis: 'Wybuch mrozu wokół Nadiny: zamraża wszystkich wrogów w zasięgu na 3 s. Bossa mocno spowalnia.', ikona: 'assets/ikony/Nadina/R.png' },
+    Shift: { nazwa: 'Lodowy ślizg', typ: 'slizg', obrazenia: 12, dystans: 300, chlod: 1, odnowienie: 7, koszt: 20, slad: { czas: 4 },
+         opis: 'Nadina sunie do przodu po lodzie, który tworzy pod sobą. Wrogowie na trasie dostają Chłód i tracą równowagę.', ikona: 'assets/ikony/Nadina/S.png' }
+  },
+  // Gdy Nadina idzie jako towarzyszka (walczy sama, nie ma życia): te same zaklęcia co sojuszniczka z Rozdziału 9
+  sojuszniczka: { postac: 'nadina', obrazenia: 16, odnowienie: 1.8, chlod: 1,
+                  fala: { co: 8, ile: 2, obrazenia: 26 }, leczenie: { co: 16, prog: 0.5, ile: 0.1 } }
+};

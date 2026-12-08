@@ -327,3 +327,53 @@ WROGOWIE.kotwica = {
   specjalne: { kotwica: {} },
   dzwieki: { trafiony: 'assets/dzwieki/balkar/mlot.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' }
 };
+
+// ===== Rozdział 10: Marsz na Valdor — żołnierze Koraga =====
+// Dobosz wojenny — póki bębni, wrogowie wokół niego są szybsi i częściej atakują. Trzyma się z tyłu; gdy go dopadniesz, ucieka z bębnem.
+//  specjalne.beben: zasieg (kogo wzmacnia), przyspieszenie (o ile szybsi), dystans (jak daleko od bohatera stoi), ucieczka (ile s ucieka)
+WROGOWIE.dobosz = {
+  nazwa: 'Dobosz wojenny', typ: 'wrecz', postac: 'dobosz', skala: 1,
+  doswiadczenie: 40, zdrowie: 300, obrazenia: 24, szybkosc: 150, zasieg: 100, zamach: 0.5, odnowienie: 1.8,
+  specjalne: { beben: { zasieg: 380, przyspieszenie: 1.35, dystans: 330, ucieczka: 1.6, predkoscUcieczki: 270 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-1.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Sieciarz — rzuca obciążoną sieć: bohater nie może chodzić ani skakać, dopóki jej nie przetnie (ciosy = ile uderzeń Q).
+//  Z bliska kłuje trójzębem.  specjalne.siec: co, zasieg, minZasieg, czas (po ilu s sieć sama się rozplącze), ciosy, obrazenia
+WROGOWIE.sieciarz = {
+  nazwa: 'Sieciarz', typ: 'wrecz', postac: 'sieciarz', skala: 1,
+  doswiadczenie: 44, zdrowie: 400, obrazenia: 38, szybkosc: 130, zasieg: 125, zamach: 0.55, odnowienie: 1.7,
+  specjalne: { siec: { co: 6.5, zasieg: 440, minZasieg: 130, czas: 3.5, ciosy: 4, obrazenia: 10, predkosc: 620 } },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Pieczętnik — mag arkaniczny: kładzie na ziemi fioletową pieczęć ciszy. W jej kręgu bohater może tylko podstawowy atak (Q).
+//  Pieczęć gaśnie, gdy Pieczętnik zginie.  specjalne.pieczec: co, czas, promien, zasieg
+WROGOWIE.pieczetnik = {
+  nazwa: 'Pieczętnik', typ: 'dystans', postac: 'pieczetnik', skala: 1,
+  doswiadczenie: 46, zdrowie: 320, obrazenia: 30, szybkosc: 120, zasieg: 560, zamach: 0.6, odnowienie: 2.2,
+  dystans: 400, predkoscPocisku: 520,
+  specjalne: { pieczec: { co: 9, czas: 6, promien: 115, zasieg: 520 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/rzut.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Psiarz z Mroźnych Turni — spuszcza ogary ze smyczy, a gwizdem każe im skoczyć na bohatera. Gdy padnie, ogary uciekają.
+//  specjalne.psy: wrog, ile (ile ogarów naraz), gwizd (co ile s)
+WROGOWIE.psiarz = {
+  nazwa: 'Psiarz z Mroźnych Turni', typ: 'wrecz', postac: 'psiarz', skala: 1,
+  doswiadczenie: 48, zdrowie: 440, obrazenia: 40, szybkosc: 125, zasieg: 115, zamach: 0.55, odnowienie: 1.7,
+  specjalne: { psy: { wrog: 'ogar', ile: 2, gwizd: 7 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-1.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Ogar wojenny — pies Psiarza. Na gwizd skacze na bohatera (specjalne.ogar.skok).
+WROGOWIE.ogar = {
+  nazwa: 'Ogar wojenny', typ: 'wilk', postac: 'ogar', skala: 1,
+  doswiadczenie: 14, zdrowie: 170, obrazenia: 22, szybkosc: 245, zasieg: 90, zamach: 0.35, odnowienie: 1.3,
+  specjalne: { ogar: { skok: { obrazenia: 26, predkosc: 600 } } },
+  dzwieki: { atak: 'assets/dzwieki/wilk/atak.ogg', trafiony: 'assets/dzwieki/wilk/trafiony.ogg', smierc: 'assets/dzwieki/wilk/smierc.ogg' }
+};
+// Sztandar Koraga — wbity w ziemię przez Generała (nie ma własnego wyglądu: sztandar trzyma Generał na obrazku).
+//  Dopóki stoi, Generał i wrogowie w pobliżu dostają mniej obrażeń. specjalne.sztandar: zasieg, redukcja, redukcjaGenerala
+WROGOWIE.sztandar = {
+  nazwa: 'Sztandar Koraga', typ: 'ciezki', postac: 'rekwizyty', skala: 1, wysokoscCiala: 250, szerokoscCiala: 44,
+  doswiadczenie: 0, zdrowie: 420, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 9, odnowienie: 9,
+  specjalne: { sztandar: { zasieg: 300, redukcja: 0.5, redukcjaGenerala: 0.75 } },
+  dzwieki: { trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg' }
+};

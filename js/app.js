@@ -368,7 +368,7 @@ function odswiezBriefing(m) { const boh = kimGrasz(m); rysujKlawisze('#klawisze2
   if (el) el.innerHTML = `Zalecany poziom: <b>${m.poziom || 1}</b> · ${esc((BOHATEROWIE[boh] || {}).imie || 'Bohater')}: poziom <b>${PZ}</b>`; }
 /* ---------- rozgrywka ---------- */
 $('#btnGraj').onclick = () => {
-  const m = MISJE[wybMisja]; if (!m) return; const k = KAMPANIE.find(x => x.id === wybKamp);
+  const m = MISJE[wybMisja]; if (!m) return; const k = KAMPANIE.find(x => x.id === wybKamp); wyrownajPD();
   m.kampaniaNazwa = k ? k.nazwa : ''; const id = wybMisja; m.id = id; m.bohater = kimGrasz(m); const LT = listaTow(m); m.towarzysz = LT.length ? (wybTow[id] === undefined ? LT[0] : wybTow[id]) || null : null;
   document.activeElement && document.activeElement.blur(); pokaz('ekGra'); wGrze = true; muzyka(m.muzyka || MUZYKA_MENU);
   setTimeout(() => window.GRA.start(m, wygrana => {
@@ -410,13 +410,18 @@ function dodajPD(id, ile, poziomMisji) {
   return { dodane: d, awans: po.poziom > przed.poziom, poziom: po.poziom };
 }
 window.ROZWOJ_API = { mody: modyBoh, dodajPD, poziom: id => poziomZPD(stanBoh(id).pd), punkty: punktyBoh };
-function kropkaPunktow() { const k = $('#punktyKropka'); if (!k) return; const n = bohZDrzewkiem().reduce((a, id) => a + Math.max(0, punktyBoh(id)), 0); k.textContent = n > 0 ? n : ''; k.style.display = n > 0 ? '' : 'none'; }
+// wybory gracza w misjach (np. kto idzie do zamku w Rozdziale 10) — zapamiętane na koncie, czytane przez Kronikę i kolejne misje
+window.WYBORY = { get: id => (USER && DB.konta[USER] && (DB.konta[USER].wybory || {})[id]) || null,
+  set: (id, v) => { if (!USER) return; const k = DB.konta[USER]; k.wybory = k.wybory || {}; k.wybory[id] = v; zapis.set('orthalis2_konta', DB); } };
+// bohater z polem dolaczaZ (np. Nadina) za pierwszym razem dostaje tyle PD, ile ma wskazany bohater — nie zaczyna od 1 poziomu
+function wyrownajPD() { if (!USER) return; for (const id in BOHATEROWIE) { const B = BOHATEROWIE[id]; if (!B.dolaczaZ || !odblokowany(id)) continue; const st = stanBoh(id); if (st.wyrownany) continue; st.pd = Math.max(st.pd || 0, stanBoh(B.dolaczaZ).pd || 0); st.wyrownany = 1; zapis.set('orthalis2_konta', DB); } }
+function kropkaPunktow() { const k = $('#punktyKropka'); if (!k) return; wyrownajPD(); const n = bohZDrzewkiem().reduce((a, id) => a + Math.max(0, punktyBoh(id)), 0); k.textContent = n > 0 ? n : ''; k.style.display = n > 0 ? '' : 'none'; }
 let bohWyb = null, talWyb = null;
 // bohater z polem odblokowanie: 'id-misji' pojawia się dopiero po jej ukończeniu (bez spoilerów)
 const odblokowany = id => { const B = BOHATEROWIE[id]; if (!B || !B.odblokowanie) return !!B; const P = USER && DB.konta[USER] && DB.konta[USER].postep || {}; return !!P[B.odblokowanie]; };
 const bohZDrzewkiem = () => Object.keys(BOHATEROWIE).filter(i => odblokowany(i) && BOHATEROWIE[i].drzewko && typeof TALENTY !== 'undefined' && TALENTY[BOHATEROWIE[i].drzewko]);
 function rysujBohatera() {
-  const ids = bohZDrzewkiem(); bohWyb = bohWyb && BOHATEROWIE[bohWyb] ? bohWyb : ids[0];
+  wyrownajPD(); const ids = bohZDrzewkiem(); bohWyb = bohWyb && BOHATEROWIE[bohWyb] ? bohWyb : ids[0];
   const id = bohWyb, H = BOHATEROWIE[id], st = stanBoh(id), P = poziomZPD(st.pd), D = drzewkoBoh(id), m = modyBoh(id), pkt = punktyBoh(id);
   const zak = ids.length > 1 ? '<div class="bohZakladki">' + ids.map(i => `<button class="przycisk ciemny maly${i === id ? ' on' : ''}" data-boh="${i}">${esc(BOHATEROWIE[i].imie)}</button>`).join('') + '</div>' : '';
   const pr = P.doNast ? Math.round(P.wPoziomie / P.doNast * 100) : 100;
@@ -503,7 +508,9 @@ function rysujBestiariusz() {
 let kronDzial = null, kronWpis = null, kronPunkt = null;
 const kronOdkryty = w => { if (!w.odblokowanie) return true; const P = USER && DB.konta[USER] && DB.konta[USER].postep || {}; return !!P[w.odblokowanie]; };
 const akapity = t => String(t || '').split(/\n\n+/).map(a => a.startsWith('## ') ? '<h3 class="kronSrod">' + esc(a.slice(3)) + '</h3>' : '<p class="lore">' + esc(a) + '</p>').join('');
-const tekstWpisu = w => [w.opis].concat((w.dodatki || []).filter(kronOdkryty).map(d => d.tekst)).join('\n\n');
+// dodatek z polem wybor: { 'id-misji': 'klucz' } pojawia się tylko, gdy gracz tak wybrał w tej misji
+const wyborOk = d => !d.wybor || Object.keys(d.wybor).every(m => window.WYBORY && WYBORY.get(m) === d.wybor[m]);
+const tekstWpisu = w => [w.opis].concat((w.dodatki || []).filter(d => kronOdkryty(d) && wyborOk(d)).map(d => d.tekst)).join('\n\n');
 function rysujKronike() {
   if (typeof KRONIKA === 'undefined') return; const K = KRONIKA, dz = K.dzialy || [];
   if (!kronDzial) kronDzial = (dz[0] || {}).id || 'mapa';

@@ -90,6 +90,8 @@ const PORTRETY = {
   'Nadina': 'assets/portrety/nadina.png',
   'Tomir': 'assets/portrety/tomir.png',
   'Wiązacz': 'assets/portrety/wiazacz.png',
+  'Generał Koraga': 'assets/portrety/general.png',
+  'Korag':   'assets/portrety/korag.png',
   'Kapłan Dzieci Ziemi': 'assets/bestiariusz/ikony/kultysta.png',
   'Bestia Redana':  'assets/portrety/bestia_redana.png',
   'Bestia Matroxa': 'assets/portrety/bestia_matroxa.png',

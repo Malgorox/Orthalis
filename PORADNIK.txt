@@ -538,3 +538,47 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   zanim boss wystrzeli; wytrzymalosc = ile ciosów).
 - Nowe postacie: nadina, zwiadowca (Tomir), zaklinacz, spetany, nadzorca, smolarz, wiazacz, kolos.
   Tła: brenna.jpg, valdor-twierdza.jpg, notatnik-balkara.jpg.
+
+33. ROZDZIAŁ 10: MARSZ NA VALDOR — WYBÓR, GRYWALNA NADINA, BITWA W TLE
+- PIERWSZY WYBÓR W GRZE: scena w scenaStart może mieć pole wybor (przykład: dane/misje/ludzie-10.js):
+    wybor: { id: 'ludzie-10', pytanie, pytanieGracz: 'Kim grasz?',
+             opcje: [{ klucz: 'armia', tekst, opis, druzyna: ['matrox', 'nadina'], dialog: [...] }, ...] }
+  Po dialogu sceny gracz wybiera opcję (strzałki + Spacja/Enter albo myszką), a potem, którym bohaterem z drużyny gra.
+  Drugi bohater idzie jako towarzysz. Wybór zapisuje się na koncie.
+  Dialogi zależne od wyboru: w linii dopisz { gdy: 'armia' } (tylko przy tym wyborze), { gracz: 'nadina' } (tylko gdy
+  grasz Nadiną), { bezGracza: 'nadina' }, { zTow: 'matrox' } (gdy towarzyszem jest Matrox).
+  Mówiący '@gracz' = twój bohater, '@tow' = towarzysz, '@trzeci' = bohater, który został. W tekście: {gracz}, {tow}, {trzeci}.
+  Postacie w scenach: postac: '@tow' = towarzysz; gdy: 'armia' = postać tylko przy tym wyborze.
+  Kronika: dodatek z polem wybor: { 'ludzie-10': 'armia' } pokazuje się tylko temu, kto tak wybrał.
+- NADINA GRYWALNA (dane/bohaterowie.js, drzewko w dane/rozwoj.js — Przypływ, Szron, Mgła):
+    zasób Źródło (odnawia się samo, w kałuży szybciej — regenKaluza), Chłód: lodowe zaklęcia dokładają wrogowi ładunki,
+    przy 3 wróg zamarza (boss jest tylko spowolniony), Fala roztrzaskuje zamrożonych (podwójne obrażenia).
+    Typy umiejętności: 'odlamek', 'fala', 'mgla', 'wiezienie', 'slizg'. Klatki i efekty: assets/postacie/nadina (i /efekty).
+    Pole dolaczaZ: 'redan' = przy pierwszym wejściu dostaje tyle PD, ile ma Redan (nie zaczyna od 1 poziomu).
+    Gdy Nadina jest towarzyszką, walczy jak sojuszniczka z Rozdziału 9 (pole sojuszniczka w jej bloku), z lodowymi pociskami.
+- Misja / etap:
+    bitwaWTle: { nasi: ['valdor','kazoran','nerudia'], wrogowie: ['wrog','halabardnik'], y, skala, gestosc, rzedy, paralaksa }
+               — walczące oddziały w tle (obrazki: assets/postacie/oddzialy)
+    ostrzal:   { co, pierwszy, ostrzezenie, obrazenia, promien, rozrzut, wrogom, pozaFaza } — działa z murów strzelają
+               w czerwone znaczniki; wrogom = jaka część obrażeń trafia też żołnierzy Koraga
+    boss.przejscie: { dialog } — etap kończy się rozmową (bez bossa) i przechodzi do następnego
+    boss.potem: obrona po śmierci bossa (jak boss.obrona) + limitKoniec, coKoniec (wrogów przybywa z czasem),
+               bezDobijania: true (po czasie nie trzeba dobijać), dialog, muzyka. Po śmierci w tej obronie wracasz
+               na jej początek, bez powtarzania bossa.
+    boss.ratunek: { dialog, rogTytul, krolowie: [{ postac, cel, skala, cios, gdy }], zolnierze: [...] } — bohaterowie
+               klęczą otoczeni, wpadają królowie z wojskiem, wrogowie uciekają; potem scenaKoniec
+    W scenach: graczEkranX (gdzie stoi bohater), u postaci ekranX / ekranY / skala / bezCienia (np. Korag na balkonie),
+    w linii dialogu { ukryj: ['korag'] } chowa postać.
+- Nowe pola specjalne mobów (dane/wrogowie.js):
+    beben:    { zasieg, przyspieszenie, dystans, ucieczka, predkoscUcieczki } — Dobosz bębni i przyspiesza sojuszników
+    siec:     { co, zasieg, minZasieg, czas, ciosy, obrazenia, predkosc } — Sieciarz: sieć, którą trzeba przeciąć (Q);
+              po wyplątaniu bohater ma 3 s odporności na kolejną sieć
+    pieczec:  { co, czas, promien, zasieg } — Pieczętnik: pieczęć ciszy (w kręgu działa tylko Q)
+    psy:      { wrog, ile, gwizd } — Psiarz spuszcza ogary i gwizdem każe im skakać; gdy padnie, ogary uciekają
+    ogar:     { skok: { obrazenia, predkosc } } — skok na gwizd
+    sztandar: { zasieg, redukcja, redukcjaGenerala } — sztandar wbity przez Generała (osłania jego i wrogów obok)
+- Boss Generał Koraga (dane/bossowie.js): sztandar: { wrog, przesuniecie, ponownie (po ilu s od ścięcia wbija nowy) };
+  pociski gracza przelatują przez Generała, dopóki stoi sztandar (żeby bohaterowie dystansowi mogli go ściąć); ataki: wbij, rogG (róg wzywa posiłki),
+  cios, czuwa, wyrywa (odsłonięty: bonusObrazen), a w II fazie szarza, pazury (pchnięcie), uderzenie (fale).
+- Muzyka: Ludzie_10.mp3 (misja), Ludzie_10_2.mp3 (Bez odwrotu i ratunek).
+  Tła: valdor-oboz.jpg, valdor-przedpole.jpg, valdor-ulice.jpg, valdor-most.jpg.

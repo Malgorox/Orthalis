@@ -414,3 +414,38 @@ BOSSOWIE.wiazacz = {
     uwolnienie: { zdrowiePo: 0.68, dzwiek: 'assets/dzwieki/balkar/wybuch.ogg' }
   }
 };
+
+// ===== Rozdział 10: Generał Koraga — obrońca mostu zamkowego w Valdorze =====
+//  I faza (Sztandar): wbija sztandar i stoi przy nim. Dopóki sztandar stoi, Generał i wrogowie obok dostają mniej obrażeń,
+//   a róg wzywa posiłki. Zetnij sztandar (Sztandar Koraga w wrogowie.js) — Generał musi go wyrwać i jest wtedy odsłonięty.
+//  II faza (Drzewiec): sztandar pęka, Generał walczy złamanym drzewcem jak lancą: szarże, pchnięcia i wbicie grotu (fale do przeskoczenia).
+//  Gdy padnie, dmie w róg ostatni raz — zaczyna się obrona "Bez odwrotu" (boss.potem w pliku misji).
+BOSSOWIE.general = {
+  nazwa: 'Generał Koraga',
+  tytul: 'Obrońca mostu zamkowego',
+  postac: 'general',
+  skala: 1,
+  szerokoscCiala: 60,
+  zdrowie: 3600,
+  doswiadczenie: 1100,
+  szybkosc: 120,
+  aura: '',
+  dzwieki: { ryk: 'assets/dzwieki/balkar/uderzenie.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-1.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' },
+  zostajeCialo: true,
+  sztandar: { wrog: 'sztandar', przesuniecie: 40, ponownie: 9 },   // ponownie: po ilu sekundach od ścięcia Generał wbija nowy sztandar
+  fazy: [
+    { od: 1.0, nazwa: 'Sztandar', ataki: ['wbij', 'rogG', 'cios', 'podejscie'] },
+    { od: 0.5, nazwa: 'Drzewiec', animacja: 'lamie', czasAnimacji: 1.1, ataki: ['szarza', 'pazury', 'uderzenie', 'podejscie'], poswiata: '#b67cff', przyspieszenie: 1.15,
+      klatki: { stoi: 'drzewiec', chod: 'drzewiecChod', trafiony: 'drzewiec' } }
+  ],
+  ataki: {
+    wbij:      { zamach: 0.7 },
+    rogG:      { zamach: 0.6, ile: 2, limit: 3, wrogowie: ['sieciarz', 'dobosz', 'psiarz', 'pieczetnik'], dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    cios:      { zamach: 0.5, obrazenia: 34, zasieg: 150 },
+    czuwa:     { czas: 1.4 },
+    wyrywa:    { czas: 2.2, bonusObrazen: 1.6 },
+    szarza:    { zamach: 0.7, predkosc: 820, obrazenia: 36 },
+    pazury:    { zamach: 0.45, ile: 1, predkosc: 760, obrazenia: 30, kolor: '#c89bff', rozrzut: 0 },
+    uderzenie: { zamach: 0.9, predkoscFali: 520, obrazenia: 26, ogluszenie: 1.0, odpoczynek: 1.6, bonusObrazen: 1.5 }
+  }
+};

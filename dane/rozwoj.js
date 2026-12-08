@@ -48,6 +48,12 @@ const ROZWOJ = {
 //    energiaRegen +X szybszego odnawiania Energii (0.15 = +15%), zaskoczenie +X obrażeń ciosu z ukrycia (i ogłuszenie),
 //    zatruciBonus +X obrażeń wobec zatrutych, cienMn +X obrażeń Kroku w cień, zwinnosc +X szybkości Cięcia sztyletami,
 //    energiaZaKryt +X Energii za kryt, przebijanie noże przebijają wrogów, znikniecieLeczy Zniknięcie leczy X zdrowia, unik X szansy na unik
+//  (Czarodziejka wody) falaMn +X obrażeń Fali, kaluzaMn +X wielkości i czasu kałuż, glebia +X odnawiania Źródła w kałuży,
+//    drugaFala Fala wraca i uderza drugi raz (X obrażeń pierwszej), tsunami co trzecia Fala jest ogromna,
+//    roztrzaskanie +X obrażeń roztrzaskania, zamrozCzas +X s zamrożenia, odlamki roztrzaskany wróg rani lodem wrogów obok (X obrażeń),
+//    wiezienieZasieg +X zasięgu Lodowego więzienia, zmarzlinaSlad ślad ślizgu zamraża wrogów, mglaLeczy +X leczenia mgły,
+//    rosa +X Źródła za każde zamrożenie, mglaPudlo X szansy, że wróg w mgle chybi, para ślizg zostawia oślepiający obłok (X s),
+//    skorupa mgła daje tarczę lodu, która pękając zamraża wrogów obok
 // ------------------------------------------------------------
 
 const TALENTY = {};
@@ -140,6 +146,52 @@ TALENTY.matrox = {
           opis: 'Energia odnawia się o 15% szybciej za każdy punkt.' },
         { id: 'zaskoczenie', nazwa: 'Cios z ukrycia', rzad: 3, max: 1, efekt: { zaskoczenie: 0.5 }, ikona: 'assets/ikony/talenty/matrox/zaskoczenie.png',
           opis: 'Pierwszy cios z ukrycia zadaje dodatkowe +50% obrażeń i ogłusza wroga na 1,5 s.' }
+      ] }
+  ]
+};
+
+// Drzewko Nadiny (Czarodziejka wody): woda, lód i para. Nazwy, opisy i wartości możesz dowolnie zmieniać.
+TALENTY.nadina = {
+  progiRzedow: [0, 3, 6],
+  galezie: [
+    { id: 'przyplyw', nazwa: 'Przypływ', kolor: '#3fa9ff', opis: 'Woda, która odpycha i zalewa. Silniejsza Fala i większe kałuże.',
+      talenty: [
+        { id: 'rwacyNurt', nazwa: 'Rwący nurt', rzad: 1, max: 3, efekt: { falaMn: 0.2 }, ikona: 'assets/ikony/talenty/nadina/rwacyNurt.png',
+          opis: 'Fala zadaje +20% obrażeń za każdy punkt.' },
+        { id: 'rozlewisko', nazwa: 'Rozlewisko', rzad: 1, max: 3, efekt: { kaluzaMn: 0.3 }, ikona: 'assets/ikony/talenty/nadina/rozlewisko.png',
+          opis: 'Kałuże są o 30% większe i trwają o 30% dłużej za każdy punkt.' },
+        { id: 'glebia', nazwa: 'Głębia', rzad: 2, max: 2, efekt: { glebia: 0.5 }, ikona: 'assets/ikony/talenty/nadina/glebia.png',
+          opis: 'W kałuży Źródło odnawia się jeszcze o 50% szybciej za każdy punkt.' },
+        { id: 'drugaFala', nazwa: 'Druga fala', rzad: 2, max: 2, efekt: { drugaFala: 0.35 }, ikona: 'assets/ikony/talenty/nadina/drugaFala.png',
+          opis: 'Fala wraca i uderza drugi raz, zadając 35% obrażeń pierwszej za każdy punkt.' },
+        { id: 'tsunami', nazwa: 'Tsunami', rzad: 3, max: 1, efekt: { tsunami: 1 }, ikona: 'assets/ikony/talenty/nadina/tsunami.png',
+          opis: 'Co trzecia Fala to ogromne tsunami: dwa razy większy zasięg i podwójne obrażenia.' }
+      ] },
+    { id: 'szron', nazwa: 'Szron', kolor: '#9fe0ff', opis: 'Lód, który więzi i kruszy. Dłuższe zamrożenie i mocniejsze roztrzaskanie.',
+      talenty: [
+        { id: 'kruchyLod', nazwa: 'Kruchy lód', rzad: 1, max: 3, efekt: { roztrzaskanie: 0.25 }, ikona: 'assets/ikony/talenty/nadina/kruchyLod.png',
+          opis: 'Roztrzaskanie zamrożonego wroga zadaje +25% obrażeń za każdy punkt.' },
+        { id: 'zmarzlina', nazwa: 'Zmarzlina', rzad: 1, max: 3, efekt: { zamrozCzas: 0.5 }, ikona: 'assets/ikony/talenty/nadina/zmarzlina.png',
+          opis: 'Zamrożenie trwa o 0,5 s dłużej za każdy punkt.' },
+        { id: 'odlamki', nazwa: 'Odłamki', rzad: 2, max: 2, efekt: { odlamki: 0.3 }, ikona: 'assets/ikony/talenty/nadina/odlamki.png',
+          opis: 'Roztrzaskany wróg rani lodem wrogów obok (30% obrażeń za każdy punkt) i dokłada im Chłód.' },
+        { id: 'mrozneSerce', nazwa: 'Mroźne serce', rzad: 2, max: 2, efekt: { wiezienieZasieg: 0.2 }, ikona: 'assets/ikony/talenty/nadina/mrozneSerce.png',
+          opis: 'Lodowe więzienie ma o 20% większy zasięg za każdy punkt.' },
+        { id: 'wiecznaZmarzlina', nazwa: 'Wieczna zmarzlina', rzad: 3, max: 1, efekt: { zmarzlinaSlad: 1 }, ikona: 'assets/ikony/talenty/nadina/wiecznaZmarzlina.png',
+          opis: 'Lodowy ślad po ślizgu zamraża wrogów, którzy na niego wejdą.' }
+      ] },
+    { id: 'mgla', nazwa: 'Mgła', kolor: '#7fe0c8', opis: 'Para, która leczy i zwodzi. Więcej leczenia i ochrony.',
+      talenty: [
+        { id: 'kojacaMgla', nazwa: 'Kojąca mgła', rzad: 1, max: 3, efekt: { mglaLeczy: 0.25 }, ikona: 'assets/ikony/talenty/nadina/kojacaMgla.png',
+          opis: 'Lecząca mgła leczy o 25% więcej za każdy punkt.' },
+        { id: 'rosa', nazwa: 'Rosa', rzad: 1, max: 3, efekt: { rosa: 3 }, ikona: 'assets/ikony/talenty/nadina/rosa.png',
+          opis: 'Każde zamrożenie wroga zwraca 3 Źródła za każdy punkt.' },
+        { id: 'gestaMgla', nazwa: 'Gęsta mgła', rzad: 2, max: 2, efekt: { mglaPudlo: 0.2 }, ikona: 'assets/ikony/talenty/nadina/gestaMgla.png',
+          opis: 'Wrogowie w leczącej mgle chybiają: 20% szansy za każdy punkt.' },
+        { id: 'para', nazwa: 'Para', rzad: 2, max: 2, efekt: { para: 1.5 }, ikona: 'assets/ikony/talenty/nadina/para.png',
+          opis: 'Lodowy ślizg zostawia obłok pary, który oślepia wrogów w środku (1,5 s za każdy punkt).' },
+        { id: 'lodowaSkorupa', nazwa: 'Lodowa skorupa', rzad: 3, max: 1, efekt: { skorupa: 1 }, ikona: 'assets/ikony/talenty/nadina/lodowaSkorupa.png',
+          opis: 'Lecząca mgła otacza Nadinę tarczą lodu (15% zdrowia). Gdy tarcza pęknie, zamraża wrogów obok.' }
       ] }
   ]
 };

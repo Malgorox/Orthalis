@@ -601,7 +601,11 @@ const POSTACIE = {
               // Rozdział 9: stocznia w Brennie
               wiadro: ['wiadro.png'], smola: ['smola.png'], smola_plonie: ['smola_plonie.png'], pochodnia: ['pochodnia.png'], lancuch: ['lancuch.png'], runa: ['runa.png'],
               kotwica: ['kotwica.png'], kotwica_peka: ['kotwica_peka.png'], kotwica_zniszczona: ['kotwica_zniszczona.png'], bariera: ['bariera.png'], klatka: ['klatka.png'],
-              fala_morska: ['fala_morska.png'], pocisk_arkan: ['pocisk_arkan.png'] } }
+              fala_morska: ['fala_morska.png'], pocisk_arkan: ['pocisk_arkan.png'],
+              // Rozdział 10: marsz na Valdor
+              sztandar: ['sztandar1.png', 'sztandar2.png'], sztandar_aura: ['sztandar_aura.png'], sztandar_sciety: ['sztandar_sciety.png'], sztandar_zlamany: ['sztandar_zlamany.png'],
+              dzialo_znacznik: ['dzialo_znacznik.png'], dzialo_kula: ['dzialo_kula.png'], dzialo_wybuch: ['dzialo_wybuch1.png', 'dzialo_wybuch2.png', 'dzialo_wybuch3.png'], dzialo_lej: ['dzialo_lej.png'],
+              siec_lot: ['siec_lot.png'], siec_kokon: ['siec_kokon.png'], siec_rozcieta: ['siec_rozcieta.png'], pieczec: ['pieczec.png'], pieczec_gasnie: ['pieczec_gasnie.png'] } }
   ,
   // ===== Rozdział 8: Próby Ognia i Wiatru =====
   salamandra: { folder: 'assets/postacie/salamandra', skalaObrazkow: 0.55, patrzy: 'prawo', wysokosc: 100, skala: 1, cienSkala: 1.6,
@@ -628,9 +632,17 @@ const POSTACIE = {
               oko: ['oko1.png'], zmeczony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
   // ===== Rozdział 9: Łańcuchy żywiołów =====
   // Nadina — krasnoludzka czarodziejka wody (sojuszniczka; klatki przygotowane pod przyszłą grywalną postać)
+  // Rozdział 10: grywalna — bieg (4 klatki), skok, spadanie, śmierć, Lodowy odłamek, Lodowe więzienie, Lodowy ślizg, Lecząca mgła
   nadina: { folder: 'assets/postacie/nadina', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 108, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['bieg1.png'], mowi: ['mowi1.png'], czar: ['czar1.png'], pocisk: ['pocisk1.png'],
-              fala: ['fala1.png'], leczy: ['leczy1.png'], tarcza: ['tarcza1.png'], wyczuwa: ['wyczuwa1.png'], trafiona: ['trafiona1.png'], kleczy: ['kleczy1.png'] } },
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], mowi: ['mowi1.png'], czar: ['czar1.png'], pocisk: ['pocisk1.png'],
+              fala: ['fala1.png', 'fala2.png'], leczy: ['leczy1.png'], tarcza: ['tarcza1.png'], wyczuwa: ['wyczuwa1.png'], trafiona: ['trafiona1.png'], trafiony: ['trafiona1.png'], kleczy: ['kleczy1.png'],
+              skok: ['skok1.png'], spadanie: ['spadanie1.png'], smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
+              odlamek: ['odlamek1.png', 'odlamek2.png'], wiezienie: ['wiezienie1.png', 'wiezienie2.png'], slizg: ['slizg1.png', 'slizg2.png'], mgla: ['mgla1.png'] } },
+  // efekty zaklęć Nadiny (rysowane przez silnik)
+  nadina_fx: { folder: 'assets/postacie/nadina/efekty', patrzy: 'prawo', wysokosc: 100, skala: 1,
+    klatki: { stoi: ['blok_lodu.png'], odlamek: ['odlamek_lot.png'], roztrzaskanie: ['roztrzaskanie1.png', 'roztrzaskanie2.png', 'roztrzaskanie3.png'], blok: ['blok_lodu.png'],
+              mroz: ['mroz1.png', 'mroz2.png', 'mroz3.png'], skorupa: ['skorupa.png'], kaluza: ['kaluza.png'], lod: ['lod_slad.png'], mgla: ['mgla.png'], para: ['para.png'],
+              tsunami: ['tsunami1.png', 'tsunami2.png', 'tsunami3.png'] } },
   zwiadowca: { folder: 'assets/postacie/zwiadowca', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 132, skala: 1,
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png'], kleka: ['kleka1.png'], wskazuje: ['wskazuje1.png'], bieg: ['bieg1.png'] } },
   zaklinacz: { folder: 'assets/postacie/zaklinacz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 126, skala: 1, pocisk: 'pocisk.png',
@@ -650,5 +662,47 @@ const POSTACIE = {
   // Kolos wody — spętany olbrzym przy nabrzeżu (rysowany przez silnik, nie walczy jak zwykły boss)
   kolos: { folder: 'assets/postacie/kolos', patrzy: 'prawo', wysokosc: 301, skala: 1,
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], zamach: ['zamach1.png'], uderzenie: ['uderzenie1.png'], strumien: ['strumien1.png'], szarpie: ['szarpie1.png'], peka: ['peka1.png'],
-              zrywa: ['zrywa1.png'], spokoj: ['spokoj1.png'], chwyta: ['chwyta1.png'], odchodzi: ['odchodzi1.png'] } }
+              zrywa: ['zrywa1.png'], spokoj: ['spokoj1.png'], chwyta: ['chwyta1.png'], odchodzi: ['odchodzi1.png'] } },
+  // ===== Rozdział 10: Marsz na Valdor =====
+  // Dobosz: bebni = gra na bębnie (wzmacnia sojuszników), ucieka = biegnie z bębnem
+  dobosz: { folder: 'assets/postacie/dobosz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], bebni: ['bebni1.png', 'bebni2.png'], ucieka: ['ucieka1.png', 'ucieka2.png'], zamach: ['stoi1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  // Sieciarz: siecZamach / siecRzut = rzut siecią, atak = pchnięcie trójzębem
+  sieciarz: { folder: 'assets/postacie/sieciarz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], siecZamach: ['zamach1.png'], siecRzut: ['rzut1.png'], zamach: ['chod2.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
+  // Pieczętnik: pieczec = klęka i kładzie pieczęć ciszy, zamach/atak = arkaniczny pocisk
+  pieczetnik: { folder: 'assets/postacie/pieczetnik', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1, pocisk: '../rekwizyty/pocisk_arkan.png',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], pieczec: ['pieczec1.png'], zamach: ['czar1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  // Psiarz z Mroźnych Turni: gwizd = rozkaz skoku dla ogarów, wypuszcza = spuszcza ogary ze smyczy
+  psiarz: { folder: 'assets/postacie/psiarz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 131, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], gwizd: ['gwizd1.png'], wypuszcza: ['wypuszcza1.png'], zamach: ['stoi2.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  ogar: { folder: 'assets/postacie/ogar', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 75, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], szarza: ['bieg3.png', 'bieg4.png', 'skok1.png'], skok: ['skok1.png'],
+              atak: ['atak1.png'], ucieka: ['ucieka1.png', 'bieg2.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  // Generał Koraga: I faza ze sztandarem (wbij = wbija sztandar, czuwa = trzyma wbity sztandar, rogG = dmie w róg, wyrywa, cios),
+  //  II faza z drzewcem (drzewiec, szarza, uderzenie = wbicie grotu), rogKleczy = ostatni róg przed śmiercią
+  general: { folder: 'assets/postacie/general', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1, poswiata: 'rgba(180,120,255,.12)',
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['trafiony1.png'], wbij: ['wbija1.png'], czuwa: ['wbija1.png'], rogG: ['rog1.png'], wyrywa: ['wyrywa1.png'],
+              cios: ['stoi2.png', 'cios1.png', 'cios1.png'], lamie: ['trafiony1.png'], drzewiec: ['drzewiec1.png'], drzewiecChod: ['szarza1.png', 'drzewiec1.png'], szarza: ['szarza1.png', 'szarza2.png'],
+              uderzenie: ['unosi1.png', 'unosi1.png', 'wbicie1.png', 'wbicie1.png'], pazury: ['szarza1.png', 'szarza2.png'], zmeczony: ['zmeczony1.png'],
+              smierc: ['rogKleczy1.png', 'rogKleczy1.png', 'rogKleczy1.png', 'rogKleczy1.png', 'rogKleczy1.png', 'smierc1.png'] } },
+  // Królowie w boju (scena ratunku) i Korag
+  mael_boj: { folder: 'assets/postacie/mael_boj', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 135, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['szarza1.png'], szarza: ['szarza1.png'], cios: ['cios1.png', 'cios2.png'], zwyciestwo: ['zwyciestwo1.png'] } },
+  kaz_boj: { folder: 'assets/postacie/kaz_boj', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 138, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['szarza1.png', 'szarza2.png'], szarza: ['szarza1.png', 'szarza2.png'], cios: ['cios1.png'], zwyciestwo: ['zwyciestwo1.png'] } },
+  thorvald_boj: { folder: 'assets/postacie/thorvald_boj', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 112, skala: 1,
+    klatki: { stoi: ['zwyciestwo1.png'], chod: ['szarza1.png', 'szarza2.png'], szarza: ['szarza1.png', 'szarza2.png'], cios: ['cios1.png'], zwyciestwo: ['zwyciestwo1.png'] } },
+  korag: { folder: 'assets/postacie/korag', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png'], grozi: ['grozi1.png'], odchodzi: ['odchodzi1.png'] } },
+  // Żołnierze trzech koron (scena ratunku) — te same obrazki rysuje też bitwa w tle
+  zolnierz_valdor: { folder: 'assets/postacie/oddzialy', skalaObrazkow: 0.7, patrzy: 'prawo', wysokosc: 119, skala: 1,
+    klatki: { stoi: ['valdor1.png'], chod: ['valdor1.png', 'valdor2.png'], cios: ['valdor2.png'] } },
+  zolnierz_kazoran: { folder: 'assets/postacie/oddzialy', skalaObrazkow: 0.7, patrzy: 'prawo', wysokosc: 111, skala: 1,
+    klatki: { stoi: ['kazoran1.png'], chod: ['kazoran1.png', 'kazoran2.png'], cios: ['kazoran2.png'] } },
+  zolnierz_nerudia: { folder: 'assets/postacie/oddzialy', skalaObrazkow: 0.7, patrzy: 'prawo', wysokosc: 111, skala: 1,
+    klatki: { stoi: ['nerudia1.png'], chod: ['nerudia1.png', 'nerudia2.png'], cios: ['nerudia2.png'] } },
+  oddzialy: { folder: 'assets/postacie/oddzialy', patrzy: 'prawo', wysokosc: 170, skala: 1,
+    klatki: { stoi: ['valdor1.png'], valdor: ['valdor1.png', 'valdor2.png'], kazoran: ['kazoran1.png', 'kazoran2.png'], nerudia: ['nerudia1.png', 'nerudia2.png'],
+              wrog: ['wrog1.png', 'wrog2.png'], halabardnik: ['halabardnik1.png', 'halabardnik2.png'], pada: ['pada1.png', 'pada2.png'] } }
 };
