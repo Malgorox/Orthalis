@@ -572,7 +572,10 @@ function aktualizujZywioly9(dt, p) {
 }
 function aktualizujKolosa(Ko, dt, p) { Ko.t += dt; const C = Ko.C, b = G.bossy && G.bossy[0];
   if (Ko.stan === 'odchodzi') { Ko.alpha = Math.max(0, 1 - Ko.t / 1.4); if (Ko.t > 1.5) G.kolos = null; return; }
-  if (Ko.wolny) return;
+  if (Ko.wolny) { Ko.tw = (Ko.tw || 0) + dt; const st = Ko.tw < 1.3 ? 'zrywa' : Ko.tw < 2.6 ? 'spokoj' : Ko.tw < 3.9 ? 'chwyta' : 'odchodzi';
+    if (st !== Ko.stan) { Ko.stan = st; Ko.t = 0; if (st === 'odchodzi') { odblokuj('kolos'); shake(8); } }
+    if (Ko.tw >= 3.2 && !Ko.uderzyl && b) { Ko.uderzyl = 1; const A = (BOSS().ataki || {}).uwolnienie || {}; b.bariera = false; b.hp = Math.min(b.hp, Math.round(b.max * (A.zdrowiePo || .68))); shake(16); burst(b.x, b.y - b.h * .5, 60, '#d6a8ff', 420, .8, 5); burst(b.x, b.y - b.h * .5, 40, '#9fe8ff', 380, .8, 5); text(b.x, b.y - b.h - 30, 'Bariera pęka!', '#ffd34a', 20); graj(A.dzwiek, 'boom'); }
+    return; }
   if (Ko.stan === 'peka' && Ko.t > .7) { Ko.stan = 'szarpie'; Ko.t = 0; }
   if (Ko.stan === 'szarpie' && Ko.t > .9) { Ko.stan = 'stoi'; Ko.t = 0; }
   if (!b || b.stan !== 'walka' || !b.bariera) { if (Ko.stan === 'strumien' || Ko.stan === 'zamach' || Ko.stan === 'uderzenie') { Ko.stan = 'stoi'; Ko.t = 0; } return; }
@@ -594,8 +597,8 @@ function rysujZywioly9(c) {
   for (const r of (G.runy || [])) { if (!r.wyb) { const k = r.t / r.war, pul = .6 + .4 * Math.sin(G.t * (12 + 20 * k)); c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .4 + .5 * k * pul; c.translate(r.x, GROUND + 2); c.scale(1, .3); rysujDoSzer(c, 'runa', 0, 40, r.r * 2.2, 1); c.restore(); } }
   const K = G.klatkaR; if (K) { const dr = K.drz ? rnd(-3, 3) : 0; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, K.x, GROUND - 70, 80, 'rgba(200,140,255,.3)'); rysujDoWys(c, 'rekwizyty', 'klatka', 0, K.x + dr, GROUND + 8, 150, 1, .95); c.restore(); }
   const N = G.nad; if (N && !G.tloSceny && !G.npc.some(n => n.postac === N.postac && !n.ukryty)) { const P = POSTACIE[N.postac], ile = n => [].concat(P.klatki[n] || []).length; let n = N.stan, i = 0;
-    if (n === 'stoi') i = Math.floor(G.t * 2); else if (n === 'chod' || n === 'bieg') i = Math.floor(N.walk * 1.2); if (!P.klatki[n]) n = 'stoi'; i = Math.min(i, ile(n) - 1);
-    c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(N.x, GROUND + 3, 24, 6, 0, 0, 7); c.fill(); if (n === 'leczy' || n === 'tarcza') glow(c, N.x, GROUND - 60, 70, 'rgba(120,210,255,.3)'); rysujKlatke(c, N.postac, n, N.x, N.y, N.face, P.skala || 1, { i: Math.max(0, i) }); }
+    if (n === 'stoi') i = Math.floor(G.t * 2); else if (n === 'chod' || n === 'bieg') i = Math.floor(N.walk * 1.2); if (!P.klatki[n]) n = 'stoi';
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(N.x, GROUND + 3, 24, 6, 0, 0, 7); c.fill(); if (n === 'leczy' || n === 'tarcza') glow(c, N.x, GROUND - 60, 70, 'rgba(120,210,255,.3)'); rysujKlatke(c, N.postac, n, N.x, N.y, N.face, P.skala || 1, { i }); }
   for (const q of (G.nadPoc || [])) rysujDoWys(c, 'rekwizyty', 'banka', 0, q.x, q.y + 12, 24, 1, .9);
   for (const r of (G.rzuty9 || [])) { const P = POSTACIE.rekwizyty, im = obraz(P.folder + '/' + (r.typ === 'wiadro' ? 'wiadro' : 'pochodnia') + '.png'); if (im && im.naturalWidth) { c.save(); c.translate(r.x, r.y); c.rotate(r.rot); const s2 = r.typ === 'wiadro' ? .55 : .6; c.drawImage(im, -im.naturalWidth * s2 / 2, -im.naturalHeight * s2 / 2, im.naturalWidth * s2, im.naturalHeight * s2); c.restore(); } }
 }
@@ -1135,13 +1138,9 @@ const AI = {
     if (a.t - a.t0 >= (A.ladowanie || 2.4)) { const K = G.klatkaR; G.klatkaR = null; shake(14); G.fx.push({ k: 'flash', t: 0, d: .25, col: '200,140,255' }); burst(K.x, GROUND - 70, 50, '#c89bff', 420, .7, 5); if (!p.dead) ranRedan(A.obrazenia || 38, b.x, { nieblok: 1 }); return true; }
     return false; },
   // uwolnienie: wszystkie kotwice rozbite — Kolos zrywa łańcuchy, Nadina go uspokaja, Kolos uderza w swojego pana i odchodzi
-  uwolnienie(b, a, dt, p, A) { const Ko = G.kolos; b.vx = 0; const raz = (k, fn) => { if (a.t >= k && !a['z' + k]) { a['z' + k] = 1; fn(); } };
-    raz(0, () => { if (Ko) { Ko.stan = 'zrywa'; Ko.t = 0; Ko.wolny = 1; } shake(14); G.fx.push({ k: 'flash', t: 0, d: .4, col: '200,140,255' }); mow(M.boss.dialogUwolnienie); if (G.nad) { G.nad.stan = 'wyczuwa'; G.nad.t = 0; G.nad.czasW = 2.6; } });
-    raz(1.3, () => { if (Ko) { Ko.stan = 'spokoj'; Ko.t = 0; } });
-    raz(2.6, () => { if (Ko) { Ko.stan = 'chwyta'; Ko.t = 0; } a.x0 = b.x; });
-    if (a.t > 2.6 && a.t < 3.2 && Ko) { b.x = lerp(a.x0, Ko.x - 190 * Ko.sc, clamp((a.t - 2.6) / .5, 0, 1)); }
-    raz(3.2, () => { b.bariera = false; b.hp = Math.min(b.hp, Math.round(b.max * (A.zdrowiePo || .68))); shake(16); burst(b.x, b.y - b.h * .5, 60, '#d6a8ff', 420, .8, 5); burst(b.x, b.y - b.h * .5, 40, '#9fe8ff', 380, .8, 5); text(b.x, b.y - b.h - 30, 'Bariera pęka!', '#ffd34a', 20); graj(A.dzwiek, 'boom'); });
-    raz(3.9, () => { if (Ko) { Ko.stan = 'odchodzi'; Ko.t = 0; } if (typeof odblokuj === 'function') odblokuj('kolos'); });
+  uwolnienie(b, a, dt, p, A) { const Ko = G.kolos; b.vx = 0;
+    if (!a.start) { a.start = 1; if (Ko) { Ko.wolny = 1; Ko.tw = 0; Ko.stan = 'zrywa'; Ko.t = 0; } else b.bariera = false; shake(14); G.fx.push({ k: 'flash', t: 0, d: .4, col: '200,140,255' }); mow(M.boss.dialogUwolnienie); if (G.nad) { G.nad.stan = 'wyczuwa'; G.nad.t = 0; G.nad.czasW = 2.6; } a.x0 = b.x; }
+    if (a.t > 2.6 && a.t < 3.2 && Ko) b.x = lerp(a.x0, Ko.x - 190 * Ko.sc, clamp((a.t - 2.6) / .5, 0, 1));
     return a.t > 4.6; },
   // --- Awatar Ognia ---
   // słupy ognia: świecące szczeliny pod bohaterem i obok, po chwili wybucha z nich ogień
@@ -1247,7 +1246,7 @@ function aktualizujBossa(b, dt) {
     if (DZ) { const S = G.scena; if (S && S.i >= (DZ.upadaPoLinii || 3)) b.upT = (b.upT || 0) + dt; if (S && S.i >= (DZ.strzalPoLinii || 1) && G.dzialo && !G.dzialo.wystrzelil) strzalDziala(); }
     else if (G.scena && G.scena.i >= 1 && !BOSS().zostajeCialo) b.alpha = Math.max(0, b.alpha - dt * .8); if (BOSS().zostajeCialo) { b.alpha = 1; b.y = GROUND; } animujBossa(b, dt); return; }
   const s = dt * b.przysp; const BB = BOSS(); if (p.niew > 0 && !b.act) { b.vx = 0; animujBossa(b, dt); return; }
-  if (b.bariera && BB.kotwice && !G.enemies.some(e => !e.dead && (e.def.spec || {}).kotwica) && !(b.act && b.act.n === 'uwolnienie')) { b.act = { n: 'uwolnienie', t: 0 }; b.oszolom = 0; }
+  if (b.bariera && BB.kotwice && !G.enemies.some(e => !e.dead && (e.def.spec || {}).kotwica) && !(b.act && b.act.n === 'uwolnienie') && !(G.kolos && G.kolos.wolny)) { b.act = { n: 'uwolnienie', t: 0 }; b.oszolom = 0; }
   const KL = G.klatka, KD = BB.klatka; if (KL && KD && KD.okrzyki && !KL.otwarta) { KL.okrzykT -= dt; if (KL.okrzykT <= 0 && !G.dlg) { KL.okrzykT = KD.coIle || 14; mow([[KD.imie || 'Nieznajomy', KD.okrzyki[Math.floor(Math.random() * KD.okrzyki.length)]]]); KL.krzyk = 2.5; } }
   if (BB.leczenieZaPomocnika) { const zyw = G.enemies.filter(e => !e.dead && e.przywolany).length; if (zyw && b.hp < b.max) { b.hp = Math.min(b.max, b.hp + b.max * BB.leczenieZaPomocnika * zyw * dt); if (Math.random() < dt * 12) G.parts.push({ x: b.x + rnd(-30, 30), y: b.y - rnd(20, b.h), vx: 0, vy: -60, life: .6, max: .6, col: '#ff3040', size: 3, grav: 0 }); } }
   if (b.oszolom > 0) { b.oszolom -= dt; b.vx = 0; b.act = null; if (Math.random() < dt * 8) G.parts.push({ x: b.x + rnd(-30, 30), y: b.y - b.h - rnd(0, 20), vx: rnd(-30, 30), vy: -30, life: .6, max: .6, col: '#ffe27a', size: 3, grav: 0 }); }
