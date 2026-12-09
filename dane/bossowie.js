@@ -597,3 +597,55 @@ BOSSOWIE.bestia_matroxa.trudny = {
   ataki: { pazury: { ile: 5 }, fala: { obrazenia: 30, predkosc: 620, zamach: 0.5, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' } },
   fazy: { 1: { dodaj: ['skok'] }, 2: { dodaj: ['fala'] } }
 };
+BOSSOWIE.prorok.trudny = {
+  mechanika: 'Stawia trzy kryształy osłony. W Gniewie Ziemi tupie falą do przeskoczenia, a w Kamiennym Pancerzu wzywa kultystów i wypuszcza kamienne kolce.',
+  ataki: { krysztaly: { ile: 3 }, przywolanie: { ile: 2 }, korzenie: { ile: 5 } },
+  fazy: { 2: { dodaj: ['uderzenie'] }, 3: { dodaj: ['przywolanie', 'korzenie'] } }
+};
+BOSSOWIE.awatar_ziemi.trudny = {
+  mechanika: 'Sklepienie wymiaru sypie się stalaktytami, a filarów może stać naraz cztery.',
+  ataki: { filary: { maks: 4 }, stalaktyty: { ile: 6, co: 0.22, ostrzezenie: 0.9, obrazenia: 26, promien: 42, zamach: 0.7, odnowienie: 7, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' } },
+  fazy: { 1: { dodaj: ['stalaktyty'] } }
+};
+BOSSOWIE.awatar_wody.trudny = {
+  mechanika: 'Więcej baniek, a w fazie Wiru przywołuje odbicia wody i tnie z bliska.',
+  ataki: { banki: { ile: 7 }, wir: { czas: 5 } },
+  fazy: { 2: { dodaj: ['odbicia', 'ciecie'] } }
+};
+BOSSOWIE.awatar_ognia.trudny = {
+  mechanika: 'Lawa płynie już w fazie Żaru, kul ognia jest więcej, a Feniks zostawia kałuże lawy.',
+  ataki: { kule: { ile: 4 }, lawa: { maks: 3 } },
+  fazy: { 1: { dodaj: ['lawa'] }, 3: { dodaj: ['lawa'] } }
+};
+BOSSOWIE.awatar_wiatru.trudny = {
+  mechanika: 'Pioruny biją już w czasie Wichury, a w Oku burzy krążą trzy trąby powietrzne.',
+  ataki: { tornada: { ile: 3 }, pioruny: { ile: 6 } },
+  fazy: { 1: { dodaj: ['pioruny'] } }
+};
+BOSSOWIE.wiazacz.trudny = {
+  mechanika: 'Salwy mają sześć pocisków, a w Gniewie Wiązacza wzywa nadzorców z biczami.',
+  ataki: { salwa: { ile: 6 }, przywolanie: { wrog: 'nadzorca', ile: 1, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' } },
+  fazy: { 2: { dodaj: ['przywolanie'] } }
+};
+BOSSOWIE.general.trudny = {
+  mechanika: 'Nowy sztandar wbija już po 4 sekundach, róg wzywa trzech żołnierzy, a jako Drzewiec dalej dmie w róg.',
+  sztandar: { wrog: 'sztandar', przesuniecie: 40, ponownie: 4 },
+  ataki: { rogG: { ile: 3, limit: 4 } },
+  fazy: { 2: { dodaj: ['rogG'] } }
+};
+BOSSOWIE.korag.trudny = {
+  mechanika: 'Łańcuchy arkanów już w walce z Redanem. W Cieniu arkanów iluzje wracają szybciej, a runa odwetu odbija każdy cios w całości.',
+  ataki: { lancuchy: { ile: 2 }, iluzje: { odnowienie: 7 }, odwet: { odbicie: 1.0 } },
+  fazy: { 1: { dodaj: ['lancuchy'] } }
+};
+BOSSOWIE.korag_szczyt.trudny = {
+  mechanika: 'Runa odwetu od początku walki, a w każdej fazie przykuwa o jednego żywiołaka więcej.',
+  ataki: { lancuchy: { ile: 3 } },
+  fazy: { 1: { dodaj: ['odwet'], wiaz: 3 }, 2: { wiaz: 3 }, 3: { wiaz: 4 } }
+};
+BOSSOWIE.korag_moc.trudny = {
+  mechanika: 'Kula pięciu żywiołów wraca częściej, w fazie wiatru Korag krócej leży na ziemi, a w fazie arkanów miota też piorunami i trąbami powietrznymi.',
+  zdrowie: 21000,
+  ataki: { kula12: { odnowienie: 8 }, zejscie: { czas: 3.2 } },
+  fazy: { 5: { dodaj: ['pioruny', 'tornada'] } }
+};

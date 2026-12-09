@@ -630,7 +630,7 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - W briefingu misji pojawia się wybór Normalny / Trudny ☠, gdy misja jest już ukończona na normalnym,
   a bohater, którym grasz, ma maksymalny poziom (20). Trudny nie daje PD — przejście zapisuje się w koncie
   (pole trudne, pod przyszłe osiągnięcia). Na liście misji ukończona na trudnym ma czaszkę ☠.
-- Ustawienia ogólne są na górze silnika (js/gra.js): TRUDNY_BOSS { zdrowie 1.4, obrazenia 1.25, odnowienie 0.75, przerwa 0.6 },
+- Ustawienia ogólne są na górze silnika (js/gra.js): TRUDNY_BOSS { zdrowie 1.4, obrazenia 1.25, odnowienie 0.75, przerwa 0.6, kulaCo 0.15 — boss gubi kulę zdrowia co 15% zdrowia },
   TRUDNY_WROG { zdrowie 1.5, obrazenia 1.35, odnowienie 0.75, kontraPo [3, 4] } i TRUDNY_ZA_POZIOM:
   wcześniejsze misje są dociągnięte do bohatera z 20 poziomem — za każdy poziom różnicy względem zalecanego
   poziomu misji wrogowie +8% zdrowia, bossowie +16% zdrowia, wszyscy +4,5% obrażeń.
@@ -640,3 +640,7 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
     BOSSOWIE.garros.trudny = { mechanika: '...', ataki: { przywolanie: { wrog: 'bandit', ile: 2 } },
                                fazy: { 1: { dodaj: ['przywolanie'] } } };
   Opis z pola mechanika pokazuje się w Bestiariuszu przy bossie.
+  W polu trudny można też nadpisać inne pola bossa w całości, np. sztandar: { wrog: 'sztandar', przesuniecie: 40, ponownie: 4 }
+  (Generał), a w fazie także pola fazy, np. fazy: { 3: { wiaz: 4 } } (Korag na szczycie).
+- Na trudnym boss gubi kulę zdrowia co 15% zdrowia (kulaCo w TRUDNY_BOSS).
+- Nowy boss = od razu pole trudny z własną mechaniką (z grafik, które już są w grze).

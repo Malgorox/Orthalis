@@ -170,7 +170,7 @@ let BIEZ = null;
    a potem nadpisane polem trudny w dane/bossowie.js:
      trudny: { zdrowie, przerwa, ataki: { nazwa: { pola do nadpisania } }, fazy: { 1: { dodaj: ['atak'], ...pola fazy } }, mechanika: 'opis' }
    Wrogowie: TRUDNY_WROG + pole trudny w dane/wrogowie.js ({ zdrowie, obrazenia, ... }). */
-const TRUDNY_BOSS = { zdrowie: 1.4, obrazenia: 1.25, odnowienie: .75, przerwa: .6 };
+const TRUDNY_BOSS = { zdrowie: 1.4, obrazenia: 1.25, odnowienie: .75, przerwa: .6, kulaCo: .15 };
 const TRUDNY_WROG = { zdrowie: 1.5, obrazenia: 1.35, odnowienie: .75, kontraPo: [3, 4] };
 // trudny jest dla bohatera z maksymalnym poziomem, więc wcześniejsze misje dociągamy do niego: za każdy poziom różnicy
 // między maksem a zalecanym poziomem misji wrogowie mają +8% zdrowia, bossowie +16% zdrowia, a wszyscy +4,5% obrażeń
@@ -183,7 +183,8 @@ function bossDef(id) { const B = BOSSOWIE[id]; if (!B || !(M && M.trudny)) retur
     if (typeof q.odnowienie === 'number') q.odnowienie = +(q.odnowienie * K.odnowienie).toFixed(2); ataki[n] = Object.assign(q, (T.ataki || {})[n] || {}); }
   for (const [n, a] of Object.entries(T.ataki || {})) if (!ataki[n]) { const q = Object.assign({}, a); for (const k of Object.keys(q)) if (/^obrazenia/.test(k) && typeof q[k] === 'number') q[k] = Math.round(q[k] * L.d); ataki[n] = q; }
   const fazy = (B.fazy || []).map((F, i) => { const t = (T.fazy || {})[i + 1]; if (!t) return F; const q = Object.assign({}, F, t); if (t.dodaj) q.ataki = (F.ataki || []).concat(t.dodaj); delete q.dodaj; return q; });
-  return _bossT[id] = Object.assign({}, B, { zdrowie: T.zdrowie || Math.round(B.zdrowie * K.zdrowie * L.hb), przerwa: T.przerwa || +((B.przerwa || .75) * K.przerwa).toFixed(2), ataki, fazy }); }
+  const inne = Object.assign({}, T); ['mechanika', 'ataki', 'fazy', 'zdrowie', 'przerwa'].forEach(k => delete inne[k]);
+  return _bossT[id] = Object.assign({}, B, inne, { zdrowie: T.zdrowie || Math.round(B.zdrowie * K.zdrowie * L.hb), przerwa: T.przerwa || +((B.przerwa || .75) * K.przerwa).toFixed(2), ataki, fazy }); }
 function resetTrudny() { for (const k in _bossT) delete _bossT[k]; }
 const BOSS = () => bossDef((BIEZ && BIEZ.bid) || M.boss.id);
 function dlaBossow(fn) { const pb = BIEZ; for (const b of (G.bossy || (G.boss ? [G.boss] : []))) { BIEZ = b; fn(b); } BIEZ = pb; }
@@ -390,7 +391,10 @@ function kontraWroga(e, o) { if (!(M && M.trudny) || o.stun || e.dead) return fa
   if (e.seria < e.prog || e.def.wolf) return false; e.seria = 0; e.prog = 0; e.face = Math.sign(p.x - e.x) || e.face; e.vx = 0;
   if (Math.abs(p.x - e.x) > (e.def.range || 80) * 1.4 && !e.def.ranged) { e.state = 'move'; e.cd = 0; } else { e.state = 'wind'; e.t = (e.def.wind || .5) * .45; e.cd = 0; }
   e.flash = .25; burst(e.x, e.y - e.h * .6, 12, '#ffffff', 200, .35, 3); text(e.x, e.y - e.h - 22, 'Kontra!', '#ff9a7a', 14); return true; }
-function trafWroga(e, dmg, dir, o = {}) { return zBossem(e, () => trafWroga0(e, dmg, dir, o)); }
+// poziom trudny: boss gubi kulę zdrowia za każde 15% straconego zdrowia (TRUDNY_BOSS.kulaCo)
+function kulaTrudny(e) { if (!(M && M.trudny) || !e.isBoss || e.dead || !(e.max > 0)) return; const co = TRUDNY_BOSS.kulaCo || .15; if (e.prog12 == null || e.hp / e.max > e.prog12 + co + .01) e.prog12 = e.hp / e.max - co;
+  while (e.hp > 0 && e.hp / e.max <= e.prog12) { e.prog12 -= co; G.drops.push({ x: e.x, y: Math.min(e.y, GROUND) - 60, vy: -320, vx: rnd(-90, 90), t: 0 }); } }
+function trafWroga(e, dmg, dir, o = {}) { const r = zBossem(e, () => trafWroga0(e, dmg, dir, o)); kulaTrudny(e); return r; }
 function trafWroga0(e, dmg, dir, o = {}) {
   if (e.dead || e.inv > 0 || e.pod) return;
   { const r11 = trafWroga11(e, dmg, dir, o); if (r11 === true) return; if (typeof r11 === 'number') dmg = r11; }
@@ -1449,6 +1453,8 @@ function startObrony() {
 }
 function aktualizujObrone(dt) {
   const O = M.boss.obrona, R = G.obr, zyw = G.enemies.filter(e => !e.dead && !(e.def.spec || {}).nietykalny);
+  // wrogowie trzymający dystans (np. kultysta) nie mogą uciec za krawędź areny, bo obrona czeka, aż wszyscy padną
+  if (G.arena) for (const e of zyw) { if (e.x > G.arena[0] + 40 && e.x < G.arena[1] - 40) e.wObr = 1; else if (e.wObr) e.x = Math.max(G.arena[0] + 40, Math.min(e.x, G.arena[1] - 40)); }
   if (O.fala && !R.koniec) falaOltarza(O.fala, R, dt);
   if (G.soj) aktualizujSojusznika(G.soj, dt);
   if (R.koniec) { if (!zyw.length && !R.final) { R.final = 1; koniecObrony(); } return; }
