@@ -36,8 +36,8 @@ MISJA('ludzie-12', {
         sceny: [
           { tlo: 'assets/tla/kraina-arkaniczna.jpg', bezBohatera: true,
             postacie: [{ postac: 'redan_klatki', x: -20, patrzy: 1 }, { postac: 'matrox', x: -110, patrzy: 1 }, { postac: 'nadina', x: -200, patrzy: 1, anim: 'stoi' },
-                       { postac: 'korag_moc', x: 250, patrzy: 1, anim: 'stoi' }, { postac: 'mag', x: 470, patrzy: -1, anim: 'stoi' },
-                       { postac: 'moc_fx', x: 430, patrzy: 1, anim: 'znak', skala: 0.32, ukryty: true, bezCienia: true }],
+                       { postac: 'korag_moc', x: 250, patrzy: 1, anim: 'stoi' }, { postac: 'mag', x: 412, patrzy: -1, anim: 'stoi' },
+                       { postac: 'moc_fx', x: 390, patrzy: 1, anim: 'znak', skala: 0.32, ukryty: true, bezCienia: true }],
             dialog: [
               ['Matrox', 'Gdzie my jesteśmy? Niebo jest fioletowe, a skały wiszą w powietrzu.'],
               ['Nadina', 'Kraina Arkaniczna. Znałam ją tylko z opowieści. Tu arkana płyną jak rzeka.', { anim: { nadina: 'wyczuwa' } }],
@@ -59,7 +59,7 @@ MISJA('ludzie-12', {
       fazy: [],
       wedrowcy: [],
       boss: { id: 'korag_moc', x: 640,
-              platformy: [{ x: -300, wysokosc: 115, szerokosc: 150, wyglad: 'arkana' }, { x: 0, wysokosc: 125, szerokosc: 150, wyglad: 'arkana' }, { x: 300, wysokosc: 115, szerokosc: 150, wyglad: 'arkana' }],
+              platformy: [{ x: -300, wysokosc: 85, szerokosc: 150, wyglad: 'arkana' }, { x: 0, wysokosc: 95, szerokosc: 150, wyglad: 'arkana' }, { x: 300, wysokosc: 85, szerokosc: 150, wyglad: 'arkana' }],
               dialogStart: [['Nadina', 'Te półki z arkanów utrzymają nas. Gdy zbierze moc wszystkich żywiołów, skaczcie na nie!'],
                             ['Korag', 'Ziemia pierwsza! Zmiażdżę was!']],
               dialogFazy: {

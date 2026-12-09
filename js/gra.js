@@ -1144,16 +1144,16 @@ function klatka12(b) { const a = b.act, n = a && a.n, pz = b.poza, F = fazaBossa
 function pick12(b, p) { const B = BOSS(), F = fazaBossa(b), A = B.ataki, adx = Math.abs(p.x - b.x), o = [], wPowietrzu = F.lot && !(b.naZiemi > 0);
   F.ataki.forEach(a => { if (!AI[a]) return; const cdA = (A[a] || {}).odnowienie, gotowy = !cdA || G.t - ((b.cd12 || {})[a] || -99) > cdA;
     if (!gotowy || (a === b.last && a !== 'ciecie')) return;
-    if (a === 'ciecie') { if (!wPowietrzu && adx < 260) o.push(a, a, a, a); }
-    else if (a === 'podejscie') { if (adx > 220 && !wPowietrzu) o.push(a, a, a); }
+    if (a === 'ciecie') { if (!wPowietrzu && adx < 260) o.push(a, a); }
+    else if (a === 'podejscie') { if (adx > 260 && !wPowietrzu) o.push(a); }
     else if (a === 'szarza' || a === 'taran') { if (!wPowietrzu && adx > 160) o.push(a, a); }
-    else if (a === 'zejscie') { if (F.lot && !(b.naZiemi > 0)) o.push(a); }
+    else if (a === 'zejscie') { if (F.lot && !(b.naZiemi > 0)) o.push(a, a); }
     else if (a === 'wiatr') { if (!G.wiatr) o.push(a); }
     else if (a === 'filary') { if (!(G.filary || []).filter(f => !f.peka).length) o.push(a, a); }
     else if (a === 'lancuchy') { if (!G.lancuchy11.length) o.push(a); }
     else if (a === 'szczeliny') { if (!G.szczeliny11.length) o.push(a); }
-    else o.push(a); });
-  if (b.naZiemi > 0 && adx < 260) o.push('ciecie', 'ciecie', 'ciecie');
+    else o.push(a, a, a); });
+  if (b.naZiemi > 0 && adx < 260) o.push('ciecie', 'ciecie');
   const n = o.length ? o[Math.floor(Math.random() * o.length)] : (wPowietrzu ? 'pioruny' : 'podejscie'); b.cd12 = b.cd12 || {}; b.cd12[n] = G.t; return n; }
 const AI12 = {
   // kula pięciu żywiołów: długie ładowanie, potem fala po całej ziemi — bezpiecznie tylko na półce (albo w powietrzu)
@@ -1167,7 +1167,7 @@ const AI12 = {
   // zejście: lewitujący Korag opada na ziemię na kilka sekund — wtedy można go bić z ziemi
   zejscie(b, a, dt, p, A) { b.vx = 0; if (!a.go) { a.go = 1; b.naZiemi = A.czas || 4.5; text(b.x, b.y - b.h - 40, 'Korag opada — atakuj!', '#ffd34a', 18); } return a.t > .5; }
 };
-function faza12(b, F) { if (!BOSS().klatki12) return; G.kula12 = null; G.filary = []; G.lawy = []; G.wiatr = null; G.przyplyw = null; b.naZiemi = 0; b.cd12 = {}; }
+function faza12(b, F) { if (!BOSS().klatki12) return; G.drops.push({ x: b.x, y: Math.min(b.y, GROUND) - 60, vy: -320, vx: rnd(-80, 80), t: 0 }); G.kula12 = null; G.filary = []; G.lawy = []; G.wiatr = null; G.przyplyw = null; b.naZiemi = 0; b.cd12 = {}; }
 // linia dialogu { rozplyw: ['mag'] } — postać rozpływa się w fioletowym dymie
 function rozplyw12(o) { if (o.obroc) for (const n of G.npc) if (o.obroc.includes(n.postac)) n.face = -n.face; if (!o.rozplyw) return; for (const n of G.npc) if (o.rozplyw.includes(n.postac) && !n.ukryty) { n.ukryty = true; burst(n.x, n.y - 100, 46, '#b07cff', 300, .9, 5); G.fx.push({ k: 'ring', x: n.x, y: n.y - 4, r: 10, R: 220, t: 0, d: .6, col: '190,130,255', flat: 1 }); } }
 function init12() { G.kula12 = null; if (!AI.kula12) Object.assign(AI, AI12); }
@@ -1183,9 +1183,8 @@ function rysuj12Ziemia(c) { const b = G.boss;
   if (G.kula12) { const k = Math.min(1, G.kula12.t / G.kula12.z), mig = .5 + .5 * Math.sin(G.t * (10 + 20 * k)); const [L, R] = G.arena || [G.camX, G.camX + W];
     c.fillStyle = `rgba(255,${Math.round(120 + 80 * mig)},80,${.12 + .25 * k * mig})`; c.fillRect(L, GROUND - 26, R - L, 30);
     for (const pl of G.platformy) { c.strokeStyle = `rgba(190,255,220,${.4 + .5 * mig})`; c.lineWidth = 3; c.strokeRect(pl.x + 4, pl.y - 4, pl.w - 8, 6); } }
-  // promień zakapturzonego maga w scenie (od dłoni do Koraga)
-  if (G.npc && G.stan === 'scena') { const mg = G.npc.find(n => n.postac === 'mag' && !n.ukryty && n.klatka === 'laduje'), kg = G.npc.find(n => n.postac === 'korag_moc' && !n.ukryty);
-    if (mg && kg) { const x1 = mg.x + mg.face * 100, x2 = kg.x, y = GROUND - 120; const im = obraz('assets/postacie/moc_fx/wiazka.png'); if (im && im.naturalWidth) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .85 + .15 * Math.sin(G.t * 20); c.drawImage(im, Math.min(x1, x2), y - 22, Math.abs(x2 - x1), 44); c.restore(); } } } }
+  // promień zakapturzonego maga jest już w klatce 'laduje' (mag stoi tak, żeby trafiał Koraga)
+}
 function rysuj12Gora(c) { if (G.kula12) { const K = G.kula12, k = Math.min(1, K.t / K.z), r = 50 + 110 * k; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, K.x, K.y, r * 1.4, 'rgba(255,220,180,.35)'); c.translate(K.x, K.y + r / 2); c.rotate(G.t * 2); rysujDoWys(c, MFX, 'kula', 0, 0, r / 2, r, 1, .95); c.restore(); } }
 function init11() { Object.assign(G, { lancuchy11: [], szczeliny11: [], pietno11: null, ciag11: null, arena0: null, scianaT: 0 }); if (!AI.odwet) Object.assign(AI, AI11); init12(); }
 // wróg: klatki rysowane zamiast domyślnych

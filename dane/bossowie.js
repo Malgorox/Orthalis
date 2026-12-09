@@ -511,7 +511,7 @@ BOSSOWIE.korag_szczyt = {
 // klatki12: true = klatki Koraga Nasyconego i wybór ataków z silnika (rozdział 12). Półki: platformy w pliku misji (wyglad 'arkana').
 BOSSOWIE.korag_moc = {
   nazwa: 'Korag Nasycony', tytul: 'Naczynie pięciu żywiołów', postac: 'korag_moc', skala: 1, szerokoscCiala: 64,
-  zdrowie: 15000, doswiadczenie: 2200, szybkosc: 135, aura: '', klatki11: true, klatki12: true, zostajeCialo: true, przerwa: 0.45,
+  zdrowie: 15000, doswiadczenie: 2200, szybkosc: 135, aura: '', klatki11: true, klatki12: true, zostajeCialo: true, przerwa: 0.3,
   dzwieki: { ryk: 'assets/dzwieki/korag/zywioly.ogg', trafiony: 'assets/dzwieki/wrogowie/trafiony-2.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' },
   fazy: [
     { od: 1.0,  nazwa: 'Ziemia', poswiata: '#c9a26a', ataki: ['ciecie', 'filary', 'taran', 'glaz', 'stalaktyty', 'podejscie'] },
@@ -521,31 +521,31 @@ BOSSOWIE.korag_moc = {
     { od: 0.2,  nazwa: 'Arkana', poswiata: '#c38bff', przyspieszenie: 1.15, ataki: ['ciecie', 'odwet', 'iluzje', 'szczeliny', 'slupy', 'przyplyw', 'kula12', 'szarza', 'podejscie'] }
   ],
   ataki: {
-    ciecie:     { zamach: 0.55, obrazenia: 34, zasieg: 200, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
-    szarza:     { zamach: 0.7, predkosc: 820, obrazenia: 34 },
+    ciecie:     { zamach: 0.55, obrazenia: 44, zasieg: 200, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    szarza:     { zamach: 0.7, predkosc: 820, obrazenia: 44 },
     // Ziemia
     filary:     { zamach: 0.9, maks: 2, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
-    taran:      { zamach: 0.9, predkosc: 600, obrazenia: 38, ogluszenie: 3.0, czas: 2.2, dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekFilar: 'assets/dzwieki/balkar/wybuch.ogg' },
-    glaz:       { zamach: 0.9, predkosc: 380, obrazenia: 30, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
-    stalaktyty: { zamach: 0.7, ile: 5, co: 0.22, ostrzezenie: 0.9, obrazenia: 22, promien: 42, odnowienie: 6, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    taran:      { zamach: 0.9, predkosc: 600, obrazenia: 48, ogluszenie: 3.0, czas: 2.2, dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekFilar: 'assets/dzwieki/balkar/wybuch.ogg' },
+    glaz:       { zamach: 0.9, predkosc: 380, obrazenia: 40, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    stalaktyty: { zamach: 0.7, ile: 5, co: 0.22, ostrzezenie: 0.9, obrazenia: 32, promien: 42, odnowienie: 4, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
     // Woda
-    przyplyw:   { zamach: 0.8, ostrzezenie: 1.6, czas: 4.5, obrazenia: 14, co: 0.6, spowolnienie: 0.55, odnowienie: 9 },
-    banki:      { ile: 5, co: 0.25, obrazenia: 16 },
-    wir:        { czas: 3.5, sila: 170, banki: 0.8, obrazenia: 18, obrazeniaBanki: 14, odpoczynek: 2.2, bonusObrazen: 1.5, odnowienie: 12 },
+    przyplyw:   { zamach: 0.8, ostrzezenie: 1.6, czas: 4.5, obrazenia: 19, co: 0.6, spowolnienie: 0.55, odnowienie: 5 },
+    banki:      { ile: 5, co: 0.25, obrazenia: 26 },
+    wir:        { czas: 3.5, sila: 170, banki: 0.8, obrazenia: 28, obrazeniaBanki: 24, odpoczynek: 2.2, bonusObrazen: 1.5, odnowienie: 7 },
     // Ogień
-    slupy:      { zamach: 0.8, ile: 4, co: 0.2, odstep: 150, ostrzezenie: 0.9, czas: 0.7, obrazenia: 30, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
-    kule:       { zamach: 0.6, ile: 3, rozrzut: 140, promien: 70, obrazenia: 26, ogien: { czas: 3, obrazenia: 8 }, dzwiek: 'assets/dzwieki/balkar/rzut.ogg', dzwiekWybuchu: 'assets/dzwieki/balkar/wybuch.ogg' },
-    lawa:       { zamach: 0.9, maks: 2, szerokosc: 180, ostrzezenie: 1.2, czas: 8, obrazenia: 12, odnowienie: 10, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    slupy:      { zamach: 0.8, ile: 4, co: 0.2, odstep: 150, ostrzezenie: 0.9, czas: 0.7, obrazenia: 40, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    kule:       { zamach: 0.6, ile: 3, rozrzut: 140, promien: 70, obrazenia: 36, ogien: { czas: 3, obrazenia: 12 }, dzwiek: 'assets/dzwieki/balkar/rzut.ogg', dzwiekWybuchu: 'assets/dzwieki/balkar/wybuch.ogg' },
+    lawa:       { zamach: 0.9, maks: 2, szerokosc: 180, ostrzezenie: 1.2, czas: 8, obrazenia: 17, odnowienie: 6, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
     // Wiatr
     wiatr:      { zamach: 0.7, czas: 6, co: 2.4, sila: 170, dzwiek: 'assets/dzwieki/garros/tornado.ogg' },
-    tornada:    { zamach: 0.8, ile: 2, predkosc: 150, czas: 7, obrazenia: 22, dzwiek: 'assets/dzwieki/garros/tornado.ogg' },
-    pioruny:    { zamach: 0.7, ile: 5, co: 0.4, ostrzezenie: 0.85, obrazenia: 24, promien: 48 },
+    tornada:    { zamach: 0.8, ile: 2, predkosc: 150, czas: 7, obrazenia: 32, dzwiek: 'assets/dzwieki/garros/tornado.ogg' },
+    pioruny:    { zamach: 0.7, ile: 5, co: 0.4, ostrzezenie: 0.85, obrazenia: 34, promien: 48 },
     zejscie:    { czas: 4.5 },
     // Arkana
-    odwet:      { dzwiek: 'assets/dzwieki/korag/runa.ogg', zamach: 0.6, czas: 2.4, odbicie: 0.8, maks: 38, odnowienie: 11 },
-    iluzje:     { dzwiek: 'assets/dzwieki/korag/iluzje.ogg', zamach: 0.8, czas: 6, odnowienie: 12, obrazenia: 18, predkosc: 520, wrog: 'iluzja12' },
-    szczeliny:  { dzwiek: 'assets/dzwieki/korag/szczelina.ogg', zamach: 0.8, ile: 3, ostrzezenie: 1.1, czas: 6, co: 2, obrazenia: 26 },
+    odwet:      { dzwiek: 'assets/dzwieki/korag/runa.ogg', zamach: 0.6, czas: 2.4, odbicie: 0.8, maks: 38, odnowienie: 7 },
+    iluzje:     { dzwiek: 'assets/dzwieki/korag/iluzje.ogg', zamach: 0.8, czas: 6, odnowienie: 7, obrazenia: 28, predkosc: 520, wrog: 'iluzja12' },
+    szczeliny:  { dzwiek: 'assets/dzwieki/korag/szczelina.ogg', zamach: 0.8, ile: 3, ostrzezenie: 1.1, czas: 6, co: 2, obrazenia: 36 },
     // kula pięciu żywiołów — ładuje się zamach sekund, potem fala po całej ziemi (bezpiecznie na półce)
-    kula12:     { zamach: 2.4, obrazenia: 55, odnowienie: 14, dzwiek: 'assets/dzwieki/korag/kula.ogg', dzwiekWybuchu: 'assets/dzwieki/balkar/wybuch.ogg' }
+    kula12:     { zamach: 2.4, obrazenia: 65, odnowienie: 11, dzwiek: 'assets/dzwieki/korag/kula.ogg', dzwiekWybuchu: 'assets/dzwieki/balkar/wybuch.ogg' }
   }
 };
