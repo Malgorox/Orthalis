@@ -74,6 +74,13 @@ BOHATEROWIE.redan = {
          opis: 'Wyskok i uderzenie w ziemię z falą uderzeniową.',
          ikona: 'assets/ikony/Redan/S.png',
          dzwiek: 'assets/dzwieki/redan/s-skok.ogg', dzwiekTrafienia: 'assets/dzwieki/redan/s-uderzenie.ogg' }
+  },
+  // Redan jako towarzysz (Rozdział 12): walczy wręcz, 25% obrażeń, nie ma zdrowia
+  towarzysz: {
+    styl: 'wojownik', mnoznik: 0.25,
+    atak:   { obrazenia: 24, odnowienie: 0.7 },                  // cięcie mieczem
+    tarcza: { obrazenia: 12, ogluszenie: 0.6, odnowienie: 6 },   // uderzenie tarczą
+    szarza: { obrazenia: 32, odnowienie: 9 }                     // szarża
   }
 };
 

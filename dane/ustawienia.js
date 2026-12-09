@@ -35,7 +35,8 @@ const PLATFORMY = {
   'kamien-maly':  { obraz: 'assets/platformy/kamien-maly.png',  gora: 55 },
   'kamien-flaga': { obraz: 'assets/platformy/kamien-flaga.png', gora: 80 },
   'skala':        { obraz: 'assets/platformy/skala.png',        gora: 26 },
-  'ruiny':        { obraz: 'assets/platformy/ruiny.png',        gora: 6 }
+  'ruiny':        { obraz: 'assets/platformy/ruiny.png',        gora: 6 },
+  'arkana':       { obraz: 'assets/postacie/moc_fx/platforma.png', gora: 40 }   // lewitująca półka z Krainy Arkanicznej
 };
 
 // Pasek postępu misji u góry ekranu ('' = prosty pasek rysowany przez grę)
@@ -92,6 +93,7 @@ const PORTRETY = {
   'Wiązacz': 'assets/portrety/wiazacz.png',
   'Generał Koraga': 'assets/portrety/general.png',
   'Korag':   'assets/portrety/korag.png',
+  'Zakapturzony mag': 'assets/portrety/mag.png',
   'Kapłan Dzieci Ziemi': 'assets/bestiariusz/ikony/kultysta.png',
   'Bestia Redana':  'assets/portrety/bestia_redana.png',
   'Bestia Matroxa': 'assets/portrety/bestia_matroxa.png',

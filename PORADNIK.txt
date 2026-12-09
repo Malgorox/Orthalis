@@ -610,3 +610,18 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Wrogowie: gwardzista (specjalne.pancerz z ogluszalny i tekst + gwardia { mur, pchniecie }), lowca (specjalne.pietno),
   iluzja i skuty (tylko do walki z Koragiem). ciezki: true przy typie 'wrecz' = ciosy go nie odrzucają.
 - Linia dialogu { bossZnika: true } — boss wchodzi w portal i znika. Portal w scenie: { x, kolor: 'arkana', otwarty: true }.
+
+35. ROZDZIAŁ 12: KRAINA ARKANICZNA — DWÓCH TOWARZYSZY, KORAG NASYCONY
+- Misja z polem wszyscyTowarzysze: true — dwaj bohaterowie z listy grywalni, którymi nie grasz, idą jako towarzysze
+  (25% obrażeń, bez zdrowia). Nadina jako towarzyszka walczy jak sojuszniczka (pole sojuszniczka w bohaterowie.js).
+- Redan ma teraz pole towarzysz (styl 'wojownik': atak, tarcza, szarza) — może iść z drużyną jak Matrox.
+- Boss Korag Nasycony (korag_moc, klatki12: true): pięć faz = pięć żywiołów. Ataki z awatarów żywiołów (filary, taran,
+  glaz, stalaktyty, przyplyw, banki, wir, slupy, kule, lawa, pioruny, tornada, wiatr) i z Koraga (odwet, iluzje, szczeliny), plus:
+    kula12  { zamach, obrazenia, odnowienie } — kula pięciu żywiołów: fala po całej ziemi, bezpiecznie tylko na półce
+    zejscie { czas } — w fazie z lot Korag opada na ziemię na tyle sekund (wtedy można go bić)
+  Atak z polem odnowienie (w sekundach) nie powtarza się częściej.
+- Półki z arkanów: platformy bossa z wyglad: 'arkana' (dane/ustawienia.js → PLATFORMY). Przypływ nie rani na półce.
+- Pole etapu muzykaKoniec — muzyka, która zaczyna grać po pokonaniu bossa (scena końcowa).
+- Linie dialogu: { rozplyw: ['mag'] } — postać rozpływa się w fioletowym dymie; { obroc: ['korag_moc'] } — postać się odwraca.
+- Postać mag z klatką 'laduje' rysuje w scenie promień mocy do Koraga Nasyconego (korag_moc).
+- Muzyka: Ludzie_12.mp3 (walka), Ludzie_12_2.mp3 (po walce i święto). Tła: kraina-arkaniczna.jpg, valdor-swieto.jpg.

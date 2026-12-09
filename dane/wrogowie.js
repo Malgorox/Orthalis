@@ -404,6 +404,8 @@ WROGOWIE.iluzja = {
   specjalne: { iluzja: { czas: 7, promien: 140, obrazenia: 22 } },
   dzwieki: {}
 };
+// Iluzja Koraga Nasyconego (Rozdział 12) — to samo co iluzja, inny wygląd
+WROGOWIE.iluzja12 = Object.assign({}, WROGOWIE.iluzja, { nazwa: 'Iluzja Koraga', postac: 'korag_moc' });
 // Spętany żywiołak (najwyższa sala) — przykuty do Koraga, osłania go. Zwykłe ciosy nic mu nie robią:
 //  trzeba go zamrozić (Chłód) i trafić — łańcuch pęka, a uwolniony żywiołak uderza w Koraga.
 WROGOWIE.skuty = {

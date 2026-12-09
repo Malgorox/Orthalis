@@ -709,6 +709,14 @@ const POSTACIE = {
   korag_fx: { folder: 'assets/postacie/korag_fx', patrzy: 'prawo', wysokosc: 100, skala: 1,
     klatki: { stoi: ['portal.png'], runa_odwetu: ['runa_odwetu.png'], pietno: ['pietno.png'], lancuch: ['lancuch.png'], szczelina: ['szczelina.png'], impuls: ['impuls.png'], portal: ['portal.png'] } },
   // Żołnierze trzech koron (scena ratunku) — te same obrazki rysuje też bitwa w tle
+  // Rozdział 12: Korag Nasycony (pięć żywiołów), zakapturzony mag, efekty mocy
+  korag_moc: { folder: 'assets/postacie/korag_moc', skalaObrazkow: 0.75, patrzy: 'prawo', wysokosc: 150, skala: 1, poswiata: 'rgba(200,140,255,.14)',
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png'], ziemia: ['ziemia1.png'], woda: ['woda1.png'], ogien: ['ogien1.png'], wiatr: ['wiatr1.png'], kula: ['kula1.png'],
+              kleczy: ['kleczy1.png'], smierc: ['kleczy1.png'], mowi: ['stoi1.png'], trafiony: ['stoi1.png'] } },
+  mag: { folder: 'assets/postacie/mag', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 200, skala: 1,
+    klatki: { stoi: ['stoi1.png'], laduje: ['laduje1.png'], mowi: ['mowi1.png'], znika: ['znika1.png'] } },
+  moc_fx: { folder: 'assets/postacie/moc_fx', patrzy: 'prawo', wysokosc: 80, skala: 1,
+    klatki: { stoi: ['znak.png'], znak: ['znak.png'], platforma: ['platforma.png'], wiazka: ['wiazka.png'], kula: ['kula.png'], aura: ['aura.png'] } },
   zolnierz_valdor: { folder: 'assets/postacie/oddzialy', skalaObrazkow: 0.7, patrzy: 'prawo', wysokosc: 119, skala: 1,
     klatki: { stoi: ['valdor1.png'], chod: ['valdor1.png', 'valdor2.png'], cios: ['valdor2.png'] } },
   zolnierz_kazoran: { folder: 'assets/postacie/oddzialy', skalaObrazkow: 0.7, patrzy: 'prawo', wysokosc: 111, skala: 1,

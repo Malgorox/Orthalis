@@ -42,7 +42,7 @@ const KAMPANIE = [
       { id: 'ludzie-9',  nazwa: 'Rozdział 9: Łańcuchy żywiołów', dostepna: true, wymaga: 'ludzie-8' },
       { id: 'ludzie-10', nazwa: 'Rozdział 10: Marsz na Valdor', dostepna: true, wymaga: 'ludzie-9' },
       { id: 'ludzie-11', nazwa: 'Rozdział 11: Tron Valdoru', dostepna: true, wymaga: 'ludzie-10' },
-      { id: 'ludzie-12', nazwa: 'Rozdział 12', dostepna: false }
+      { id: 'ludzie-12', nazwa: 'Rozdział 12: Kraina Arkaniczna', dostepna: true, wymaga: 'ludzie-11' }
     ]
   }
   // Nowa kampania (np. Orków): skopiuj cały blok { id: 'ludzie', ... } i zmień nazwy.
