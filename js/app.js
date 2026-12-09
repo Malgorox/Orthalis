@@ -254,6 +254,10 @@ const postep = () => (USER && DB.konta[USER].postep) || {};
 // misja grywalna = ma plik, ma dostepna: true i (jeśli ma "wymaga") tamta misja jest ukończona
 function stanMisji(m) { if (!m.dostepna) return 'wkrotce'; if (bledyMisji[m.id] || !MISJE[m.id]) return 'blad'; if (m.wymaga && !postep()[m.wymaga]) return 'zablokowana'; return 'ok'; }
 let wybKamp = KAMPANIE[0] && KAMPANIE[0].id, wybMisja = null;
+// poziom trudny: dostępny, gdy misja jest ukończona na normalnym, a bohater, którym grasz, ma maksymalny poziom. Nie daje PD — przejście zapisuje się w koncie (trudne) pod przyszłe osiągnięcia.
+const trudne = () => (USER && DB.konta[USER].trudne) || {};
+const wybTrud = {};
+function trudnyDostepny(m) { const id = m.id || wybMisja; return !!postep()[id] && poziomZPD(stanBoh(kimGrasz(m)).pd).poziom >= RW().maxPoziom; }
 function rysujKampanie() {
   $('#listaKampanii').innerHTML = KAMPANIE.map(k => { const gra = k.misje.some(m => stanMisji(m) === 'ok');
     return `<div class="kamp">
@@ -261,7 +265,7 @@ function rysujKampanie() {
         <span class="${gra ? '' : 'zablok'}">${herb(k.herb)}</span>
         <span><b class="${gra ? '' : 'zablok'}">${esc(k.nazwa)}</b><small>${gra ? esc(k.podtytul || '') : 'Zablokowana — ' + esc(k.podtytul || '')}</small></span>
       </button>
-      ${k.id === wybKamp ? `<ul class="misje">${k.misje.map(m => { const s = stanMisji(m), uk = postep()[m.id]; return `<li><button data-misja="${esc(m.id)}" ${s === 'ok' || s === 'blad' ? '' : 'disabled'} class="${m.id === wybMisja ? 'on' : ''}">${uk ? '✓ ' : ''}${esc(m.nazwa)}${s === 'wkrotce' ? ' <small>(wkrótce)</small>' : s === 'zablokowana' ? ' <small>(zablokowana)</small>' : ''}</button></li>`; }).join('')}</ul>` : ''}
+      ${k.id === wybKamp ? `<ul class="misje">${k.misje.map(m => { const s = stanMisji(m), uk = postep()[m.id]; return `<li><button data-misja="${esc(m.id)}" ${s === 'ok' || s === 'blad' ? '' : 'disabled'} class="${m.id === wybMisja ? 'on' : ''}">${uk ? '✓ ' : ''}${esc(m.nazwa)}${trudne()[m.id] ? ' <span class="czaszka" title="Ukończona na poziomie trudnym">☠</span>' : ''}${s === 'wkrotce' ? ' <small>(wkrótce)</small>' : s === 'zablokowana' ? ' <small>(zablokowana)</small>' : ''}</button></li>`; }).join('')}</ul>` : ''}
     </div>`; }).join('');
   tloKampanii();
   $$('[data-kamp]').forEach(b => b.onclick = () => { wybKamp = b.dataset.kamp; const k = KAMPANIE.find(x => x.id === wybKamp); wybMisja = (k.misje.find(m => stanMisji(m) === 'ok') || {}).id || null; rysujKampanie(); });
@@ -278,7 +282,7 @@ function rysujOpis() {
     wczytaj('kampania').then(u => { const i = $('#ilu'); if (i) i.style.backgroundImage = `url("${u}")`; }); return;
   }
   const uk = postep()[wpis.id];
-  box.innerHTML = `<div class="znacznik">${esc(k.nazwa.toUpperCase())}${uk ? ' · UKOŃCZONA' : ''}</div><h2>${esc(m.nazwa || wpis.nazwa)}</h2><div class="ilustracja" id="ilu"></div><p class="lore"></p>${m.cele && m.cele.length ? `<div class="maly">Cele misji</div><ul class="cele">${m.cele.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}<button class="przycisk" id="btnStart">Rozpocznij</button>`;
+  box.innerHTML = `<div class="znacznik">${esc(k.nazwa.toUpperCase())}${uk ? ' · UKOŃCZONA' : ''}${trudne()[wpis.id] ? ' · TRUDNY ☠' : ''}</div><h2>${esc(m.nazwa || wpis.nazwa)}</h2><div class="ilustracja" id="ilu"></div><p class="lore"></p>${m.cele && m.cele.length ? `<div class="maly">Cele misji</div><ul class="cele">${m.cele.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}<button class="przycisk" id="btnStart">Rozpocznij</button>`;
   box.querySelector('.lore').textContent = m.opis || '';
   $('#ilu').style.backgroundImage = m.ilustracja ? `url("${m.ilustracja}")` : '';
   $('#btnStart').onclick = () => { $('#misjaZnacznik').textContent = k.nazwa.toUpperCase(); $('#misjaTytul').textContent = m.nazwa || wpis.nazwa; $('#misjaTekst').textContent = m.opis || ''; sterOtwarte = false; rysujTowarzyszy(m); $('#misjaTekst').insertAdjacentHTML('beforeend', '<span class="misjaPoziom"></span>'); odswiezBriefing(m); pokaz('ekMisja'); };
@@ -365,15 +369,20 @@ let sterOtwarte = false;
 function ustawSterowanie(m) { const pokaz = wybMisja === 'prolog-1' || m.sterowanie || sterOtwarte, P = $('#sterPrzel'), K = $('#klawisze2'); if (!P || !K) return;
   K.style.display = pokaz ? '' : 'none'; P.style.display = (wybMisja === 'prolog-1' || m.sterowanie) ? 'none' : ''; P.textContent = sterOtwarte ? 'Ukryj sterowanie ▴' : 'Pokaż sterowanie ▾';
   P.onclick = () => { sterOtwarte = !sterOtwarte; ustawSterowanie(m); }; }
-function odswiezBriefing(m) { const boh = kimGrasz(m); rysujKlawisze('#klawisze2', BOHATEROWIE[boh] || BOHATEROWIE.redan, true); ustawSterowanie(m); const PZ = poziomZPD(stanBoh(boh).pd).poziom, el = document.querySelector('#misjaTekst .misjaPoziom');
+function rysujTrudnosc(m) { const el = $('#trudnoscWybor'); if (!el) return; const id = wybMisja, ok = trudnyDostepny(m);
+  if (!ok) { wybTrud[id] = false; el.innerHTML = postep()[id] ? `<div class="maly">Poziom trudny: odblokujesz, gdy ${esc((BOHATEROWIE[kimGrasz(m)] || {}).imie || 'bohater')} osiągnie ${RW().maxPoziom} poziom.</div>` : ''; return; }
+  el.innerHTML = '<div class="towGracz">Poziom: ' + [['', 'Normalny'], ['1', 'Trudny ☠']].map(([v, n]) => `<label class="${!!wybTrud[id] === !!v ? 'on' : ''}"><input type="radio" name="trudnosc" data-trud="${v}" ${!!wybTrud[id] === !!v ? 'checked' : ''}> <b>${n}</b></label>`).join('') + '</div>' +
+    (wybTrud[id] ? '<div class="maly">Silniejsi wrogowie, którzy potrafią oddać w środku serii, i bossowie z nowymi mechanikami. Bez doświadczenia — liczy się samo przejście.</div>' : '');
+  $$('[data-trud]').forEach(c => c.onchange = () => { wybTrud[id] = !!c.dataset.trud; rysujTrudnosc(m); }); }
+function odswiezBriefing(m) { rysujTrudnosc(m); const boh = kimGrasz(m); rysujKlawisze('#klawisze2', BOHATEROWIE[boh] || BOHATEROWIE.redan, true); ustawSterowanie(m); const PZ = poziomZPD(stanBoh(boh).pd).poziom, el = document.querySelector('#misjaTekst .misjaPoziom');
   if (el) el.innerHTML = `Zalecany poziom: <b>${m.poziom || 1}</b> · ${esc((BOHATEROWIE[boh] || {}).imie || 'Bohater')}: poziom <b>${PZ}</b>`; }
 /* ---------- rozgrywka ---------- */
 $('#btnGraj').onclick = () => {
   const m = MISJE[wybMisja]; if (!m) return; const k = KAMPANIE.find(x => x.id === wybKamp); wyrownajPD();
-  m.kampaniaNazwa = k ? k.nazwa : ''; const id = wybMisja; m.id = id; m.bohater = kimGrasz(m); const LT = listaTow(m); m.towarzysz = LT.length ? (wybTow[id] === undefined ? LT[0] : wybTow[id]) || null : null;
+  m.kampaniaNazwa = k ? k.nazwa : ''; const id = wybMisja; m.id = id; m.trudny = !!(wybTrud[id] && trudnyDostepny(m)); m.bohater = kimGrasz(m); const LT = listaTow(m); m.towarzysz = LT.length ? (wybTow[id] === undefined ? LT[0] : wybTow[id]) || null : null;
   document.activeElement && document.activeElement.blur(); pokaz('ekGra'); wGrze = true; muzyka(m.muzyka || MUZYKA_MENU);
   setTimeout(() => window.GRA.start(m, wygrana => {
-    if (wygrana && USER) { DB.konta[USER].postep = DB.konta[USER].postep || {}; DB.konta[USER].postep[id] = Date.now(); zapis.set('orthalis2_konta', DB); }
+    if (wygrana && USER) { const K = DB.konta[USER]; K.postep = K.postep || {}; K.postep[id] = K.postep[id] || Date.now(); if (m.trudny) { K.trudne = K.trudne || {}; K.trudne[id] = K.trudne[id] || Date.now(); } zapis.set('orthalis2_konta', DB); }
     wGrze = false; muzyka(MUZYKA_MENU); pokaz('ekKampania');
   }), 450);
 };
@@ -521,9 +530,12 @@ function statystyki(w) {
     r.push(['Zdrowie', B.zdrowie], ['Szybkość', B.szybkosc], ['Obrażenia', ob.length ? Math.min(...ob) + '–' + Math.max(...ob) : '—'], ['Fazy walki', (B.fazy || []).length], ['Ataki', at.map(a => NAZWY_ATAKOW[a]).join(', ')]);
   } else { const E = WROGOWIE[w.id]; if (!E) return '';
     r.push(['Zdrowie', E.zdrowie], ['Obrażenia', E.obrazenia], ['Szybkość', E.szybkosc + (E.szybkosc >= 150 ? ' — bardzo szybki' : E.szybkosc >= 100 ? ' — średnia' : ' — powolny')], ['Sposób walki', RODZAJ[E.typ] || E.typ]); }
-  return '<div class="bestStaty">' + r.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('') + '</div>';
+  const T = w.boss && BOSSOWIE[w.id] && BOSSOWIE[w.id].trudny;
+  return '<div class="bestStaty">' + r.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('') + '</div>' + (T && T.mechanika ? `<p class="maly"><b>Na poziomie trudnym ☠:</b> ${esc(T.mechanika)}</p>` : '');
 }
-function rysujBestiariusz() {
+// wrogowie przywoływani przez innych (np. ogary Psiarza) nie są w falach misji — odkrywają się razem z wrogiem, który ich przywołuje
+function odkryjPrzywolanych() { const od = odkryte(); Object.keys(od).forEach(id => { const sp = (WROGOWIE[id] || {}).specjalne || {}; Object.values(sp).forEach(v => { if (v && typeof v === 'object' && v.wrog && BESTIARIUSZ.some(w => w.id === v.wrog) && !od[v.wrog]) window.ODBLOKUJ(v.wrog); }); }); }
+function rysujBestiariusz() { odkryjPrzywolanych();
   const od = odkryte(), siatka = $('#bestSiatka'); siatka.innerHTML = '';
   $('#bestLicznik').textContent = 'Odkryto ' + BESTIARIUSZ.filter(w => od[w.id]).length + ' z ' + BESTIARIUSZ.length;
   BESTIARIUSZ.forEach(w => {

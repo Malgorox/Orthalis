@@ -549,3 +549,51 @@ BOSSOWIE.korag_moc = {
     kula12:     { zamach: 2.4, obrazenia: 65, odnowienie: 11, dzwiek: 'assets/dzwieki/korag/kula.ogg', dzwiekWybuchu: 'assets/dzwieki/balkar/wybuch.ogg' }
   }
 };
+
+// =====================================================================
+//  POZIOM TRUDNY — pole trudny u bossa (działa tylko na poziomie trudnym)
+//  Najpierw silnik sam przelicza każdego bossa: zdrowie ×1,4, obrażenia ×1,25, odnowienia ×0,75, przerwa ×0,6.
+//  Potem nadpisuje to, co jest w polu trudny:
+//    zdrowie: 1500               — własne zdrowie (zamiast przeliczonego)
+//    przerwa: 0.4                — własna przerwa między atakami
+//    ataki: { nazwa: { ... } }   — zmienione pola ataku albo nowy atak (nowy atak wpisz w całości)
+//    fazy: { 1: { dodaj: ['atak'] }, 2: { ... } } — ataki dodane do fazy (1 = pierwsza faza)
+//    mechanika: '...'            — opis nowej mechaniki (dla autora i Bestiariusza)
+// =====================================================================
+BOSSOWIE.garros.trudny = {
+  mechanika: 'Wzywa bandytów już w pierwszej fazie, a w Krwawym szale strąca kamienie ze zboczy Czerwonej Przełęczy.',
+  ataki: { przywolanie: { wrog: 'bandit', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg' }, tornado: { czas: 4 },
+           stalaktyty: { ile: 6, co: 0.25, ostrzezenie: 0.9, obrazenia: 28, promien: 42, zamach: 0.7, odnowienie: 7, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' } },
+  fazy: { 1: { dodaj: ['przywolanie', 'szarza'] }, 2: { dodaj: ['stalaktyty', 'szarza'] } }
+};
+BOSSOWIE.nadu.trudny = {
+  mechanika: 'Tąpnięcie łapą: fala po ziemi, którą trzeba przeskoczyć. W Zewie watahy wzywa dwa wilki alfa naraz.',
+  ataki: { uderzenie: { obrazenia: 30, ogluszenie: 1.0, predkoscFali: 560, zamach: 0.75, dzwiek: 'assets/dzwieki/nadu/ryk.ogg' }, przywolanie: { ile: 2 } },
+  fazy: { 1: { dodaj: ['uderzenie'] }, 2: { dodaj: ['uderzenie'] } }
+};
+BOSSOWIE.balkar.trudny = {
+  mechanika: 'Rzuca po dwie bomby, a gdy lont się pali, pod ziemią wybuchają prochowe miny (słupy ognia).',
+  ataki: { bomby: { ile: 2, dodatkoweWFazie2: 2 }, przywolanie: { ile: 2 },
+           slupy: { zamach: 0.8, ile: 4, co: 0.22, odstep: 150, ostrzezenie: 1.0, czas: 0.7, obrazenia: 36, odnowienie: 6, dzwiek: 'assets/dzwieki/balkar/wybuch.ogg' } },
+  fazy: { 2: { dodaj: ['slupy'] } }
+};
+BOSSOWIE.vlad.trudny = {
+  mechanika: 'Znika w cieniu już w pierwszej fazie. W Krwawej Pełni ciska pazurami krwi i wzywa trzy wilkołaki.',
+  ataki: { pazury: { obrazenia: 24, ile: 3, predkosc: 660, zamach: 0.45, kolor: '#c0303a', dzwiek: 'assets/dzwieki/balkar/rzut.ogg' }, przywolanie: { ile: 3 }, skok: { podwojnyWFazie2: 1 } },
+  fazy: { 1: { dodaj: ['cien'] }, 2: { dodaj: ['pazury'] } }
+};
+BOSSOWIE.morgrim.trudny = {
+  mechanika: 'Mgła Czarnoboru od początku walki, więcej korzeni i duchów. W Gniewie Czarnoboru las przysyła mu rozpruwaczy.',
+  ataki: { korzenie: { ile: 5, dodatkoweWFazie2: 2 }, duchy: { ile: 3 }, przywolanie: { wrog: 'rozpruwacz', ile: 2, dzwiek: 'assets/dzwieki/wilk/wycie.ogg' } },
+  fazy: { 1: { dodaj: ['mgla'] }, 2: { dodaj: ['przywolanie'] } }
+};
+BOSSOWIE.bestia_redana.trudny = {
+  mechanika: 'Wir od pierwszej fazy. W Furii uderza w ziemię falą do przeskoczenia, a skok ma trzy ciosy.',
+  ataki: { skok: { ciosy: 3 }, uderzenie: { obrazenia: 30, ogluszenie: 0.9, predkoscFali: 520, zamach: 0.8, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' } },
+  fazy: { 1: { dodaj: ['tornado'] }, 2: { dodaj: ['uderzenie'] } }
+};
+BOSSOWIE.bestia_matroxa.trudny = {
+  mechanika: 'Skacze na bohatera już w pierwszej fazie. W Głodzie Cienia rzuca pięcioma pazurami i ciągnie za sobą falę cienia.',
+  ataki: { pazury: { ile: 5 }, fala: { obrazenia: 30, predkosc: 620, zamach: 0.5, dzwiek: 'assets/dzwieki/nadu/ogon.ogg' } },
+  fazy: { 1: { dodaj: ['skok'] }, 2: { dodaj: ['fala'] } }
+};

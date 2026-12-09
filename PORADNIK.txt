@@ -625,3 +625,18 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Linie dialogu: { rozplyw: ['mag'] } — postać rozpływa się w fioletowym dymie; { obroc: ['korag_moc'] } — postać się odwraca.
 - Postać mag z klatką 'laduje' rysuje w scenie promień mocy do Koraga Nasyconego (korag_moc).
 - Muzyka: Ludzie_12.mp3 (walka), Ludzie_12_2.mp3 (po walce i święto). Tła: kraina-arkaniczna.jpg, valdor-swieto.jpg.
+
+36. POZIOM TRUDNY
+- W briefingu misji pojawia się wybór Normalny / Trudny ☠, gdy misja jest już ukończona na normalnym,
+  a bohater, którym grasz, ma maksymalny poziom (20). Trudny nie daje PD — przejście zapisuje się w koncie
+  (pole trudne, pod przyszłe osiągnięcia). Na liście misji ukończona na trudnym ma czaszkę ☠.
+- Ustawienia ogólne są na górze silnika (js/gra.js): TRUDNY_BOSS { zdrowie 1.4, obrazenia 1.25, odnowienie 0.75, przerwa 0.6 },
+  TRUDNY_WROG { zdrowie 1.5, obrazenia 1.35, odnowienie 0.75, kontraPo [3, 4] } i TRUDNY_ZA_POZIOM:
+  wcześniejsze misje są dociągnięte do bohatera z 20 poziomem — za każdy poziom różnicy względem zalecanego
+  poziomu misji wrogowie +8% zdrowia, bossowie +16% zdrowia, wszyscy +4,5% obrażeń.
+- Wrogowie na trudnym wyrywają się z serii ciosów: co 3–4 ciosy pod rząd błyskają („Kontra!”) i od razu atakują.
+  Własne wartości dla wroga: pole trudny w dane/wrogowie.js, np. trudny: { zdrowie: 400, obrazenia: 30 }.
+- Bossowie: pole trudny na końcu dane/bossowie.js (opis pól jest tam). Przykład:
+    BOSSOWIE.garros.trudny = { mechanika: '...', ataki: { przywolanie: { wrog: 'bandit', ile: 2 } },
+                               fazy: { 1: { dodaj: ['przywolanie'] } } };
+  Opis z pola mechanika pokazuje się w Bestiariuszu przy bossie.

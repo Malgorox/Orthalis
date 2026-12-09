@@ -108,7 +108,8 @@ function drawWolf(c, x, y, face, sc, col, st) {
 /* ---------- typy wrogów: wartości techniczne zależne od "typ" ---------- */
 const TYP_WROGA = { wrecz: { strike: .25, rec: .55 }, dystans: { strike: .25, rec: .9, ranged: 1 }, ciezki: { strike: .3, rec: 1, heavy: 1, slam: 1 }, wilk: { strike: .35, rec: .55, wolf: 1, lunge: 430 } };
 function defWroga(id) {
-  const d = WROGOWIE[id]; if (!d) { console.warn('Brak wroga w dane/wrogowie.js:', id); return null; }
+  let d = WROGOWIE[id]; if (!d) { console.warn('Brak wroga w dane/wrogowie.js:', id); return null; }
+  if (M && M.trudny) { const K = TRUDNY_WROG, L = lukTrudny(); d = Object.assign({}, d, { zdrowie: Math.round((d.zdrowie || 100) * K.zdrowie * L.h), obrazenia: Math.round((d.obrazenia || 10) * K.obrazenia * L.d), odnowienie: +((d.odnowienie || 1) * K.odnowienie).toFixed(2), doswiadczenie: 0 }, d.trudny || {}); }
   const t = TYP_WROGA[d.typ] || TYP_WROGA.wrecz, sk = d.skala || .29, kl = POSTACIE[d.postac] && POSTACIE[d.postac].klatki;
   return Object.assign({ id, n: d.nazwa, hp: d.zdrowie, dmg: d.obrazenia, spd: d.szybkosc, range: d.zasieg, wind: d.zamach, cd: d.odnowienie, keep: d.dystans || 320, pspd: d.predkoscPocisku || 560, w: t.wolf ? 70 : t.heavy ? 64 : 44, h: t.wolf ? (kl ? 66 : 42) : wzrost(d.postac, sk, .97), rig: d.postac, sc: sk, col: d.kolor || '#8a8692', snd: d.dzwieki || {}, xp: d.doswiadczenie != null ? d.doswiadczenie : Math.round((d.zdrowie || 100) / 10), klatki: !!(POSTACIE[d.postac] && POSTACIE[d.postac].klatki), wycie: d.szansaWycia || 0, szer: d.szerokosc || 1, przyzywa: d.przyzywa || null, lob: d.pocisk === 'bomba', R: d.promienWybuchu || 75, wrecz: d.wrecz || null, spec: d.specjalne || {} }, t, d.ciezki ? { heavy: 1 } : {}, d.wysokoscCiala ? { h: d.wysokoscCiala, w: d.szerokoscCiala || 40 } : {});
 }
@@ -164,7 +165,27 @@ cv.addEventListener('pointerdown', e => { if (G && G.stan === 'scena') pressed.E
 const odblokuj = id => { if (window.ODBLOKUJ) window.ODBLOKUJ(id); };
 // kilku bossów naraz (np. dwie bestie): BIEZ = boss, którego właśnie liczymy/rysujemy
 let BIEZ = null;
-const BOSS = () => BOSSOWIE[(BIEZ && BIEZ.bid) || M.boss.id];
+/* ---------- POZIOM TRUDNY ----------
+   M.trudny = true (wybór w briefingu). Bossowie: zdrowie, obrażenia, odnowienia i przerwa przeliczone przez TRUDNY_BOSS,
+   a potem nadpisane polem trudny w dane/bossowie.js:
+     trudny: { zdrowie, przerwa, ataki: { nazwa: { pola do nadpisania } }, fazy: { 1: { dodaj: ['atak'], ...pola fazy } }, mechanika: 'opis' }
+   Wrogowie: TRUDNY_WROG + pole trudny w dane/wrogowie.js ({ zdrowie, obrazenia, ... }). */
+const TRUDNY_BOSS = { zdrowie: 1.4, obrazenia: 1.25, odnowienie: .75, przerwa: .6 };
+const TRUDNY_WROG = { zdrowie: 1.5, obrazenia: 1.35, odnowienie: .75, kontraPo: [3, 4] };
+// trudny jest dla bohatera z maksymalnym poziomem, więc wcześniejsze misje dociągamy do niego: za każdy poziom różnicy
+// między maksem a zalecanym poziomem misji wrogowie mają +8% zdrowia, bossowie +16% zdrowia, a wszyscy +4,5% obrażeń
+const TRUDNY_ZA_POZIOM = { zdrowie: .08, obrazenia: .045, zdrowieBossa: .16 };
+function lukTrudny() { const mx = (typeof ROZWOJ !== 'undefined' && ROZWOJ.maxPoziom) || 20; const g = Math.max(0, mx - ((M && M.poziom) || 1)); return { h: 1 + TRUDNY_ZA_POZIOM.zdrowie * g, hb: 1 + TRUDNY_ZA_POZIOM.zdrowieBossa * g, d: 1 + TRUDNY_ZA_POZIOM.obrazenia * g }; }
+const _bossT = {};
+function bossDef(id) { const B = BOSSOWIE[id]; if (!B || !(M && M.trudny)) return B; if (_bossT[id]) return _bossT[id];
+  const T = B.trudny || {}, K = TRUDNY_BOSS, L = lukTrudny(), ataki = {};
+  for (const [n, a] of Object.entries(B.ataki || {})) { const q = Object.assign({}, a); for (const k of Object.keys(q)) if (/^obrazenia/.test(k) && typeof q[k] === 'number') q[k] = Math.round(q[k] * K.obrazenia * L.d);
+    if (typeof q.odnowienie === 'number') q.odnowienie = +(q.odnowienie * K.odnowienie).toFixed(2); ataki[n] = Object.assign(q, (T.ataki || {})[n] || {}); }
+  for (const [n, a] of Object.entries(T.ataki || {})) if (!ataki[n]) { const q = Object.assign({}, a); for (const k of Object.keys(q)) if (/^obrazenia/.test(k) && typeof q[k] === 'number') q[k] = Math.round(q[k] * L.d); ataki[n] = q; }
+  const fazy = (B.fazy || []).map((F, i) => { const t = (T.fazy || {})[i + 1]; if (!t) return F; const q = Object.assign({}, F, t); if (t.dodaj) q.ataki = (F.ataki || []).concat(t.dodaj); delete q.dodaj; return q; });
+  return _bossT[id] = Object.assign({}, B, { zdrowie: T.zdrowie || Math.round(B.zdrowie * K.zdrowie * L.hb), przerwa: T.przerwa || +((B.przerwa || .75) * K.przerwa).toFixed(2), ataki, fazy }); }
+function resetTrudny() { for (const k in _bossT) delete _bossT[k]; }
+const BOSS = () => bossDef((BIEZ && BIEZ.bid) || M.boss.id);
 function dlaBossow(fn) { const pb = BIEZ; for (const b of (G.bossy || (G.boss ? [G.boss] : []))) { BIEZ = b; fn(b); } BIEZ = pb; }
 function zBossem(b, fn) { const pb = BIEZ; BIEZ = b && b.isBoss ? b : pb; try { return fn(); } finally { BIEZ = pb; } }
 
@@ -363,6 +384,12 @@ function aktualizujZew(dt) { const Z = M.zewBestii; if (!Z || !G.p) { G.zew = 0;
 function rysujObserwatora(c) { const O = G.obserwator; if (!O || !G.arena) return; O.t += 1 / 60; const x = G.arena[1] - (O.odKrawedzi || 150), a = Math.min(O.alfa || .55, O.t * .4);
   c.save(); c.globalAlpha = a; const g = c.createRadialGradient(x, GROUND - 80, 10, x, GROUND - 80, 220); g.addColorStop(0, 'rgba(150,220,255,.35)'); g.addColorStop(1, 'rgba(150,220,255,0)'); c.fillStyle = g; c.fillRect(x - 230, GROUND - 300, 460, 320);
   rysujKlatke(c, O.postac, O.anim || 'stoi', x, GROUND - (O.wyzej || 0), -1, O.skala || POSTACIE[O.postac].skala, { i: Math.floor(G.t * 1.5) }); c.restore(); }
+// poziom trudny: wróg bity seriami co kilka ciosów wyrywa się z ogłuszenia (błysk) i od razu atakuje — wygląda, jakby otrząsnął się z ciosu
+function kontraWroga(e, o) { if (!(M && M.trudny) || o.stun || e.dead) return false; const K = TRUDNY_WROG, p = G.p;
+  e.seria = G.t - (e.ostCios || -9) < 1.1 ? (e.seria || 0) + 1 : 1; e.ostCios = G.t; if (!e.prog) e.prog = K.kontraPo[0] + Math.floor(Math.random() * (K.kontraPo[1] - K.kontraPo[0] + 1));
+  if (e.seria < e.prog || e.def.wolf) return false; e.seria = 0; e.prog = 0; e.face = Math.sign(p.x - e.x) || e.face; e.vx = 0;
+  if (Math.abs(p.x - e.x) > (e.def.range || 80) * 1.4 && !e.def.ranged) { e.state = 'move'; e.cd = 0; } else { e.state = 'wind'; e.t = (e.def.wind || .5) * .45; e.cd = 0; }
+  e.flash = .25; burst(e.x, e.y - e.h * .6, 12, '#ffffff', 200, .35, 3); text(e.x, e.y - e.h - 22, 'Kontra!', '#ff9a7a', 14); return true; }
 function trafWroga(e, dmg, dir, o = {}) { return zBossem(e, () => trafWroga0(e, dmg, dir, o)); }
 function trafWroga0(e, dmg, dir, o = {}) {
   if (e.dead || e.inv > 0 || e.pod) return;
@@ -397,7 +424,7 @@ function trafWroga0(e, dmg, dir, o = {}) {
   if (o.u && o.u.chlod) dodajChlod(e, o.u.chlod); if (o.chlod) dodajChlod(e, o.chlod);
   if (o.u && o.u.dzwiekTrafienia) graj(o.u.dzwiekTrafienia); else if (e.isBoss) graj(BOSS().dzwieki && BOSS().dzwieki.trafiony, 'hit'); else graj(e.def.snd.trafiony, 'hit');
   const bezStunu = (e.def.spec || {}).burza || (e.def.spec || {}).pikowanie || (e.def.spec || {}).kotwica || ['zar', 'rozgrzany', 'wybucha', 'zrywa', 'znika', 'pojawia', 'bicz', 'zamachS', 'rzutS', 'pochodniaS', 'rzut2S'].includes(e.state);
-  if (!e.isBoss && !e.def.heavy && !bezStunu && !(e.zamrozT > 0) && e.state !== 'skokP') { e.state = 'stun'; e.t = 0; e.vx = dir * (o.kb || 220); e.stun = o.stun || 0; }
+  if (!e.isBoss && !e.def.heavy && !bezStunu && !(e.zamrozT > 0) && e.state !== 'skokP') { if (!kontraWroga(e, o)) { e.state = 'stun'; e.t = 0; e.vx = dir * (o.kb || 220); e.stun = o.stun || 0; } }
   if (!e.isBoss && e.def.heavy && o.stun) { e.state = 'stun'; e.t = 0; e.stun = o.stun * .5; }
   if (e.isBoss) bossFaza(e);
   if (e.hp <= 0) zabij(e);
@@ -405,7 +432,7 @@ function trafWroga0(e, dmg, dir, o = {}) {
 function dodajZasob(n) { const p = G.p, Z = ZAS(); if (!Z || !n) return; p.zas = clamp(p.zas + n, 0, Z.max); }
 // PD za wroga (osłabione, jeśli bohater ma za wysoki poziom na tę misję)
 function dajPD(ile, x, y) {
-  if (!window.ROZWOJ_API || !ile) return; const w = ROZWOJ_API.dodajPD(M.bohater || 'redan', Math.round(ile * (M.mnoznikPD || 1)), M.poziom || 1);
+  if (!window.ROZWOJ_API || !ile || M.trudny) return; const w = ROZWOJ_API.dodajPD(M.bohater || 'redan', Math.round(ile * (M.mnoznikPD || 1)), M.poziom || 1);
   if (w.dodane > 0) text(x, y - 20, '+' + w.dodane + ' PD', '#c9a6ff', 13);
   const pdTow = () => { if (G.tow) { const Lb = w.poziom || ROZWOJ_API.poziom(M.bohater || 'redan').poziom, Lt = ROZWOJ_API.poziom(G.tow.id).poziom, mn = Lt > Lb ? 0 : Lt === Lb ? 1 : Lt <= Lb - 2 ? 1.5 : 1.2;
     if (mn > 0) { const wt = ROZWOJ_API.dodajPD(G.tow.id, Math.round(ile * (M.mnoznikPD || 1) * mn), M.poziom || 1); if (wt.awans) { G.tow.poziom = wt.poziom; liczMocTowarzysza(G.tow); text(G.tow.x, G.tow.y - 150, G.tow.T.imie + ': poziom ' + wt.poziom + '!', '#ffd34a', 15); } } } };
@@ -576,7 +603,8 @@ function trafKlatke(hb) { const K = G.klatkaR; if (!K || K.hitCd > 0) return; if
     if (K.hp <= 0) { G.klatkaR = null; shake(6); burst(K.x, GROUND - 80, 40, '#d6a8ff', 380, .6, 4); text(K.x, GROUND - 170, 'Klatka pęka!', '#e8c8ff', 18); } } }
 function kolosPeka() { const K = G.kolos; if (!K) return; K.lanc = Math.max(0, K.lanc - 1); K.stan = 'peka'; K.t = 0; shake(10); G.fx.push({ k: 'flash', t: 0, d: .2, col: '200,140,255' }); text(K.x - 120, GROUND - 300, K.lanc ? 'Łańcuch pęka!' : 'Ostatni łańcuch!', '#e8c8ff', 18); }
 function stworzNadine() { const S = M.sojuszniczka; G.nad = S && POSTACIE[S.postac] ? { postac: S.postac, S, x: G.p.x - 90, y: GROUND, face: 1, stan: 'stoi', t: 0, walk: 0, cd: 1, falaCd: 4, leczCd: 6, tarczaCd: 0 } : null; G.nadPoc = []; }
-function aktualizujNadine(dt, p) { const N = G.nad; if (!N || G.stan !== 'gra') return; const S = N.S; N.t += dt; N.cd -= dt; N.falaCd -= dt; N.leczCd -= dt; N.tarczaCd -= dt;
+function aktualizujNadine(dt, p) { const N = G.nad; if (!N || G.stan !== 'gra') return; const S = N.S; N.t += dt;
+  if (p.dead) { N.martwy = (N.martwy || 0) + dt; if (N.martwy > .6 && N.stan !== 'smierc') { N.stan = 'smierc'; N.t = 0; } return; } N.martwy = 0; N.cd -= dt; N.falaCd -= dt; N.leczCd -= dt; N.tarczaCd -= dt;
   const wrogowie = targets().filter(e => !e.dead && !(e.isBoss && e.stan !== 'walka') && Math.abs(e.x - N.x) < 560);
   let cel = null, best = 1e9; for (const e of wrogowie) { const d = Math.abs(e.x - N.x); if (d < best) { best = d; cel = e; } }
   if (N.stan === 'wyczuwa') { if (N.t > (N.czasW || 2)) { N.stan = 'stoi'; N.t = 0; } return; }
@@ -642,7 +670,7 @@ function rysujZywioly9(c) {
   for (const r of (G.runy || [])) { if (!r.wyb) { const k = r.t / r.war, pul = .6 + .4 * Math.sin(G.t * (12 + 20 * k)); c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .4 + .5 * k * pul; c.translate(r.x, GROUND + 2); c.scale(1, .3); rysujDoSzer(c, 'runa', 0, 40, r.r * 2.2, 1); c.restore(); } }
   const K = G.klatkaR; if (K) { const dr = K.drz ? rnd(-3, 3) : 0; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, K.x, GROUND - 70, 80, 'rgba(200,140,255,.3)'); rysujDoWys(c, 'rekwizyty', 'klatka', 0, K.x + dr, GROUND + 8, 150, 1, .95); c.restore(); }
   const N = G.nad; if (N && !G.tloSceny && !G.npc.some(n => n.postac === N.postac && !n.ukryty)) { const P = POSTACIE[N.postac], ile = n => [].concat(P.klatki[n] || []).length; let n = N.stan, i = 0;
-    if (n === 'stoi') i = Math.floor(G.t * 2); else if (n === 'chod' || n === 'bieg') i = Math.floor(N.walk * 1.2); if (!P.klatki[n]) n = 'stoi';
+    if (n === 'stoi') i = Math.floor(G.t * 2); else if (n === 'chod' || n === 'bieg') i = Math.floor(N.walk * 1.2); else if (n === 'smierc') i = Math.min(ile('smierc') - 1, Math.floor(N.t / .18)); if (!P.klatki[n]) n = 'stoi';
     c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(N.x, GROUND + 3, 24, 6, 0, 0, 7); c.fill(); if (n === 'leczy' || n === 'tarcza') glow(c, N.x, GROUND - 60, 70, 'rgba(120,210,255,.3)'); rysujKlatke(c, N.postac, n, N.x, N.y, N.face, P.skala || 1, { i }); }
   for (const q of (G.nadPoc || [])) { if (G.nad && G.nad.S.chlod) rysujDoWys(c, 'nadina_fx', 'odlamek', 0, q.x, q.y + 14, 26, Math.sign(q.vx) || 1, .95); else rysujDoWys(c, 'rekwizyty', 'banka', 0, q.x, q.y + 12, 24, 1, .9); }
   for (const r of (G.rzuty9 || [])) { const P = POSTACIE.rekwizyty, im = obraz(P.folder + '/' + (r.typ === 'wiadro' ? 'wiadro' : 'pochodnia') + '.png'); if (im && im.naturalWidth) { c.save(); c.translate(r.x, r.y); c.rotate(r.rot); const s2 = r.typ === 'wiadro' ? .55 : .6; c.drawImage(im, -im.naturalWidth * s2 / 2, -im.naturalHeight * s2 / 2, im.naturalWidth * s2, im.naturalHeight * s2); c.restore(); } }
@@ -1362,14 +1390,14 @@ function startBoss() {
   if (M.boss.obrona) return startObrony();
   const B = BOSS(), bx = M.boss.x; G.bossStart = true; G.arena = [bx - W / 2 + 10, bx + W / 2 - 10];
   G.platformy = (M.boss.platformy || []).map(p => ({ x: bx + p.x, y: GROUND - (p.wysokosc || 115), w: p.szerokosc || 170, wyglad: p.wyglad || '' }));
-  const nowyB = (id, x) => { const BB = BOSSOWIE[id]; return { isBoss: 1, bid: id, def: { heavy: 1 }, x, y: GROUND, vx: 0, w: BB.szerokoscCiala || 70, h: wzrost(BB.postac, BB.skala, .95), face: -1, faza: 1, stan: 'intro', t: 0, t2: 0, act: null, flash: 0, inv: 0, gap: 1 + G.bossy.length * .8, last: '', hp: BB.zdrowie, max: BB.zdrowie, anim: {}, walk: 0, maBron: true, alpha: 1 }; };
+  const nowyB = (id, x) => { const BB = bossDef(id); return { isBoss: 1, bid: id, def: { heavy: 1 }, x, y: GROUND, vx: 0, w: BB.szerokoscCiala || 70, h: wzrost(BB.postac, BB.skala, .95), face: -1, faza: 1, stan: 'intro', t: 0, t2: 0, act: null, flash: 0, inv: 0, gap: 1 + G.bossy.length * .8, last: '', hp: BB.zdrowie, max: BB.zdrowie, anim: {}, walk: 0, maBron: true, alpha: 1 }; };
   G.bossy = []; G.bossy.push(nowyB(M.boss.id, bx + 230)); if (M.boss.drugi && BOSSOWIE[M.boss.drugi]) G.bossy.push(nowyB(M.boss.drugi, bx + 360)); if (G.bossy.length > 1 && M.boss.zdrowieWParze) G.bossy.forEach(q => { q.hp = q.max = Math.round(q.max * M.boss.zdrowieWParze); }); G.boss = G.bossy[0]; checkpointBossa11();
   G.klatka = null; if (B.klatka && POSTACIE.klatka) { const K = B.klatka; G.klatka = { x: G.arena[1] - (K.odKrawedzi || 95), sc: K.skala || .24, otwarta: false, t: 0, okrzykT: K.pierwszyOkrzyk || 6, krzyk: 0, w: { x: G.arena[1] - (K.odKrawedzi || 95), stan: 'siedzi', walk: 0, face: -1, cel: null } }; }
   G.fale = []; G.dzialo = null; if (B.dzialo && POSTACIE.dzialo) { const DD = B.dzialo; G.dzialo = { x: G.arena[1] - (DD.odKrawedzi || 120), sc: DD.skala || .42, stan: 'stoi', t: 0, lontX: DD.lontX || 0, lontY: DD.lontY || 100 }; }
   G.obserwator = M.boss.obserwator && POSTACIE[M.boss.obserwator.postac] ? Object.assign({ t: 0 }, M.boss.obserwator) : null;
   G.kolos = null; if (B.kolos && POSTACIE.kolos) { const C = B.kolos; G.kolos = { C, x: G.arena[1] - (C.odKrawedzi || 70), sc: C.skala || 1, stan: 'stoi', t: 0, lanc: 0, falaT: (C.fala || {}).pierwsza || 4, strT: (C.strumien || {}).pierwszy || 9, alpha: 1 }; }
   if (B.kotwice) { (B.kotwice.pozycje || [.15, .38, .6]).forEach(f => { const x = G.arena[0] + f * (G.arena[1] - G.arena[0]); spawnEnemy(B.kotwice.wrog || 'kotwica', x, false); }); if (G.kolos) G.kolos.lanc = (B.kotwice.pozycje || [1, 1, 1]).length; G.bossy[0].bariera = true; }
-  tytul(G.bossy.length > 1 ? G.bossy.map(q => BOSSOWIE[q.bid].nazwa).join(' i ') : B.nazwa, G.bossy.length > 1 ? (M.boss.podtytulPary || '') : B.tytul || '', 3); mow(M.boss.dialogStart, .5); graj(B.dzwieki && B.dzwieki.ryk, 'roar'); shake(8);
+  tytul(G.bossy.length > 1 ? G.bossy.map(q => bossDef(q.bid).nazwa).join(' i ') : B.nazwa, G.bossy.length > 1 ? (M.boss.podtytulPary || '') : B.tytul || '', 3); mow(M.boss.dialogStart, .5); graj(B.dzwieki && B.dzwieki.ryk, 'roar'); shake(8);
   if (M.muzykaBoss && window.DZW) window.DZW.muzyka(M.muzykaBoss);
 }
 function bossFaza(b) { return zBossem(b, () => bossFaza0(b)); }
@@ -2331,7 +2359,7 @@ function portretWroga(canvas, id) {
 }
 
 return {
-  start(misja, cb) { M = misja; M._bohOryg = { b: M.bohater, t: M.towarzysz }; M._kp11 = null; if (M.etapy) ustawEtap(0); HB = BOHATEROWIE[M.bohater] || BOHATEROWIE.redan; HB.dzwieki = HB.dzwieki || {}; naKoniec = cb; fit(); if (window.DZW && DZW.wczytaj) DZW.wczytaj(plikiDzwiekow()); nowaGra(); wlaczona = true; audio(); last = performance.now(); requestAnimationFrame(petla); },
+  start(misja, cb) { M = misja; resetTrudny(); M._bohOryg = { b: M.bohater, t: M.towarzysz }; M._kp11 = null; if (M.etapy) ustawEtap(0); HB = BOHATEROWIE[M.bohater] || BOHATEROWIE.redan; HB.dzwieki = HB.dzwieki || {}; naKoniec = cb; fit(); if (window.DZW && DZW.wczytaj) DZW.wczytaj(plikiDzwiekow()); nowaGra(); wlaczona = true; audio(); last = performance.now(); requestAnimationFrame(petla); },
   portretWroga, get G() { return G; }, spawn: (typ, x) => spawnEnemy(typ, x, false)
 };
 })();
