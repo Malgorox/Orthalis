@@ -44,6 +44,16 @@ const KAMPANIE = [
       { id: 'ludzie-11', nazwa: 'Rozdział 11: Tron Valdoru', dostepna: true, wymaga: 'ludzie-10' },
       { id: 'ludzie-12', nazwa: 'Rozdział 12: Kraina Arkaniczna', dostepna: true, wymaga: 'ludzie-11' }
     ]
+  },
+  {
+    id: 'krasnoludy',
+    nazwa: 'Kampania Krasnoludów',
+    podtytul: 'Śladami Malgoroxa',
+    herb: 'gwiazda',
+    misje: [
+      { id: 'krasnoludy-1', nazwa: 'Rozdział 1: Arcanon', dostepna: true, wymaga: 'ludzie-12' },
+      { id: 'krasnoludy-2', nazwa: 'Rozdział 2', dostepna: false }
+    ]
   }
   // Nowa kampania (np. Orków): skopiuj cały blok { id: 'ludzie', ... } i zmień nazwy.
 ];

@@ -644,3 +644,24 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   (Generał), a w fazie także pola fazy, np. fazy: { 3: { wiaz: 4 } } (Korag na szczycie).
 - Na trudnym boss gubi kulę zdrowia co 15% zdrowia (kulaCo w TRUDNY_BOSS).
 - Nowy boss = od razu pole trudny z własną mechaniką (z grafik, które już są w grze).
+
+37. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 1: ARCANON — HARLAN, TWÓR ARKANICZNY, MAPA ŚWIATA
+- Nowa kampania w dane/kampanie.js: 'krasnoludy' (Śladami Malgoroxa). Misja krasnoludy-1 wymaga ludzie-12.
+- Harlan (dane/bohaterowie.js → harlan): krasnoludzki mag ognia, zaczyna od 1 poziomu. Typy umiejętności silnika:
+    ognisty (pocisk, Q można trzymać), sciana (ściana ognia na ziemi), wybuch (wybuch wokół maga),
+    meteory (deszcz meteorów), plomien (płomienny skok z ogniem po drodze).
+  Żar: pole zar { przegrzanie, wypalenie, spadek } bohatera i pole zar każdej umiejętności (ile Żaru dodaje).
+    Pełny Żar = Przegrzanie (przegrzanie sekund: +35% obrażeń, czary bez Many), potem Wypalenie
+    (wypalenie sekund: nie można czarować). Pasek Żaru rysuje się pod Maną.
+  Podpalenie wroga: e.plonT / e.plonDps (talenty Pożar, Spopielenie itd. w dane/rozwoj.js → TALENTY.harlan).
+- Misja: pole towarzysze: ['nadina'] + towarzyszPoziomGracza: true — Nadina walczy u boku na poziomie bohatera.
+- Nowi wrogowie (dane/wrogowie.js):
+    wysysa  { many, zasieg, czas, odnowienie, obrazenia } — Pożeracz wysysa Manę promieniem
+    pancerz: { redukcja, odbijaPociski: true } — Odbijacz odbija pociski z powrotem w gracza
+    runa    { czas, promien, obrazenia } — Echo po śmierci zostawia runę, która wybucha
+- Boss Twór Arkaniczny (twor, klatkiTwor: true): lata (lot), salwa kul (salwa przyjmuje teraz obraz, sc, promienPocisku)
+  i promienT { zamach, obrazenia, podwojny } — promień na cały ekran: tryb 'dolny' pali ziemię (wskocz na półkę),
+  tryb 'gorny' pali górę (zostań na ziemi). Platformy bossa: niska i wysoka. Na trudnym: podwójne promienie i Pożeracze.
+- Kronika: mapaSwiata { obraz, kontynenty (wielokąty, odblokowanie), punkty (region: true otwiera mapę krainy), misje }.
+  Nieodkryte kontynenty są szare. Po ludzie-12 Kronika otwiera się na mapie świata.
+- Muzyka: Krasnoludy_1.mp3 (misja), Krasnoludy_1_2.mp3 (boss). Tła: arcanon-brama, arcanon-rada, komnata-malgoroxa.

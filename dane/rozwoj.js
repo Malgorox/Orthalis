@@ -195,3 +195,49 @@ TALENTY.nadina = {
       ] }
   ]
 };
+
+// Drzewko Harlana (Czarodziej ognia, Kampania Krasnoludów): pożoga, popiół i feniks. Nazwy, opisy i wartości możesz dowolnie zmieniać.
+TALENTY.harlan = {
+  progiRzedow: [0, 3, 6],
+  galezie: [
+    { id: 'pozoga', nazwa: 'Pożoga', kolor: '#ff6a2a', opis: 'Ogień, który pali coraz mocniej. Silniejszy pocisk, podpalenia i dłuższe Przegrzanie.',
+      talenty: [
+        { id: 'goracaKrew', nazwa: 'Gorąca krew', rzad: 1, max: 3, efekt: { goracaKrew: 0.15 }, ikona: 'assets/ikony/talenty/harlan/goracaKrew.png',
+          opis: 'Ognisty pocisk zadaje +15% obrażeń za każdy punkt.' },
+        { id: 'przebicie', nazwa: 'Przebicie', rzad: 1, max: 1, efekt: { przebicie: 1 }, ikona: 'assets/ikony/talenty/harlan/przebicie.png',
+          opis: 'Ognisty pocisk przelatuje przez wrogów i trafia każdego na swojej drodze.' },
+        { id: 'iskra', nazwa: 'Iskra', rzad: 2, max: 2, efekt: { iskra: 1 }, ikona: 'assets/ikony/talenty/harlan/iskra.png',
+          opis: 'Ognisty pocisk podpala: wróg płonie 3 s (30% obrażeń pocisku na sekundę za każdy punkt).' },
+        { id: 'pozar', nazwa: 'Pożar', rzad: 2, max: 2, efekt: { pozar: 1 }, ikona: 'assets/ikony/talenty/harlan/pozar.png',
+          opis: 'Płonący wróg zaraża ogniem wrogów obok (co 0,5 s, zasięg 90 za każdy punkt).' },
+        { id: 'gniewOgnia', nazwa: 'Gniew ognia', rzad: 3, max: 1, efekt: { gniewOgnia: 1 }, ikona: 'assets/ikony/talenty/harlan/gniewOgnia.png',
+          opis: 'Przegrzanie trwa dwa razy dłużej, a po nim Harlan się nie wypala.' }
+      ] },
+    { id: 'popiol', nazwa: 'Popiół', kolor: '#9a8a7a', opis: 'Dym i zgliszcza. Dłuższa ściana ognia, spowolnienie i wybuchający popiół.',
+      talenty: [
+        { id: 'dym', nazwa: 'Dym', rzad: 1, max: 3, efekt: { dym: 1 }, ikona: 'assets/ikony/talenty/harlan/dym.png',
+          opis: 'Ściana ognia płonie o 1 s dłużej za każdy punkt.' },
+        { id: 'slad', nazwa: 'Płonące ślady', rzad: 1, max: 3, efekt: { slad: 1 }, ikona: 'assets/ikony/talenty/harlan/slad.png',
+          opis: 'Płomienny skok rani wrogów także w miejscu startu i zadaje +20 obrażeń za każdy punkt.' },
+        { id: 'popiolWOczach', nazwa: 'Popiół w oczach', rzad: 2, max: 2, efekt: { popiolWOczach: 1 }, ikona: 'assets/ikony/talenty/harlan/popiolWOczach.png',
+          opis: 'Wybuch żaru spowalnia trafionych wrogów o 25% za każdy punkt na 2 s.' },
+        { id: 'spopielenie', nazwa: 'Spopielenie', rzad: 2, max: 2, efekt: { spopielenie: 1 }, ikona: 'assets/ikony/talenty/harlan/spopielenie.png',
+          opis: 'Wróg, który spłonie, rozpada się w popiół i rani wrogów obok (25 obrażeń za każdy punkt).' },
+        { id: 'wypalonaZiemia', nazwa: 'Wypalona ziemia', rzad: 3, max: 1, efekt: { wypalonaZiemia: 1 }, ikona: 'assets/ikony/talenty/harlan/wypalonaZiemia.png',
+          opis: 'Meteory zostawiają na ziemi ogień, który pali wrogów przez 4 s.' }
+      ] },
+    { id: 'feniks', nazwa: 'Feniks', kolor: '#ffc040', opis: 'Ogień, który leczy i odradza. Przetrwanie w samym środku walki.',
+      talenty: [
+        { id: 'ognisko', nazwa: 'Ognisko', rzad: 1, max: 3, efekt: { ognisko: 1 }, ikona: 'assets/ikony/talenty/harlan/ognisko.png',
+          opis: 'Wybuch żaru leczy Harlana o 4% zdrowia za każdego trafionego wroga (najwyżej 4) za każdy punkt.' },
+        { id: 'pioro', nazwa: 'Pióro feniksa', rzad: 1, max: 3, efekt: { pioro: 1 }, ikona: 'assets/ikony/talenty/harlan/pioro.png',
+          opis: 'Gdy Harlan się przegrzewa, odzyskuje 10 Many za każdy punkt.' },
+        { id: 'plomiennaTarcza', nazwa: 'Płomienna tarcza', rzad: 2, max: 2, efekt: { plomiennaTarcza: 1 }, ikona: 'assets/ikony/talenty/harlan/plomiennaTarcza.png',
+          opis: 'W czasie Przegrzania Harlan otrzymuje o 15% mniej obrażeń za każdy punkt.' },
+        { id: 'odrodzonyZar', nazwa: 'Odrodzony żar', rzad: 2, max: 2, efekt: { odrodzonyZar: 1 }, ikona: 'assets/ikony/talenty/harlan/odrodzonyZar.png',
+          opis: 'Po Przegrzaniu zostaje 30% Żaru za każdy punkt, więc następne Przegrzanie przychodzi szybciej.' },
+        { id: 'feniks', nazwa: 'Feniks', rzad: 3, max: 1, efekt: { feniks: 1 }, ikona: 'assets/ikony/talenty/harlan/feniks.png',
+          opis: 'Raz na życie, gdy Harlan miałby zginąć, odradza się z 40% zdrowia w wybuchu ognia.' }
+      ] }
+  ]
+};

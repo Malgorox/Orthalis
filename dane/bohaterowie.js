@@ -197,3 +197,51 @@ BOHATEROWIE.nadina = {
   sojuszniczka: { postac: 'nadina', obrazenia: 16, odnowienie: 1.8, chlod: 1,
                   fala: { co: 8, ile: 2, obrazenia: 26 }, leczenie: { co: 16, prog: 0.5, ile: 0.1 } }
 };
+
+// Harlan — młody krasnoludzki książę, syn króla Thorvalda, czarodziej ognia (Kampania Krasnoludów).
+//  Nowe typy umiejętności: 'ognisty' (pocisk ognia; trzymaj klawisz), 'sciana' (ściana ognia przed Harlanem, pali co 0,5 s),
+//  'wybuch' (fala ognia wokół Harlana, odrzuca i podpala), 'meteory' (deszcz meteorów przed Harlanem), 'plomien' (krótki teleport w płomieniach).
+//  zar: pasek Żaru. Każdy czar dokłada zar z umiejętności. Pełny Żar = Przegrzanie (przegrzanie s: czary +35% obrażeń i bez kosztu Many),
+//  potem Wypalenie (wypalenie s bez czarów). Gdy Harlan nie czaruje 1,5 s, Żar spada o spadek na sekundę.
+BOHATEROWIE.harlan = {
+  imie: 'Harlan',
+  klasa: 'Czarodziej ognia',
+  tytul: 'Książę Nerudii, uczeń Nadiny',
+  bron: 'Ogień z gołych dłoni: pociski, ściany ognia i meteory.',
+  wyglad: 'Młody, krępy krasnolud o zmierzwionych jasnych włosach i krótkim jasnym zaroście. Nosi elegancką czerwoną szatę maga z zielonymi haftami, skórzany pas z sakwami i ciężkie buty. Między palcami zawsze tańczy mu płomyk.',
+  opis: 'Syn króla Thorvalda i książę Nerudii. W Nerudii każdy, kto ma talent do magii, trafia na nauki do Arcanonu, a Harlan ma go aż za dużo: ogień słucha go, zanim on sam zdąży pomyśleć. Jest porywczy, dumny i nie lubi, gdy ktoś mu rozkazuje. Ojciec oddał go pod opiekę Nadiny, bo w Nerudii doszły słuchy o jej umiejętnościach. Harlan uważa, że woda nie ma czego uczyć ognia, i nie przepuszcza okazji, żeby jej to powiedzieć.',
+  drzewko: 'harlan',
+  odblokowanie: 'ludzie-12',   // pojawia się w menu Bohater po ukończeniu Kampanii Ludzi
+  postac: 'harlan',
+  skala: 1,
+  zdrowie: 200,
+  szybkosc: 232,
+  skok: 700,
+  zasob: { nazwa: 'Mana', max: 100, kolor: '#e8622a', regen: 10 },
+  zar: { przegrzanie: 4, wypalenie: 1.5, spadek: 8, dzwiek: 'assets/dzwieki/harlan/przegrzanie.ogg' },
+  staty: ['zdrowie', 'obrazenia', { nazwa: 'Obrażenia pocisku', klucz: 'goracaKrew', format: '+%' }, { nazwa: 'Czas ściany ognia', klucz: 'dym', baza: 4, format: 's' }, 'zasob'],
+  dzwieki: {
+    obrazenia: ['assets/dzwieki/harlan/obrazenia-1.ogg', 'assets/dzwieki/harlan/obrazenia-2.ogg'],
+    smierc: 'assets/dzwieki/harlan/smierc.ogg',
+    skok: ['assets/dzwieki/harlan/skok-1.ogg', 'assets/dzwieki/harlan/skok-2.ogg'],
+    ladowanie: 'assets/dzwieki/harlan/ladowanie.ogg',
+    kroki: ['assets/dzwieki/harlan/kroki-1.ogg', 'assets/dzwieki/harlan/kroki-2.ogg', 'assets/dzwieki/harlan/kroki-3.ogg', 'assets/dzwieki/harlan/kroki-4.ogg']
+  },
+  umiejetnosci: {
+    Q: { nazwa: 'Ognisty pocisk', typ: 'ognisty', obrazenia: 18, odnowienie: 0.45, predkosc: 760, zar: 7,
+         opis: 'Kula ognia leci przed Harlana (trzymaj Q). Każdy pocisk dokłada Żaru.', ikona: 'assets/ikony/Harlan/Q.png',
+         dzwiek: ['assets/dzwieki/harlan/q-pocisk-1.ogg', 'assets/dzwieki/harlan/q-pocisk-2.ogg'], dzwiekTrafienia: 'assets/dzwieki/harlan/q-trafienie.ogg' },
+    W: { nazwa: 'Ściana ognia', typ: 'sciana', obrazenia: 20, czas: 4, odleglosc: 130, szerokosc: 70, odnowienie: 8, koszt: 25, zar: 18,
+         opis: 'Przed Harlanem wyrasta ściana ognia. Przez 4 s pali i podpala wrogów, którzy w nią wejdą.', ikona: 'assets/ikony/Harlan/W.png',
+         dzwiek: 'assets/dzwieki/harlan/w-sciana.ogg' },
+    E: { nazwa: 'Wybuch żaru', typ: 'wybuch', obrazenia: 34, promien: 170, odrzut: 380, odnowienie: 7, koszt: 25, zar: 18,
+         opis: 'Fala ognia wokół Harlana: odrzuca i podpala wszystkich wrogów w zasięgu.', ikona: 'assets/ikony/Harlan/E.png',
+         dzwiek: 'assets/dzwieki/harlan/e-wybuch.ogg' },
+    R: { nazwa: 'Deszcz meteorów', typ: 'meteory', obrazenia: 40, ile: 6, promien: 75, zasieg: 520, odnowienie: 20, koszt: 45, zar: 30,
+         opis: 'Z nieba spada 6 płonących meteorów przed Harlanem. Każdy wybucha i podpala wrogów.', ikona: 'assets/ikony/Harlan/R.png',
+         dzwiek: 'assets/dzwieki/harlan/r-meteory.ogg', dzwiekTrafienia: 'assets/dzwieki/harlan/r-uderzenie.ogg' },
+    Shift: { nazwa: 'Płomienny skok', typ: 'plomien', obrazenia: 16, dystans: 240, odnowienie: 6, koszt: 15, zar: 10,
+         opis: 'Harlan znika w słupie ognia i pojawia się kawałek dalej, raniąc wrogów w miejscu, w którym wyląduje.', ikona: 'assets/ikony/Harlan/S.png',
+         dzwiek: 'assets/dzwieki/harlan/s-plomien.ogg' }
+  }
+};

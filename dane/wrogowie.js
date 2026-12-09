@@ -415,3 +415,29 @@ WROGOWIE.skuty = {
   dzwieki: { atak: 'assets/dzwieki/nadina/w-fala.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg' }
 };
 
+
+// ===================== Kampania Krasnoludów 1: komnaty Malgoroxa (Arcanon) =====================
+// Pożeracz many — unosząca się arkaniczna meduza. Z bliska (zasieg) łapie bohatera wiązką i przez czas sekund wysysa many Many na sekundę
+//  (co sekundę trochę rani). Wiązka zrywa się, gdy bohater odejdzie dalej. specjalne.wysysa: many, zasieg, czas, odnowienie, obrazenia
+WROGOWIE.pozeracz = {
+  nazwa: 'Pożeracz many', typ: 'wrecz', postac: 'pozeracz', skala: 1,
+  doswiadczenie: 14, zdrowie: 110, obrazenia: 11, szybkosc: 80, zasieg: 75, zamach: 0.4, odnowienie: 1.6,
+  specjalne: { wysysa: { many: 14, zasieg: 300, czas: 2.2, odnowienie: 4, obrazenia: 5, dzwiek: 'assets/dzwieki/korag/runa.ogg' } },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Odbijacz — kryształowy golem z lustrzaną tarczą. Od przodu tarcza zatrzymuje ciosy, a pociski odbija z powrotem w bohatera.
+//  Trzeba go obejść, przeskoczyć albo ogłuszyć. specjalne.pancerz: redukcja, obrot, odbijaPociski
+WROGOWIE.odbijacz = {
+  nazwa: 'Odbijacz', typ: 'wrecz', postac: 'odbijacz', skala: 1,
+  doswiadczenie: 18, zdrowie: 190, obrazenia: 16, szybkosc: 70, zasieg: 95, zamach: 0.55, odnowienie: 1.5,
+  specjalne: { pancerz: { redukcja: 0.8, obrot: 1.0, odbijaPociski: true } },
+  dzwieki: { trafiony: 'assets/dzwieki/balkar/uderzenie.ogg', smierc: 'assets/dzwieki/nadina/r-roztrzaskanie.ogg' }
+};
+// Echo — postać z dymu i światła. Znika i pojawia się za plecami bohatera; po śmierci zostawia runę, która po chwili wybucha.
+//  specjalne.nurkowanie: co, pod, za (jak u Topielicy); specjalne.runa: czas, promien, obrazenia
+WROGOWIE.echo = {
+  nazwa: 'Echo', typ: 'wrecz', postac: 'echo', skala: 1,
+  doswiadczenie: 14, zdrowie: 100, obrazenia: 14, szybkosc: 120, zasieg: 90, zamach: 0.35, odnowienie: 1.3,
+  specjalne: { nurkowanie: { co: 5, pod: 0.9, za: 85 }, runa: { czas: 1.3, promien: 85, obrazenia: 18 } },
+  dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/korag/iluzje.ogg' }
+};

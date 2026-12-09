@@ -649,3 +649,28 @@ BOSSOWIE.korag_moc.trudny = {
   ataki: { kula12: { odnowienie: 8 }, zejscie: { czas: 3.2 } },
   fazy: { 5: { dodaj: ['pioruny', 'tornada'] } }
 };
+
+// ===== Kampania Krasnoludów 1: Twór Arkaniczny (komnaty Malgoroxa) =====
+// Lewitujący konstrukt z kamienia, brązu i arkanicznego kryształu. Strzela kulami arkanów (salwa) i ładuje promień przez całą arenę:
+//  promień dolny (ziemia świeci) — wskocz na półkę; promień górny (półki świecą) — zostań na ziemi. Promienie idą na zmianę.
+//  klatkiTwor: true = klatki Tworu (lot, kule, promien). promienT: zamach (czas ładowania), obrazenia, podwojny (oba promienie pod rząd).
+BOSSOWIE.twor = {
+  nazwa: 'Twór Arkaniczny', tytul: 'Strażnik komnat Malgoroxa', postac: 'twor', skala: 1, szerokoscCiala: 90,
+  zdrowie: 1700, doswiadczenie: 220, szybkosc: 90, klatkiTwor: true, przerwa: 0.9,
+  dzwieki: { ryk: 'assets/dzwieki/korag/zywioly.ogg', trafiony: 'assets/dzwieki/balkar/uderzenie.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Oko Tworu', lot: 60, ataki: ['salwa', 'promienT', 'salwa', 'podejscie'] },
+    { od: 0.5, nazwa: 'Przeciążenie', lot: 60, przyspieszenie: 1.15, poswiata: '#c38bff', ataki: ['salwa', 'promienT', 'przywolanie', 'podejscie'] }
+  ],
+  ataki: {
+    podejscie: {},
+    salwa: { zamach: 0.6, ile: 3, co: 0.25, predkosc: 460, obrazenia: 14, obraz: 'assets/postacie/twor_fx/kula.png', sc: 0.2, promienPocisku: 12, dzwiek: 'assets/dzwieki/korag/runa.ogg' },
+    promienT: { zamach: 1.5, obrazenia: 30, dzwiek: 'assets/dzwieki/korag/kula.ogg', odnowienie: 6 },
+    przywolanie: { wrog: 'echo', ile: 2, dzwiek: 'assets/dzwieki/korag/iluzje.ogg' }
+  },
+  trudny: {
+    mechanika: 'Promienie idą parami: dolny i górny jeden po drugim. Już w pierwszej fazie wzywa Pożeraczy many.',
+    ataki: { promienT: { podwojny: true }, przywolanie: { wrog: 'pozeracz', ile: 2, dzwiek: 'assets/dzwieki/korag/iluzje.ogg' } },
+    fazy: { 1: { dodaj: ['przywolanie'] } }
+  }
+};
