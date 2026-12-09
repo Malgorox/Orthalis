@@ -116,7 +116,7 @@ function wczytaj(klucz) {
     if (tla[klucz] !== undefined) return ok(tla[klucz]);
     const img = new Image();
     img.onload = () => { tla[klucz] = EKRANY[klucz] || klucz; ok(tla[klucz]); };
-    img.onerror = () => { tla[klucz] = namaluj(klucz); ok(tla[klucz]); };
+    img.onerror = () => { if (klucz === 'bohater') return wczytaj('kampania').then(u => { tla[klucz] = u; ok(u); }); tla[klucz] = namaluj(klucz); ok(tla[klucz]); };
     img.src = EKRANY[klucz] || klucz;
   });
 }
@@ -186,7 +186,7 @@ function klatka(t) {
 requestAnimationFrame(klatka);
 
 /* ---------- przejścia między ekranami ---------- */
-const TLO_EKRANU = { ekLogin: 'logowanie', ekMenu: 'menu', ekOpcje: 'menu', ekSterowanie: 'menu', ekBestiariusz: 'kampania', ekKronika: 'kampania', ekBohater: 'kampania', ekKampania: 'kampania', ekMisja: 'kampania', ekGra: 'kampania' };
+const TLO_EKRANU = { ekLogin: 'logowanie', ekMenu: 'menu', ekOpcje: 'menu', ekSterowanie: 'menu', ekBestiariusz: 'kampania', ekKronika: 'kampania', ekBohater: 'bohater', ekKampania: 'kampania', ekMisja: 'kampania', ekGra: 'kampania' };
 let aktualne = null;
 function pokaz(id) {
   if (id === aktualne) return;

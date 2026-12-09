@@ -8,7 +8,8 @@
 const EKRANY = {
   logowanie: 'assets/ekrany/logowanie.jpg',   // tło ekranu logowania
   menu:      'assets/ekrany/menu.jpg',        // tło menu głównego (z napisem ORTHALIS)
-  kampania:  'assets/ekrany/kampania.jpg'     // tło zakładki Kampania i Bestiariusza
+  kampania:  'assets/ekrany/kampania.jpg',    // tło zakładki Kampania i Bestiariusza
+  bohater:   'assets/ekrany/bohater.jpg'      // tło zakładki Bohater (gdy brak pliku – tło kampanii)
 };
 
 // Muzyka grająca w menu (logowanie, menu, kampania, bestiariusz).

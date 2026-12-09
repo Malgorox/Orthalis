@@ -184,7 +184,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .bohKarta,.bohDrzewko{overflow-y:auto;overflow-x:hidden;background:rgba(14,9,6,.86)}
 .bohKarta{text-align:center}
 .bohKarta h2{margin:6px 0 0}
-.bohZakladki{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.bohZakladki{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin-bottom:8px}
+.bohZakladki .przycisk{margin:0;white-space:nowrap;min-width:0}
 .bohZakladki .on{border-color:var(--zloto);color:#fff}
 .bohPortret{height:170px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 80%,#3a2a18,transparent 70%)}
 .bohPortret img{max-height:160px;max-width:100%;image-rendering:auto;filter:drop-shadow(0 6px 8px #000)}
