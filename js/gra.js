@@ -1277,7 +1277,7 @@ function rysujHGora(c) {
     c.fillStyle = 'rgba(255,120,40,' + (.15 + .3 * k) + ')'; c.beginPath(); c.ellipse(q.x, GROUND - 2, q.r * k, 8, 0, 0, 7); c.fill(); }
   for (const f of (G.efH || [])) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - f.t / f.d; rysujObrazH(c, f.obraz, f.x, f.y, f.wys * (.8 + .4 * f.t / f.d)); c.restore(); } }
 function rysujObrazH(c, n, x, y, wys) { const im = obraz(FXH(n)); if (!im || !im.naturalWidth) return; const s = wys / im.naturalHeight; c.drawImage(im, x - im.naturalWidth * s / 2, y - im.naturalHeight * s, im.naturalWidth * s, im.naturalHeight * s); }
-function hudH(c, Zs) { const p = G.p, Z = ZAR(); if (!Z) return; const y = Zs ? 73 : 60, col = p.przeg > 0 ? '#ffcf40' : p.wyp > 0 ? '#777' : '#ff7a2a';
+function hudH(c, Zs) { const p = G.p, Z = ZAR(); if (!Z) return; const y = Zs ? 74 : 60, col = p.przeg > 0 ? '#ffcf40' : p.wyp > 0 ? '#777' : '#ff7a2a';
   bar(c, 76, y, 172, 7, (p.przeg > 0 ? p.przeg / ((Z.przegrzanie || 4) * (MOD().gniewOgnia ? 2 : 1)) : (p.zar || 0) / 100), col); c.font = '700 8px "Alegreya Sans"'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(p.przeg > 0 ? 'PRZEGRZANIE' : p.wyp > 0 ? 'Wypalony' : 'Żar ' + Math.floor(p.zar || 0), 162, y + 6.5); c.textAlign = 'left'; }
 /* ===================== KAMPANIA KRASNOLUDÓW 1: Arcanon — komnaty Malgoroxa =====================
    Wrogowie: specjalne.wysysa (Pożeracz many: wiązką wysysa Manę), pancerz.odbijaPociski (Odbijacz: pociski z przodu wracają do bohatera),
@@ -2299,16 +2299,16 @@ function rysujHUD(c) {
   // obrona: pasek czasu
   if (G.obr && !G.obr.koniec && G.stan === 'gra') { const R = G.obr, x = 300, w = 360, y = 24, z = Math.max(0, R.czas - R.t); c.textAlign = 'center'; c.font = '700 15px Cinzel,serif'; c.fillStyle = '#000'; c.fillText((M.boss.obrona.napis || 'Utrzymaj barykadę') + ' — ' + Math.floor(z / 60) + ':' + String(Math.floor(z % 60)).padStart(2, '0'), W / 2 + 1, y - 3); c.fillStyle = '#f3dd92'; c.fillText((M.boss.obrona.napis || 'Utrzymaj barykadę') + ' — ' + Math.floor(z / 60) + ':' + String(Math.floor(z % 60)).padStart(2, '0'), W / 2, y - 4); c.textAlign = 'left';
     c.fillStyle = '#000'; c.fillRect(x - 2, y + 2, w + 4, 14); c.fillStyle = '#2a1d10'; c.fillRect(x, y + 4, w, 10); c.fillStyle = '#d8b04a'; c.fillRect(x, y + 4, w * Math.min(1, R.t / R.czas), 10); }
-  const Zs = ZAS(); c.fillStyle = 'rgba(16,10,6,.8)'; c.strokeStyle = '#7a5a28'; c.lineWidth = 2; c.beginPath(); rr(c, 12, 10, 250, Zs ? 84 : 70, 8); c.fill(); c.stroke();
+  const Zs = ZAS(); c.fillStyle = 'rgba(16,10,6,.8)'; c.strokeStyle = '#7a5a28'; c.lineWidth = 2; c.beginPath(); rr(c, 12, 10, 250, (Zs ? 84 : 70) + (ZAR() ? 12 : 0), 8); c.fill(); c.stroke();
   portret(c, HB.imie, 42, 42, 24);
   c.font = '700 15px Cinzel,serif'; c.fillStyle = '#f3dd92'; c.textAlign = 'left'; c.fillText(HB.imie, 76, 32); c.font = '700 11px Cinzel,serif'; c.fillStyle = '#c9a6ff'; c.textAlign = 'right'; c.fillText('Poz. ' + (MOD().poziom || 1), 248, 31); c.textAlign = 'left';
   bar(c, 76, 42, 172, 14, p.hp / p.max, p.hp / p.max < .3 ? '#e0402e' : '#3fbf4a'); c.font = '700 11px "Alegreya Sans"'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(Math.ceil(p.hp) + ' / ' + p.max, 162, 53); c.textAlign = 'left';
   if (Zs) { bar(c, 76, 60, 172, 10, p.zas / Zs.max, Zs.kolor || '#c0392b'); c.font = '700 9px "Alegreya Sans"'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(Zs.nazwa + ' ' + Math.floor(p.zas), 162, 68.5); c.textAlign = 'left'; } hudH(c, Zs);
-  if (M.zewBestii && G.zew != null) { const y = Zs ? 100 : 86, bic = Math.pow(Math.max(0, Math.sin((G.zewBicie || 0) * 5.5)), 6); c.fillStyle = 'rgba(16,6,6,.85)'; c.strokeStyle = '#7a2a28'; c.lineWidth = 2; c.beginPath(); rr(c, 12, y, 250, 24, 6); c.fill(); c.stroke();
+  if (M.zewBestii && G.zew != null) { const y = (Zs ? 100 : 86) + (ZAR() ? 12 : 0), bic = Math.pow(Math.max(0, Math.sin((G.zewBicie || 0) * 5.5)), 6); c.fillStyle = 'rgba(16,6,6,.85)'; c.strokeStyle = '#7a2a28'; c.lineWidth = 2; c.beginPath(); rr(c, 12, y, 250, 24, 6); c.fill(); c.stroke();
     c.font = '700 10px Cinzel,serif'; c.fillStyle = '#ff9a8a'; c.textAlign = 'left'; c.fillText(M.zewBestii.nazwa || 'ZEW BESTII', 20, y + 16); bar(c, 108, y + 7, 146, 10, G.zew, `rgb(${170 + 80 * bic},20,30)`); }
-  if (window.ROZWOJ_API) { const P = ROZWOJ_API.poziom(M.bohater || 'redan'), yb = Zs ? 76 : 62; c.fillStyle = '#1a1008'; c.fillRect(76, yb, 172, 4); c.fillStyle = '#a87bff'; c.fillRect(76, yb, 172 * (P.doNast ? P.wPoziomie / P.doNast : 1), 4);
+  if (window.ROZWOJ_API) { const P = ROZWOJ_API.poziom(M.bohater || 'redan'), yb = (Zs ? 76 : 62) + (ZAR() ? 12 : 0); c.fillStyle = '#1a1008'; c.fillRect(76, yb, 172, 4); c.fillStyle = '#a87bff'; c.fillRect(76, yb, 172 * (P.doNast ? P.wPoziomie / P.doNast : 1), 4);
     const pk = ROZWOJ_API.punkty(M.bohater || 'redan'); G.ikTal = null;
-    if (pk > 0) { const x = 14, y = 96 + (M.zewBestii ? 30 : 0), s = 34, k = .5 + .5 * Math.sin(G.t * 5); G.ikTal = { x, y, w: s + 96, h: s };
+    if (pk > 0) { const x = 14, y = 96 + (M.zewBestii ? 30 : 0) + (ZAR() ? 12 : 0), s = 34, k = .5 + .5 * Math.sin(G.t * 5); G.ikTal = { x, y, w: s + 96, h: s };
       glow(c, x + s / 2, y + s / 2, 30 + k * 8, `rgba(255,205,90,${.25 + .25 * k})`); c.fillStyle = '#1a1008'; c.fillRect(x, y, s, s); c.strokeStyle = '#ffd34a'; c.lineWidth = 2; c.strokeRect(x + 1, y + 1, s - 2, s - 2);
       c.fillStyle = '#ffd34a'; c.fillRect(x + s / 2 - 3, y + 8, 6, s - 16); c.fillRect(x + 8, y + s / 2 - 3, s - 16, 6);
       c.font = '700 12px "Alegreya Sans"'; c.textAlign = 'left'; c.fillStyle = '#ffe9a8'; c.fillText('Talent' + (pk > 1 ? ' ×' + pk : ''), x + s + 8, y + 14);
