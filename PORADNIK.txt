@@ -728,3 +728,4 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Kronika: KRONIKA.regiony.katuras dostała punkty Miedziany Oręż i Lodowy Szczyt.
 - Muzyka: Krasnoludy_4.mp3. Walka z Volatoxem gra na razie Krasnoludy_1_2.mp3 — po wrzuceniu Krasnoludy_4_2.mp3 zmień muzykaBoss
   w dane/misje/krasnoludy-4.js (etap III i pole na górze pliku).
+
