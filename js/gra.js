@@ -630,7 +630,7 @@ function aktualizujNadine(dt, p) { const N = G.nad; if (!N || G.stan !== 'gra') 
   if (N.tarczaCd <= 0 && wrogowie.some(e => e.state === 'wind' && Math.abs(e.x - N.x) < 110)) { N.stan = 'tarcza'; N.t = 0; N.tarczaCd = 5; return; }
   // ruch: trzyma się za bohaterem
   const tx = p.x - (p.face || 1) * 95, dx = tx - N.x;
-  if (Math.abs(dx) > 18) { const v = Math.abs(dx) > 220 ? 270 : 165; N.x += Math.sign(dx) * Math.min(Math.abs(dx), v * dt); N.walk += dt * v / 34; N.stan = Math.abs(dx) > 220 ? 'bieg' : 'chod'; N.face = cel && best < 400 ? Math.sign(cel.x - N.x) || N.face : Math.sign(dx); }
+  if (Math.abs(dx) > 18) { const pv = Math.abs(p.vx || 0), v = Math.abs(dx) > 220 ? Math.max(270, pv * 1.15) : Math.abs(dx) > 70 || pv > 150 ? Math.max(165, pv) : 165; N.x += Math.sign(dx) * Math.min(Math.abs(dx), v * dt); N.walk += dt * v / 34; N.stan = v > 190 ? 'bieg' : 'chod'; N.face = cel && best < 400 ? Math.sign(cel.x - N.x) || N.face : Math.sign(dx); }
   else { N.stan = 'stoi'; if (cel) N.face = Math.sign(cel.x - N.x) || N.face; }
   if (cel && N.cd <= 0 && best < 520) { N.stan = 'czar'; N.t = 0; N.cd = S.odnowienie || 1.7; N.face = Math.sign(cel.x - N.x) || N.face; N.celX = cel.x; }
   if (G.arena) N.x = clamp(N.x, G.arena[0] + 20, G.arena[1] - 20);
@@ -1227,7 +1227,7 @@ function uzyjH(u, p, f, akc) {
   } return false; }
 function mnH(p) { return p.przeg > 0 ? 1.35 : 1; }
 function aktH(a, p, f, u) { const m = MOD();
-  if (a.typ === 'ognisty' && !a.rzucil && a.t >= .14) { a.rzucil = true; proj('p', 'ognistyH', p.x + f * 40, p.y - 72, f * (u.predkosc || 760), 0, u.obrazenia * mnH(p) * (1 + (m.goracaKrew || 0)), { r: 12, u, obraz: FXH('pocisk.png'), sc: .3, life: 1.3, przebija: !!m.przebicie }); }
+  if (a.typ === 'ognisty' && !a.rzucil && a.t >= .14) { a.rzucil = true; proj('p', 'ognistyH', p.x + f * 6, p.y - 72, f * (u.predkosc || 760), 0, u.obrazenia * mnH(p) * (1 + (m.goracaKrew || 0)), { r: 12, u, obraz: FXH('pocisk.png'), sc: .3, life: 1.3, przebija: !!m.przebicie }); }
   if (a.typ === 'sciana' && !a.st && a.t >= .25) { a.st = true; const x = p.x + f * (u.odleglosc || 130); G.scianyH.push({ x, t: 0, czas: (u.czas || 4) + (m.dym || 0), tick: 0, dmg: u.obrazenia * mnH(p), szer: u.szerokosc || 70, u }); shake(4); burst(x, GROUND - 20, 20, '#ff9a3a', 260, .6, 4, -200); }
   if (a.typ === 'wybuch' && !a.wyb && a.t >= .25) { a.wyb = true; const R = u.promien || 170, dmg = u.obrazenia * mnH(p); shake(9); G.fx.push({ k: 'ring', x: p.x, y: p.y - 4, r: 10, R, t: 0, d: .45, col: '255,160,60', flat: 1 }); G.efH.push({ obraz: 'wybuch.png', x: p.x, y: p.y + 20, wys: R * 1.3, t: 0, d: .45 }); let ile = 0;
     for (const e of targets()) if (Math.abs(e.x - p.x) < R + (e.w || 40) * .5 && Math.abs(e.y - p.y) < 200) { ile++; trafWroga(e, dmg, Math.sign(e.x - p.x) || 1, { u, kb: u.odrzut || 380 }); podpal(e, dmg * .2, 2.5); if (m.popiolWOczach) { e.spowH = G.t + 2; e.spowHm = 1 - .25 * m.popiolWOczach; } }
@@ -1396,7 +1396,7 @@ function poSmierciT(e, S) {
   if (S.szaman && G.laleczka && G.laleczka.e === e) G.laleczka = null; }
 function initT() { G.laleczka = null; G.porw = null; G.kulaP = null; G.regInfo = 0; }
 function aktualizujT(dt) { const p = G.p;
-  for (const e of G.enemies) { if (e.dead) continue; const T = (e.def.spec || {}).troll; if (!T) continue;
+  for (const e of G.enemies) { if (e.dead) continue; const S0 = e.def.spec || {}; if (S0.wlocznia && e.inv > 0 && e.state !== 'unikW') e.inv = 0; if (S0.zasadzka && e.pod && !e.czai) e.pod = false; const T = S0.troll; if (!T) continue;
     if (e._hp != null && e.hp < e._hp - .01) e.ostTraf = G.t;
     if (e.plonT > 0) { if (e.hp < e.max && !G.regInfo && G.stan === 'gra') { G.regInfo = 1; text(e.x, e.y - e.h - 30, 'Ogień tamuje regenerację!', '#ffb36a', 15); } }
     else if (G.t - (e.ostTraf || -9) > (T.po || 1.6) && e.hp < e.max && !e.pod && G.stan === 'gra') { const ile = e.max * (T.regen || .04) * dt; e.hp = Math.min(e.max, e.hp + ile); e.regAcc = (e.regAcc || 0) + ile;
