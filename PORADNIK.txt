@@ -665,3 +665,27 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Kronika: mapaSwiata { obraz, kontynenty (wielokąty, odblokowanie), punkty (region: true otwiera mapę krainy), misje }.
   Nieodkryte kontynenty są szare. Po ludzie-12 Kronika otwiera się na mapie świata.
 - Muzyka: Krasnoludy_1.mp3 (misja), Krasnoludy_1_2.mp3 (boss). Tła: arcanon-brama, arcanon-rada, komnata-malgoroxa.
+
+38. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 2: TERYTORIUM TROLLI — LEŚNE TROLLE, PORWANIE, MAPA KATURAS
+- Misja krasnoludy-2 (3 etapy: Skraj puszczy, Głąb puszczy, Wioska plemienia). Bez bossa: na końcu obrona w wiosce,
+  wrogów przybywa coraz więcej, a po czasie obrony zamiast wygranej jest scena porwania Nadiny.
+- Pole misji kulaPrzewodnia: true — Kula przewodnia leci przed bohaterem przez całą misję.
+- Nowi wrogowie (dane/wrogowie.js), wszyscy z polem specjalne.troll { regen, po, nasycony }:
+    regen = ile zdrowia (część całego) troll odzyskuje na sekundę, po = po ilu sekundach od ciosu zaczyna się leczyć.
+    Podpalony troll się nie leczy (ogień Harlana tamuje regenerację). nasycony: true = fioletowa poświata (trolle z arkanami).
+    troll_lowca  — łuk, trzyma dystans; specjalne.odskok { zasieg, co } (odskakuje, gdy podejdziesz), specjalne.pet { wrog: 'rys' }
+                   (chowa rysia w krzaku przed bohaterem; gdy łowca padnie, ryś wpada w szał)
+    rys          — specjalne.zasadzka { zasieg, skok }: czai się w krzaku (nie da się go trafić, widać oczy), potem skacze co kilka s
+    troll_wojownik — specjalne.wlocznia { zasieg, zamach, predkosc, unik, unikPocisk, unikCo }: doskok z pchnięciem włócznią,
+                   po ataku unik w bok, czasem uskakuje przed pociskiem
+    troll_szaman — specjalne.szaman { totem, totemCo, co, czas, obrazenia, zasieg }: wbija totem leczący trolle (totem_troll)
+                   i kłuje laleczkę voodoo (bohater traci zdrowie, dopóki szaman nie oberwie albo nie zapłonie)
+    totem_troll  — specjalne.totemT { leczy, promien, czas }
+    Warianty nasycone: troll_lowca_n, troll_wojownik_n, troll_szaman_n (silniejsze, szybsza regeneracja).
+- boss.obrona.porwanie { tytul, wrogowie, dialog } — scena po czasie obrony. Efekty linii dialogu:
+    { sieci: true } sieci spadają na Nadinę · { odepchnij: true } Nadina odpycha bohatera · { niewidzialnosc: true } bohater znika
+    { wloka: true } dwa trolle wloką Nadinę za ekran · { rozglad: true } trolle szukają bohatera i odchodzą
+- Kronika: KRONIKA.regiony.katuras — mapa Katurasu (assets/kronika/mapa-katuras.jpg). Na mapie świata punkt z polem
+  region: 'katuras' otwiera tę mapę (region: true otwiera mapę Krainy Trzech Koron). Nowe miejsca w Katurasie dopisuj
+  do regiony.katuras.punkty i regiony.katuras.misje.
+- Muzyka: Krasnoludy_2.mp3 (cała misja). Tła: puszcza-katuras, puszcza-gleboka, wioska-trolli.

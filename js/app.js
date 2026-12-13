@@ -562,8 +562,8 @@ function rysujMapeSwiata(MS, el, PST) { const odk = k => !k.odblokowanie || !!PS
   const im = new Image(); im.onload = () => { const cv = $('#mapaSwCan'); if (!cv) return; cv.width = im.naturalWidth; cv.height = im.naturalHeight; const c = cv.getContext('2d'); c.drawImage(im, 0, 0);
     for (const k of (MS.kontynenty || [])) if (!odk(k)) { c.save(); c.beginPath(); k.obszar.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x / 100 * cv.width, y / 100 * cv.height)); c.closePath(); c.clip(); c.filter = 'grayscale(1) brightness(.72) contrast(.8)'; c.drawImage(im, 0, 0); c.filter = 'none'; c.fillStyle = 'rgba(60,60,60,.25)'; c.fillRect(0, 0, cv.width, cv.height); c.restore(); } };
   im.src = MS.obraz;
-  $$('[data-ms]').forEach(b => b.onclick = () => { const p = pk[+b.dataset.ms]; if (p.region && kronPunkt === +b.dataset.ms) { kronSwiat = false; kronPunkt = null; } else kronPunkt = +b.dataset.ms; rysujKronike(); });
-  const br = $('#mapaRegion'); if (br) br.onclick = () => { kronSwiat = false; kronPunkt = null; rysujKronike(); }; }
+  $$('[data-ms]').forEach(b => b.onclick = () => { const p = pk[+b.dataset.ms]; if (p.region && kronPunkt === +b.dataset.ms) { kronSwiat = p.region === true ? false : p.region; kronPunkt = null; } else kronPunkt = +b.dataset.ms; rysujKronike(); });
+  const br = $('#mapaRegion'); if (br) br.onclick = () => { kronSwiat = wyb.region === true ? false : wyb.region; kronPunkt = null; rysujKronike(); }; }
 const kronOdkryty = w => { if (!w.odblokowanie) return true; const P = USER && DB.konta[USER] && DB.konta[USER].postep || {}; return !!P[w.odblokowanie]; };
 const akapity = t => String(t || '').split(/\n\n+/).map(a => a.startsWith('## ') ? '<h3 class="kronSrod">' + esc(a.slice(3)) + '</h3>' : '<p class="lore">' + esc(a) + '</p>').join('');
 // dodatek z polem wybor: { 'id-misji': 'klucz' } pojawia się tylko, gdy gracz tak wybrał w tej misji
@@ -577,8 +577,8 @@ function rysujKronike() {
   const mapa = kronDzial === 'mapa', best = kronDzial === 'bestiariusz'; $('#kronUklad').style.display = mapa || best ? 'none' : ''; $('#kronMapa').style.display = mapa ? '' : 'none'; $('#kronBest').style.display = best ? '' : 'none';
   if (best) return rysujBestiariusz();
   if (mapa && K.mapaSwiata) { const PST0 = USER && DB.konta[USER] && DB.konta[USER].postep || {}; if (kronSwiat == null) kronSwiat = !!PST0['ludzie-12'];
-    if (kronSwiat) { rysujMapeSwiata(K.mapaSwiata, $('#kronMapa'), PST0); return; } }
-  if (mapa) { const M = K.mapa || {}, pk = (M.punkty || []).filter(kronOdkryty), el = $('#kronMapa');
+    if (kronSwiat === true) { rysujMapeSwiata(K.mapaSwiata, $('#kronMapa'), PST0); return; } }
+  if (mapa) { const M = (typeof kronSwiat === 'string' && K.regiony && K.regiony[kronSwiat]) || K.mapa || {}, pk = (M.punkty || []).filter(kronOdkryty), el = $('#kronMapa');
     if (!M.obraz) { el.innerHTML = '<h2>Mapa świata</h2><p class="lore">Kartografowie wciąż szkicują tę mapę. Wkrótce pojawi się tutaj.</p>' + (pk.length ? '<p class="lore">Znane miejsca: ' + pk.map(p => '<b>' + esc(p.nazwa) + '</b>').join(', ') + '.</p>' : ''); return; }
     // "Tu jesteś": misja do zrobienia (pierwsza dostępna, nieukończona) albo ostatnia ukończona
     const PST = USER && DB.konta[USER] && DB.konta[USER].postep || {}, wszystkie = (typeof KAMPANIE !== 'undefined' ? KAMPANIE : []).flatMap(k => k.misje || []).filter(m => m.dostepna);

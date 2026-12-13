@@ -52,7 +52,8 @@ const KAMPANIE = [
     herb: 'gwiazda',
     misje: [
       { id: 'krasnoludy-1', nazwa: 'Rozdział 1: Arcanon', dostepna: true, wymaga: 'ludzie-12' },
-      { id: 'krasnoludy-2', nazwa: 'Rozdział 2', dostepna: false }
+      { id: 'krasnoludy-2', nazwa: 'Rozdział 2: Terytorium trolli', dostepna: true, wymaga: 'krasnoludy-1' },
+      { id: 'krasnoludy-3', nazwa: 'Rozdział 3', dostepna: false }
     ]
   }
   // Nowa kampania (np. Orków): skopiuj cały blok { id: 'ludzie', ... } i zmień nazwy.

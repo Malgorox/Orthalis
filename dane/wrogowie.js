@@ -441,3 +441,55 @@ WROGOWIE.echo = {
   specjalne: { nurkowanie: { co: 5, pod: 0.9, za: 85 }, runa: { czas: 1.3, promien: 85, obrazenia: 18 } },
   dzwieki: { trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/korag/iluzje.ogg' }
 };
+
+// ===================== Kampania Krasnoludów 2: leśne trolle z puszczy Katuras =====================
+// Wszystkie trolle mają specjalne.troll: regen (część zdrowia na sekundę), po (ile sekund od ostatniego ciosu zaczynają się leczyć).
+//  Podpalony troll się nie leczy — ogień Harlana tamuje regenerację. nasycony: true = troll napojony arkanami (fioletowa poświata).
+// Łowca trolli — strzela z łuku i trzyma dystans; gdy bohater podejdzie, odskakuje w tył (specjalne.odskok: zasieg, co).
+//  Swojego rysia (specjalne.pet) chowa w krzakach między sobą a bohaterem. Gdy łowca padnie, ryś wpada w szał.
+WROGOWIE.troll_lowca = {
+  nazwa: 'Łowca trolli', typ: 'dystans', postac: 'troll_lowca', skala: 1,
+  doswiadczenie: 18, zdrowie: 120, obrazenia: 12, szybkosc: 140, zasieg: 620, zamach: 0.7, odnowienie: 2.0,
+  dystans: 420, predkoscPocisku: 760,
+  specjalne: { troll: { regen: 0.035, po: 1.8 }, odskok: { zasieg: 170, co: 3.5 }, pet: { wrog: 'rys' } },
+  dzwieki: { atak: 'assets/dzwieki/wrogowie/noz-rzut.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};
+// Ryś — zwierzę łowcy. Czai się w krzaku (nie da się go trafić, widać tylko oczy) i skacze, gdy bohater podejdzie.
+//  Potem co kilka sekund rzuca się z pazurami. specjalne.zasadzka: zasieg, skok;  specjalne.ogar.skok: obrazenia, predkosc
+WROGOWIE.rys = {
+  nazwa: 'Ryś łowcy', typ: 'wilk', postac: 'rys', skala: 1,
+  doswiadczenie: 10, zdrowie: 75, obrazenia: 10, szybkosc: 250, zasieg: 85, zamach: 0.35, odnowienie: 1.3,
+  specjalne: { zasadzka: { zasieg: 240, skok: 4 }, ogar: { skok: { obrazenia: 15, predkosc: 620 } } },
+  dzwieki: { atak: 'assets/dzwieki/wilk/atak.ogg', trafiony: 'assets/dzwieki/wilk/trafiony.ogg', smierc: 'assets/dzwieki/wilk/smierc.ogg' }
+};
+// Wojownik trolli — smukły i szybki. Bierze zamach i doskakuje z pchnięciem włócznią (daleki zasięg), potem odskakuje w bok.
+//  Czasem uskakuje przed pociskiem. specjalne.wlocznia: zasieg, zamach, predkosc, unik (szansa po ataku), unikPocisk, unikCo
+WROGOWIE.troll_wojownik = {
+  nazwa: 'Wojownik trolli', typ: 'wrecz', postac: 'troll_wojownik', skala: 1,
+  doswiadczenie: 20, zdrowie: 170, obrazenia: 16, szybkosc: 175, zasieg: 0, zamach: 0.45, odnowienie: 1.6,
+  specjalne: { troll: { regen: 0.04, po: 1.6 }, wlocznia: { zasieg: 270, zamach: 0.45, predkosc: 760, unik: 0.45, unikPocisk: 0.35, unikCo: 3 } },
+  dzwieki: { atak: 'assets/dzwieki/garros/rzut.ogg', trafiony: 'assets/dzwieki/garros/trafiony-2.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};
+// Szaman voodoo — trzyma dystans. Wbija totem, który leczy trolle wokół (rozbij go!), i kłuje laleczkę voodoo:
+//  bohater traci zdrowie, dopóki szaman nie oberwie albo nie zapłonie. specjalne.szaman: totem, totemCo, co, czas, obrazenia, zasieg
+WROGOWIE.troll_szaman = {
+  nazwa: 'Szaman voodoo', typ: 'dystans', postac: 'troll_szaman', skala: 1,
+  doswiadczenie: 22, zdrowie: 130, obrazenia: 0, szybkosc: 110, zasieg: 0, zamach: 1, odnowienie: 99,
+  dystans: 400,
+  specjalne: { troll: { regen: 0.03, po: 1.8 }, szaman: { totem: 'totem_troll', totemCo: 11, co: 9, czas: 3.5, obrazenia: 7, zasieg: 560, dzwiek: 'assets/dzwieki/korag/pietno.ogg' } },
+  dzwieki: { trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};
+// Totem voodoo — wbity przez szamana. Co pół sekundy leczy trolle w promieniu (podpalonych nie). Po czasie sam się rozpada.
+WROGOWIE.totem_troll = {
+  nazwa: 'Totem voodoo', typ: 'ciezki', postac: 'totem_troll', skala: 1, bezBestiariusza: true, wysokoscCiala: 150, szerokoscCiala: 50,
+  doswiadczenie: 4, zdrowie: 60, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 9, odnowienie: 99,
+  specjalne: { totemT: { leczy: 0.025, promien: 280, czas: 14 } },
+  dzwieki: { trafiony: 'assets/dzwieki/balkar/mlot.ogg', smierc: 'assets/dzwieki/balkar/uderzenie.ogg' }
+};
+// Trolle nasycone arkanami (głąb puszczy) — silniejsze, szybciej się leczą, fioletowa poświata. W Bestiariuszu jako zwykłe trolle.
+WROGOWIE.troll_lowca_n = Object.assign({}, WROGOWIE.troll_lowca, { nazwa: 'Nasycony łowca', bezBestiariusza: true, doswiadczenie: 24, zdrowie: 155, obrazenia: 15,
+  specjalne: { troll: { regen: 0.06, po: 1.4, nasycony: true }, odskok: { zasieg: 180, co: 3 }, pet: { wrog: 'rys' } } });
+WROGOWIE.troll_wojownik_n = Object.assign({}, WROGOWIE.troll_wojownik, { nazwa: 'Nasycony wojownik', bezBestiariusza: true, doswiadczenie: 26, zdrowie: 220, obrazenia: 20,
+  specjalne: { troll: { regen: 0.065, po: 1.3, nasycony: true }, wlocznia: { zasieg: 290, zamach: 0.4, predkosc: 820, unik: 0.5, unikPocisk: 0.4, unikCo: 2.6 } } });
+WROGOWIE.troll_szaman_n = Object.assign({}, WROGOWIE.troll_szaman, { nazwa: 'Nasycony szaman', bezBestiariusza: true, doswiadczenie: 28, zdrowie: 170,
+  specjalne: { troll: { regen: 0.05, po: 1.5, nasycony: true }, szaman: { totem: 'totem_troll', totemCo: 10, co: 8, czas: 3.5, obrazenia: 9, zasieg: 580, dzwiek: 'assets/dzwieki/korag/pietno.ogg' } } });

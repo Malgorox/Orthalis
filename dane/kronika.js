@@ -145,7 +145,13 @@ const KRONIKA = {
           opis: 'Wielkie miasto magów na kontynencie Katuras, daleko za morzem od Krainy Trzech Koron. Ma białe i fioletowe mury pokryte świecącymi runami, smukłe wieże z wiszącymi w powietrzu pierścieniami światła i bramę, nad którą unosi się wielki kryształ.\n\nDo Arcanonu nie wchodzi nikt bez wezwania Rady albo pieczęci władcy. Nadina i Harlan dotarli tu portalem z Nerudii, a strażnicy wpuścili ich dzięki pieczęci króla Thorvalda. W Nerudii każdy, kto ma talent do magii, trafia tu na nauki.\n\nW sercu miasta obraduje Rada. Gdzieś w jego zakamarkach stoją też zapieczętowane komnaty Malgoroxa.' },
         { id: 'katuras', nazwa: 'Katuras', podtytul: 'Drugi kontynent', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/katuras.png', obraz: '',
-          opis: 'Wielki kontynent za morzem, na wschód od ziem, na których leży Kraina Trzech Koron. Są tu góry, lasy, równiny, wielkie jeziora i wybrzeża, których żaden kartograf z Valdoru nigdy nie widział.\n\nPierwszym miejscem, do którego dotarli bohaterowie, jest Arcanon, miasto magów. Reszta Katurasu wciąż czeka na odkrycie.' }
+          opis: 'Wielki kontynent za morzem, na wschód od ziem, na których leży Kraina Trzech Koron. Są tu góry, lasy, równiny, wielkie jeziora i wybrzeża, których żaden kartograf z Valdoru nigdy nie widział.\n\nPierwszym miejscem, do którego dotarli bohaterowie, jest Arcanon, miasto magów. Reszta Katurasu wciąż czeka na odkrycie.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-2', tekst: '## Północna Puszcza\n\nNa północ od Arcanonu ciągnie się prastara puszcza leśnych trolli. Magowie z Arcanonu omijają ją z daleka.' }
+          ] },
+        { id: 'puszcza_polnocna', nazwa: 'Północna Puszcza', podtytul: 'Ziemie leśnych trolli', odblokowanie: 'krasnoludy-2',
+          ikona: 'assets/kronika/ikony/puszcza_polnocna.png', obraz: '',
+          opis: 'Prastara puszcza na północ od Arcanonu, która zajmuje dużą część Katurasu. Drzewa są tu tak stare i grube, że między korzeniami mogłaby stanąć chata, a mgła nie znika nawet w południe.\n\nTo terytorium leśnych trolli. Na drzewach wiszą kości i pióra, na korze widać odciski białych dłoni, a przy ścieżkach stoją rzeźbione totemy. Kto minie te znaki, ten wchodzi na ziemię plemienia i musi liczyć się z łukami i włóczniami.\n\nGłębiej puszcza robi się dziwna. Z pęknięć w korzeniach sączy się fioletowe światło, w powietrzu unoszą się iskry, a spod mchu wyrastają kryształy arkanów. Nadina mówi, że ktoś napoił tę ziemię arkanami, i to niedawno.' }
       ] },
 
     { id: 'postacie', nazwa: 'Postacie', opis: 'Bohaterowie, sojusznicy i wrogowie, których spotkasz na swojej drodze.',
@@ -247,7 +253,8 @@ const KRONIKA = {
             { odblokowanie: 'ludzie-10', tekst: '## Czarodziejka trzech koron\n\nPo Brennie Nadina nie wróciła do Nerudii. Gdy trzy armie stanęły pod Valdorem, poszła prosto do zamku Koraga, bo w mieście wciąż mogły być spętane żywiołaki. Od tego dnia walczy jako pełnoprawna bohaterka drużyny.\n\nNadina panuje nad wodą w każdej postaci. Lodowe odłamki zostawiają w ciele wroga chłód, który spowalnia go z każdym trafieniem, aż w końcu zamyka go w bryle lodu. Fala roztrzaskuje zamrożonych i zostawia po sobie kałuże, z których Nadina czerpie siłę. Lecząca mgła opatruje rany, a Lodowe więzienie zamraża wszystko wokół niej. Po lodzie, który sama tworzy pod stopami, sunie szybciej, niż wróg zdąży unieść broń.\n\nNa moście zamkowym, gdy otoczyła ją cała załoga Valdoru, nie cofnęła się ani o krok. A gdy Korag pojawił się na balkonie, to ona pierwsza powiedziała mu prosto w twarz, że słyszy żywiołaki uwięzione w jego zamku.' },
             { odblokowanie: 'ludzie-11', tekst: '## Uwolnione żywiołaki\n\nW najwyższej sali zamku Valdoru Nadina stanęła do walki z Koragiem sama, bo Redan i Matrox ledwo trzymali się na nogach. Korag rozdarł tam zasłonę między światami i przykuł do siebie żywiołaki wody jako tarczę. Nadina wiedziała, że zwykły cios ich nie uwolni. Zamrażała więc każdy łańcuch lodowymi odłamkami i rozbijała go, a uwolnione żywiołaki same uderzały w swojego oprawcę.\n\nPokonany Korag uciekł przez portal. Nadina powiedziała królom, że żywiołaki są wolne, a teraz pora na tego, kto od początku za tym wszystkim stał.' },
             { odblokowanie: 'ludzie-12', tekst: '## Posłanka Nerudii\n\nW Krainie Arkanicznej Nadina jako pierwsza zrozumiała, co robi zakapturzony mag, i jako jedyna odczytała znak, który po sobie zostawił: pieczęć Rady Najwyższych Magów Orthalis.\n\nNa święcie w Valdorze król Thorvald powiedział, że Nerudia ma wobec niej dług, którego nie spłaci złotem. Dał jej też najtrudniejsze zadanie: pojedzie do miasta magów jako posłanka Nerudii. Gdzie leży to miasto, Thorvald obiecał powiedzieć, gdy przyjdzie czas.' },
-            { odblokowanie: 'krasnoludy-1', tekst: '## Nauczycielka\n\nPo powrocie do Nerudii król Thorvald oddał pod opiekę Nadiny swojego syna, księcia Harlana, czarodzieja ognia. Nauczenie ucznia to jeden z kroków do tytułu Arcymaga. Harlan nie słucha, kłóci się i podpala wszystko dookoła, ale w komnatach Malgoroxa po raz pierwszy walczyli ramię w ramię.' }
+            { odblokowanie: 'krasnoludy-1', tekst: '## Nauczycielka\n\nPo powrocie do Nerudii król Thorvald oddał pod opiekę Nadiny swojego syna, księcia Harlana, czarodzieja ognia. Nauczenie ucznia to jeden z kroków do tytułu Arcymaga. Harlan nie słucha, kłóci się i podpala wszystko dookoła, ale w komnatach Malgoroxa po raz pierwszy walczyli ramię w ramię.' },
+            { odblokowanie: 'krasnoludy-2', tekst: '## Porwana\n\nW wiosce leśnych trolli Nadina zasłoniła Harlana przed sieciami i sama w nie wpadła. Zanim trolle ją zawlokły, rzuciła na ucznia niewidzialność, żeby mógł uciec. Gdzie ją zabrali, nikt nie wie. Wie to tylko Kula przewodnia.' }
           ] },
         { id: 'tomir', nazwa: 'Tomir', podtytul: 'Zwiadowca Bractwa Szarego Kruka', odblokowanie: 'ludzie-9',
           ikona: 'assets/kronika/ikony/p_tomir.png', obraz: '',
@@ -271,7 +278,10 @@ const KRONIKA = {
           opis: 'Wysoki mag w długiej, fioletowej szacie z kapturem, spod którego widać tylko ciemność i dwa fioletowe światła w miejscu oczu. Na rękawach i pasie nosi srebrne runy, a w dłoni kostur zwieńczony fioletowym kryształem. Nikt nie zna jego imienia.\n\nTo on czekał na Koraga po drugiej stronie zasłony, w Krainie Arkanicznej. Korag nazywał go mistrzem i to od niego nauczył się arkanów. Gdy Korag wrócił pokonany, mag nie okazał mu litości: wlał w niego moc pięciu żywiołów, żeby sprawdzić, ile wytrzyma ludzkie ciało.\n\nNadinę nazwał krasnoludką z Nerudii i obiecał, że jeszcze się spotkają, gdy będzie gotowa. Potem rozpłynął się w fioletowym dymie. Na ziemi zostawił znak: oko w pięcioramiennej gwieździe otoczone kręgiem run. Nadina rozpoznała w nim pieczęć Rady Najwyższych Magów Orthalis.' },
         { id: 'harlan', nazwa: 'Harlan', podtytul: 'Książę Nerudii, czarodziej ognia', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/p_harlan.png', obraz: '',
-          opis: 'Syn króla Thorvalda i książę Nerudii. Młody, krępy krasnolud o zmierzwionych jasnych włosach, w czerwonej szacie maga z zielonymi haftami. Ogień słucha go, zanim on sam zdąży pomyśleć: rzuca ognistymi pociskami, stawia ściany ognia i ściąga z nieba meteory.\n\nW Nerudii każdy, kto ma talent do magii, trafia na nauki do Arcanonu. Thorvald oddał syna pod opiekę Nadiny, bo doszły go słuchy o tym, czego dokonała w Valdorze. Harlan nie był zachwycony. Uważa, że woda nie ma czego uczyć ognia, i mówi to przy każdej okazji.\n\nJest porywczy, dumny i nie lubi rozkazów. Kiedy za długo czaruje, ogień wymyka mu się spod kontroli: rozgrzewa się do Przegrzania, a potem na chwilę się wypala. Nadina twierdzi, że to najlepsza lekcja, jakiej może mu udzielić.' },
+          opis: 'Syn króla Thorvalda i książę Nerudii. Młody, krępy krasnolud o zmierzwionych jasnych włosach, w czerwonej szacie maga z zielonymi haftami. Ogień słucha go, zanim on sam zdąży pomyśleć: rzuca ognistymi pociskami, stawia ściany ognia i ściąga z nieba meteory.\n\nW Nerudii każdy, kto ma talent do magii, trafia na nauki do Arcanonu. Thorvald oddał syna pod opiekę Nadiny, bo doszły go słuchy o tym, czego dokonała w Valdorze. Harlan nie był zachwycony. Uważa, że woda nie ma czego uczyć ognia, i mówi to przy każdej okazji.\n\nJest porywczy, dumny i nie lubi rozkazów. Kiedy za długo czaruje, ogień wymyka mu się spod kontroli: rozgrzewa się do Przegrzania, a potem na chwilę się wypala. Nadina twierdzi, że to najlepsza lekcja, jakiej może mu udzielić.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-2', tekst: '## Za szybko\n\nKula przewodnia poprowadziła Harlana i Nadinę na północ od Arcanonu, w głąb puszczy leśnych trolli. Nadina chciała iść ostrożnie. Harlan chciał iść szybko.\n\nW wiosce plemienia, otoczony przez trolle, rzucił się za kulą, choć Nadina kazała się wycofać. Spadły sieci. Nadina odepchnęła go spod jednej i sama została schwytana. Ostatkiem sił rzuciła na niego zaklęcie niewidzialności.\n\nHarlan został sam, niewidzialny, z kulą w dłoniach. Po raz pierwszy nie miał na kogo krzyczeć.' }
+          ] },
         { id: 'malgorox', nazwa: 'Malgorox', podtytul: 'Wygnany z Rady', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/ksiega.png', obraz: '',
           opis: 'Do niedawna jeden z Piątki, pięciu najpotężniejszych magów Orthalis, którzy tworzą Radę Arcanonu. Rada usunęła go za praktyki, o których w jej sali się nie mówi.\n\nMalgorox jest mistrzem zaklęć ukrywających. Żadne zaklęcie nie potrafi go odnaleźć, a jego komnaty w Arcanonie od dnia odejścia stały zapieczętowane. Pilnował ich Twór Arkaniczny, którego zniszczyli Harlan i Nadina.\n\nRada nie chce powiedzieć, czy to on był magiem w kapturze z Krainy Arkanicznej. Nadina ma jednak własne podejrzenia.' }
@@ -287,7 +297,10 @@ const KRONIKA = {
           opis: 'Cztery kamienne tablice odnalezione pół wieku temu przez krasnoludzkich archeologów pod stolicą Nerudii. Na każdej wyryto symbol jednego żywiołu: górę, falę, płomień i spiralę wiatru.\n\nTablice opowiadają o czterech bóstwach, Wymiarze Żywiołów i o tym, że krasnoludy są dziećmi Matki Ziemi. Najważniejsza jest jednak ich druga część — ostrzeżenie, by nigdy nie przyzywać tych sił ani z nimi nie rozmawiać.\n\nSekta Dzieci Ziemi powołuje się na tablice, ale tę część pomija.' },
         { id: 'kula_przewodnia', nazwa: 'Kula przewodnia', podtytul: 'Ślad Malgoroxa', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/kula_przewodnia.png', obraz: '',
-          opis: 'Kula arkanicznej mocy, która została po zniszczeniu Tworu Arkanicznego w komnatach Malgoroxa. Świeci łagodnym fioletowym światłem, a wokół niej krążą drobne runy.\n\nMag Brom z Rady wyjaśnił, że Malgorox tworzył takie kule, by odnajdywać drogę do swoich kryjówek. Kula zawsze prowadzi do tego, kto ją stworzył. Rada kazała Harlanowi i Nadinie iść za nią.' }
+          opis: 'Kula arkanicznej mocy, która została po zniszczeniu Tworu Arkanicznego w komnatach Malgoroxa. Świeci łagodnym fioletowym światłem, a wokół niej krążą drobne runy.\n\nMag Brom z Rady wyjaśnił, że Malgorox tworzył takie kule, by odnajdywać drogę do swoich kryjówek. Kula zawsze prowadzi do tego, kto ją stworzył. Rada kazała Harlanowi i Nadinie iść za nią.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-2', tekst: '## Mapa, która świeci\n\nKula poprowadziła bohaterów na północ, prosto w ziemie leśnych trolli, nasyconych arkanami. Gdy trolle porwały Nadinę, kula została przy Harlanie. Teraz jest jego jedyną mapą.' }
+          ] }
       ] },
 
     { id: 'frakcje', nazwa: 'Frakcje', opis: 'Bractwa, bandy i tajne organizacje, które pociągają za sznurki na Orthalis.',
@@ -317,7 +330,10 @@ const KRONIKA = {
           opis: 'Najpotężniejsi czarodzieje, jacy żyją w Orthalis. Według starych ksiąg z Nerudii Rada ma pilnować równowagi arkanów i pięciu szkół magii, a jej siedzibą jest miasto magów. Jego położenie zna niewielu.\n\nJej pieczęć to oko w pięcioramiennej gwieździe otoczone kręgiem run. Ten sam znak zostawił w Krainie Arkanicznej zakapturzony mag, mistrz Koraga. Nadina uważa, że ktoś z Rady zdradził albo że Rada nie jest tym, czym się wydaje. Król Thorvald postanowił wysłać ją do miasta magów jako posłankę Nerudii.',
           dodatki: [
             { odblokowanie: 'krasnoludy-1', tekst: '## Piątka i pusty fotel\n\nW sali Rady w Arcanonie Nadina stanęła przed czwórką magów: siwobrodym Aldrikiem, surową Seraphine z księgą gwiazd, chłodnym Vaelem i krasnoludem Bromem z kryształem w dłoniach. Wyjaśnili, że znak z Krainy Arkanicznej to pieczęć Piątki, a piąty fotel stoi pusty od niedawna. Rada usunęła z niego Malgoroxa za mroczne praktyki. O szczegółach nie chcieli mówić.' }
-          ] }
+          ] },
+        { id: 'lesne_trolle', nazwa: 'Leśne trolle', podtytul: 'Plemiona z puszczy Katuras', odblokowanie: 'krasnoludy-2',
+          ikona: 'assets/kronika/ikony/lesne_trolle.png', obraz: '',
+          opis: 'Trolle żyją w różnych zakątkach Orthalis, ale nigdy nie zbudowały królestwa ani imperium. Żyją w wielkich plemionach, każde na swoim terytorium. Na pierwszy rzut oka wyglądają na prymitywną rasę: chodzą w skórach, polują z łukami i włóczniami, mieszkają w chatach na drzewach.\n\nTo złudzenie. Trolle są wysokie, smukłe i szybkie, a do tego bardzo terytorialne. Każdego, kto bez pozwolenia wejdzie na ich ziemię, traktują jak zwierzynę. Polują razem z oswojonymi zwierzętami, najczęściej z rysiami.\n\nWierzą w voodoo i w duchy przodków, a plemieniem kierują szamani. Ich totemy leczą wojowników, a laleczki potrafią ranić z daleka.\n\n## Regeneracja\n\nRany trolli zrastają się same, jeśli nikt ich przez chwilę nie bije. Ogień jest jedyną rzeczą, która to powstrzymuje.\n\n## Nasyceni arkanami\n\nPlemię z Północnej Puszczy jest inne niż wszystkie. Jego wojownicy mają fioletowe żyły i świecące oczy, biją mocniej i leczą się szybciej. Ktoś napoił ich arkanami. Trolle nie znają tej magii same z siebie.' }
       ] }
   ],
 
@@ -341,15 +357,29 @@ const KRONIKA = {
     obraz: 'assets/kronika/mapa-swiata.jpg', nazwa: 'Orthalis',
     opis: 'Świat Orthalis. Na zachodzie leży kontynent z Krainą Trzech Koron, za morzem na wschodzie wielki Katuras. Kliknij miejsce, aby dowiedzieć się więcej.',
     region: { nazwa: 'Kraina Trzech Koron' },
-    misje: { 'krasnoludy-1': 'Arcanon' },
+    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras' },
     kontynenty: [
       { id: 'pierwszy', nazwa: 'Pierwszy kontynent', obszar: [[2, 5], [52, 3], [55, 30], [50, 50], [38, 62], [20, 72], [2, 72]] },
       { id: 'katuras', nazwa: 'Katuras', odblokowanie: 'krasnoludy-1', obszar: [[56, 12], [100, 4], [100, 100], [35, 100], [36, 72], [41, 55], [52, 46], [56, 30]] }
     ],
     punkty: [
       { nazwa: 'Kraina Trzech Koron', x: 25, y: 34, region: true, opis: 'Ziemie Valdoru, Kazoranu i Nerudii. Tu rozegrała się Kampania Ludzi.' },
-      { nazwa: 'Arcanon', x: 65, y: 42, widoczny: 'ludzie-12', opis: 'Miasto magów na kontynencie Katuras. Siedziba Rady, do której należała kiedyś Piątka najpotężniejszych magów Orthalis.', wpis: 'arcanon' }
+      { nazwa: 'Katuras', x: 68, y: 42, widoczny: 'ludzie-12', region: 'katuras', opis: 'Wielki kontynent za morzem na wschodzie. Na nim leży Arcanon, miasto magów, a na północ od niego prastara puszcza leśnych trolli.' }
     ]
+  },
+  // Mapy regionów (oprócz Krainy Trzech Koron). Punkt mapy świata z polem region: 'id' otwiera mapę stąd.
+  regiony: {
+    katuras: {
+      obraz: 'assets/kronika/mapa-katuras.jpg', nazwa: 'Katuras',
+      opis: 'Katuras — wielki kontynent za morzem, na wschód od Krainy Trzech Koron. Kartografowie Arcanonu znają tylko jego skrawki.',
+      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza' },
+      punkty: [
+        { nazwa: 'Arcanon', typ: 'krolestwo', x: 45.2, y: 57.5, odblokowanie: 'krasnoludy-1', wpis: 'arcanon',
+          opis: 'Miasto magów i siedziba Rady. Białe i fioletowe mury, wieże z pierścieniami światła i brama, nad którą unosi się kryształ.' },
+        { nazwa: 'Północna Puszcza', typ: 'miejsce', x: 53.6, y: 33.5, odblokowanie: 'krasnoludy-2', wpis: 'puszcza_polnocna',
+          opis: 'Prastara puszcza na północ od Arcanonu, terytorium leśnych trolli. W jej sercu leży wioska plemienia napojonego arkanami.' }
+      ]
+    }
   },
   mapa: {
     obraz: 'assets/kronika/mapa.jpg',
