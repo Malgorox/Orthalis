@@ -81,7 +81,7 @@ function liniaFx(L) { if (!L || !G) return; const o = [L[2], L[3]].find(x => x &
   if (o.ukryj) for (const n of G.npc) if (o.ukryj.includes(n.postac)) n.ukryty = true;
   if (o.wstrzas) shake(o.wstrzas); if (o.blysk) G.fx.push({ k: 'flash', t: 0, d: .5, col: o.blysk });
   if (o.bossZnika && G.boss) { G.boss.znika11 = 0; burst(G.boss.x, G.boss.y - 90, 40, '#b07cff', 300, .8, 5); }
-  rozplyw12(o); porwanieFx(o); if (o.portal && G.portal) G.portal.on = 1; if (o.przedmiot && G.przedmiot) G.przedmiot.on = 1; }
+  rozplyw12(o); porwanieFx(o); linia3(o); if (o.portal && G.portal) G.portal.on = 1; if (o.przedmiot && G.przedmiot) G.przedmiot.on = 1; }
 
 /* ---------- wilk (rysowany kodem) ---------- */
 const OUT = '#170f0a';
@@ -867,6 +867,7 @@ function specjalWroga(e, dt) {
   const d = e.def, S = d.spec, p = G.p; if (e.wyskokT > 0) e.wyskokT -= dt; if (e.blokT > 0) e.blokT -= dt; if (e.oslT > 0) { e.oslT -= dt; if (e.oslT <= 0) e.oslona = 0; }
   if (S.krysztal) { e.vx = 0; e.face = 1; return true; }
   if (S.odbicie) { e.vx = 0; e.face = Math.sign(p.x - e.x) || e.face; if (e.t > (S.odbicie.czas || 9)) { e.dead = true; burst(e.x, e.y - e.h / 2, 24, '#7fe0ff', 260, .5, 4); } return true; }
+  if (specjalWroga3(e, dt, S, d, p)) return true;
   if (specjalWroga7(e, dt, S, d, p)) return true;
   if (specjalWroga8(e, dt, S, d, p)) return true;
   if (specjalWroga10(e, dt, S, d, p)) return true;
@@ -1055,7 +1056,7 @@ function rysuj10Gora(c) {
 }
 
 // --- żołnierze Koraga: dobosz, sieciarz, pieczętnik, psiarz i ogary, sztandar ---
-function klatka10(e, R) { const KT = klatkaT(e, R); if (KT) return KT; const K11 = klatka11w(e, R); if (K11) return K11; const ma = n => ileKlatek(R, n) > 0, S = e.def.spec || {};
+function klatka10(e, R) { const K3 = klatka3(e, R); if (K3) return K3; const KT = klatkaT(e, R); if (KT) return KT; const K11 = klatka11w(e, R); if (K11) return K11; const ma = n => ileKlatek(R, n) > 0, S = e.def.spec || {};
   if (S.ogar) { if (e.state === 'skokP' && ma('skok')) return ['skok', 0]; if (e.ucieka10 && ma('ucieka')) return ['ucieka', Math.floor(e.walk * .8)]; }
   if (S.beben) { if (e.state === 'bebni') return ['bebni', Math.floor(e.t * 5)]; if (e.state === 'uciekaB' || e.ucieka10) return ['ucieka', Math.floor(e.walk * 1.1)]; }
   if (S.siec) { if (e.state === 'siecZ') return ['siecZamach', 0]; if (e.state === 'siecR') return ['siecRzut', 0]; }
@@ -1393,8 +1394,9 @@ function klatkaT(e, R) { const S = e.def.spec || {};
   return null; }
 function poSmierciT(e, S) {
   if (S.pet) (e.pety || []).forEach(q => { if (q.dead) return; q.doping = 99; q.dopingMn = 1.4; q.szalT = 1; if (q.czai) { q.czai = 0; q.pod = false; q.state = 'skokP'; q.t = 0; q.wyskoczyl = 0; q.trafil = 0; } text(q.x, q.y - q.h - 12, 'Szał!', '#ff8a6a', 14); });
-  if (S.szaman && G.laleczka && G.laleczka.e === e) G.laleczka = null; }
-function initT() { G.laleczka = null; G.porw = null; G.kulaP = null; G.regInfo = 0; }
+  if (S.szaman && G.laleczka && G.laleczka.e === e) G.laleczka = null;
+  if (S.troll || S.pochodnia) odblokuj(e.type); }
+function initT() { init3(); G.laleczka = null; G.porw = null; G.kulaP = null; G.regInfo = 0; }
 function aktualizujT(dt) { const p = G.p;
   for (const e of G.enemies) { if (e.dead) continue; const S0 = e.def.spec || {}; if (S0.wlocznia && e.inv > 0 && e.state !== 'unikW') e.inv = 0; if (S0.zasadzka && e.pod && !e.czai) e.pod = false; const T = S0.troll; if (!T) continue;
     if (e._hp != null && e.hp < e._hp - .01) e.ostTraf = G.t;
@@ -1448,6 +1450,71 @@ function porwanieFx(o) { const P = G.porw; if (!P) return; const p = G.p, N = G.
   if (o.niewidzialnosc) { p.niew = 9999; G.fx.push({ k: 'flash', t: 0, d: .4, col: '170,220,255' }); burst(p.x, p.y - 60, 40, '#bfefff', 300, .8, 4); if (N) { N.stan = 'kleczy'; for (let i = 0; i < 24; i++) G.parts.push({ x: N.x + rnd(-10, 10), y: N.y - rnd(40, 90), vx: (p.x - N.x) * rnd(1, 2), vy: rnd(-40, 40), life: .6, max: .6, col: '#bfefff', size: 3, grav: 0 }); } }
   if (o.wloka) { const zyw = G.enemies.filter(e => !e.dead && !e.def.wolf && (e.def.spec || {}).troll).sort((a, b) => Math.abs(a.x - (N ? N.x : p.x)) - Math.abs(b.x - (N ? N.x : p.x))); P.wloka = { t: 0, ciagna: zyw.slice(0, 2) }; }
   if (o.rozglad) P.rozglad = { t: 0 }; }
+/* ===================== KAMPANIA KRASNOLUDÓW 3: Krąg szamanów =====================
+   M.skradanka { powrot, alarm } (pole etapu) — bohater jest niewidzialny; trolle patrolują i go nie widzą.
+     Atak z ukrycia zadaje podwójne obrażenia i odsłania bohatera; po `powrot` s bez walki znów znika.
+   specjalne.pochodnia { promien, co } — Tropiciel: światło pochodni odsłania niewidzialnego bohatera i podnosi alarm (róg)
+   M.tlo.noc — przyciemnienie tła (noc), 0–1
+   Boss z polem klatkiNO (Nadina opętana): kapituluje = przy jakiej części zdrowia walka się kończy (np. 0.1);
+     atak 'mglaNO' { leczy, czas } — lecząca mgła (nie leczy, gdy boss płonie)
+   Linie dialogu: { wysysa: ['troll_szaman'], do: 'makako' } — fioletowe smugi mocy od szamanów do Makako (szamani padają)
+                  { przelew: ['makako', 'nadina'] } — promień mocy od pierwszej postaci do drugiej
+                  { zamien: ['nadina', 'nadina_opetana'] } — pierwsza postać znika, w jej miejscu pojawia się druga */
+function nocTlo(c) { const n = M.tlo && M.tlo.noc; if (!n) return; c.fillStyle = `rgba(8,12,34,${n})`; c.fillRect(-20, -20, W + 40, H + 40); }
+function specjalWroga3(e, dt, S, d, p) { const dx = p.x - e.x, adx = Math.abs(dx);
+  if (S.pochodnia) { const Pc = S.pochodnia, ukryty = p.niew > 0;
+    if (e.state === 'alarmT') { e.vx = 0; e.face = Math.sign(dx) || e.face; if (e.t > 1.1) { e.state = 'move'; e.t = 0; e.cd = Math.min(e.cd, .4); } return true; }
+    if (e.state === 'rozgladaT') { e.vx = 0; if (e.t > 1.3) { e.state = 'move'; e.t = 0; e.rozT = (Pc.co || 5) * rnd(.8, 1.3); } }
+    const R = (Pc.promien || 170) * (e.state === 'rozgladaT' ? 1.35 : 1);
+    if (ukryty && !p.dead && adx < R && (dx * e.face > -50 || e.state === 'rozgladaT') && Math.abs(p.y - e.y) < 170 && G.stan === 'gra') { p.niew = 0; e.state = 'alarmT'; e.t = 0; e.vx = 0; e.face = Math.sign(dx) || e.face; if (G.skr) G.skr.cisza = -(M.skradanka.alarm || 5);
+      text(e.x, e.y - e.h - 24, 'Alarm!', '#ffb04a', 18); text(p.x, p.y - p.h - 30, 'Widzą cię!', '#ff8a6a', 15); graj(Pc.dzwiek, 'roar'); shake(4); return true; }
+    if (e.state === 'rozgladaT') return true;
+    if (ukryty && e.state === 'move') { e.rozT = (e.rozT == null ? rnd(2, 4) : e.rozT) - dt; if (e.rozT <= 0) { e.state = 'rozgladaT'; e.t = 0; e.vx = 0; return true; } } }
+  // patrol: póki bohater jest niewidzialny, trolle chodzą tam i z powrotem wokół swojego miejsca
+  if (M.skradanka && p.niew > 0 && e.state === 'move' && !e.isBoss && !S.totemT && !e.czai) { e.dom = e.dom == null ? e.x : e.dom; e.pdir = e.pdir || (Math.random() < .5 ? -1 : 1); e.postT = (e.postT || 0) - dt;
+    if (e.postT > -1.6 && e.postT < 0) { e.vx = 0; } else { if (e.postT <= -1.6) e.postT = rnd(2.5, 5); e.vx = e.pdir * Math.max(55, d.spd * .32); if (Math.abs(e.x + e.vx * dt - e.dom) > (S.patrol || 150)) { e.pdir = -Math.sign(e.x - e.dom) || -e.pdir; e.vx = e.pdir * Math.abs(e.vx); } }
+    e.x += e.vx * dt; if (Math.abs(e.vx) > 5) { e.face = Math.sign(e.vx); e.walk += dt * Math.abs(e.vx) / (d.wolf ? 22 : 30); } if (!d.wolf) animujWroga(e, dt); return true; }
+  return false; }
+function klatka3(e, R) { const S = e.def.spec || {}; if (S.pochodnia) { if (e.state === 'alarmT') return ['alarm', 0]; if (e.state === 'rozgladaT') return ['rozglada', 0]; } return null; }
+function aktualizuj3(dt) { const p = G.p, Sk = M.skradanka;
+  if (Sk && G.stan === 'gra' && !p.dead) { const R = G.skr || (G.skr = { cisza: 99, bylUkryty: false, hp: p.hp });
+    if (p.niew > 0) { p.niew = 99; R.bylUkryty = true; }
+    else { if (R.bylUkryty) { R.bylUkryty = false; if (R.cisza > 0) R.cisza = 0; }
+      const walka = p.hp < R.hp - .5 || (p.akcja && p.akcja.t < .1) || G.enemies.some(e => !e.dead && Math.abs(e.x - p.x) < 380 && ['wind', 'strike', 'zamachW', 'pchniecieW', 'alarmT', 'skokP'].includes(e.state));
+      if (walka) R.cisza = Math.min(R.cisza, 0); R.cisza += dt;
+      if (R.cisza >= (Sk.powrot || 4)) { p.niew = 99; R.bylUkryty = true; burst(p.x, p.y - 60, 26, '#bfefff', 220, .6, 3); text(p.x, p.y - p.h - 30, 'Znów niewidzialny', '#bfefff', 15); } }
+    R.hp = p.hp; }
+  if (!Sk && G.skr) G.skr = null;
+  const b = G.boss, B = b && BOSS(); if (b && B && B.kapituluje && b.stan === 'walka' && b.hp <= b.max * B.kapituluje) { b.hp = Math.ceil(b.max * B.kapituluje); G.mglaNO = null; bossPokonany(b); }
+  if (b && B && B.klatkiNO && b.stan === 'pokonany') { b.y += (GROUND - b.y) * Math.min(1, dt * 4); }
+  const Mg = G.mglaNO; if (Mg && b) { Mg.t += dt; Mg.tick -= dt; if (Mg.tick <= 0) { Mg.tick = .5; if (!(b.plonT > 0)) { const ile = Math.round(b.max * (Mg.leczy || .012)); b.hp = Math.min(b.max, b.hp + ile); text(b.x, b.y - b.h - 20, '+' + ile, '#9fe8ff', 13); } else if (!Mg.info) { Mg.info = 1; text(b.x, b.y - b.h - 34, 'Ogień rozwiewa mgłę!', '#ffb36a', 15); } } if (Mg.t > Mg.czas || b.stan !== 'walka') G.mglaNO = null; }
+  for (const s of (G.smugi3 || [])) s.t += dt; G.smugi3 = (G.smugi3 || []).filter(s => s.t < s.d); }
+function rysuj3Ziemia(c) { const p = G.p;
+  for (const e of G.enemies) if (!e.dead && (e.def.spec || {}).pochodnia) { const R = (e.def.spec.pochodnia.promien || 170) * (e.state === 'rozgladaT' ? 1.35 : 1), fl = .85 + .15 * Math.sin(G.t * 13 + e.x);
+    c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(e.x + e.face * 30, e.y - 110, 10, e.x + e.face * 30, e.y - 90, R * 1.1); g.addColorStop(0, `rgba(255,170,60,${.32 * fl})`); g.addColorStop(.6, `rgba(255,120,30,${.12 * fl})`); g.addColorStop(1, 'rgba(255,100,20,0)'); c.fillStyle = g; c.beginPath(); c.arc(e.x + e.face * 30, e.y - 90, R * 1.1, 0, 7); c.fill();
+    c.strokeStyle = `rgba(255,190,90,${.35 * fl})`; c.setLineDash([8, 8]); c.lineWidth = 2; c.beginPath(); c.ellipse(e.x, GROUND - 2, R, 12, 0, 0, 7); c.stroke(); c.setLineDash([]); c.restore(); }
+  const Mg = G.mglaNO, b = G.boss; if (Mg && b) { const a = clamp(Math.min(Mg.t / .4, (Mg.czas - Mg.t) / .5), 0, 1); c.save(); c.globalAlpha = .5 * a; glow(c, b.x, b.y - b.h * .4, 150, b.plonT > 0 ? 'rgba(255,160,90,.35)' : 'rgba(150,220,255,.45)'); c.restore(); } }
+function rysuj3Gora(c) {
+  for (const s of (G.smugi3 || [])) { const A = s.A || G.npc.find(n => n.postac === s.z && !n.ukryty), Bn = G.npc.find(n => n.postac === s.do && !n.ukryty) || G.npc.find(n => n.postac === s.do); if (!A || !Bn) continue; const k = s.t / s.d, a = Math.sin(Math.min(1, k) * Math.PI);
+    const x1 = A.x, y1 = A.y - 80, x2 = Bn.x, y2 = Bn.y - 100; c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(200,130,255,${.75 * a})`; c.lineWidth = s.gruby ? 9 + 3 * Math.sin(G.t * 30) : 4 + 2 * Math.sin(G.t * 25 + x1); c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2, Math.min(y1, y2) - 90 - 20 * Math.sin(G.t * 4 + x1), x2, y2); c.stroke(); glow(c, x2, y2, s.gruby ? 70 : 40, `rgba(200,130,255,${.35 * a})`); c.restore();
+    if (Math.random() < .5) { const u = Math.random(); G.parts.push({ x: lerp(x1, x2, u), y: lerp(y1, y2, u) - Math.sin(u * Math.PI) * 90, vx: rnd(-20, 20), vy: rnd(-20, 20), life: .5, max: .5, col: '#d6a8ff', size: 3, grav: 0 }); } } }
+function linia3(o) {
+  if (o.wysysa) { G.smugi3 = G.smugi3 || []; for (const n of G.npc) if (o.wysysa.includes(n.postac) && !n.ukryty) { G.smugi3.push({ z: n.postac, do: o.do, t: 0, d: 2.4, zn: n }); } const zr = G.npc.filter(n => o.wysysa.includes(n.postac) && !n.ukryty);
+    zr.forEach((n, i) => { G.smugi3[G.smugi3.length - zr.length + i].A = n; setTimeout(() => { if (!G) return; n.klatka = 'smierc'; n.razT = G.t; burst(n.x, n.y - 60, 16, '#c89bff', 200, .5, 3); }, 1500 + i * 250); }); }
+  if (o.przelew) { G.smugi3 = G.smugi3 || []; G.smugi3.push({ z: o.przelew[0], do: o.przelew[1], t: 0, d: 2.6, gruby: 1 }); shake(6); G.fx.push({ k: 'flash', t: 0, d: .35, col: '200,140,255' }); }
+  if (o.zamien) { const [a, bN] = o.zamien, A = G.npc.find(n => n.postac === a && !n.ukryty), Bn = G.npc.find(n => n.postac === bN); if (A && Bn) { A.ukryty = true; Bn.ukryty = false; Bn.x = A.x; burst(A.x, A.y - 70, 40, '#c89bff', 300, .8, 4); shake(8); } } }
+function klatkaNO(b) { const n = b.act && b.act.n;
+  if (b.stan === 'pokonany') return ['kleczy', 0];
+  if (n === 'salwa' || n === 'banki') return ['czar', 0];
+  if (n === 'fala' || n === 'przyplyw') return ['fala', 0];
+  if (n === 'runa' || n === 'mglaNO') return ['wiezienie', 0];
+  if (n === 'promien' || n === 'wir') return ['promien', 0];
+  if (b.flash > 0) return ['trafiona', 0];
+  return ['lewituje', Math.floor(G.t * 3) % 2]; }
+const AI3 = {
+  mglaNO(b, a, dt, p, A) { b.vx = 0; if (!a.go) { a.go = 1; G.mglaNO = { t: 0, czas: A.czas || 4, tick: .3, leczy: A.leczy || .012 }; text(b.x, b.y - b.h - 30, 'Lecząca mgła! Podpal ją!', '#9fe8ff', 15); graj(A.dzwiek, 'splash'); } return a.t > .9; }
+};
+function init3() { G.skr = null; G.mglaNO = null; G.smugi3 = []; if (!AI.mglaNO) Object.assign(AI, AI3); }
 function faza12(b, F) { if (!BOSS().klatki12) return; G.drops.push({ x: b.x, y: Math.min(b.y, GROUND) - 60, vy: -320, vx: rnd(-80, 80), t: 0 }); G.kula12 = null; G.filary = []; G.lawy = []; G.wiatr = null; G.przyplyw = null; b.naZiemi = 0; b.cd12 = {}; }
 // linia dialogu { rozplyw: ['mag'] } — postać rozpływa się w fioletowym dymie
 function rozplyw12(o) { if (o.obroc) for (const n of G.npc) if (o.obroc.includes(n.postac)) n.face = -n.face; if (!o.rozplyw) return; for (const n of G.npc) if (o.rozplyw.includes(n.postac) && !n.ukryty) { n.ukryty = true; burst(n.x, n.y - 100, 46, '#b07cff', 300, .9, 5); G.fx.push({ k: 'ring', x: n.x, y: n.y - 4, r: 10, R: 220, t: 0, d: .6, col: '190,130,255', flat: 1 }); } }
@@ -2129,7 +2196,7 @@ function aktualizujReszte(dt) {
   for (const f of (G.fale || [])) { f.t += dt; f.x += f.dir * f.v * dt; if (Math.random() < .9) G.parts.push({ x: f.x, y: GROUND - 4, vx: rnd(-40, 40), vy: rnd(-260, -120), life: .45, max: .45, col: f.kolor ? (Math.random() < .6 ? f.kolor : '#ffb0a0') : (Math.random() < .5 ? '#cfc6b8' : '#6a5a4a'), size: rnd(3, 6), grav: 900 });
     if (!f.hit && Math.abs(p.x - f.x) < 34 && p.y > GROUND - 28 && !p.dead) { f.hit = 1; if (ranRedan(f.dmg, f.x - f.dir * 10, { nieblok: 1 }) && f.ogl) ogluszRedana(f.ogl); }
     if (G.arena && (f.x < G.arena[0] || f.x > G.arena[1])) f.t = 99; } if (G.fale) G.fale = G.fale.filter(f => f.t < 5);
-  aktualizujTowarzysza(dt); zTow2(() => aktualizujTowarzysza(dt)); aktualizujTrucizny(dt); aktualizujH(dt); aktualizujK(dt); aktualizujT(dt); aktualizujZew(dt);
+  aktualizujTowarzysza(dt); zTow2(() => aktualizujTowarzysza(dt)); aktualizujTrucizny(dt); aktualizujH(dt); aktualizujK(dt); aktualizujT(dt); aktualizuj3(dt); aktualizujZew(dt);
   for (const k of (G.korzenie || [])) { k.t += dt; if (k.t >= k.war && !k.wyr) { k.wyr = 1; burst(k.x, GROUND, 12, '#2a2a1a', 220, .5, 3, 500); shake(3); if (k.dmg && Math.abs(p.x - k.x) < 48 && p.y > GROUND - 70 && !p.dead) ranRedan(k.dmg, k.x, { nieblok: 1 }); } }
   if (G.korzenie) G.korzenie = G.korzenie.filter(k => k.t < k.war + (k.trzyma || .55));
   if (G.kaluze) { for (const q of G.kaluze) q.t += dt; G.kaluze = G.kaluze.filter(q => q.t < q.czas); }
@@ -2256,6 +2323,7 @@ function klatkaBossa(b) { const w = klatkaBossa0(b), Z = (fazaBossa(b) || {}).kl
 function klatkaBossa0(b) {
   if (BOSS().klatki12) return klatka12(b);
   if (BOSS().klatkiTwor) return klatkaTwor(b);
+  if (BOSS().klatkiNO) return klatkaNO(b);
   if (BOSS().klatki11) return klatka11(b);
   const R = BOSS().postac, ma = n => ileKlatek(R, n) > 0, ile = n => ileKlatek(R, n), a = b.act, n = a && a.n;
   if (b.stan === 'pokonany') { if (BOSS().dzialo) { const S = G.scena; if (!S || S.i < (BOSS().dzialo.upadaPoLinii || 3)) return ['smierc', 0]; b.upT = (b.upT || 0); return ['smierc', Math.min(ile('smierc') - 1, 1 + Math.floor(b.upT / .3))]; } return ['smierc', Math.min(ile('smierc') - 1, Math.floor(b.t / .3))]; }
@@ -2486,7 +2554,7 @@ function rysuj(dt) {
   const c = ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, cv.width, cv.height);
   c.setTransform(K, 0, 0, K, OX, OY); c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip();
   const sh = G.shake > 0 ? [rnd(-G.shake, G.shake), rnd(-G.shake, G.shake)] : [0, 0];
-  c.save(); c.translate(sh[0] * .4, sh[1] * .4); rysujTlo(c, G.camX, G.t); rysujBitwe(c); c.restore();
+  c.save(); c.translate(sh[0] * .4, sh[1] * .4); rysujTlo(c, G.camX, G.t); nocTlo(c); rysujBitwe(c); c.restore();
   c.save(); c.translate(-G.camX + sh[0], sh[1]);
   if (G.arena) [G.arena[0], G.arena[1]].forEach(x => { const g = c.createLinearGradient(x - 20, 0, x + 20, 0); g.addColorStop(0, 'rgba(255,190,90,0)'); g.addColorStop(.5, 'rgba(255,190,90,.35)'); g.addColorStop(1, 'rgba(255,190,90,0)'); c.fillStyle = g; c.fillRect(x - 20, GROUND - 220, 40, 220); });
   rysujPlatformy(c);
@@ -2499,7 +2567,7 @@ function rysuj(dt) {
     for (let i = 0; i < 5; i++) { c.strokeStyle = `rgba(${PK[3]},${.55 - i * .08})`; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 30 + i * 16, P.t * (2 + i * .4) + i, P.t * (2 + i * .4) + i + 3.6); c.stroke(); } c.restore();
     if (Math.random() < .5) G.parts.push({ x: P.x + rnd(-60, 60), y: fy + rnd(-90, 90), vx: rnd(-20, 20), vy: rnd(-50, -10), life: 1, max: 1, col: Math.random() < .5 ? PK[4] : PK[5], size: 2.5, grav: 0 }); }
   if (G.przedmiot && G.przedmiot.on) { const Pq = G.przedmiot, im = obraz(Pq.obraz); Pq.t += 1 / 60; if (im) { const px = G.p.x + G.p.face * 48, py = (G.podlogaSceny || GROUND) - 150 + Math.sin(Pq.t * 2.5) * 6, w = im.naturalWidth * Pq.skala, h = im.naturalHeight * Pq.skala; glow(c, px, py - h * .35, 50, 'rgba(170,230,255,.45)'); c.globalAlpha = Math.min(1, Pq.t * 1.5); c.drawImage(im, px - w / 2, py - h / 2, w, h); c.globalAlpha = 1; } }
-  rysujOltarz(c); rysujZywioly(c); rysuj10Ziemia(c); rysuj11Ziemia(c); rysuj12Ziemia(c); rysujHZiemia(c); rysujKZiemia(c); rysujTZiemia(c);
+  rysujOltarz(c); rysujZywioly(c); rysuj10Ziemia(c); rysuj11Ziemia(c); rysuj12Ziemia(c); rysujHZiemia(c); rysujKZiemia(c); rysujTZiemia(c); rysuj3Ziemia(c);
   for (const q of (G.kaluze || [])) { const a = clamp(Math.min(q.t / .3, (q.czas - q.t) / 1), 0, 1); rysujDoWys(c, q.rig || 'meduza', 'kaluza', 0, q.x, GROUND + 8, (q.szer || 55) * .32, 1, .8 * a); }
   for (const n of G.npc) { if (n.ukryty) continue; if (maKlatki(n.postac)) { const PN = POSTACIE[n.postac], idzie = Math.abs(n.vx) > 10 && PN.klatki.chod; const st = idzie ? 'chod' : (n.klatka && PN.klatki[n.klatka] ? n.klatka : 'stoi'); if (PN.cien !== false && !n.bezCienia) cien(n.x, n.y, 34 * (PN.cienSkala || 1));
       const iR = n.razT != null ? Math.min([].concat(PN.klatki[st]).length - 1, Math.floor((G.t - n.razT) * (PN.tempoRaz || 4))) : null;
@@ -2538,7 +2606,7 @@ function rysuj(dt) {
   if (p.ogl > 0) for (let i = 0; i < 4; i++) { const a = G.t * 6 + i * 1.57; c.fillStyle = '#ffd34a'; c.beginPath(); c.arc(p.x + Math.cos(a) * 22, p.y - 150 + Math.sin(a) * 6, 4, 0, 7); c.fill(); }
   rysujSlady(c, p, G.t);
   for (const q of G.projs) rysujPocisk(c, q);
-  rysuj10Gora(c); rysuj11Gora(c); rysuj12Gora(c); rysujHGora(c); rysujKGora(c); rysujTGora(c);
+  rysuj10Gora(c); rysuj11Gora(c); rysuj12Gora(c); rysujHGora(c); rysujKGora(c); rysujTGora(c); rysuj3Gora(c);
   for (const f of (G.fale || [])) if (f.obraz) rysujDoWys(c, 'rekwizyty', f.obraz, 0, f.x, GROUND + 8, 95, f.dir < 0 ? 1 : -1, .95);
   for (const f of (G.fale || [])) if (f.kolor) { c.save(); c.globalAlpha = .85; c.strokeStyle = f.kolor; c.lineWidth = 8; c.shadowColor = f.kolor; c.shadowBlur = 18; c.beginPath(); c.arc(f.x - f.dir * 36, GROUND - 6, 56, f.dir > 0 ? -1.3 : Math.PI + 1.3 - 2.2, f.dir > 0 ? .1 : Math.PI + 1.2, false); c.stroke(); c.restore(); }
   for (const f of G.fx) if (f.k === 'wybuch') { const P = POSTACIE.wybuch; if (P) { const im = obraz(P.folder + '/' + P.klatki.wybuch[0]); const s = im ? f.R * 2.3 / im.naturalWidth : .6; c.save(); c.globalAlpha = Math.min(1, 2.2 * (1 - f.t / f.d)); rysujKlatke(c, 'wybuch', 'wybuch', f.x, f.y + 8, 1, s, { i: f.t / f.d < .35 ? 0 : 1 }); c.restore(); } else glow(c, f.x, f.y - 30, f.R, 'rgba(255,140,40,.6)'); }

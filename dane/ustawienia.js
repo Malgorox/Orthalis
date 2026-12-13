@@ -98,6 +98,8 @@ const PORTRETY = {
   'Harlan':  'assets/portrety/harlan.png',
   'Strażnik Arcanonu': 'assets/portrety/straznik-arcanonu.png',
   'Troll': 'assets/portrety/troll.png',
+  'Makako': 'assets/portrety/makako.png',
+  'Tropiciel': 'assets/portrety/troll.png',
   'Wojownik trolli': 'assets/portrety/troll.png',
   'Łowca trolli': 'assets/portrety/troll.png',
   'Aldric':  'assets/portrety/aldric.png',

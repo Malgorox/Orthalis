@@ -738,6 +738,16 @@ const POSTACIE = {
     klatki: { stoi: ['chod1.png'], chod: ['chod1.png', 'chod2.png'], zanurza: ['znika1.png'], wynurza: ['pojawia1.png'], zamach: ['chod2.png'], atak: ['atak1.png'], trafiony: ['chod2.png'], smierc: ['smierc1.png'] } },
   twor: { folder: 'assets/postacie/twor', skalaObrazkow: 0.7, patrzy: 'prawo', wysokosc: 195, skala: 1,
     klatki: { stoi: ['lot1.png', 'lot2.png'], chod: ['lot1.png', 'lot2.png'], kule: ['kule1.png', 'kule2.png'], promien: ['promien1.png'], trafiony: ['trafiony1.png', 'trafiony2.png'], smierc: ['smierc1.png'], kleczy: ['smierc1.png'] } },
+  // Kampania Krasnoludów 3: Krąg szamanów
+  makako: { folder: 'assets/postacie/makako', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png'], wysysa: ['wysysa1.png'], przelewa: ['przelewa1.png'], odchodzi: ['odchodzi1.png'], chod: ['odchodzi1.png', 'stoi1.png'] } },
+  troll_tropiciel: { folder: 'assets/postacie/troll_tropiciel', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 131, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], rozglada: ['rozglada1.png'], alarm: ['alarm1.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['trafiony1.png', 'smierc1.png'] } },
+  nadina_opetana: { folder: 'assets/postacie/nadina_opetana', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 115, skala: 1,
+    klatki: { stoi: ['lewituje1.png', 'lewituje2.png'], lewituje: ['lewituje1.png', 'lewituje2.png'], chod: ['lewituje1.png', 'lewituje2.png'], czar: ['czar1.png'], fala: ['fala1.png'], wiezienie: ['wiezienie1.png'], promien: ['promien1.png'],
+              trafiona: ['trafiona1.png'], trafiony: ['trafiona1.png'], kleczy: ['kleczy1.png'], smierc: ['kleczy1.png'] } },
+  rytual_fx: { folder: 'assets/postacie/rytual_fx', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 220, skala: 1, cien: false,
+    klatki: { stoi: ['pal.png'], pal: ['pal.png'], pal_przeciety: ['pal_przeciety.png'], krag: ['krag.png'] } },
   // Kampania Krasnoludów 2: leśne trolle z puszczy Katuras
   troll_lowca: { folder: 'assets/postacie/troll_lowca', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 135, skala: 1, pocisk: '../trolle_fx/strzala.png',
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['napina1.png'], atak: ['strzal1.png'], odskok: ['odskok1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },

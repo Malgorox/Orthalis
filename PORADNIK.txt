@@ -689,3 +689,23 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   region: 'katuras' otwiera tę mapę (region: true otwiera mapę Krainy Trzech Koron). Nowe miejsca w Katurasie dopisuj
   do regiony.katuras.punkty i regiony.katuras.misje.
 - Muzyka: Krasnoludy_2.mp3 (cała misja). Tła: puszcza-katuras, puszcza-gleboka, wioska-trolli.
+
+39. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 3: KRĄG SZAMANÓW — SKRADANKA, TROPICIEL, NADINA OPĘTANA
+- Misja krasnoludy-3 (2 etapy: Wioska nocą, Krąg szamanów). Gra się samym Harlanem.
+- Pole etapu skradanka: { powrot, alarm } — bohater jest niewidzialny, trolle chodzą tam i z powrotem i go nie widzą.
+    Atak z ukrycia zadaje podwójne obrażenia (i trafienie krytyczne), ale odsłania bohatera. Po `powrot` sekundach bez walki
+    bohater znów znika; po alarmie Tropiciela dopiero po `alarm` sekundach dłużej. Etap może nie mieć faz (fazy: []):
+    wystarczy dojść do końca, a wrogów stawia się jako wedrowcy. W następnym etapie wpisz skradanka: null.
+- tlo.noc: 0–1 — przyciemnia tło (noc). Przykład: tlo: { obraz: '...', noc: 0.5 }.
+- Wróg troll_tropiciel — specjalne.pochodnia { promien, co, dzwiek }: światło pochodni przed nim odsłania niewidzialnego
+    bohatera i podnosi alarm (róg). Co `co` sekund unosi pochodnię i rozgląda się — wtedy widzi dalej i na obie strony.
+- Boss nadina_opetana (dane/bossowie.js): klatkiNO (klatki z assets/postacie/nadina_opetana), kapituluje: 0.1
+    (przy 10% zdrowia walka się kończy, boss klęka — działa dla każdego bossa). Atak mglaNO { czas, leczy, odnowienie }:
+    lecząca mgła, która nie leczy, gdy boss płonie. Pozostałe ataki to istniejące: salwa, fala, banki, runa, promien, wir, odskok.
+- Nowe efekty linii dialogu w scenach:
+    { wysysa: ['troll_szaman'], do: 'makako' } — fioletowe smugi mocy od tych postaci do drugiej; po chwili padają
+    { przelew: ['makako', 'nadina'] } — gruby promień mocy od pierwszej postaci do drugiej
+    { zamien: ['nadina', 'nadina_opetana'] } — pierwsza postać znika, w jej miejscu pojawia się druga (dodana do sceny z ukryty: true)
+- Postacie do scen: makako (stoi, mowi, wysysa, przelewa, odchodzi), rytual_fx (pal, pal_przeciety, krag).
+- Muzyka: Krasnoludy_3.mp3 (skradanka). Walka z Nadiną gra na razie Krasnoludy_1_2.mp3 — po wrzuceniu Krasnoludy_3_2.mp3
+  zmień muzykaBoss w dane/misje/krasnoludy-3.js (etap II i pole na górze pliku).

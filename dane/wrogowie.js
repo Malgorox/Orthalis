@@ -493,3 +493,14 @@ WROGOWIE.troll_wojownik_n = Object.assign({}, WROGOWIE.troll_wojownik, { nazwa: 
   specjalne: { troll: { regen: 0.065, po: 1.3, nasycony: true }, wlocznia: { zasieg: 290, zamach: 0.4, predkosc: 820, unik: 0.5, unikPocisk: 0.4, unikCo: 2.6 } } });
 WROGOWIE.troll_szaman_n = Object.assign({}, WROGOWIE.troll_szaman, { nazwa: 'Nasycony szaman', bezBestiariusza: true, doswiadczenie: 28, zdrowie: 170,
   specjalne: { troll: { regen: 0.05, po: 1.5, nasycony: true }, szaman: { totem: 'totem_troll', totemCo: 10, co: 8, czas: 3.5, obrazenia: 9, zasieg: 580, dzwiek: 'assets/dzwieki/korag/pietno.ogg' } } });
+
+// ===================== Kampania Krasnoludów 3: Krąg szamanów =====================
+// Tropiciel z pochodnią — nocny zwiadowca trolli. Światło pochodni (specjalne.pochodnia.promien) odsłania niewidzialnego
+//  bohatera: Tropiciel dmie w róg i trolle wokół atakują. Co jakiś czas (co) unosi pochodnię i węszy — wtedy światło sięga dalej.
+//  Trzeba go obejść albo zabić z ukrycia. Z bliska bije kościaną pałką.
+WROGOWIE.troll_tropiciel = {
+  nazwa: 'Tropiciel z pochodnią', typ: 'wrecz', postac: 'troll_tropiciel', skala: 1,
+  doswiadczenie: 22, zdrowie: 150, obrazenia: 16, szybkosc: 150, zasieg: 110, zamach: 0.5, odnowienie: 1.6,
+  specjalne: { troll: { regen: 0.035, po: 1.8 }, pochodnia: { promien: 170, co: 5, dzwiek: 'assets/dzwieki/ogolne/start-fazy.ogg' } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', trafiony: 'assets/dzwieki/garros/trafiony-2.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};

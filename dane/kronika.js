@@ -254,7 +254,8 @@ const KRONIKA = {
             { odblokowanie: 'ludzie-11', tekst: '## Uwolnione żywiołaki\n\nW najwyższej sali zamku Valdoru Nadina stanęła do walki z Koragiem sama, bo Redan i Matrox ledwo trzymali się na nogach. Korag rozdarł tam zasłonę między światami i przykuł do siebie żywiołaki wody jako tarczę. Nadina wiedziała, że zwykły cios ich nie uwolni. Zamrażała więc każdy łańcuch lodowymi odłamkami i rozbijała go, a uwolnione żywiołaki same uderzały w swojego oprawcę.\n\nPokonany Korag uciekł przez portal. Nadina powiedziała królom, że żywiołaki są wolne, a teraz pora na tego, kto od początku za tym wszystkim stał.' },
             { odblokowanie: 'ludzie-12', tekst: '## Posłanka Nerudii\n\nW Krainie Arkanicznej Nadina jako pierwsza zrozumiała, co robi zakapturzony mag, i jako jedyna odczytała znak, który po sobie zostawił: pieczęć Rady Najwyższych Magów Orthalis.\n\nNa święcie w Valdorze król Thorvald powiedział, że Nerudia ma wobec niej dług, którego nie spłaci złotem. Dał jej też najtrudniejsze zadanie: pojedzie do miasta magów jako posłanka Nerudii. Gdzie leży to miasto, Thorvald obiecał powiedzieć, gdy przyjdzie czas.' },
             { odblokowanie: 'krasnoludy-1', tekst: '## Nauczycielka\n\nPo powrocie do Nerudii król Thorvald oddał pod opiekę Nadiny swojego syna, księcia Harlana, czarodzieja ognia. Nauczenie ucznia to jeden z kroków do tytułu Arcymaga. Harlan nie słucha, kłóci się i podpala wszystko dookoła, ale w komnatach Malgoroxa po raz pierwszy walczyli ramię w ramię.' },
-            { odblokowanie: 'krasnoludy-2', tekst: '## Porwana\n\nW wiosce leśnych trolli Nadina zasłoniła Harlana przed sieciami i sama w nie wpadła. Zanim trolle ją zawlokły, rzuciła na ucznia niewidzialność, żeby mógł uciec. Gdzie ją zabrali, nikt nie wie. Wie to tylko Kula przewodnia.' }
+            { odblokowanie: 'krasnoludy-2', tekst: '## Porwana\n\nW wiosce leśnych trolli Nadina zasłoniła Harlana przed sieciami i sama w nie wpadła. Zanim trolle ją zawlokły, rzuciła na ucznia niewidzialność, żeby mógł uciec. Gdzie ją zabrali, nikt nie wie. Wie to tylko Kula przewodnia.' },
+            { odblokowanie: 'krasnoludy-3', tekst: '## Opętana\n\nTrolle zawlekły Nadinę do kręgu szamanów i dręczyły ją przez całą noc. Najwyższy szaman Makako przelał w nią arkana i jej własna magia wody obróciła się przeciwko Harlanowi. Dopiero gdy jej siły prawie się wyczerpały, klątwa pękła. Nadina obudziła się na kolanach, słaba, ale wolna.' }
           ] },
         { id: 'tomir', nazwa: 'Tomir', podtytul: 'Zwiadowca Bractwa Szarego Kruka', odblokowanie: 'ludzie-9',
           ikona: 'assets/kronika/ikony/p_tomir.png', obraz: '',
@@ -280,11 +281,15 @@ const KRONIKA = {
           ikona: 'assets/kronika/ikony/p_harlan.png', obraz: '',
           opis: 'Syn króla Thorvalda i książę Nerudii. Młody, krępy krasnolud o zmierzwionych jasnych włosach, w czerwonej szacie maga z zielonymi haftami. Ogień słucha go, zanim on sam zdąży pomyśleć: rzuca ognistymi pociskami, stawia ściany ognia i ściąga z nieba meteory.\n\nW Nerudii każdy, kto ma talent do magii, trafia na nauki do Arcanonu. Thorvald oddał syna pod opiekę Nadiny, bo doszły go słuchy o tym, czego dokonała w Valdorze. Harlan nie był zachwycony. Uważa, że woda nie ma czego uczyć ognia, i mówi to przy każdej okazji.\n\nJest porywczy, dumny i nie lubi rozkazów. Kiedy za długo czaruje, ogień wymyka mu się spod kontroli: rozgrzewa się do Przegrzania, a potem na chwilę się wypala. Nadina twierdzi, że to najlepsza lekcja, jakiej może mu udzielić.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-2', tekst: '## Za szybko\n\nKula przewodnia poprowadziła Harlana i Nadinę na północ od Arcanonu, w głąb puszczy leśnych trolli. Nadina chciała iść ostrożnie. Harlan chciał iść szybko.\n\nW wiosce plemienia, otoczony przez trolle, rzucił się za kulą, choć Nadina kazała się wycofać. Spadły sieci. Nadina odepchnęła go spod jednej i sama została schwytana. Ostatkiem sił rzuciła na niego zaklęcie niewidzialności.\n\nHarlan został sam, niewidzialny, z kulą w dłoniach. Po raz pierwszy nie miał na kogo krzyczeć.' }
+            { odblokowanie: 'krasnoludy-2', tekst: '## Za szybko\n\nKula przewodnia poprowadziła Harlana i Nadinę na północ od Arcanonu, w głąb puszczy leśnych trolli. Nadina chciała iść ostrożnie. Harlan chciał iść szybko.\n\nW wiosce plemienia, otoczony przez trolle, rzucił się za kulą, choć Nadina kazała się wycofać. Spadły sieci. Nadina odepchnęła go spod jednej i sama została schwytana. Ostatkiem sił rzuciła na niego zaklęcie niewidzialności.\n\nHarlan został sam, niewidzialny, z kulą w dłoniach. Po raz pierwszy nie miał na kogo krzyczeć.' },
+            { odblokowanie: 'krasnoludy-3', tekst: '## Przeprosiny\n\nNiewidzialny Harlan przekradł się nocą przez wioskę trolli, omijając tropicieli z pochodniami. W kręgu szamanów musiał walczyć z Nadiną, opętaną przez Makako. Nie chciał jej skrzywdzić, ale nie miał wyboru.\n\nGdy klątwa pękła, książę Nerudii pierwszy raz w życiu powiedział „przepraszam” i naprawdę to miał na myśli.' }
           ] },
         { id: 'malgorox', nazwa: 'Malgorox', podtytul: 'Wygnany z Rady', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/ksiega.png', obraz: '',
-          opis: 'Do niedawna jeden z Piątki, pięciu najpotężniejszych magów Orthalis, którzy tworzą Radę Arcanonu. Rada usunęła go za praktyki, o których w jej sali się nie mówi.\n\nMalgorox jest mistrzem zaklęć ukrywających. Żadne zaklęcie nie potrafi go odnaleźć, a jego komnaty w Arcanonie od dnia odejścia stały zapieczętowane. Pilnował ich Twór Arkaniczny, którego zniszczyli Harlan i Nadina.\n\nRada nie chce powiedzieć, czy to on był magiem w kapturze z Krainy Arkanicznej. Nadina ma jednak własne podejrzenia.' }
+          opis: 'Do niedawna jeden z Piątki, pięciu najpotężniejszych magów Orthalis, którzy tworzą Radę Arcanonu. Rada usunęła go za praktyki, o których w jej sali się nie mówi.\n\nMalgorox jest mistrzem zaklęć ukrywających. Żadne zaklęcie nie potrafi go odnaleźć, a jego komnaty w Arcanonie od dnia odejścia stały zapieczętowane. Pilnował ich Twór Arkaniczny, którego zniszczyli Harlan i Nadina.\n\nRada nie chce powiedzieć, czy to on był magiem w kapturze z Krainy Arkanicznej. Nadina ma jednak własne podejrzenia.' },
+        { id: 'makako', nazwa: 'Makako', podtytul: 'Najwyższy szaman leśnych trolli', odblokowanie: 'krasnoludy-3',
+          ikona: 'assets/kronika/ikony/p_makako.png', obraz: '',
+          opis: 'Najwyższy szaman plemienia z Północnej Puszczy. Stary, kościsty i wyższy od innych szamanów, nosi pióropusz z czarnych piór i małych poroży, płaszcz z mchu i czaszek, a w dłoni kostur z fioletowym kryształem oplecionym korzeniami. Po jego rękach i szyi biegną fioletowe żyły arkanów.\n\nTo on trzymał Nadinę w kręgu szamanów. Gdy przyszedł po nią Harlan, Makako wyssał arkana z innych szamanów, a ci padli martwi. Całą tę moc przelał w Nadinę i rzucił na nią klątwę opętania.\n\nOdchodząc, powiedział, że ma ważniejsze sprawy do załatwienia dla swojego mistrza. Kim jest ten mistrz, Makako nie zdradził. Kryształ na jego kosturze świeci jednak tym samym fioletem co komnaty Malgoroxa.' }
       ] },
 
     { id: 'artefakty', nazwa: 'Artefakty', opis: 'Przedmioty o niezwykłej mocy.',
@@ -299,7 +304,8 @@ const KRONIKA = {
           ikona: 'assets/kronika/ikony/kula_przewodnia.png', obraz: '',
           opis: 'Kula arkanicznej mocy, która została po zniszczeniu Tworu Arkanicznego w komnatach Malgoroxa. Świeci łagodnym fioletowym światłem, a wokół niej krążą drobne runy.\n\nMag Brom z Rady wyjaśnił, że Malgorox tworzył takie kule, by odnajdywać drogę do swoich kryjówek. Kula zawsze prowadzi do tego, kto ją stworzył. Rada kazała Harlanowi i Nadinie iść za nią.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-2', tekst: '## Mapa, która świeci\n\nKula poprowadziła bohaterów na północ, prosto w ziemie leśnych trolli, nasyconych arkanami. Gdy trolle porwały Nadinę, kula została przy Harlanie. Teraz jest jego jedyną mapą.' }
+            { odblokowanie: 'krasnoludy-2', tekst: '## Mapa, która świeci\n\nKula poprowadziła bohaterów na północ, prosto w ziemie leśnych trolli, nasyconych arkanami. Gdy trolle porwały Nadinę, kula została przy Harlanie. Teraz jest jego jedyną mapą.' },
+            { odblokowanie: 'krasnoludy-3', tekst: '## Dalej\n\nPo uwolnieniu Nadiny kula znów ruszyła. Tym razem Harlan obiecał, że będzie szedł za nią ostrożnie.' }
           ] }
       ] },
 
@@ -333,7 +339,10 @@ const KRONIKA = {
           ] },
         { id: 'lesne_trolle', nazwa: 'Leśne trolle', podtytul: 'Plemiona z puszczy Katuras', odblokowanie: 'krasnoludy-2',
           ikona: 'assets/kronika/ikony/lesne_trolle.png', obraz: '',
-          opis: 'Trolle żyją w różnych zakątkach Orthalis, ale nigdy nie zbudowały królestwa ani imperium. Żyją w wielkich plemionach, każde na swoim terytorium. Na pierwszy rzut oka wyglądają na prymitywną rasę: chodzą w skórach, polują z łukami i włóczniami, mieszkają w chatach na drzewach.\n\nTo złudzenie. Trolle są wysokie, smukłe i szybkie, a do tego bardzo terytorialne. Każdego, kto bez pozwolenia wejdzie na ich ziemię, traktują jak zwierzynę. Polują razem z oswojonymi zwierzętami, najczęściej z rysiami.\n\nWierzą w voodoo i w duchy przodków, a plemieniem kierują szamani. Ich totemy leczą wojowników, a laleczki potrafią ranić z daleka.\n\n## Regeneracja\n\nRany trolli zrastają się same, jeśli nikt ich przez chwilę nie bije. Ogień jest jedyną rzeczą, która to powstrzymuje.\n\n## Nasyceni arkanami\n\nPlemię z Północnej Puszczy jest inne niż wszystkie. Jego wojownicy mają fioletowe żyły i świecące oczy, biją mocniej i leczą się szybciej. Ktoś napoił ich arkanami. Trolle nie znają tej magii same z siebie.' }
+          opis: 'Trolle żyją w różnych zakątkach Orthalis, ale nigdy nie zbudowały królestwa ani imperium. Żyją w wielkich plemionach, każde na swoim terytorium. Na pierwszy rzut oka wyglądają na prymitywną rasę: chodzą w skórach, polują z łukami i włóczniami, mieszkają w chatach na drzewach.\n\nTo złudzenie. Trolle są wysokie, smukłe i szybkie, a do tego bardzo terytorialne. Każdego, kto bez pozwolenia wejdzie na ich ziemię, traktują jak zwierzynę. Polują razem z oswojonymi zwierzętami, najczęściej z rysiami.\n\nWierzą w voodoo i w duchy przodków, a plemieniem kierują szamani. Ich totemy leczą wojowników, a laleczki potrafią ranić z daleka.\n\n## Regeneracja\n\nRany trolli zrastają się same, jeśli nikt ich przez chwilę nie bije. Ogień jest jedyną rzeczą, która to powstrzymuje.\n\n## Nasyceni arkanami\n\nPlemię z Północnej Puszczy jest inne niż wszystkie. Jego wojownicy mają fioletowe żyły i świecące oczy, biją mocniej i leczą się szybciej. Ktoś napoił ich arkanami. Trolle nie znają tej magii same z siebie.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-3', tekst: '## Krąg szamanów\n\nSercem plemienia jest święty krąg głęboko w puszczy, z totemami, kamieniami i kryształami arkanów. Rządzi nim najwyższy szaman Makako. Pozostali szamani byli dla niego tylko naczyniami z mocą: wyssał ją z nich, a oni padli martwi.\n\nMakako mówi o swoim mistrzu. Ktoś daje plemieniu arkana i ktoś wydaje mu rozkazy.' }
+          ] }
       ] }
   ],
 
@@ -357,7 +366,7 @@ const KRONIKA = {
     obraz: 'assets/kronika/mapa-swiata.jpg', nazwa: 'Orthalis',
     opis: 'Świat Orthalis. Na zachodzie leży kontynent z Krainą Trzech Koron, za morzem na wschodzie wielki Katuras. Kliknij miejsce, aby dowiedzieć się więcej.',
     region: { nazwa: 'Kraina Trzech Koron' },
-    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras' },
+    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras' },
     kontynenty: [
       { id: 'pierwszy', nazwa: 'Pierwszy kontynent', obszar: [[2, 5], [52, 3], [55, 30], [50, 50], [38, 62], [20, 72], [2, 72]] },
       { id: 'katuras', nazwa: 'Katuras', odblokowanie: 'krasnoludy-1', obszar: [[56, 12], [100, 4], [100, 100], [35, 100], [36, 72], [41, 55], [52, 46], [56, 30]] }
@@ -372,7 +381,7 @@ const KRONIKA = {
     katuras: {
       obraz: 'assets/kronika/mapa-katuras.jpg', nazwa: 'Katuras',
       opis: 'Katuras — wielki kontynent za morzem, na wschód od Krainy Trzech Koron. Kartografowie Arcanonu znają tylko jego skrawki.',
-      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza' },
+      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza' },
       punkty: [
         { nazwa: 'Arcanon', typ: 'krolestwo', x: 45.2, y: 57.5, odblokowanie: 'krasnoludy-1', wpis: 'arcanon',
           opis: 'Miasto magów i siedziba Rady. Białe i fioletowe mury, wieże z pierścieniami światła i brama, nad którą unosi się kryształ.' },

@@ -674,3 +674,34 @@ BOSSOWIE.twor = {
     fazy: { 1: { dodaj: ['przywolanie'] } }
   }
 };
+
+// ===================== Kampania Krasnoludów 3: Nadina opętana =====================
+// Makako przelał w Nadinę arkana wyssane z szamanów. Walczy czarami wody obróconymi przeciwko Harlanowi.
+//  klatkiNO: klatki z assets/postacie/nadina_opetana. kapituluje: 0.1 — przy 10% zdrowia walka się kończy (Nadina opada na kolana).
+//  Atak mglaNO { czas, leczy, odnowienie } — lecząca mgła: co pół sekundy leczy Nadinę, chyba że płonie.
+BOSSOWIE.nadina_opetana = {
+  nazwa: 'Nadina opętana', tytul: 'Pod klątwą Makako', postac: 'nadina_opetana', skala: 1, szerokoscCiala: 50,
+  zdrowie: 2300, doswiadczenie: 320, szybkosc: 120, klatkiNO: true, kapituluje: 0.1, przerwa: 0.8,
+  dzwieki: { ryk: 'assets/dzwieki/korag/zywioly.ogg', trafiony: ['assets/dzwieki/nadina/obrazenia-1.ogg', 'assets/dzwieki/nadina/obrazenia-2.ogg'], smierc: 'assets/dzwieki/nadina/smierc.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Lodowa klątwa', ataki: ['salwa', 'fala', 'banki', 'runa', 'podejscie', 'mglaNO'] },
+    { od: 0.5, nazwa: 'Arkana Makako', lot: 55, przyspieszenie: 1.15, poswiata: '#c38bff', ataki: ['salwa', 'promien', 'wir', 'runa', 'odskok', 'mglaNO'] }
+  ],
+  ataki: {
+    podejscie: {},
+    salwa: { zamach: 0.5, ile: 3, co: 0.2, predkosc: 540, obrazenia: 13, obraz: 'assets/postacie/nadina/efekty/odlamek_lot.png', sc: 0.35, promienPocisku: 10, dzwiek: 'assets/dzwieki/nadina/q-odlamek-1.ogg' },
+    fala: { zamach: 0.55, predkosc: 520, obrazenia: 18, kolor: '#7fd4ff', dzwiek: 'assets/dzwieki/nadina/w-fala.ogg' },
+    banki: { ile: 4, co: 0.25, obrazenia: 12, dzwiek: 'assets/dzwieki/nadina/w-fala.ogg' },
+    runa: { zamach: 0.5, ile: 3, odstep: 130, ostrzezenie: 1.0, obrazenia: 18, promien: 52, zwiazanie: 0.8, dzwiek: 'assets/dzwieki/nadina/r-wiezienie.ogg' },
+    mglaNO: { czas: 4, leczy: 0.008, odnowienie: 12, dzwiek: 'assets/dzwieki/nadina/e-mgla.ogg' },
+    promien: { zamach: 0.9, czas: 0.55, obrazenia: 22, dzwiek: 'assets/dzwieki/korag/kula.ogg' },
+    wir: { czas: 3.2, sila: 160, obrazenia: 12, obrazeniaBanki: 10, banki: 1.0, dzwiek: 'assets/dzwieki/korag/zywioly.ogg' },
+    odskok: { dzwiek: 'assets/dzwieki/korag/iluzje.ogg' }
+  },
+  trudny: {
+    mechanika: 'Promień arkanów i wir już w pierwszej fazie, krótsze przerwy, a mgła leczy mocniej.',
+    zdrowie: 6500, przerwa: 0.55,
+    ataki: { mglaNO: { czas: 4.5, leczy: 0.009, odnowienie: 11, dzwiek: 'assets/dzwieki/nadina/e-mgla.ogg' } },
+    fazy: { 1: { dodaj: ['promien', 'wir'] } }
+  }
+};
