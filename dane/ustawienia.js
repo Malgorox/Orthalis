@@ -36,6 +36,7 @@ const PLATFORMY = {
   'kamien-maly':  { obraz: 'assets/platformy/kamien-maly.png',  gora: 55 },
   'kamien-flaga': { obraz: 'assets/platformy/kamien-flaga.png', gora: 80 },
   'skala':        { obraz: 'assets/platformy/skala.png',        gora: 26 },
+  'lod':          { obraz: 'assets/platformy/lod.png',          gora: 22 },   // ośnieżona skała z soplami (Lodowy Szczyt)
   'ruiny':        { obraz: 'assets/platformy/ruiny.png',        gora: 6 },
   'arkana':       { obraz: 'assets/postacie/moc_fx/platforma.png', gora: 40 }   // lewitująca półka z Krainy Arkanicznej
 };
@@ -105,6 +106,8 @@ const PORTRETY = {
   'Volatox': 'assets/portrety/volatox.png',
   'Lodowy troll': 'assets/portrety/drakiks.png',
   'Malgorox': 'assets/portrety/mag.png',
+  'Posłaniec': 'assets/portrety/straznik-arcanonu.png',
+  'Zniewolony': 'assets/portrety/troll.png',
   'Tropiciel': 'assets/portrety/troll.png',
   'Wojownik trolli': 'assets/portrety/troll.png',
   'Łowca trolli': 'assets/portrety/troll.png',

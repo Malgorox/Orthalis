@@ -737,3 +737,40 @@ BOSSOWIE.volatox = {
     fazy: { 1: { dodaj: ['sople'] } }
   }
 };
+
+// ===================== Kampania Krasnoludów 5: Malgorox =====================
+//  klatkiMG: klatki z assets/postacie/mag. Malgorox bawi się z Harlanem: tarcza5 (łapie i odsyła pociski), szachownica
+//  (runiczne pola wybuchają), laska (kolor kryształu zapowiada żywioł: ziemia, woda, ogień — kradnie ogień Harlana, wiatr, arkana),
+//  kula5 (fioletowe kule), marionetki (unosi się i spuszcza Zniewolonych; po ich uwolnieniu spada odsłonięty).
+//  Sam teleportuje się, gdy bohater trafi go 3 razy pod rząd albo stanie przy nim. kapituluje: przy 15% walka się kończy.
+BOSSOWIE.malgorox = {
+  nazwa: 'Malgorox', tytul: 'Wygnany z Piątki', postac: 'mag', skala: 1, szerokoscCiala: 50,
+  zdrowie: 3000, doswiadczenie: 450, szybkosc: 120, klatkiMG: true, przerwa: 0.7, kapituluje: 0.15, wysokoscLotu: 170,
+  dzwieki: { ryk: 'assets/dzwieki/korag/iluzje.ogg', trafiony: ['assets/dzwieki/korag/runa.ogg'], smierc: 'assets/dzwieki/korag/iluzje.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Lekcja', ataki: ['kula5', 'tarcza5', 'szachownica'] },
+    { od: 0.6, nazwa: 'Laska', przyspieszenie: 1.1, poswiata: '#c38bff', ataki: ['laska', 'szachownica', 'tarcza5', 'kula5'] },
+    { od: 0.3, nazwa: 'Marionetki', przyspieszenie: 1.15, poswiata: '#c38bff', ataki: ['marionetki', 'laska', 'kula5'] }
+  ],
+  ataki: {
+    kula5: { zamach: 0.5, ile: 3, co: 0.25, obrazenia: 16, predkosc: 520, dzwiek: 'assets/dzwieki/korag/pietno.ogg' },
+    tarcza5: { czas: 2.8, obrazenia: 22, predkosc: 560, odnowienie: 7, dzwiek: 'assets/dzwieki/korag/wiazanie.ogg', dzwiekOdbicia: 'assets/dzwieki/korag/pietno.ogg' },
+    szachownica: { zamach: 0.6, szer: 120, ostrzezenie: 1.1, obrazenia: 26, odnowienie: 6, dzwiek: 'assets/dzwieki/korag/runa.ogg' },
+    laska: { zapowiedz: 1.0, odnowienie: 3, dzwiek: 'assets/dzwieki/korag/zywioly.ogg', zywioly: ['ziemia', 'woda', 'ogien', 'wiatr', 'arkana'],
+      ziemia: { zamach: 0.2, ile: 5, co: 0.22, ostrzezenie: 0.9, obrazenia: 24, promien: 42, dzwiek: 'assets/dzwieki/korag/szczelina.ogg' },
+      woda: { zamach: 0.1, predkosc: 560, obrazenia: 22, kolor: '#4aa8ff', dzwiek: 'assets/dzwieki/nadina/w-fala.ogg' },
+      ogien: { zamach: 0.2, ile: 4, co: 0.2, odstep: 150, ostrzezenie: 0.9, czas: 0.7, obrazenia: 28, obrazeniaOgnia: 10, dzwiek: 'assets/dzwieki/harlan/r-uderzenie.ogg' },
+      wiatr: { zamach: 0.1, czas: 4, co: 2, sila: 170, dzwiek: 'assets/dzwieki/korag/zywioly.ogg' },
+      arkana: { zamach: 1.4, obrazenia: 36, dzwiek: 'assets/dzwieki/korag/kula.ogg' } },
+    marionetki: { ile: 3, wrog: 'zniewolony', czas: 30, odsloniecie: 4.5, kulaCo: 3, obrazeniaKuli: 14, odnowienie: 5, dzwiek: 'assets/dzwieki/korag/lancuch.ogg' },
+    odskok: { dystans: 380, dzwiek: 'assets/dzwieki/korag/iluzje.ogg' }
+  },
+  trudny: {
+    mechanika: 'Szachownica wybucha dwa razy pod rząd (drugi raz odwrotnym wzorem), laska działa już w pierwszej fazie, kule odbite z tarczy lecą szybciej, a marionetek są cztery.',
+    zdrowie: 4200, przerwa: 0.5,
+    ataki: { szachownica: { zamach: 0.6, szer: 120, ostrzezenie: 1.0, obrazenia: 28, odnowienie: 5, druga: true, dzwiek: 'assets/dzwieki/korag/runa.ogg' },
+             tarcza5: { czas: 2.6, obrazenia: 26, predkosc: 700, odnowienie: 6, dzwiek: 'assets/dzwieki/korag/wiazanie.ogg', dzwiekOdbicia: 'assets/dzwieki/korag/pietno.ogg' },
+             marionetki: { ile: 4, wrog: 'zniewolony', czas: 35, odsloniecie: 4.5, kulaCo: 2.4, obrazeniaKuli: 16, odnowienie: 5, dzwiek: 'assets/dzwieki/korag/lancuch.ogg' } },
+    fazy: { 1: { dodaj: ['laska'] } }
+  }
+};

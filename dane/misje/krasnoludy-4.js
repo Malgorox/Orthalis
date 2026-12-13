@@ -153,11 +153,12 @@ MISJA('krasnoludy-4', {
       ],
       wedrowcy: [],
       boss: { id: 'volatox', x: 2800,
-              platformy: [{ x: -270, wysokosc: 85, szerokosc: 140, wyglad: 'skala' }, { x: 270, wysokosc: 85, szerokosc: 140, wyglad: 'skala' }],
+              platformy: [{ x: -270, wysokosc: 85, szerokosc: 140, wyglad: 'lod' }, { x: 270, wysokosc: 85, szerokosc: 140, wyglad: 'lod' }],
               dialogStart: [['Volatox', "Dra'kiks zawsze mówił, że ogień nie ma czego szukać w górach. Pokażę ci dlaczego."],
                             ['Harlan', 'Ten nawis nad nami... Jeśli ryknie, zejdzie lawina. Skały po bokach to moja jedyna osłona.']],
               dialogFazy: { 2: [['Volatox', 'Mistrzu! Daj mi więcej mocy!'], ['Harlan', 'Sople! Z nieba lecą sople!']] } },
       scenaKoniec: {
+        bezPlatform: true,   // skalne półki znikają, zanim zacznie się scena
         portal: { odKrawedzi: 60, kolor: 'arkana' },
         postacie: [{ postac: 'drakiks', stoi: true, x: -250, patrzy: 1, anim: 'stoi', ukryty: true }, { postac: 'mag', stoi: true, odKrawedzi: 170, patrzy: -1, anim: 'stoi', ukryty: true }],
         dialog: [

@@ -714,7 +714,10 @@ const POSTACIE = {
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png'], ziemia: ['ziemia1.png'], woda: ['woda1.png'], ogien: ['ogien1.png'], wiatr: ['wiatr1.png'], kula: ['kula1.png'],
               kleczy: ['kleczy1.png'], smierc: ['kleczy1.png'], mowi: ['stoi1.png'], trafiony: ['stoi1.png'] } },
   mag: { folder: 'assets/postacie/mag', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 200, skala: 1,
-    klatki: { stoi: ['stoi1.png'], laduje: ['laduje1.png'], mowi: ['mowi1.png'], znika: ['znika1.png'] } },
+    // walka z Malgoroxem (Kampania Krasnoludów 5): lewituje, tarcza, laska, czar, smiech, teleport, trafiony, nici
+    klatki: { stoi: ['stoi1.png'], laduje: ['laduje1.png'], mowi: ['mowi1.png'], znika: ['znika1.png'],
+              lewituje: ['lewituje1.png'], tarcza: ['tarcza1.png'], laska: ['laska1.png'], czar: ['czar1.png'], smiech: ['smiech1.png'],
+              teleport: ['teleport1.png'], trafiony: ['trafiony1.png'], nici: ['nici1.png'] } },
   moc_fx: { folder: 'assets/postacie/moc_fx', patrzy: 'prawo', wysokosc: 80, skala: 1,
     klatki: { stoi: ['znak.png'], znak: ['znak.png'], platforma: ['platforma.png'], wiazka: ['wiazka.png'], kula: ['kula.png'], aura: ['aura.png'] } },
   // Harlan — czarodziej ognia (Kampania Krasnoludów)
@@ -753,6 +756,11 @@ const POSTACIE = {
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], rzut: ['zamach1.png', 'zamach1.png', 'rzut1.png'], zamach: ['zamach1.png'], atak: ['rzut1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
   sniezny_nurek: { folder: 'assets/postacie/sniezny_nurek', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 125, skala: 1,
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'stoi1.png'], kopanie: ['kopanie1.png'], wyskok: ['wyskok1.png', 'zamach1.png'], kopiec: ['../lod_fx/kopiec.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
+  // Kampania Krasnoludów 5: Ukryta rzeczywistość
+  zniewolony: { folder: 'assets/postacie/zniewolony', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 170, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  malgorox_fx: { folder: 'assets/postacie/malgorox_fx', patrzy: 'prawo', wysokosc: 80, skala: 1,
+    klatki: { stoi: ['kula.png'], pole: ['pole.png'], pole_on: ['pole_on.png'], wybuch: ['wybuch.png'], kula: ['kula.png'], nic: ['nic.png'] } },
   lod_fx: { folder: 'assets/postacie/lod_fx', patrzy: 'prawo', wysokosc: 80, skala: 1,
     klatki: { stoi: ['bryla.png'], lawina: ['lawina.png'], bryla: ['bryla.png'], kolce: ['kolce.png'], sopel: ['sopel.png'], kopiec: ['kopiec.png'], plama: ['plama.png'] } },
   // Kampania Krasnoludów 3: Krąg szamanów

@@ -529,3 +529,13 @@ WROGOWIE.sniezny_nurek = {
   specjalne: { troll: { regen: 0.035, po: 1.8, nasycony: true }, kopanie: { co: 5.5, predkosc: 260, ostrzezenie: 0.65, obrazenia: 22, zasieg: 62, odleglosc: 170, podrzut: 620 } },
   dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', kopanie: 'assets/dzwieki/nadina/s-slizg.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
 };
+
+// ===================== Kampania Krasnoludów 5: Ukryta rzeczywistość =====================
+// Zniewolony — troll zawieszony na arkanicznych niciach Malgoroxa. Rusza się jak marionetka. Gdy padnie, nici pękają
+// i troll jest wolny (specjalne.nic: nici rysowane w górę; w walce z Malgoroxem prowadzą do jego dłoni).
+WROGOWIE.zniewolony = {
+  nazwa: 'Zniewolony', typ: 'wrecz', postac: 'zniewolony', skala: 1,
+  doswiadczenie: 28, zdrowie: 230, obrazenia: 19, szybkosc: 120, zasieg: 0, zamach: 0.6, odnowienie: 1.6,
+  specjalne: { nic: true },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/korag/lancuch.ogg' }
+};
