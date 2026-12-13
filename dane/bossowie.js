@@ -694,7 +694,7 @@ BOSSOWIE.nadina_opetana = {
     banki: { ile: 4, co: 0.25, obrazenia: 12, dzwiek: 'assets/dzwieki/nadina/w-fala.ogg' },
     runa: { zamach: 0.5, ile: 3, odstep: 130, ostrzezenie: 1.0, obrazenia: 18, promien: 52, zwiazanie: 0.8, dzwiek: 'assets/dzwieki/nadina/r-wiezienie.ogg' },
     mglaNO: { czas: 4, leczy: 0.008, odnowienie: 12, dzwiek: 'assets/dzwieki/nadina/e-mgla.ogg' },
-    promien: { zamach: 0.9, czas: 0.55, obrazenia: 22, dzwiek: 'assets/dzwieki/korag/kula.ogg' },
+    promien: { zamach: 1.25, czas: 0.55, obrazenia: 22, dzwiek: 'assets/dzwieki/korag/kula.ogg' },
     wir: { czas: 3.2, sila: 160, obrazenia: 12, obrazeniaBanki: 10, banki: 1.0, dzwiek: 'assets/dzwieki/korag/zywioly.ogg' },
     odskok: { dzwiek: 'assets/dzwieki/korag/iluzje.ogg' }
   },
