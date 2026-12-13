@@ -504,3 +504,28 @@ WROGOWIE.troll_tropiciel = {
   specjalne: { troll: { regen: 0.035, po: 1.8 }, pochodnia: { promien: 170, co: 5, dzwiek: 'assets/dzwieki/ogolne/start-fazy.ogg' } },
   dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', trafiony: 'assets/dzwieki/garros/trafiony-2.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
 };
+
+// ===================== Kampania Krasnoludów 4: lodowe trolle opętane arkanami =====================
+// Wszyscy wrogowie z gór to lodowe trolle Volatoxa napojone arkanami (troll.nasycony = fioletowa poświata, regeneracja).
+// Lodowy berserker — bierze zamach i szarżuje z dwoma toporami (specjalne.wlocznia bez uników = szarża);
+//  gdy zdrowie spadnie poniżej 40%, ryczy i wpada w szał (specjalne.szal: prog, mn).
+WROGOWIE.lodowy_berserker = {
+  nazwa: 'Lodowy berserker', typ: 'wrecz', postac: 'lodowy_berserker', skala: 1,
+  doswiadczenie: 30, zdrowie: 240, obrazenia: 20, szybkosc: 150, zasieg: 0, zamach: 0.5, odnowienie: 1.8,
+  specjalne: { troll: { regen: 0.035, po: 1.8, nasycony: true }, wlocznia: { zasieg: 300, min: 0, zamach: 0.55, predkosc: 640, unik: 0, unikPocisk: 0 }, szal: { prog: 0.4, mn: 1.4 } },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', szal: 'assets/dzwieki/garros/ryk.ogg', trafiony: 'assets/dzwieki/garros/trafiony-2.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};
+// Miotacz lodu — trzyma dystans i rzuca łukiem bryły lodu. Bryła zostawia na ziemi plamę lodu, która spowalnia (specjalne.lod).
+WROGOWIE.miotacz_lodu = {
+  nazwa: 'Miotacz lodu', typ: 'dystans', postac: 'miotacz_lodu', skala: 1, pocisk: 'bomba', promienWybuchu: 70,
+  doswiadczenie: 28, zdrowie: 180, obrazenia: 18, szybkosc: 120, zasieg: 560, zamach: 0.8, odnowienie: 2.4, dystans: 380,
+  specjalne: { troll: { regen: 0.03, po: 1.8, nasycony: true }, lod: { czas: 6, szer: 70, spowolnienie: 0.5 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/rzut.ogg', wybuch: 'assets/dzwieki/nadina/r-roztrzaskanie.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};
+// Śnieżny nurek — zakopuje się w śniegu, sunie pod nim jako kopiec (nie da się go trafić) i wyskakuje pod bohaterem.
+WROGOWIE.sniezny_nurek = {
+  nazwa: 'Śnieżny nurek', typ: 'wrecz', postac: 'sniezny_nurek', skala: 1,
+  doswiadczenie: 28, zdrowie: 170, obrazenia: 18, szybkosc: 140, zasieg: 110, zamach: 0.45, odnowienie: 1.5,
+  specjalne: { troll: { regen: 0.035, po: 1.8, nasycony: true }, kopanie: { co: 5.5, predkosc: 260, ostrzezenie: 0.65, obrazenia: 22, zasieg: 62, odleglosc: 170, podrzut: 620 } },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', kopanie: 'assets/dzwieki/nadina/s-slizg.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};

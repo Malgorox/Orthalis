@@ -96,7 +96,10 @@ const KRONIKA = {
           dodatki: [
             { odblokowanie: 'ludzie-6', tekst: '## Król Thorvald\n\nNerudią rządzi Thorvald Żelaznooki — stary, ale wciąż silny król, który oko stracił w młodości w zawalonej sztolni i od tamtej pory nosi żelazną opaskę. Po upadku Proroka przyjął Redana i Matroxa w sali tronowej i obiecał, że Nerudia stanie przy Valdorze, gdy przyjdzie czas go odbudować.' },
             { odblokowanie: 'ludzie-8', tekst: '## Powrót bohaterów\n\nGdy Redan i Matrox wrócili z Wymiaru Żywiołów, w Nerudii od dawna uważano ich za zmarłych — góra drżała trzy dni i trzy noce, a zwiadowcy przysięgali, że szyb zapadł się razem z nimi. W sali tronowej opowiedzieli królowi Thorvaldowi i Ondarowi o próbach i o tym, co wyjawili bogowie. Ondar spisał każde słowo, a straż przy starych szybach została podwojona.' }
-          ] }
+          ] },
+        { id: 'miedziany_orez', nazwa: 'Miedziany Oręż', podtytul: 'Krasnoludy z gór Katurasu', odblokowanie: 'krasnoludy-4',
+          ikona: 'assets/kronika/ikony/miedziany_orez.png', obraz: '',
+          opis: 'Krasnoludzkie miasto wykute w skałach gór Katurasu, na północny wschód od Północnej Puszczy. Jego brama jest okuta miedzianymi płytami, które dawno pokryły się zieloną patyną, a nad nią stoją kamienne posągi dawnych władców.\n\nKrasnoludy Miedzianego Oręża słyną z miedzi i brązu: z nich wykuwają zbroje, młoty i bramy. Rzadko widują krasnoludów z innych ziem, dlatego przybycie Nadiny i Harlana z dalekiej Nerudii wzbudziło spore poruszenie.\n\nRządzi nimi Durgan Miedziobrody. Jego uzdrowiciele zaopiekowali się Nadiną po klątwie Makako, a tylne wyjście stolicy zaprowadziło Harlana prosto w śnieżne góry lodowych trolli.' }
       ] },
 
     { id: 'krainy', nazwa: 'Krainy', opis: 'Góry, lasy i szlaki, przez które prowadzi droga bohaterów.',
@@ -147,11 +150,15 @@ const KRONIKA = {
           ikona: 'assets/kronika/ikony/katuras.png', obraz: '',
           opis: 'Wielki kontynent za morzem, na wschód od ziem, na których leży Kraina Trzech Koron. Są tu góry, lasy, równiny, wielkie jeziora i wybrzeża, których żaden kartograf z Valdoru nigdy nie widział.\n\nPierwszym miejscem, do którego dotarli bohaterowie, jest Arcanon, miasto magów. Reszta Katurasu wciąż czeka na odkrycie.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-2', tekst: '## Północna Puszcza\n\nNa północ od Arcanonu ciągnie się prastara puszcza leśnych trolli. Magowie z Arcanonu omijają ją z daleka.' }
+            { odblokowanie: 'krasnoludy-2', tekst: '## Północna Puszcza\n\nNa północ od Arcanonu ciągnie się prastara puszcza leśnych trolli. Magowie z Arcanonu omijają ją z daleka.' },
+            { odblokowanie: 'krasnoludy-4', tekst: '## Góry\n\nNa północny wschód od Północnej Puszczy ciągnie się pasmo śnieżnych gór. W ich skałach leży krasnoludzkie miasto Miedziany Oręż, a wyżej żyją lodowe trolle.' }
           ] },
         { id: 'puszcza_polnocna', nazwa: 'Północna Puszcza', podtytul: 'Ziemie leśnych trolli', odblokowanie: 'krasnoludy-2',
           ikona: 'assets/kronika/ikony/puszcza_polnocna.png', obraz: '',
-          opis: 'Prastara puszcza na północ od Arcanonu, która zajmuje dużą część Katurasu. Drzewa są tu tak stare i grube, że między korzeniami mogłaby stanąć chata, a mgła nie znika nawet w południe.\n\nTo terytorium leśnych trolli. Na drzewach wiszą kości i pióra, na korze widać odciski białych dłoni, a przy ścieżkach stoją rzeźbione totemy. Kto minie te znaki, ten wchodzi na ziemię plemienia i musi liczyć się z łukami i włóczniami.\n\nGłębiej puszcza robi się dziwna. Z pęknięć w korzeniach sączy się fioletowe światło, w powietrzu unoszą się iskry, a spod mchu wyrastają kryształy arkanów. Nadina mówi, że ktoś napoił tę ziemię arkanami, i to niedawno.' }
+          opis: 'Prastara puszcza na północ od Arcanonu, która zajmuje dużą część Katurasu. Drzewa są tu tak stare i grube, że między korzeniami mogłaby stanąć chata, a mgła nie znika nawet w południe.\n\nTo terytorium leśnych trolli. Na drzewach wiszą kości i pióra, na korze widać odciski białych dłoni, a przy ścieżkach stoją rzeźbione totemy. Kto minie te znaki, ten wchodzi na ziemię plemienia i musi liczyć się z łukami i włóczniami.\n\nGłębiej puszcza robi się dziwna. Z pęknięć w korzeniach sączy się fioletowe światło, w powietrzu unoszą się iskry, a spod mchu wyrastają kryształy arkanów. Nadina mówi, że ktoś napoił tę ziemię arkanami, i to niedawno.' },
+        { id: 'lodowy_szczyt', nazwa: 'Lodowy Szczyt', podtytul: 'Najwyższy punkt gór Katurasu', odblokowanie: 'krasnoludy-4',
+          ikona: 'assets/kronika/ikony/lodowy_szczyt.png', obraz: '',
+          opis: 'Najwyższa góra pasma za Miedzianym Orężem. Na jej szczycie stoi krąg pradawnych kamieni, a w jego środku rośnie wielki kryształ arkanów. Nad płaskowyżem zwisa ogromny nawis śniegu, który przy każdym krzyku może zejść lawiną.\n\nTu zdrajca Volatox spotykał się z Malgoroxem. Tu też otworzył się portal, który zostawił po sobie Malgorox.' }
       ] },
 
     { id: 'postacie', nazwa: 'Postacie', opis: 'Bohaterowie, sojusznicy i wrogowie, których spotkasz na swojej drodze.',
@@ -255,7 +262,8 @@ const KRONIKA = {
             { odblokowanie: 'ludzie-12', tekst: '## Posłanka Nerudii\n\nW Krainie Arkanicznej Nadina jako pierwsza zrozumiała, co robi zakapturzony mag, i jako jedyna odczytała znak, który po sobie zostawił: pieczęć Rady Najwyższych Magów Orthalis.\n\nNa święcie w Valdorze król Thorvald powiedział, że Nerudia ma wobec niej dług, którego nie spłaci złotem. Dał jej też najtrudniejsze zadanie: pojedzie do miasta magów jako posłanka Nerudii. Gdzie leży to miasto, Thorvald obiecał powiedzieć, gdy przyjdzie czas.' },
             { odblokowanie: 'krasnoludy-1', tekst: '## Nauczycielka\n\nPo powrocie do Nerudii król Thorvald oddał pod opiekę Nadiny swojego syna, księcia Harlana, czarodzieja ognia. Nauczenie ucznia to jeden z kroków do tytułu Arcymaga. Harlan nie słucha, kłóci się i podpala wszystko dookoła, ale w komnatach Malgoroxa po raz pierwszy walczyli ramię w ramię.' },
             { odblokowanie: 'krasnoludy-2', tekst: '## Porwana\n\nW wiosce leśnych trolli Nadina zasłoniła Harlana przed sieciami i sama w nie wpadła. Zanim trolle ją zawlokły, rzuciła na ucznia niewidzialność, żeby mógł uciec. Gdzie ją zabrali, nikt nie wie. Wie to tylko Kula przewodnia.' },
-            { odblokowanie: 'krasnoludy-3', tekst: '## Opętana\n\nTrolle zawlekły Nadinę do kręgu szamanów i dręczyły ją przez całą noc. Najwyższy szaman Makako przelał w nią arkana i jej własna magia wody obróciła się przeciwko Harlanowi. Dopiero gdy jej siły prawie się wyczerpały, klątwa pękła. Nadina obudziła się na kolanach, słaba, ale wolna.' }
+            { odblokowanie: 'krasnoludy-3', tekst: '## Opętana\n\nTrolle zawlekły Nadinę do kręgu szamanów i dręczyły ją przez całą noc. Najwyższy szaman Makako przelał w nią arkana i jej własna magia wody obróciła się przeciwko Harlanowi. Dopiero gdy jej siły prawie się wyczerpały, klątwa pękła. Nadina obudziła się na kolanach, słaba, ale wolna.' },
+            { odblokowanie: 'krasnoludy-4', tekst: '## U uzdrowicieli\n\nPo klątwie Makako Nadina ledwo trzymała się na nogach. W Miedzianym Orężu uzdrowiciele Durgana zabrali ją do siebie, a Harlan musiał iść dalej sam.' }
           ] },
         { id: 'tomir', nazwa: 'Tomir', podtytul: 'Zwiadowca Bractwa Szarego Kruka', odblokowanie: 'ludzie-9',
           ikona: 'assets/kronika/ikony/p_tomir.png', obraz: '',
@@ -276,20 +284,33 @@ const KRONIKA = {
           opis: 'Weteran z Mroźnych Turni i najwierniejszy z dowódców Koraga. Wysoki i barczysty, o pobliźnionej twarzy i krótkiej siwej brodzie, w ciemnej płytowej zbroi z mroźnobłękitnymi zdobieniami i w płaszczu z białego wilczego futra. Nosił sztandar elity Koraga: biały szczyt górski na czarnym płótnie, przepasany fioletowym łańcuchem.\n\nTo pod tym sztandarem padł Valdor. Generał bronił mostu zamkowego, gdy trzy korony szturmowały miasto. Wbijał sztandar w ziemię i stawał przy nim jak skała, a dopóki płótno powiewało, ciosy ześlizgiwały się po nim, a jego żołnierze walczyli bez strachu. Rogiem wzywał posiłki z całego miasta.\n\nGdy bohaterowie zachwiali sztandarem, a potem go złamali, walczył dalej samym drzewcem, jak lancą: szarżował przez most i wbijał grot w ziemię z taką siłą, że kamienie pękały. Padł dopiero po ciężkiej walce. Umierając, zadął w róg ostatni raz i zwołał na most wszystkich ludzi Koraga w mieście, wołając, że nie ma odwrotu.' },
         { id: 'zakapturzony_mag', nazwa: 'Zakapturzony mag', podtytul: 'Mistrz Koraga', odblokowanie: 'ludzie-12',
           ikona: 'assets/kronika/ikony/p_mag.png', obraz: '',
-          opis: 'Wysoki mag w długiej, fioletowej szacie z kapturem, spod którego widać tylko ciemność i dwa fioletowe światła w miejscu oczu. Na rękawach i pasie nosi srebrne runy, a w dłoni kostur zwieńczony fioletowym kryształem. Nikt nie zna jego imienia.\n\nTo on czekał na Koraga po drugiej stronie zasłony, w Krainie Arkanicznej. Korag nazywał go mistrzem i to od niego nauczył się arkanów. Gdy Korag wrócił pokonany, mag nie okazał mu litości: wlał w niego moc pięciu żywiołów, żeby sprawdzić, ile wytrzyma ludzkie ciało.\n\nNadinę nazwał krasnoludką z Nerudii i obiecał, że jeszcze się spotkają, gdy będzie gotowa. Potem rozpłynął się w fioletowym dymie. Na ziemi zostawił znak: oko w pięcioramiennej gwieździe otoczone kręgiem run. Nadina rozpoznała w nim pieczęć Rady Najwyższych Magów Orthalis.' },
+          opis: 'Wysoki mag w długiej, fioletowej szacie z kapturem, spod którego widać tylko ciemność i dwa fioletowe światła w miejscu oczu. Na rękawach i pasie nosi srebrne runy, a w dłoni kostur zwieńczony fioletowym kryształem. Nikt nie zna jego imienia.\n\nTo on czekał na Koraga po drugiej stronie zasłony, w Krainie Arkanicznej. Korag nazywał go mistrzem i to od niego nauczył się arkanów. Gdy Korag wrócił pokonany, mag nie okazał mu litości: wlał w niego moc pięciu żywiołów, żeby sprawdzić, ile wytrzyma ludzkie ciało.\n\nNadinę nazwał krasnoludką z Nerudii i obiecał, że jeszcze się spotkają, gdy będzie gotowa. Potem rozpłynął się w fioletowym dymie. Na ziemi zostawił znak: oko w pięcioramiennej gwieździe otoczone kręgiem run. Nadina rozpoznała w nim pieczęć Rady Najwyższych Magów Orthalis.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-4', tekst: '## Malgorox\n\nNa Lodowym Szczycie Harlan zobaczył go znowu: wysoki mag w fioletowym kapturze rozmawiał ze zdrajcą Volatoxem. Kula przewodnia wróciła do niego jak pies do pana. Zakapturzony mag to Malgorox, wygnany członek Rady Arcanonu.' }
+          ] },
         { id: 'harlan', nazwa: 'Harlan', podtytul: 'Książę Nerudii, czarodziej ognia', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/p_harlan.png', obraz: '',
           opis: 'Syn króla Thorvalda i książę Nerudii. Młody, krępy krasnolud o zmierzwionych jasnych włosach, w czerwonej szacie maga z zielonymi haftami. Ogień słucha go, zanim on sam zdąży pomyśleć: rzuca ognistymi pociskami, stawia ściany ognia i ściąga z nieba meteory.\n\nW Nerudii każdy, kto ma talent do magii, trafia na nauki do Arcanonu. Thorvald oddał syna pod opiekę Nadiny, bo doszły go słuchy o tym, czego dokonała w Valdorze. Harlan nie był zachwycony. Uważa, że woda nie ma czego uczyć ognia, i mówi to przy każdej okazji.\n\nJest porywczy, dumny i nie lubi rozkazów. Kiedy za długo czaruje, ogień wymyka mu się spod kontroli: rozgrzewa się do Przegrzania, a potem na chwilę się wypala. Nadina twierdzi, że to najlepsza lekcja, jakiej może mu udzielić.',
           dodatki: [
             { odblokowanie: 'krasnoludy-2', tekst: '## Za szybko\n\nKula przewodnia poprowadziła Harlana i Nadinę na północ od Arcanonu, w głąb puszczy leśnych trolli. Nadina chciała iść ostrożnie. Harlan chciał iść szybko.\n\nW wiosce plemienia, otoczony przez trolle, rzucił się za kulą, choć Nadina kazała się wycofać. Spadły sieci. Nadina odepchnęła go spod jednej i sama została schwytana. Ostatkiem sił rzuciła na niego zaklęcie niewidzialności.\n\nHarlan został sam, niewidzialny, z kulą w dłoniach. Po raz pierwszy nie miał na kogo krzyczeć.' },
-            { odblokowanie: 'krasnoludy-3', tekst: '## Przeprosiny\n\nNiewidzialny Harlan przekradł się nocą przez wioskę trolli, omijając tropicieli z pochodniami. W kręgu szamanów musiał walczyć z Nadiną, opętaną przez Makako. Nie chciał jej skrzywdzić, ale nie miał wyboru.\n\nGdy klątwa pękła, książę Nerudii pierwszy raz w życiu powiedział „przepraszam” i naprawdę to miał na myśli.' }
+            { odblokowanie: 'krasnoludy-3', tekst: '## Przeprosiny\n\nNiewidzialny Harlan przekradł się nocą przez wioskę trolli, omijając tropicieli z pochodniami. W kręgu szamanów musiał walczyć z Nadiną, opętaną przez Makako. Nie chciał jej skrzywdzić, ale nie miał wyboru.\n\nGdy klątwa pękła, książę Nerudii pierwszy raz w życiu powiedział „przepraszam” i naprawdę to miał na myśli.' },
+            { odblokowanie: 'krasnoludy-4', tekst: '## Sam na szczycie\n\nW Miedzianym Orężu Harlan zostawił Nadinę u uzdrowicieli i poszedł za kulą sam. W śnieżnych górach przekonał do siebie wodza lodowych trolli, Dra\'kiksa, i pokonał zdrajcę Volatoxa na Lodowym Szczycie.\n\nTam stanął przed Malgoroxem. Mag zaprosił go za sobą, przez portal, obiecując prawdę.' }
           ] },
         { id: 'malgorox', nazwa: 'Malgorox', podtytul: 'Wygnany z Rady', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/ksiega.png', obraz: '',
-          opis: 'Do niedawna jeden z Piątki, pięciu najpotężniejszych magów Orthalis, którzy tworzą Radę Arcanonu. Rada usunęła go za praktyki, o których w jej sali się nie mówi.\n\nMalgorox jest mistrzem zaklęć ukrywających. Żadne zaklęcie nie potrafi go odnaleźć, a jego komnaty w Arcanonie od dnia odejścia stały zapieczętowane. Pilnował ich Twór Arkaniczny, którego zniszczyli Harlan i Nadina.\n\nRada nie chce powiedzieć, czy to on był magiem w kapturze z Krainy Arkanicznej. Nadina ma jednak własne podejrzenia.' },
+          opis: 'Do niedawna jeden z Piątki, pięciu najpotężniejszych magów Orthalis, którzy tworzą Radę Arcanonu. Rada usunęła go za praktyki, o których w jej sali się nie mówi.\n\nMalgorox jest mistrzem zaklęć ukrywających. Żadne zaklęcie nie potrafi go odnaleźć, a jego komnaty w Arcanonie od dnia odejścia stały zapieczętowane. Pilnował ich Twór Arkaniczny, którego zniszczyli Harlan i Nadina.\n\nRada nie chce powiedzieć, czy to on był magiem w kapturze z Krainy Arkanicznej. Nadina ma jednak własne podejrzenia.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-4', tekst: '## Plan Malgoroxa\n\nDra\'kiks podsłuchał, co Malgorox planuje: chce zniewalać mniejszości, rebeliantów i wyrzutków, oferując im moc arkanów, żeby królestwa upadały jedno po drugim. Tak było z ludźmi Balkara, z leśnymi trollami i z lodowymi trollami Volatoxa.\n\nGdy Dra\'kiks powiedział o tym Harlanowi, Malgorox pojawił się na szczycie i jednym strzałem powalił wodza. Kula przewodnia wróciła do swojego twórcy. Malgorox zaprosił Harlana za sobą: „Chodź, młody książę, jeśli chcesz poznać prawdę”. Potem zniknął, a portal został otwarty.' }
+          ] },
         { id: 'makako', nazwa: 'Makako', podtytul: 'Najwyższy szaman leśnych trolli', odblokowanie: 'krasnoludy-3',
           ikona: 'assets/kronika/ikony/p_makako.png', obraz: '',
-          opis: 'Najwyższy szaman plemienia z Północnej Puszczy. Stary, kościsty i wyższy od innych szamanów, nosi pióropusz z czarnych piór i małych poroży, płaszcz z mchu i czaszek, a w dłoni kostur z fioletowym kryształem oplecionym korzeniami. Po jego rękach i szyi biegną fioletowe żyły arkanów.\n\nTo on trzymał Nadinę w kręgu szamanów. Gdy przyszedł po nią Harlan, Makako wyssał arkana z innych szamanów, a ci padli martwi. Całą tę moc przelał w Nadinę i rzucił na nią klątwę opętania.\n\nOdchodząc, powiedział, że ma ważniejsze sprawy do załatwienia dla swojego mistrza. Kim jest ten mistrz, Makako nie zdradził. Kryształ na jego kosturze świeci jednak tym samym fioletem co komnaty Malgoroxa.' }
+          opis: 'Najwyższy szaman plemienia z Północnej Puszczy. Stary, kościsty i wyższy od innych szamanów, nosi pióropusz z czarnych piór i małych poroży, płaszcz z mchu i czaszek, a w dłoni kostur z fioletowym kryształem oplecionym korzeniami. Po jego rękach i szyi biegną fioletowe żyły arkanów.\n\nTo on trzymał Nadinę w kręgu szamanów. Gdy przyszedł po nią Harlan, Makako wyssał arkana z innych szamanów, a ci padli martwi. Całą tę moc przelał w Nadinę i rzucił na nią klątwę opętania.\n\nOdchodząc, powiedział, że ma ważniejsze sprawy do załatwienia dla swojego mistrza. Kim jest ten mistrz, Makako nie zdradził. Kryształ na jego kosturze świeci jednak tym samym fioletem co komnaty Malgoroxa.' },
+        { id: 'durgan', nazwa: 'Durgan Miedziobrody', podtytul: 'Władca Miedzianego Oręża', odblokowanie: 'krasnoludy-4',
+          ikona: 'assets/kronika/ikony/p_durgan.png', obraz: '',
+          opis: 'Stary, krępy władca krasnoludów z gór Katurasu. Nosi miedzianą zbroję pokrytą zieloną patyną, futrzany płaszcz i prostą miedzianą obręcz, a jego rudą brodę spinają miedziane pierścienie.\n\nDurgan jest dumny i podejrzliwy wobec obcych, nawet wobec krasnoludów z dalekiej Nerudii. Gdy jednak zobaczył ranną Nadinę i usłyszał o trollach napojonych arkanami, otworzył przed nimi swoje bramy i oddał Nadinę pod opiekę uzdrowicieli.' },
+        { id: 'drakiks', nazwa: "Dra'kiks", podtytul: 'Wódz lodowych trolli', odblokowanie: 'krasnoludy-4',
+          ikona: 'assets/kronika/ikony/p_drakiks.png', obraz: '',
+          opis: 'Stary wódz plemienia lodowych trolli z gór Katurasu. Wysoki i chudy, ze złamanym kłem, bliznami i szronem we włosach, nosi płaszcz z białego futra i długą włócznię z grotem z niebieskiego kryształu.\n\nGdy dziwny czarodziej zaczął oferować jego ludziom moc, Dra\'kiks się sprzeciwił. Jego prawa ręka, Volatox, zdradził go, a opętane arkanami trolle zaczęły wybijać tych, którzy nie chcieli się podporządkować. Z całego plemienia Dra\'kiksowi została garstka rannych wojowników.\n\nNa leśne trolle i ich szamanów patrzy z pogardą. Mówi, że byli naiwni, skoro dali się kupić za odrobinę mocy.' }
       ] },
 
     { id: 'artefakty', nazwa: 'Artefakty', opis: 'Przedmioty o niezwykłej mocy.',
@@ -305,7 +326,8 @@ const KRONIKA = {
           opis: 'Kula arkanicznej mocy, która została po zniszczeniu Tworu Arkanicznego w komnatach Malgoroxa. Świeci łagodnym fioletowym światłem, a wokół niej krążą drobne runy.\n\nMag Brom z Rady wyjaśnił, że Malgorox tworzył takie kule, by odnajdywać drogę do swoich kryjówek. Kula zawsze prowadzi do tego, kto ją stworzył. Rada kazała Harlanowi i Nadinie iść za nią.',
           dodatki: [
             { odblokowanie: 'krasnoludy-2', tekst: '## Mapa, która świeci\n\nKula poprowadziła bohaterów na północ, prosto w ziemie leśnych trolli, nasyconych arkanami. Gdy trolle porwały Nadinę, kula została przy Harlanie. Teraz jest jego jedyną mapą.' },
-            { odblokowanie: 'krasnoludy-3', tekst: '## Dalej\n\nPo uwolnieniu Nadiny kula znów ruszyła. Tym razem Harlan obiecał, że będzie szedł za nią ostrożnie.' }
+            { odblokowanie: 'krasnoludy-3', tekst: '## Dalej\n\nPo uwolnieniu Nadiny kula znów ruszyła. Tym razem Harlan obiecał, że będzie szedł za nią ostrożnie.' },
+            { odblokowanie: 'krasnoludy-4', tekst: '## Powrót do twórcy\n\nKula zaprowadziła Harlana przez Miedziany Oręż i śnieżne góry aż na Lodowy Szczyt. Tam wróciła do tego, który ją stworzył. Brom z Rady miał rację: kula zawsze prowadzi do Malgoroxa.' }
           ] }
       ] },
 
@@ -341,8 +363,12 @@ const KRONIKA = {
           ikona: 'assets/kronika/ikony/lesne_trolle.png', obraz: '',
           opis: 'Trolle żyją w różnych zakątkach Orthalis, ale nigdy nie zbudowały królestwa ani imperium. Żyją w wielkich plemionach, każde na swoim terytorium. Na pierwszy rzut oka wyglądają na prymitywną rasę: chodzą w skórach, polują z łukami i włóczniami, mieszkają w chatach na drzewach.\n\nTo złudzenie. Trolle są wysokie, smukłe i szybkie, a do tego bardzo terytorialne. Każdego, kto bez pozwolenia wejdzie na ich ziemię, traktują jak zwierzynę. Polują razem z oswojonymi zwierzętami, najczęściej z rysiami.\n\nWierzą w voodoo i w duchy przodków, a plemieniem kierują szamani. Ich totemy leczą wojowników, a laleczki potrafią ranić z daleka.\n\n## Regeneracja\n\nRany trolli zrastają się same, jeśli nikt ich przez chwilę nie bije. Ogień jest jedyną rzeczą, która to powstrzymuje.\n\n## Nasyceni arkanami\n\nPlemię z Północnej Puszczy jest inne niż wszystkie. Jego wojownicy mają fioletowe żyły i świecące oczy, biją mocniej i leczą się szybciej. Ktoś napoił ich arkanami. Trolle nie znają tej magii same z siebie.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-3', tekst: '## Krąg szamanów\n\nSercem plemienia jest święty krąg głęboko w puszczy, z totemami, kamieniami i kryształami arkanów. Rządzi nim najwyższy szaman Makako. Pozostali szamani byli dla niego tylko naczyniami z mocą: wyssał ją z nich, a oni padli martwi.\n\nMakako mówi o swoim mistrzu. Ktoś daje plemieniu arkana i ktoś wydaje mu rozkazy.' }
-          ] }
+            { odblokowanie: 'krasnoludy-3', tekst: '## Krąg szamanów\n\nSercem plemienia jest święty krąg głęboko w puszczy, z totemami, kamieniami i kryształami arkanów. Rządzi nim najwyższy szaman Makako. Pozostali szamani byli dla niego tylko naczyniami z mocą: wyssał ją z nich, a oni padli martwi.\n\nMakako mówi o swoim mistrzu. Ktoś daje plemieniu arkana i ktoś wydaje mu rozkazy.' },
+            { odblokowanie: 'krasnoludy-4', tekst: '## Zdanie Dra\'kiksa\n\nWódz lodowych trolli, Dra\'kiks, nie ma dla leśnych pobratymców litości. Mówi, że ich szamani dali się kupić za odrobinę mocy jak dzieci za świecidełko.' }
+          ] },
+        { id: 'lodowe_trolle', nazwa: 'Lodowe trolle', podtytul: 'Plemię z gór Katurasu', odblokowanie: 'krasnoludy-4',
+          ikona: 'assets/kronika/ikony/lodowe_trolle.png', obraz: '',
+          opis: 'Krewniacy leśnych trolli, którzy osiedlili się wysoko w śnieżnych górach. Mają bladą, szaroniebieską skórę, białe włosy i futrzane okrycia. Są wyżsi i ciężsi od leśnych pobratymców, a ich wojownicy noszą topory i włócznie z niebieskiego kryształu lodu.\n\nPlemieniem rządził Dra\'kiks, dopóki jego prawa ręka, Volatox, nie przyjął mocy od obcego czarodzieja. Opętani arkanami berserkerzy, miotacze lodu i śnieżni nurkowie wybili prawie wszystkich, którzy nie chcieli się poddać.\n\n## Śnieżni nurkowie\n\nNiektórzy lodowi łowcy potrafią zanurkować w głębokim śniegu i sunąć pod nim jak ryba w wodzie. Wyskakują dopiero pod stopami ofiary.' }
       ] }
   ],
 
@@ -366,7 +392,7 @@ const KRONIKA = {
     obraz: 'assets/kronika/mapa-swiata.jpg', nazwa: 'Orthalis',
     opis: 'Świat Orthalis. Na zachodzie leży kontynent z Krainą Trzech Koron, za morzem na wschodzie wielki Katuras. Kliknij miejsce, aby dowiedzieć się więcej.',
     region: { nazwa: 'Kraina Trzech Koron' },
-    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras' },
+    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras' },
     kontynenty: [
       { id: 'pierwszy', nazwa: 'Pierwszy kontynent', obszar: [[2, 5], [52, 3], [55, 30], [50, 50], [38, 62], [20, 72], [2, 72]] },
       { id: 'katuras', nazwa: 'Katuras', odblokowanie: 'krasnoludy-1', obszar: [[56, 12], [100, 4], [100, 100], [35, 100], [36, 72], [41, 55], [52, 46], [56, 30]] }
@@ -381,10 +407,14 @@ const KRONIKA = {
     katuras: {
       obraz: 'assets/kronika/mapa-katuras.jpg', nazwa: 'Katuras',
       opis: 'Katuras — wielki kontynent za morzem, na wschód od Krainy Trzech Koron. Kartografowie Arcanonu znają tylko jego skrawki.',
-      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza' },
+      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt' },
       punkty: [
         { nazwa: 'Arcanon', typ: 'krolestwo', x: 45.2, y: 57.5, odblokowanie: 'krasnoludy-1', wpis: 'arcanon',
           opis: 'Miasto magów i siedziba Rady. Białe i fioletowe mury, wieże z pierścieniami światła i brama, nad którą unosi się kryształ.' },
+        { nazwa: 'Miedziany Oręż', typ: 'krolestwo', x: 62.5, y: 30, odblokowanie: 'krasnoludy-4', wpis: 'miedziany_orez',
+          opis: 'Krasnoludzkie miasto wykute w skałach gór. Miedziane bramy, posągi dawnych władców i uzdrowiciele, którzy zaopiekowali się Nadiną.' },
+        { nazwa: 'Lodowy Szczyt', typ: 'miejsce', x: 70, y: 14, odblokowanie: 'krasnoludy-4', wpis: 'lodowy_szczyt',
+          opis: 'Najwyższa góra pasma, z kręgiem pradawnych kamieni i kryształem arkanów. Tu walczył Volatox i tu Malgorox otworzył portal.' },
         { nazwa: 'Północna Puszcza', typ: 'miejsce', x: 53.6, y: 33.5, odblokowanie: 'krasnoludy-2', wpis: 'puszcza_polnocna',
           opis: 'Prastara puszcza na północ od Arcanonu, terytorium leśnych trolli. W jej sercu leży wioska plemienia napojonego arkanami.' }
       ]

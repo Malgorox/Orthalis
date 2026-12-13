@@ -709,3 +709,22 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Postacie do scen: makako (stoi, mowi, wysysa, przelewa, odchodzi), rytual_fx (pal, pal_przeciety, krag).
 - Muzyka: Krasnoludy_3.mp3 (skradanka). Walka z Nadiną gra na razie Krasnoludy_1_2.mp3 — po wrzuceniu Krasnoludy_3_2.mp3
   zmień muzykaBoss w dane/misje/krasnoludy-3.js (etap II i pole na górze pliku).
+
+40. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 4: LODOWY SZCZYT — LODOWE TROLLE, DRA'KIKS, VOLATOX, MALGOROX
+- Misja krasnoludy-4 (3 etapy: Głęboki śnieg, Obóz Dra'kiksa, Lodowy Szczyt). Gra sam Harlan; Nadina zostaje w Miedzianym Orężu.
+- Nowi wrogowie (wszyscy z troll.nasycony = opętani arkanami):
+    lodowy_berserker — specjalne.wlocznia bez uników (unik: 0) = szarża z toporami; specjalne.szal { prog, mn }: poniżej `prog`
+                       zdrowia ryczy (klatka szal) i wszystko robi `mn` razy szybciej
+    miotacz_lodu     — pocisk 'bomba' (rzut łukiem, klatki rzut); specjalne.lod { czas, szer, spowolnienie }: bryła zostawia plamę
+                       lodu, która spowalnia bohatera
+    sniezny_nurek    — specjalne.kopanie (jak Odstępca); w postacie.js klatka kopiec: ['../lod_fx/kopiec.png'] = kopiec śniegu
+- Obrona z sojusznikiem: boss.obrona.sojusznikStoi: true — sojusznik (tu Dra'kiks) nie chodzi, bije wrogów, którzy podejdą.
+  Po obronie z sojusznikiem misja z etapami przechodzi do następnego etapu (wcześniej kończyła się wygraną).
+- Boss volatox (klatkiVO): ataki lawina { zamach, predkosc, obrazenia, wysokosc } — lawina przez całą arenę, ratunek na
+  platformie (wyglad 'skala'); sople { ile, co, ostrzezenie, obrazenia, promien }; kolceL { ile, odstep, co, ostrzezenie,
+  obrazenia } — rząd lodowych kolców od bossa w stronę bohatera; do tego ciecie, szarza, skok, przywolanie.
+- Linie dialogu: { kulaDo: 'mag' } — Kula przewodnia leci do tej postaci i znika (do końca misji);
+  { strzal: ['mag', 'drakiks'] } — pocisk arkanów od pierwszej postaci do drugiej, druga klęka.
+- Kronika: KRONIKA.regiony.katuras dostała punkty Miedziany Oręż i Lodowy Szczyt.
+- Muzyka: Krasnoludy_4.mp3. Walka z Volatoxem gra na razie Krasnoludy_1_2.mp3 — po wrzuceniu Krasnoludy_4_2.mp3 zmień muzykaBoss
+  w dane/misje/krasnoludy-4.js (etap III i pole na górze pliku).

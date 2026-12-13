@@ -705,3 +705,35 @@ BOSSOWIE.nadina_opetana = {
     fazy: { 1: { dodaj: ['promien', 'wir'] } }
   }
 };
+
+// ===================== Kampania Krasnoludów 4: Volatox =====================
+// Prawa ręka Dra'kiksa, zdrajca napojony arkanami Malgoroxa. Szybki i zwinny, walczy dwoma lodowymi ostrzami.
+//  klatkiVO: klatki z assets/postacie/volatox. Ataki: ciecie, szarza, skok (z ogłuszeniem i serią ciosów), kolceL (rząd lodowych
+//  kolców od bossa w stronę bohatera), lawina (przez całą arenę — schowaj się na skalnej półce), sople (spadają z nieba),
+//  przywolanie (opętane lodowe trolle).
+BOSSOWIE.volatox = {
+  nazwa: 'Volatox', tytul: "Zdrajca plemienia Dra'kiksa", postac: 'volatox', skala: 1, szerokoscCiala: 60,
+  zdrowie: 2700, doswiadczenie: 380, szybkosc: 175, klatkiVO: true, przerwa: 0.65,
+  dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'], smierc: 'assets/dzwieki/garros/smierc.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Lodowy łowca', ataki: ['ciecie', 'szarza', 'skok', 'kolceL', 'lawina', 'podejscie'] },
+    { od: 0.5, nazwa: 'Arkana Malgoroxa', przyspieszenie: 1.2, poswiata: '#c38bff', ataki: ['ciecie', 'szarza', 'skok', 'sople', 'lawina', 'kolceL', 'przywolanie'] }
+  ],
+  ataki: {
+    podejscie: {},
+    ciecie: { zamach: 0.4, obrazenia: 22, zasieg: 150, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    szarza: { zamach: 0.55, predkosc: 820, obrazenia: 24, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    skok: { zamach: 0.6, lot: 0.55, wysokosc: 190, obrazenia: 24, zasieg: 100, ogluszenie: 1.0, ciosy: 2, obrazeniaSzalu: 8, coSzal: 0.3, dzwiek: 'assets/dzwieki/garros/ryk.ogg' },
+    kolceL: { zamach: 0.55, ile: 6, odstep: 85, co: 0.11, ostrzezenie: 0.45, obrazenia: 22, dzwiek: 'assets/dzwieki/nadina/r-roztrzaskanie.ogg' },
+    lawina: { zamach: 1.8, predkosc: 760, obrazenia: 32, wysokosc: 70, dzwiek: 'assets/dzwieki/nadu/ryk.ogg', odnowienie: 11 },
+    sople: { zamach: 0.6, ile: 6, co: 0.2, ostrzezenie: 0.9, obrazenia: 22, promien: 42, dzwiek: 'assets/dzwieki/nadina/r-wiezienie.ogg' },
+    przywolanie: { wrog: 'lodowy_berserker', ile: 1, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg', odnowienie: 16 }
+  },
+  trudny: {
+    mechanika: 'Sople spadają już w pierwszej fazie, lawina schodzi częściej, a w drugiej fazie przywołuje też Śnieżnych nurków.',
+    zdrowie: 7000, przerwa: 0.45,
+    ataki: { lawina: { zamach: 1.6, predkosc: 820, obrazenia: 34, wysokosc: 70, dzwiek: 'assets/dzwieki/nadu/ryk.ogg', odnowienie: 8 },
+             przywolanie: { wrog: 'sniezny_nurek', ile: 2, dzwiek: 'assets/dzwieki/garros/przywolanie.ogg', odnowienie: 14 } },
+    fazy: { 1: { dodaj: ['sople'] } }
+  }
+};
