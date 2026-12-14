@@ -756,6 +756,16 @@ const POSTACIE = {
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], rzut: ['zamach1.png', 'zamach1.png', 'rzut1.png'], zamach: ['zamach1.png'], atak: ['rzut1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
   sniezny_nurek: { folder: 'assets/postacie/sniezny_nurek', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 125, skala: 1,
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'stoi1.png'], kopanie: ['kopanie1.png'], wyskok: ['wyskok1.png', 'zamach1.png'], kopiec: ['../lod_fx/kopiec.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
+  // Kampania Krasnoludów 7: Trzy plemiona
+  barykada: { folder: 'assets/postacie/barykada', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 110, skala: 1,
+    klatki: { stoi: ['cala.png'], cala: ['cala.png'], uszkodzona: ['uszkodzona.png'], rozbita: ['rozbita.png'] } },
+  zulin: { folder: 'assets/postacie/zulin', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 180, skala: 1,
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], smiech: ['smiech1.png'], znika: ['znika1.png'] } },
+  rakali: { folder: 'assets/postacie/rakali', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 170, skala: 1,
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], ryk: ['ryk1.png'], smiech: ['smiech1.png'] } },
+  zywy_trup: { folder: 'assets/postacie/zywy_trup', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['chod2.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'],
+              kleczy: ['kleczy1.png'], lezy: ['lezy1.png'], wstaje: ['wstaje1.png'], smierc: ['kleczy1.png', 'lezy1.png'] } },
   // Kampania Krasnoludów 6: Puszcza Katurska (Hataxi)
   hataxi_wartownik: { folder: 'assets/postacie/hataxi_wartownik', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], rozglada: ['rozglada1.png'], alarm: ['alarm1.png'], lapie: ['lapie1.png'], rog: ['rog1.png'], trafiony: ['alarm1.png'], smierc: ['stoi1.png'] } },

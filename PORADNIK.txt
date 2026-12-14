@@ -765,3 +765,19 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - platformy6: [{ x, wysokosc, szerokosc, wyglad }] — półki w etapie, x od początku mapy (domyślny wygląd: 'galaz').
 - Etap bez bossa, który jest ostatni (boss.przejscie): po rozmowie leci scenaKoniec.sceny i misja jest ukończona.
 - Muzyka: Krasnoludy_6.mp3.
+
+43. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 7: TRZY PLEMIONA — BARYKADA, UCIECZKA, LAWINA
+- Misja krasnoludy-7. Przed misją wybierasz: Harlan albo Nadina (grywalni: ['harlan', 'nadina']).
+- bezTowarzysza: true — w briefingu nie ma wyboru towarzysza.
+- skalujDoBohatera: true — gdy bohater ma wyższy poziom niż misja (np. Nadina 20), wrogowie dostają +8% zdrowia i +4,5% obrażeń
+  za każdy poziom różnicy (jak w trybie trudnym, bez innych zmian).
+- pdTez: 'harlan' — gdy grasz kimś innym, Harlan i tak dostaje te same PD.
+- Nowy wróg zywy_trup: specjalne.trup { wstaje, razy, zdrowie } — po „śmierci” leży i wstaje (najwyżej `razy` razy) z częścią
+  zdrowia. Ginie na dobre, gdy płonie, jest zamrożony albo dostanie cios, gdy leży.
+- boss.oblezenie { czas, barykadaX, wytrzymalosc, obrazeniaBarykady, wrogowie, co, coKoniec, limit, limitKoniec, doswiadczenie,
+  dialog, dialogi: { sekunda: [linie] }, rakali: { t, czas, dialog }, ucieczka: { cel, wrogowie, dialog } }:
+  trolle idą na barykadę (grafika barykada: cala, uszkodzona, rozbita) i walą w nią, chyba że bohater jest blisko.
+  Barykada padnie przed czasem = okno „Barykada padła” i obrona od nowa. Po czasie barykada pęka, trzeba dobiec do bramy
+  (strzałka), a wtedy lawina zasypuje przełęcz i leci scenaKoniec.
+- W liniach dialogu '@gracz' = ten, kim grasz; { gracz: 'nadina' } = linia tylko dla tego bohatera.
+- Muzyka: Krasnoludy_7.mp3.

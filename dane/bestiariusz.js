@@ -370,4 +370,9 @@ const BESTIARIUSZ = [
     bron: 'Wzrok, przed którym nie ukryje się nic.',
     wyglad: 'Przezroczysty duch trolla z maską czaszki na twarzy. Od pasa w dół rozpływa się w zielonkawy dym.',
     opis: 'Szamani Hataxi wołają duchy przodków i każą im pilnować puszczy. Duch lata tam i z powrotem na wysokości gałęzi i półek i widzi wszystko wokół siebie.\n\nNisko, przy ziemi, go nie obchodzi. Kto jednak skoczy albo wejdzie na półkę, gdy duch jest blisko, usłyszy jego krzyk.' },
+  { id: 'zywy_trup', nazwa: 'Żywy trup', ranga: 'Polegli podniesieni przez voodoo Hataxi', trudnosc: 3,
+    ikona: 'assets/bestiariusz/ikony/zywy_trup.png', obraz: 'assets/bestiariusz/zywy_trup.png',
+    bron: 'Złamana włócznia i gołe, zgniłe dłonie.',
+    wyglad: 'Gnijący troll o szarozielonej skórze, z odsłoniętymi żebrami i zszytymi ranami. W ciało ma wbite gwoździe i laleczki voodoo, a w pustych oczodołach tli się zielone światło.',
+    opis: 'Voodoo Hataxi potrafi przywołać poległych. Nie wracają jako żywi, tylko jako trupy, ale walczą dalej, za trzy plemiona.\n\nŻywy trup po „śmierci” pada na ziemię, a po kilku chwilach wstaje z połową sił. Zrobi to nawet dwa razy. Na dobre gasi go dopiero ogień, lód albo cios zadany, gdy leży. Harlan pali je płomieniem, Nadina zamraża i roztrzaskuje.' },
 ];

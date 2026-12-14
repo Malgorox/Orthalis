@@ -177,8 +177,8 @@ BOHATEROWIE.nadina = {
     roztrzaskanie: 'assets/dzwieki/nadina/r-roztrzaskanie.ogg'                                         // gdy zamrożony wróg pęka
   },
   umiejetnosci: {
-    Q: { nazwa: 'Lodowy odłamek', typ: 'odlamek', obrazenia: 19, odnowienie: 0.4, predkosc: 820, chlod: 1,
-         opis: 'Szybki pocisk z lodu (trzymaj Q). Każde trafienie dokłada wrogowi 1 ładunek Chłodu.', ikona: 'assets/ikony/Nadina/Q.png',
+    Q: { nazwa: 'Lodowy odłamek', typ: 'odlamek', obrazenia: 19, odnowienie: 0.4, predkosc: 820, chlod: 1, koszt: 6,
+         opis: 'Szybki pocisk z lodu (trzymaj Q). Każde trafienie dokłada wrogowi 1 ładunek Chłodu. Kosztuje trochę Many — w kałuży Mana wraca szybciej.', ikona: 'assets/ikony/Nadina/Q.png',
          dzwiek: ['assets/dzwieki/nadina/q-odlamek-1.ogg', 'assets/dzwieki/nadina/q-odlamek-2.ogg'], dzwiekTrafienia: 'assets/dzwieki/nadina/q-trafienie.ogg' },
     W: { nazwa: 'Fala', typ: 'fala', obrazenia: 28, zasieg: 240, odrzut: 430, odnowienie: 5, koszt: 25, kaluza: { czas: 6, szer: 95 },
          opis: 'Fala odpycha wrogów przed Nadiną i roztrzaskuje zamrożonych (podwójne obrażenia). Zostawia kałużę, w której mana odnawia się szybciej.', ikona: 'assets/ikony/Nadina/W.png',
@@ -228,8 +228,8 @@ BOHATEROWIE.harlan = {
     kroki: ['assets/dzwieki/harlan/kroki-1.ogg', 'assets/dzwieki/harlan/kroki-2.ogg', 'assets/dzwieki/harlan/kroki-3.ogg', 'assets/dzwieki/harlan/kroki-4.ogg']
   },
   umiejetnosci: {
-    Q: { nazwa: 'Ognisty pocisk', typ: 'ognisty', obrazenia: 18, odnowienie: 0.45, predkosc: 760, zar: 7,
-         opis: 'Kula ognia leci przed Harlana (trzymaj Q). Każdy pocisk dokłada Żaru.', ikona: 'assets/ikony/Harlan/Q.png',
+    Q: { nazwa: 'Ognisty pocisk', typ: 'ognisty', obrazenia: 18, odnowienie: 0.45, predkosc: 760, zar: 7, koszt: 5,
+         opis: 'Kula ognia leci przed Harlana (trzymaj Q). Każdy pocisk dokłada Żaru i kosztuje trochę Many (w Przegrzaniu nic).', ikona: 'assets/ikony/Harlan/Q.png',
          dzwiek: ['assets/dzwieki/harlan/q-pocisk-1.ogg', 'assets/dzwieki/harlan/q-pocisk-2.ogg'], dzwiekTrafienia: 'assets/dzwieki/harlan/q-trafienie.ogg' },
     W: { nazwa: 'Ściana ognia', typ: 'sciana', obrazenia: 20, czas: 4, odleglosc: 130, szerokosc: 70, odnowienie: 8, koszt: 25, zar: 18,
          opis: 'Przed Harlanem wyrasta ściana ognia. Przez 4 s pali i podpala wrogów, którzy w nią wejdą.', ikona: 'assets/ikony/Harlan/W.png',

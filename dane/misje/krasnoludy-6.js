@@ -86,6 +86,7 @@ MISJA('krasnoludy-6', {
       muzyka: 'assets/muzyka/Krasnoludy_6.mp3', muzykaBoss: '',
       tlo: { obraz: 'assets/tla/puszcza-glebiny.jpg', kolorDrogi: '#4a4630', kolorTrawy: '#2e3a26' },
       start: 320, skradanka: null,
+      scenaStart: null,   // bez tego etap wziąłby scenę z etapu I (pola etapów się dziedziczą)
       cicho: true, towarzyszkaCicho: 'nadina',
       straznicy: [
         { wrog: 'hataxi_duch', x: 1000, zakres: 300 },

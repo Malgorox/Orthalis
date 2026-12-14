@@ -561,3 +561,13 @@ WROGOWIE.hataxi_duch = {
   specjalne: { straznik: true, straznikOpcje: { typ: 'duch', wys: 110, szybkosc: 70, promien: 90 } },
   dzwieki: {}
 };
+
+// ===================== Kampania Krasnoludów 7: Trzy plemiona =====================
+// Żywy trup — poległy troll podniesiony voodoo Hataxi. specjalne.trup: po „śmierci” leży i po `wstaje` s wstaje z częścią zdrowia
+// (zdrowie, najwyżej `razy` razy). Ginie na dobre, gdy płonie (ogień Harlana), jest zamrożony albo dostanie, gdy leży.
+WROGOWIE.zywy_trup = {
+  nazwa: 'Żywy trup', typ: 'wrecz', postac: 'zywy_trup', skala: 1,
+  doswiadczenie: 22, zdrowie: 190, obrazenia: 17, szybkosc: 80, zasieg: 0, zamach: 0.6, odnowienie: 1.5,
+  specjalne: { trup: { wstaje: 4, razy: 2, zdrowie: 0.5 } },
+  dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};

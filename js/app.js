@@ -354,7 +354,7 @@ let wybTow = {};   // misja -> wybrany towarzysz ('' = bez)
 let wybGracz = {};  // misja -> kim grasz (pole grywalni w pliku misji)
 function grywalni(m) { return (m.grywalni || []).filter(id => BOHATEROWIE[id] && odblokowany(id)); }
 function kimGrasz(m) { if (m.bohaterDomyslny === undefined) m.bohaterDomyslny = m.bohater || 'redan'; const g = grywalni(m), w = wybGracz[wybMisja]; return g.includes(w) ? w : m.bohaterDomyslny; }
-function listaTow(m) { const g = grywalni(m), boh = kimGrasz(m); return (g.length ? g.concat((m.towarzysze || []).filter(id => !g.includes(id))) : (m.towarzysze || [])).filter(id => BOHATEROWIE[id] && odblokowany(id) && id !== boh); }
+function listaTow(m) { if (m.bezTowarzysza) return []; const g = grywalni(m), boh = kimGrasz(m); return (g.length ? g.concat((m.towarzysze || []).filter(id => !g.includes(id))) : (m.towarzysze || [])).filter(id => BOHATEROWIE[id] && odblokowany(id) && id !== boh); }
 function rysujTowarzyszy(m) {
   const el = $('#towarzyszWybor'); if (!el) return; const lista = listaTow(m), g = grywalni(m), boh = kimGrasz(m);
   const mid = wybMisja; if (!lista.length && g.length < 2) { el.innerHTML = ''; return; } if (wybTow[mid] === undefined || (wybTow[mid] && !lista.includes(wybTow[mid]))) wybTow[mid] = lista[0] || '';
