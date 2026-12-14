@@ -571,3 +571,21 @@ WROGOWIE.zywy_trup = {
   specjalne: { trup: { wstaje: 4, razy: 2, zdrowie: 0.5 } },
   dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
 };
+
+// ===================== Kampania Krasnoludów 7: Mur Barny'ego =====================
+// Szaman Hataxi w walce — trzyma się z tyłu i podnosi poległych (specjalne.wskrzesza: zasieg, czas rzucania, co ile sekund).
+//  Krasnolud wstaje jako Martwy obrońca, troll jako Żywy trup. Trzeba go zabić pierwszego. Spalony albo zamrożony troll nie zostawia ciała.
+WROGOWIE.hataxi_wskrzesiciel = {
+  nazwa: 'Wskrzesiciel Hataxi', typ: 'dystans', postac: 'hataxi_szaman', skala: 1,
+  doswiadczenie: 30, zdrowie: 170, obrazenia: 0, szybkosc: 105, zasieg: 0, zamach: 1, odnowienie: 99, dystans: 430,
+  specjalne: { troll: { regen: 0.03, po: 1.8 }, wskrzesza: { zasieg: 520, czas: 2.2, co: 5 } },
+  dzwieki: { trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};
+// Martwy obrońca — krasnolud z Miedzianego Oręża podniesiony voodoo. Wolny, ciężki cios toporem. Jak Żywy trup: po „śmierci”
+//  jeszcze raz wstaje, chyba że płonie, jest zamrożony albo dostanie, gdy leży.
+WROGOWIE.trup_krasnoluda = {
+  nazwa: 'Martwy obrońca', typ: 'wrecz', postac: 'trup_krasnoluda', skala: 1,
+  doswiadczenie: 24, zdrowie: 210, obrazenia: 19, szybkosc: 75, zasieg: 0, zamach: 0.7, odnowienie: 1.6,
+  specjalne: { trup: { wstaje: 4, razy: 2, zdrowie: 0.5 } },
+  dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', trafiony: 'assets/dzwieki/garros/trafiony-2.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
+};

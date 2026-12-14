@@ -786,3 +786,18 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Muzyka etapu III: Krasnoludy_6_2.mp3.
 - Po wygranej misji jest przycisk „Kontynuuj” (od razu briefing następnej misji), jeśli następna misja jest gotowa.
 - Okno talentów (T) i pauza nie psują już scen po walce: po zamknięciu gra wraca tylko, jeśli nic się w tym czasie nie zaczęło.
+
+44. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 7: MUR BARNY'EGO — OBRONA MIASTA, POLEGLI WSTAJĄ, KAMIENNY MUR
+- Misja krasnoludy-7. Wybierasz Harlana albo Nadinę, drugi idzie jako towarzysz (towarzysze: ['harlan', 'nadina']).
+  Harlan jako towarzysz strzela pociskami ognia i robi wybuch żaru (BOHATEROWIE.harlan.sojuszniczka, pole ogien: 1).
+- boss.mur — obrona placu przez czas `czas` (sekundy):
+    wrogowie / wrogowieBrama — kto przychodzi (po pęknięciu bramy lista wrogowieBrama, część wchodzi też z lewej)
+    co, coKoniec, limit, limitKoniec — co ile sekund nowy wróg i ilu naraz (rośnie z czasem)
+    obroncy: { ile, zdrowie, obrazenia, odnowienie, posilki: [{ t, ile }] } — krasnoludzcy żołnierze na placu
+    brama: { t, tTrudny, wrogowie, dialog } — w sekundzie t brama pęka (na trudnym tTrudny)
+    barny: { x, wys } — gdzie wisi Barny (x od środka areny, wys nad ziemią)
+    dialog, dialogi: { sekunda: [linie] }, murTytul, murDialog, doswiadczenie
+- Po czasie z ziemi rosną kamienne mury (assets/postacie/mur_fx), wszyscy wrogowie znikają, potem scenaKoniec.
+- Wskrzesiciel Hataxi (specjalne.wskrzesza: zasieg, czas, co) podnosi poległych: krasnoluda jako Martwego obrońcę
+  (trup_krasnoluda), trolla jako Żywego trupa. Troll zabity, gdy płonął albo był zamrożony, nie zostawia ciała.
+- Muzyka: Krasnoludy_7.mp3.

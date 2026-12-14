@@ -766,6 +766,14 @@ const POSTACIE = {
   zywy_trup: { folder: 'assets/postacie/zywy_trup', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['chod2.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'],
               kleczy: ['kleczy1.png'], lezy: ['lezy1.png'], wstaje: ['wstaje1.png'], smierc: ['kleczy1.png', 'lezy1.png'] } },
+  // Kampania Krasnoludów 7: Mur Barny'ego
+  barny: { folder: 'assets/postacie/barny', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 120, skala: 1, tempoAnim: 4,
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], wskazuje: ['mowi2.png'], czar: ['czar1.png'], medytuje: ['medytuje1.png', 'medytuje2.png', 'medytuje3.png', 'medytuje4.png'] } },
+  trup_krasnoluda: { folder: 'assets/postacie/trup_krasnoluda', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 111, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['stoi1.png'],
+              kleczy: ['wstaje1.png'], lezy: ['lezy1.png'], wstaje: ['wstaje1.png'], smierc: ['smierc1.png'] } },
+  mur_fx: { folder: 'assets/postacie/mur_fx', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 320, skala: 1,
+    klatki: { mur: ['mur1.png', 'mur2.png', 'mur3.png', 'mur4.png'] } },
   // Kampania Krasnoludów 6: Puszcza Katurska (Hataxi)
   hataxi_wartownik: { folder: 'assets/postacie/hataxi_wartownik', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], rozglada: ['rozglada1.png'], alarm: ['alarm1.png'], lapie: ['lapie1.png'], rog: ['rog1.png'], trafiony: ['alarm1.png'], smierc: ['stoi1.png'] } },

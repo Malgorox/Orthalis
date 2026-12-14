@@ -245,3 +245,7 @@ BOHATEROWIE.harlan = {
          dzwiek: 'assets/dzwieki/harlan/s-plomien.ogg' }
   }
 };
+// Gdy Harlan idzie jako towarzysz (walczy sam, nie ma życia): pociski ognia i wybuch żaru, podpala wrogów (Rozdział 7 Kampanii Krasnoludów)
+BOHATEROWIE.harlan.sojuszniczka = { postac: 'harlan', obrazenia: 16, odnowienie: 1.6, ogien: 1, dzwiek: 'assets/dzwieki/harlan/q-pocisk-1.ogg',
+  fala: { co: 9, ile: 2, obrazenia: 26 } };
+

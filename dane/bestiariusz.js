@@ -374,5 +374,15 @@ const BESTIARIUSZ = [
     ikona: 'assets/bestiariusz/ikony/zywy_trup.png', obraz: 'assets/bestiariusz/zywy_trup.png',
     bron: 'Złamana włócznia i gołe, zgniłe dłonie.',
     wyglad: 'Gnijący troll o szarozielonej skórze, z odsłoniętymi żebrami i zszytymi ranami. W ciało ma wbite gwoździe i laleczki voodoo, a w pustych oczodołach tli się zielone światło.',
-    opis: 'Voodoo Hataxi potrafi przywołać poległych. Nie wracają jako żywi, tylko jako trupy, ale walczą dalej, za trzy plemiona.\n\nŻywy trup po „śmierci” pada na ziemię, a po kilku chwilach wstaje z połową sił. Zrobi to nawet dwa razy. Na dobre gasi go dopiero ogień, lód albo cios zadany, gdy leży. Harlan pali je płomieniem, Nadina zamraża i roztrzaskuje.' },
+    opis: 'Voodoo Hataxi potrafi przywołać poległych. Nie wracają jako żywi, tylko jako trupy, ale walczą dalej, za trzy plemiona.\n\nŻywy trup po „śmierci” pada na ziemię, a po kilku chwilach wstaje z połową sił. Zrobi to nawet dwa razy. Na dobre gasi go dopiero ogień, lód albo cios zadany, gdy leży. Harlan pali je płomieniem, Nadina zamraża i roztrzaskuje.' },,
+  { id: 'hataxi_wskrzesiciel', nazwa: 'Wskrzesiciel Hataxi', ranga: 'Szaman voodoo w bitwie', trudnosc: 4,
+    ikona: 'assets/bestiariusz/ikony/hataxi_szaman.png', obraz: 'assets/bestiariusz/hataxi_szaman.png',
+    bron: 'Kostur ze zmniejszoną głową i zielone światło voodoo.',
+    wyglad: 'Ten sam zgarbiony szaman Hataxi w płaszczu z piór i kości, z dużą drewnianą maską. W bitwie trzyma się z tyłu, za plecami wojowników.',
+    opis: 'W puszczy szamani Hataxi tylko pilnują. Na wojnie mają inne zadanie: podnoszą poległych.\n\nWskrzesiciel szuka ciał na polu bitwy i rzuca na nie zielone światło voodoo. Po chwili poległy krasnolud wstaje jako martwy obrońca, a troll jako żywy trup. Ciało trolla, który zginął w ogniu albo w lodzie, nie nadaje się już do niczego.\n\nSam szaman nie walczy i ucieka, gdy ktoś podejdzie za blisko. Dlatego zabija się go pierwszego, zanim armia trzech plemion urośnie o kolejnych zmarłych.' },
+  { id: 'trup_krasnoluda', nazwa: 'Martwy obrońca', ranga: 'Polegli krasnoludowie Miedzianego Oręża', trudnosc: 3,
+    ikona: 'assets/bestiariusz/ikony/trup_krasnoluda.png', obraz: 'assets/bestiariusz/trup_krasnoluda.png',
+    bron: 'Wyszczerbiony topór i rozbita okrągła tarcza.',
+    wyglad: 'Krasnolud w podartej kolczudze i pogiętym hełmie. Skórę ma szarozieloną, brodę zlepioną krwią, a w oczach tli mu się zielone światło voodoo. Unosi się z niego zielonkawy dym.',
+    opis: 'Jeszcze przed chwilą bronił bramy Miedzianego Oręża. Padł, a szaman Hataxi podniósł go z ziemi i kazał walczyć przeciw swoim.\n\nMartwy obrońca jest wolny, ale bije ciężko toporem. Tak jak żywy trup, po „śmierci” pada i po chwili wstaje jeszcze raz. Na dobre kończy go ogień, lód albo cios, gdy leży.\n\nKrasnoludy nie mówią o nich „wrogowie”. Mówią: nasi bracia, którym trzeba dać spokój.' }
 ];
