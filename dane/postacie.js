@@ -786,6 +786,10 @@ const POSTACIE = {
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], rozglada: ['rozglada1.png'], alarm: ['alarm1.png'], lapie: ['lapie1.png'], rog: ['rog1.png'], trafiony: ['alarm1.png'], smierc: ['stoi1.png'] } },
   hataxi_szaman: { folder: 'assets/postacie/hataxi_szaman', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 145, skala: 1,
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png'], czar: ['czar1.png'], oko: ['oko1.png'], mowi: ['stoi1.png'], trafiony: ['czar1.png'], smierc: ['stoi1.png'] } },
+  // Kampania Krasnoludów 9: Mo'zuka, Głos Zulina — arcyszaman Hataxi (te same klatki co szaman Hataxi, większy, klatkiVO)
+  arcyszaman: { folder: 'assets/postacie/hataxi_szaman', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 145, skala: 1,
+    klatki: { stoi: ['stoi1.png'], mowi: ['stoi1.png'], bieg: ['chod1.png', 'stoi1.png'], chod: ['chod1.png', 'stoi1.png'], zamach: ['czar1.png'], ciecie: ['czar1.png'],
+              skok: ['czar1.png'], ladowanie: ['czar1.png'], ryk: ['oko1.png'], trafiony: ['czar1.png'], kleczy: ['czar1.png'], smierc: ['stoi1.png'], czar: ['czar1.png'], oko: ['oko1.png'] } },
   hataxi_duch: { folder: 'assets/postacie/hataxi_duch', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 125, skala: 1,
     klatki: { stoi: ['duch1.png', 'duch2.png'], duch: ['duch1.png', 'duch2.png'], chod: ['duch1.png', 'duch2.png'], krzyk: ['krzyk1.png'], kolo: ['kolo.png'], trafiony: ['krzyk1.png'], smierc: ['duch1.png'] } },
   // Kampania Krasnoludów 5: Ukryta rzeczywistość

@@ -120,7 +120,8 @@ const KRONIKA = {
           dodatki: [
             { odblokowanie: 'krasnoludy-6', tekst: '## Oblężenie\n\nTrolle uderzyły na Miedziany Oręż z kilku stron naraz. Tylnego wyjścia broniła barykada. Gdy pękła, krasnoludy zrzuciły na przełęcz wielki śnieżny nawis i lawina zasypała przejście razem z napastnikami.' },
             { odblokowanie: 'krasnoludy-7', tekst: '## Zamknięte w skale\n\nPo upadku tylnego wyjścia trolle wdarły się przez główną bramę. Każdy poległy krasnolud wstawał jako martwy obrońca i walczył przeciw swoim. Miasto ocalił Barny: jego zaklęcie otoczyło Miedziany Oręż potężnymi kamiennymi murami. Pod murami trolle rozbiły obóz i czekają, aż kamień pęknie.' },
-            { odblokowanie: 'krasnoludy-8', tekst: '## Pęknięty mur\n\nMur Barny\'ego wytrzymał trzy dni. Gdy pękł, trzy plemiona wlały się w wyrwę. Harlan i Nadina przebili się przez przedpole i pokonali Ra\'kalego, ale nadeszła kolejna fala i musieli wycofać się pod miasto. Miedziany Oręż czeka teraz na armię Arcanonu.' }
+            { odblokowanie: 'krasnoludy-8', tekst: '## Pęknięty mur\n\nMur Barny\'ego wytrzymał trzy dni. Gdy pękł, trzy plemiona wlały się w wyrwę. Harlan i Nadina przebili się przez przedpole i pokonali Ra\'kalego, ale nadeszła kolejna fala i musieli wycofać się pod miasto. Miedziany Oręż czeka teraz na armię Arcanonu.' },
+            { odblokowanie: 'krasnoludy-9', tekst: '## Ocalony\n\nMiedziany Oręż przetrwał. Obrońcy wytrzymali w wyrwie muru, aż nadeszła armia Arcanonu, a trzy plemiona uciekły do Puszczy Katurskiej. Miasto jest wolne, ale Zulin zabrał ze sobą zmarłych.' }
           ] },
         { id: 'arcanon', nazwa: 'Arcanon', podtytul: 'Miasto magów na Katurasie', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/arcanon.png', obraz: '',
@@ -301,7 +302,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-6', tekst: '## Tym razem razem\n\nPrzed wejściem do Puszczy Katurskiej Nadina rzuciła niewidzialność na siebie i na Harlana. Nie chciała, żeby historia z porwania się powtórzyła.' },
             { odblokowanie: 'krasnoludy-6', tekst: '## Tylne wyjście albo brama\n\nRano trolle zaatakowały Miedziany Oręż. Nadina i Harlan rozdzielili się: jedno broniło tylnego wyjścia, drugie walczyło przy głównej bramie.' },
             { odblokowanie: 'krasnoludy-7', tekst: '## Przyjaciele za morzem\n\nNadina chciała wezwać na pomoc Redana, Matroxa i królów Trzech Koron. Barny przypomniał jej, że armia płynęłaby przez morze tygodniami. Została jedna droga: Arcanon i Rada.' },
-            { odblokowanie: 'krasnoludy-8', tekst: '## Gniew to nie ogień\n\nW walce z Ra\'kalim Nadina musiała studzić nie tylko trolle, ale i swojego ucznia. Przypomniała Harlanowi, że gniew to nie ogień, i to ona kazała mu się wycofać, gdy nadeszła kolejna fala.' }
+            { odblokowanie: 'krasnoludy-8', tekst: '## Gniew to nie ogień\n\nW walce z Ra\'kalim Nadina musiała studzić nie tylko trolle, ale i swojego ucznia. Przypomniała Harlanowi, że gniew to nie ogień, i to ona kazała mu się wycofać, gdy nadeszła kolejna fala.' },
+            { odblokowanie: 'krasnoludy-9', tekst: '## Moc puszczy\n\nNadina zauważyła, że Zulin nie przegrał. Zabrał swoich zmarłych i wrócił tam, gdzie jest najsilniejszy: do Puszczy Katurskiej.' }
           ] },
         { id: 'tomir', nazwa: 'Tomir', podtytul: 'Zwiadowca Bractwa Szarego Kruka', odblokowanie: 'ludzie-9',
           ikona: 'assets/kronika/ikony/p_tomir.png', obraz: '',
@@ -337,7 +339,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-6', tekst: '## Ani iskry\n\nW Puszczy Katurskiej porywczy mag ognia musiał przejść przez ziemie Hataxi bez jednego czaru. Został mu tylko płomienny skok, a Nadina stłumiła nawet jego ogień.' },
             { odblokowanie: 'krasnoludy-6', tekst: '## Tylne wyjście albo brama\n\nRano trolle zaatakowały Miedziany Oręż. Harlan i Nadina rozdzielili się: jedno broniło tylnego wyjścia, drugie walczyło przy głównej bramie.' },
             { odblokowanie: 'krasnoludy-7', tekst: '## Do Arcanonu\n\nPo obronie głównej bramy Harlan stał z Nadiną przed kamiennym murem Barny\'ego i pierwszy raz w życiu nie miał nic do powiedzenia. Durgan wysłał ich oboje do Arcanonu po armię.' },
-            { odblokowanie: 'krasnoludy-8', tekst: '## Gniew\n\nKiedy Ra\'kali przyznał się do zabicia ojca, Harlan wpadł w gniew. Sam jest synem króla i nie mieściło mu się w głowie, że ktoś mógł podnieść topór na własnego ojca.' }
+            { odblokowanie: 'krasnoludy-8', tekst: '## Gniew\n\nKiedy Ra\'kali przyznał się do zabicia ojca, Harlan wpadł w gniew. Sam jest synem króla i nie mieściło mu się w głowie, że ktoś mógł podnieść topór na własnego ojca.' },
+            { odblokowanie: 'krasnoludy-9', tekst: '## Za Zulinem\n\nPo bitwie Harlan zdecydował, że pójdzie za Zulinem do Puszczy Katurskiej. Tym razem nie po to, żeby się skradać, tylko żeby skończyć to, co trolle zaczęły.' }
           ] },
         { id: 'malgorox', nazwa: 'Malgorox', podtytul: 'Wygnany z Rady', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/ksiega.png', obraz: '',
@@ -356,7 +359,8 @@ const KRONIKA = {
           ikona: 'assets/kronika/ikony/p_durgan.png', obraz: '',
           opis: 'Stary, krępy władca krasnoludów z gór Katurasu. Nosi miedzianą zbroję pokrytą zieloną patyną, futrzany płaszcz i prostą miedzianą obręcz, a jego rudą brodę spinają miedziane pierścienie.\n\nDurgan jest dumny i podejrzliwy wobec obcych, nawet wobec krasnoludów z dalekiej Nerudii. Gdy jednak zobaczył ranną Nadinę i usłyszał o trollach napojonych arkanami, otworzył przed nimi swoje bramy i oddał Nadinę pod opiekę uzdrowicieli.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-7', tekst: '## Za murem\n\nDurgan wie, że Miedziany Oręż sam się nie obroni. Gdy Barny zamknął miasto w skale, władca wysłał Harlana i Nadinę do Arcanonu po wojsko.' }
+            { odblokowanie: 'krasnoludy-7', tekst: '## Za murem\n\nDurgan wie, że Miedziany Oręż sam się nie obroni. Gdy Barny zamknął miasto w skale, władca wysłał Harlana i Nadinę do Arcanonu po wojsko.' },
+            { odblokowanie: 'krasnoludy-9', tekst: '## Ramię w ramię\n\nW wyrwie muru Durgan walczył w pierwszym szeregu, obok Harlana i Nadiny. Kiedy armia Arcanonu przegnała trolle, podziękował wszystkim po kolei i obiecał, że Miedziany Oręż nie zapomni tej pomocy.' }
           ] },
         { id: 'drakiks', nazwa: "Dra'kiks", podtytul: 'Dawny wódz Derakti', odblokowanie: 'krasnoludy-4',
           ikona: 'assets/kronika/ikony/p_drakiks.png', obraz: '',
@@ -370,7 +374,8 @@ const KRONIKA = {
           opis: 'Zulin to potężny duch voodoo. Ma postać ogromnego trolla w drewnianej masce, z której oczu sączy się zielona esencja. Od pasa w dół rozpływa się w dym.\n\nSam nazywa siebie Głosem przodków. Ukazał się Harlanowi i Nadinie na skraju Puszczy Katurskiej i powiedział, że czuł ich obecność od chwili, gdy weszli do puszczy, choć byli niewidzialni.\n\nTwierdzi, że to dzięki niemu i dzięki voodoo trzy plemiona trolli, Na\'kari, Derakti i Hataxi, w końcu stały się jednym. Zapowiedział, że nic nie uchroni Miedzianego Oręża ani Arcanonu.',
           dodatki: [
             { odblokowanie: 'krasnoludy-7', tekst: '## Pod murem\n\nKiedy kamienny mur zamknął Miedziany Oręż, Zulin nie wpadł w gniew. Powiedział trollom, że ich czas jeszcze przyjdzie, bo każdy, kto padł, wstanie i zasili armię trzech plemion. Kazał szamanom zbierać poległych, wszystkich.' },
-            { odblokowanie: 'krasnoludy-8', tekst: '## Iluzja\n\nGdy mur Barny\'ego pękł, Zulin pojawił się w wyrwie i ogłosił, że trolle zawładną całym Katurasem. Pocisk ognia Harlana przeleciał przez niego na wylot: była to tylko iluzja. Później Zulin przyszedł naprawdę, by wskrzesić pokonanego Ra\'kalego. Powiedział, że nie nadszedł jeszcze czas na jego śmierć.' }
+            { odblokowanie: 'krasnoludy-8', tekst: '## Iluzja\n\nGdy mur Barny\'ego pękł, Zulin pojawił się w wyrwie i ogłosił, że trolle zawładną całym Katurasem. Pocisk ognia Harlana przeleciał przez niego na wylot: była to tylko iluzja. Później Zulin przyszedł naprawdę, by wskrzesić pokonanego Ra\'kalego. Powiedział, że nie nadszedł jeszcze czas na jego śmierć.' },
+            { odblokowanie: 'krasnoludy-9', tekst: '## Odwrót\n\nGdy przyszła armia Arcanonu, Zulin znów pojawił się jako iluzja. Przyznał, że krasnoludy wygrały bitwę, ale nie wojnę, i ogłosił odwrót trzech plemion do Puszczy Katurskiej. Osłonę zostawił swojemu głosowi, arcyszamanowi Mo\'zuce.' }
           ] },
         { id: 'rakali', nazwa: "Ra'kali", podtytul: 'Wódz Derakti, syn Dra\'kiksa', odblokowanie: 'krasnoludy-6',
           ikona: 'assets/kronika/ikony/p_rakali.png', obraz: '',
@@ -384,11 +389,15 @@ const KRONIKA = {
           opis: 'Barny to bardzo stary krasnolud, Najwyższy Mag Miedzianego Oręża. Chodzi zgarbiony, w wytartej brązowej szacie z kapturem, a jego siwa broda jest zapleciona w trzy warkocze spięte miedzianymi pierścieniami. Opiera się na sękatym kosturze z ciemnego kamienia, w którym tli się bursztynowy kryształ.\n\nNa co dzień trudno go zauważyć. Narzeka na stare kości, nie lubi hałasu i odzywa się rzadko, nawet do samego Durgana. Krasnoludy Miedzianego Oręża mówią jednak o nim z szacunkiem, bo pamiętają, że to jego magia od lat trzyma w ryzach góry wokół miasta.\n\nBarny jest magiem ziemi. Nie miota ogniem ani lodem. Rozmawia ze skałą tak, jak inni rozmawiają z ludźmi, i skała go słucha. Do największych zaklęć potrzebuje ciszy, skupienia i czasu, a kiedy je kończy, potrafi poruszyć całą górę.',
           dodatki: [
             { odblokowanie: 'krasnoludy-7', tekst: '## Mur\n\nGdy trzy plemiona trolli wdarły się przez główną bramę, Barny wzniósł się nad placem i przez trzy minuty medytował w powietrzu, a obrońcy walczyli pod nim. W ostatniej chwili z ziemi wyrosły kamienne mury i zamknęły całe miasto przed światem.\n\nBarny przyznał potem, że mur utrzyma się kilka dni, może krócej. To on otworzył Harlanowi i Nadinie portal pod bramy Arcanonu.' },
-            { odblokowanie: 'krasnoludy-8', tekst: '## Trzy dni\n\nBarny trzymał mur przez trzy dni. Na koniec ledwo klęczał, podpierając kamień kosturem i resztką sił. Zanim mur pękł, kazał wysłać wiadomość do Arcanonu. Potem stracił przytomność.' }
+            { odblokowanie: 'krasnoludy-8', tekst: '## Trzy dni\n\nBarny trzymał mur przez trzy dni. Na koniec ledwo klęczał, podpierając kamień kosturem i resztką sił. Zanim mur pękł, kazał wysłać wiadomość do Arcanonu. Potem stracił przytomność.' },
+            { odblokowanie: 'krasnoludy-9', tekst: '## Bez sił\n\nPo upadku muru Barny nie miał już sił na kolejne zaklęcie. Siedział przy gruzach i patrzył, jak inni walczą za miasto, które obronił przez trzy dni.' }
           ] },
         { id: 'corvin', nazwa: 'Magister Corvin', podtytul: 'Dowódca armii Arcanonu', odblokowanie: 'krasnoludy-8',
           ikona: 'assets/kronika/ikony/p_corvin.png', obraz: '',
-          opis: 'Magister Corvin dowodzi armią magów Arcanonu. To wysoki, szczupły człowiek po pięćdziesiątce, z krótką siwą brodą i blizną przez policzek. Pod fioletową szatą nosi lekką srebrną zbroję, a w ręku trzyma srebrny kostur z unoszącym się kryształem.\n\nNie jest członkiem Rady, ale Rada mu ufa. Gdy jej magowie wyruszyli śladem Malgoroxa, to on został w Arcanonie z rozkazem, by pomóc każdemu, kto przyjdzie po pomoc przeciw trzem plemionom.\n\nCorvin mówi krótko i myśli jak żołnierz. Zamiast prowadzić magów przez portal w pośpiechu, wolał obejść góry i uderzyć na trolle od tyłu, w chwili, gdy najmniej się tego spodziewają.' }
+          opis: 'Magister Corvin dowodzi armią magów Arcanonu. To wysoki, szczupły człowiek po pięćdziesiątce, z krótką siwą brodą i blizną przez policzek. Pod fioletową szatą nosi lekką srebrną zbroję, a w ręku trzyma srebrny kostur z unoszącym się kryształem.\n\nNie jest członkiem Rady, ale Rada mu ufa. Gdy jej magowie wyruszyli śladem Malgoroxa, to on został w Arcanonie z rozkazem, by pomóc każdemu, kto przyjdzie po pomoc przeciw trzem plemionom.\n\nCorvin mówi krótko i myśli jak żołnierz. Zamiast prowadzić magów przez portal w pośpiechu, wolał obejść góry i uderzyć na trolle od tyłu, w chwili, gdy najmniej się tego spodziewają.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-9', tekst: '## Ratunek\n\nCorvin dotrzymał słowa. Gdy obrońcy Miedzianego Oręża byli już otoczeni w wyrwie muru, armia Arcanonu zeszła z grzbietu i wybiła trolle potężnymi zaklęciami. Przyznał potem, że góry okazały się wyższe, niż wyglądały na mapach.' }
+          ] }
       ] },
 
     { id: 'artefakty', nazwa: 'Artefakty', opis: 'Przedmioty o niezwykłej mocy.',
@@ -463,11 +472,15 @@ const KRONIKA = {
           opis: 'Hataxi to największe z trzech plemion trolli Katurasu. Żyją w Puszczy Katurskiej i mają skórę szarą jak popiół. Noszą drewniane maski, kościane naszyjniki i białe malunki na twarzach.\n\nJako jedyni z trolli znają voodoo. Ich szamani rozmawiają z duchami przodków, a wartownicy noszą latarnie zrobione z czaszek, w których płonie blady, zielony ogień. Światło tych latarni i oko duchów, które szamani otwierają na masce, przebija nawet zaklęcie niewidzialności.\n\n## Trzy plemiona\n\nDurgan z Miedzianego Oręża wymienia trzy plemiona trolli Katurasu: Na\'kari w lasach na północy, Derakti w lodzie gór i Hataxi w puszczy. Dawniej trolle co roku szły na Miedziany Oręż walczyć o ziemię. Wtedy też słychać było bębny z puszczy.\n\n## Wielki rytuał\n\nHarlan i Nadina weszli niewidzialni w głąb puszczy. Zobaczyli dziesiątki szamanów, którzy razem otworzyli oko duchów, i duchy krążące nad polaną. Co Hataxi tworzą, tego jeszcze nie wiadomo.',
           dodatki: [
             { odblokowanie: 'krasnoludy-6', tekst: '## Trzy plemiona w jedno\n\nDuch Zulin ogłosił, że dzięki niemu i dzięki voodoo Na\'kari, Derakti i Hataxi połączyły się w jedno. Następnego ranka trolle uderzyły na Miedziany Oręż z kilku stron naraz.\n\nVoodoo Hataxi przywraca poległych jako żywe trupy, które walczą dalej.' },
-            { odblokowanie: 'krasnoludy-7', tekst: '## Wskrzesiciele\n\nPod główną bramą Miedzianego Oręża walczyli szamani Hataxi, którzy podnosili poległych zielonym światłem voodoo. Krasnolud wstawał jako martwy obrońca, troll jako żywy trup. Tylko ogień i lód odbierały im ciała.' }
+            { odblokowanie: 'krasnoludy-7', tekst: '## Wskrzesiciele\n\nPod główną bramą Miedzianego Oręża walczyli szamani Hataxi, którzy podnosili poległych zielonym światłem voodoo. Krasnolud wstawał jako martwy obrońca, troll jako żywy trup. Tylko ogień i lód odbierały im ciała.' },
+            { odblokowanie: 'krasnoludy-9', tekst: '## Mo\'zuka\n\nNajwyższym z szamanów Hataxi był Mo\'zuka, nazywany Głosem Zulina. Osłaniał odwrót plemion, zalewając pole bitwy umarłymi. Zginął z ręki Harlana, ale Zulin zdążył zabrać swoich zmarłych do puszczy.' }
           ] },
         { id: 'armia_arcanonu', nazwa: 'Armia Arcanonu', podtytul: 'Magowie na wojnie', odblokowanie: 'krasnoludy-8',
           ikona: 'assets/kronika/ikony/arcanon.png', obraz: '',
-          opis: 'Arcanon to nie tylko szkoła i siedziba Rady. Za jego murami stacjonuje armia magów: tysiące czarodziejów wyszkolonych do walki, a nie do nauki. Noszą srebrne zbroje pod fioletowymi szatami i walczą w szyku jak zwykli żołnierze.\n\nDowodzi nimi Magister Corvin. Gdy Rada opuściła miasto, armia została na miejscu i to ona odpowiedziała na wołanie Miedzianego Oręża.\n\nPlan Corvina jest prosty: gdy mur Barny\'ego zacznie pękać, armia wyruszy z Arcanonu, obejdzie góry i zajdzie trolle od tyłu podczas drugiej bitwy.' }
+          opis: 'Arcanon to nie tylko szkoła i siedziba Rady. Za jego murami stacjonuje armia magów: tysiące czarodziejów wyszkolonych do walki, a nie do nauki. Noszą srebrne zbroje pod fioletowymi szatami i walczą w szyku jak zwykli żołnierze.\n\nDowodzi nimi Magister Corvin. Gdy Rada opuściła miasto, armia została na miejscu i to ona odpowiedziała na wołanie Miedzianego Oręża.\n\nPlan Corvina jest prosty: gdy mur Barny\'ego zacznie pękać, armia wyruszy z Arcanonu, obejdzie góry i zajdzie trolle od tyłu podczas drugiej bitwy.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-9', tekst: '## Bitwa w wyrwie\n\nArmia magów uderzyła w ostatniej chwili, gdy trzy plemiona otoczyły obrońców Miedzianego Oręża. Słupy fioletowego światła spadały na trolle jeden po drugim. Po bitwie magowie ruszyli za uciekającymi plemionami aż do granicy Puszczy Katurskiej.' }
+          ] }
       ] }
   ],
 
@@ -491,7 +504,7 @@ const KRONIKA = {
     obraz: 'assets/kronika/mapa-swiata.jpg', nazwa: 'Orthalis',
     opis: 'Świat Orthalis. Na zachodzie leży kontynent z Krainą Trzech Koron, za morzem na wschodzie wielki Katuras. Kliknij miejsce, aby dowiedzieć się więcej.',
     region: { nazwa: 'Kraina Trzech Koron' },
-    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras', 'krasnoludy-7': 'Katuras', 'krasnoludy-8': 'Katuras' },
+    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras', 'krasnoludy-7': 'Katuras', 'krasnoludy-8': 'Katuras', 'krasnoludy-9': 'Katuras' },
     kontynenty: [
       { id: 'pierwszy', nazwa: 'Pierwszy kontynent', obszar: [[2, 5], [52, 3], [55, 30], [50, 50], [38, 62], [20, 72], [2, 72]] },
       { id: 'katuras', nazwa: 'Katuras', odblokowanie: 'krasnoludy-1', obszar: [[56, 12], [100, 4], [100, 100], [35, 100], [36, 72], [41, 55], [52, 46], [56, 30]] }
@@ -506,7 +519,7 @@ const KRONIKA = {
     katuras: {
       obraz: 'assets/kronika/mapa-katuras.jpg', nazwa: 'Katuras',
       opis: 'Katuras — wielki kontynent za morzem, na wschód od Krainy Trzech Koron. Kartografowie Arcanonu znają tylko jego skrawki.',
-      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt', 'krasnoludy-5': 'Miedziany Oręż', 'krasnoludy-6': 'Puszcza Katurska', 'krasnoludy-7': 'Miedziany Oręż', 'krasnoludy-8': 'Miedziany Oręż' },
+      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt', 'krasnoludy-5': 'Miedziany Oręż', 'krasnoludy-6': 'Puszcza Katurska', 'krasnoludy-7': 'Miedziany Oręż', 'krasnoludy-8': 'Miedziany Oręż', 'krasnoludy-9': 'Miedziany Oręż' },
       punkty: [
         { nazwa: 'Arcanon', typ: 'krolestwo', x: 45.2, y: 57.5, odblokowanie: 'krasnoludy-1', wpis: 'arcanon',
           opis: 'Miasto magów i siedziba Rady. Białe i fioletowe mury, wieże z pierścieniami światła i brama, nad którą unosi się kryształ.' },

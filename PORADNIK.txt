@@ -816,3 +816,15 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Linia dialogu { tytul: ['Trzy dni później', 'podtytuł', sekundy] } — duży napis na ekranie w scenie.
 - Linia dialogu { strzal: ['harlan', 'zulin', 'ogien'] } — pocisk ognia przelatuje przez postać (np. iluzję).
 - Muzyka: Krasnoludy_8.mp3.
+
+46. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 9: ARMIA ARCANONU — WYRWA, SOJUSZNICY, RATUNEK MAGÓW
+- Misja krasnoludy-9 (2 etapy). Gra Harlan, Nadina idzie jako towarzyszka.
+- Etap I: boss.mur (sekcja 44) z nowymi polami:
+    barny: null — bez Barny'ego w powietrzu;  pasek — napis nad paskiem czasu;  obieStrony: true — wrogowie z obu stron
+    sojusznicy: [{ postac, imie, zdrowie, obrazenia, odnowienie, cios, x, wys }] — postacie walczące obok (np. Durgan);
+      gdy padną, leżą kilka sekund i wstają z połową zdrowia (nie giną)
+    koniec: 'armia', armia: { ile } — po czasie przychodzą magowie Arcanonu i słupami światła wybijają wszystkich wrogów,
+      potem następny etap (albo koniec misji)
+- Etap II: boss Mo'zuka (BOSSOWIE.mozuka, klatki szamana Hataxi). Atak falaUm { ile, max, typy } — podnosi ciała z pola
+  i nowe trupy spod ziemi (najwyżej max wrogów naraz). Salwa z zielonym pociskiem voodoo (rekwizyty/pocisk_voodoo.png).
+- Muzyka: Krasnoludy_9.mp3.

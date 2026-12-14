@@ -808,3 +808,30 @@ BOSSOWIE.rakali = {
   }
 };
 
+// ===================== Kampania Krasnoludów 9: Mo'zuka, Głos Zulina =====================
+// Arcyszaman Hataxi, który osłania odwrót trolli. Nie walczy bronią: zalewa pole umarłymi.
+//  falaUm { ile, max, typy, zamach } — podnosi ciała z pola i `ile` nowych trupów spod ziemi (najwyżej `max` wrogów naraz).
+//  mglaNO — lecząca mgła (podpal ją, żeby przestała leczyć). salwa z zielonym pociskiem voodoo.
+BOSSOWIE.mozuka = {
+  nazwa: "Mo'zuka", tytul: 'Głos Zulina, arcyszaman Hataxi', postac: 'arcyszaman', skala: 1.35, szerokoscCiala: 60,
+  zdrowie: 2800, doswiadczenie: 550, szybkosc: 120, klatkiVO: true, przerwa: 0.7, aura: '#7dffa0',
+  dzwieki: { ryk: 'assets/dzwieki/korag/pietno.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'], smierc: 'assets/dzwieki/garros/smierc.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Głos Zulina', ataki: ['salwa', 'falaUm', 'salwa', 'odskok'] },
+    { od: 0.5, nazwa: 'Zalew umarłych', przyspieszenie: 1.15, poswiata: '#7dffa0', ataki: ['salwa', 'falaUm', 'mglaNO', 'salwa', 'odskok'] }
+  ],
+  ataki: {
+    salwa: { zamach: 0.55, ile: 4, co: 0.18, predkosc: 520, obrazenia: 17, obraz: 'assets/postacie/rekwizyty/pocisk_voodoo.png', sc: 0.75, dzwiek: 'assets/dzwieki/korag/pietno.ogg' },
+    falaUm: { zamach: 0.9, ile: 3, max: 5, typy: ['zywy_trup', 'trup_krasnoluda'], napis: 'Wstańcie, umarli!', dzwiek: 'assets/dzwieki/korag/zywioly.ogg', odnowienie: 12 },
+    mglaNO: { czas: 4, leczy: 0.012, dzwiek: 'assets/dzwieki/nadina/e-mgla.ogg', odnowienie: 14 },
+    odskok: { dystans: 260 }
+  },
+  trudny: {
+    mechanika: 'Fala umarłych podnosi po 5 trupów, salwy mają 6 pocisków, a lecząca mgła jest od początku.',
+    zdrowie: 5500, przerwa: 0.5,
+    fazy: { 1: { dodaj: ['mglaNO'] } },
+    ataki: { falaUm: { zamach: 0.8, ile: 5, max: 8, typy: ['zywy_trup', 'trup_krasnoluda'], napis: 'Wstańcie, umarli!', dzwiek: 'assets/dzwieki/korag/zywioly.ogg', odnowienie: 10 },
+             salwa: { zamach: 0.5, ile: 6, co: 0.15, predkosc: 560, obrazenia: 19, obraz: 'assets/postacie/rekwizyty/pocisk_voodoo.png', sc: 0.75, dzwiek: 'assets/dzwieki/korag/pietno.ogg' } }
+  }
+};
+
