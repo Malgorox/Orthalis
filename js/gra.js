@@ -1891,8 +1891,8 @@ function rysujMurZiemia(c) { const R = G.mur; if (!R || G.tloSceny || R.kon) ret
   rysujDoWys(c, 'barny', kl, ik, bx, by, R.faza === 'mur' ? 118 : 96, 1, 1);
   // obrońcy
   for (const o of R.obr) { if (o.hp <= 0) continue; const st = o.cios > 0 ? 'cios' : Math.abs(o.x - o.dom) > 40 ? 'chod' : 'stoi'; if (o.blysk > 0) { c.save(); c.globalAlpha = .6; }
-    rysujDoWys(c, 'zolnierz_nerudia', st, st === 'chod' ? Math.floor(o.walk) : 0, o.x, GROUND + 4, 86, o.face, 1); if (o.blysk > 0) c.restore();
-    const w = 44; c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(o.x - w / 2 - 1, GROUND - 104, w + 2, 6); c.fillStyle = '#6fd06a'; c.fillRect(o.x - w / 2, GROUND - 103, w * clamp(o.hp / o.max, 0, 1), 4); }
+    rysujDoWys(c, 'zolnierz_nerudia', st, st === 'chod' ? Math.floor(o.walk) : 0, o.x, GROUND + 4, 100, o.face, 1); if (o.blysk > 0) c.restore();
+    const w = 44; c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(o.x - w / 2 - 1, GROUND - 118, w + 2, 6); c.fillStyle = '#6fd06a'; c.fillRect(o.x - w / 2, GROUND - 117, w * clamp(o.hp / o.max, 0, 1), 4); }
   // pasek zaklęcia
   if (R.faza === 'obrona') { const w = 320, x = G.camX + W / 2 - w / 2, y = 128; c.fillStyle = 'rgba(0,0,0,.6)'; c.fillRect(x - 3, y - 3, w + 6, 14); c.fillStyle = '#e8a84a'; c.fillRect(x, y, w * k, 8);
     c.font = '700 14px Cinzel, serif'; c.textAlign = 'center'; c.fillStyle = '#ffd38a'; c.fillText((O.pasek || 'Zaklęcie Barny\'ego') + ' · ' + Math.ceil(Math.max(0, O.czas - R.t)) + ' s', G.camX + W / 2, y - 8);
