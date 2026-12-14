@@ -748,3 +748,6 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Nowa platforma: wyglad 'lod' (ośnieżona skała z soplami; użyta u Volatoxa).
 - Muzyka: Krasnoludy_5.mp3. Walka z Malgoroxem gra na razie Krasnoludy_1_2.mp3 — po wrzuceniu Krasnoludy_5_2.mp3 zmień muzykaBoss
   w dane/misje/krasnoludy-5.js.
+- Postać z polem nici (np. zniewolony w dane/postacie.js): dla każdej klatki lista [miejsce na górnej krawędzi, skos] —
+  gra przedłuża nici z obrazka w górę (albo do dłoni Malgoroxa w fazie marionetek), więc łączą się z tymi na grafice.
+- Małe napisy na planszy (mala: true) mają ciemne tło, żeby dało się je przeczytać obok małych kul.

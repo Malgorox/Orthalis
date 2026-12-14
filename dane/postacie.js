@@ -758,7 +758,9 @@ const POSTACIE = {
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'stoi1.png'], kopanie: ['kopanie1.png'], wyskok: ['wyskok1.png', 'zamach1.png'], kopiec: ['../lod_fx/kopiec.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
   // Kampania Krasnoludów 5: Ukryta rzeczywistość
   zniewolony: { folder: 'assets/postacie/zniewolony', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 170, skala: 1,
-    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] },
+    // nici: gdzie nici wychodzą z górnej krawędzi klatki (część szerokości, skos) — gra przedłuża je w górę albo do dłoni Malgoroxa
+    nici: { 'stoi1.png': [[0.3049, -0.062], [0.4512, 0.0], [0.8171, 0.042]], 'chod1.png': [[0.3458, 0.104], [0.5271, 0.0], [0.8521, -0.104]], 'chod2.png': [[0.1891, 0.167], [0.4022, 0.0], [0.7609, -0.167]], 'zamach1.png': [[0.4707, 0.25], [0.7573, 0.25]], 'atak1.png': [[0.2304, -0.25], [0.315, -0.083], [0.605, -0.229]], 'trafiony1.png': [[0.1265, -0.208], [0.251, -0.167], [0.6245, 0.25], [0.6996, -0.25]] } },
   malgorox_fx: { folder: 'assets/postacie/malgorox_fx', patrzy: 'prawo', wysokosc: 80, skala: 1,
     klatki: { stoi: ['kula.png'], pole: ['pole.png'], pole_on: ['pole_on.png'], wybuch: ['wybuch.png'], kula: ['kula.png'], nic: ['nic.png'] } },
   lod_fx: { folder: 'assets/postacie/lod_fx', patrzy: 'prawo', wysokosc: 80, skala: 1,

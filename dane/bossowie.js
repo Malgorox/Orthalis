@@ -745,7 +745,7 @@ BOSSOWIE.volatox = {
 //  Sam teleportuje się, gdy bohater trafi go 3 razy pod rząd albo stanie przy nim. kapituluje: przy 15% walka się kończy.
 BOSSOWIE.malgorox = {
   nazwa: 'Malgorox', tytul: 'Wygnany z Piątki', postac: 'mag', skala: 1, szerokoscCiala: 50,
-  zdrowie: 3000, doswiadczenie: 450, szybkosc: 120, klatkiMG: true, przerwa: 0.7, kapituluje: 0.15, wysokoscLotu: 170,
+  zdrowie: 3000, doswiadczenie: 450, szybkosc: 120, klatkiMG: true, przerwa: 0.7, kapituluje: 0.15, wysokoscLotu: 140,
   dzwieki: { ryk: 'assets/dzwieki/korag/iluzje.ogg', trafiony: ['assets/dzwieki/korag/runa.ogg'], smierc: 'assets/dzwieki/korag/iluzje.ogg' },
   fazy: [
     { od: 1.0, nazwa: 'Lekcja', ataki: ['kula5', 'tarcza5', 'szachownica'] },

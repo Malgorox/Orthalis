@@ -37,6 +37,7 @@ function rysujKlatke(c, nazwa, klatka, x, y, face, s, o = {}) {
   const im = obraz(P.folder + '/' + k); if (!im) return; s *= P.skalaObrazkow || 1;
   const odwr = (P.patrzy === 'lewo') ? face > 0 : face < 0, w = im.naturalWidth * s, h = im.naturalHeight * s;
   c.save(); c.translate(x + (o.dx || 0) * face, y + (o.dy || 0)); c.rotate((o.rot || 0) * face); c.scale((odwr ? -1 : 1) * (o.sx || 1), o.sy || 1); c.drawImage(im, -w / 2, -h, w, h); c.restore();
+  if (P.nici && P.nici[k] && !o.bezNici) rysujNici5(c, P.nici[k], x + (o.dx || 0) * face, y + (o.dy || 0) - h, w, odwr);
 }
 
 // Rysuje postać złożoną z części. A = poza (kąty i przesunięcia części). Grafiki patrzą w lewo.
@@ -1603,7 +1604,7 @@ const KOLORY5 = { ziemia: '#c08a4a', woda: '#4aa8ff', ogien: '#ff6a2a', wiatr: '
 const NAZWY5 = { ziemia: 'Ziemia', woda: 'Woda', ogien: 'Ogień', wiatr: 'Wiatr', arkana: 'Arkana' };
 const AI5MAP = { ziemia: 'stalaktyty', woda: 'fala', ogien: 'slupy', wiatr: 'wiatr', arkana: 'promienT' };
 const KPINY5 = ['Za wolno, chłopcze!', 'Tutaj!', 'Ojciec nie nauczył cię celować?', 'Pudło!', 'Spróbuj jeszcze raz.'];
-function init5() { G.pola5 = []; G.zlap5 = []; G.ogien5 = []; G.etyk5 = null; G.wzor5 = 0; if (!AI.tarcza5) Object.assign(AI, AI5); }
+function init5() { G.celNici = null; G.pola5 = []; G.zlap5 = []; G.ogien5 = []; G.etyk5 = null; G.wzor5 = 0; if (!AI.tarcza5) Object.assign(AI, AI5); }
 function jestMG() { return !!(G.boss && BOSS() && BOSS().klatkiMG); }
 function teleport5(b) { if (!b || b.stan !== 'walka' || (b.act && ['odskok', 'marionetki', 'laska'].includes(b.act.n)) || b.oszolom > 0 || b.faza >= 3) return;
   b.act = { n: 'odskok', t: 0 }; b.hit5 = []; b.blisko5 = 0; b.tarcza5 = false; text(b.x, b.y - b.h - 30, KPINY5[Math.floor(Math.random() * KPINY5.length)], '#e0b0ff', 16); }
@@ -1630,7 +1631,7 @@ function klatkaMG(b) { const a = b.act, n = a && a.n;
   if (b.flash > 0) return ['trafiony', 0];
   if (b.faza >= 3) return ['nici', 0];
   if (b.smiech5 > 0) return ['smiech', 0];
-  return ['lewituje', 0]; }
+  return ['stoi', 0]; }
 const AI5 = {
   tarcza5(b, a, dt, p, A) { b.vx = 0; b.face = Math.sign(p.x - b.x) || b.face; const cz = A.czas || 3;
     if (!a.go) { a.go = 1; b.tarcza5 = true; text(b.x, b.y - b.h - 30, 'Tarcza arkanów!', '#e0b0ff', 17); graj(A.dzwiek, 'shield'); }
@@ -1677,7 +1678,7 @@ function aktualizuj5(dt) { const p = G.p, b = G.boss, mg = jestMG();
   for (const e of G.enemies) if (e.nic5 && e.dead && !e.uw5) { e.uw5 = 1; text(e.x, e.y - 120, 'Uwolniony', '#d6c8ff', 14); }
   if (!mg) return;
   if (b.stan !== 'walka') { G.pola5 = []; G.zlap5 = []; G.ogien5 = []; b.tarcza5 = false; b.odsl5 = 0; }
-  if (b.stan === 'pokonany') { b.y += (GROUND - b.y) * Math.min(1, dt * 4); if (!b.npc5) { b.npc5 = 1; burst(b.x, b.y - b.h * .5, 30, '#c89bff', 260, .6, 4); G.npc.push({ postac: 'mag', klatka: 'smiech', x: b.x, y: GROUND, face: Math.sign(p.x - b.x) || -1, anim: {}, walk: 0, vx: 0, mg5: 1 }); } b.alpha = 0; return; }
+  if (b.stan === 'pokonany') { b.y += (GROUND - b.y) * Math.min(1, dt * 4); if (!b.npc5) { b.npc5 = 1; burst(b.x, b.y - b.h * .5, 30, '#c89bff', 260, .6, 4); G.npc.push({ postac: 'mag', klatka: 'stoi', x: b.x, y: GROUND, face: Math.sign(p.x - b.x) || -1, anim: {}, walk: 0, vx: 0, mg5: 1 }); } b.alpha = 0; return; }
   if (b.stan !== 'walka') return;
   if (b.odsl5 > 0) b.odsl5 -= dt; if (b.smiech5 > 0) b.smiech5 -= dt;
   const cel = b.faza >= 3 && !(b.odsl5 > 0) ? GROUND - (BOSS().wysokoscLotu || 170) + Math.sin(G.t * 2.2) * 8 : GROUND; b.y += (cel - b.y) * Math.min(1, dt * 3);
@@ -1698,20 +1699,29 @@ function rysuj5Ziemia(c) {
     else { const a = clamp(1 - (q.t - q.war) / .6, 0, 1); rysujDoWys(c, 'malgorox_fx', 'wybuch', 0, cx, GROUND + h * .55, h * 392 / 174, 1, a); } }
   for (const f of G.ogien5 || []) { const a = clamp(Math.min(f.t / .2, (f.czas - f.t) / .6), 0, 1); c.save(); c.filter = 'hue-rotate(245deg) saturate(1.4)'; c.globalAlpha = a * .95; rysujObrazH(c, 'sciana.png', f.x, GROUND + 6, (f.h ? 110 : 55) + 6 * Math.sin(G.t * 14 + f.x)); c.restore(); } }
 function rysuj5Gora(c) { const b = G.boss;
-  for (const e of G.enemies) if (!e.dead && (e.def.spec || {}).nic && !(e.nic5 && b && b.act && b.act.n === 'marionetki')) { c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(200,140,255,.45)'; c.lineWidth = 2; for (const dx of [-14, 4, 18]) { c.beginPath(); c.moveTo(e.x + dx * e.face, e.y - e.h + 6); c.lineTo(e.x + dx * e.face * 2, e.y - e.h - 520); c.stroke(); } c.restore(); }
   if (!jestMG() || b.stan !== 'walka') return;
   for (const z of G.zlap5) { const x = z.x + Math.sin(G.t * 6 + z.y) * 4, y = z.y + Math.cos(G.t * 5 + z.x) * 4; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, 30, 'rgba(200,120,255,.6)'); c.restore(); rysujDoWys(c, 'malgorox_fx', 'kula', 0, x, y + 20, 40, b.face, .9); }
   const a = b.act; if (a && a.n === 'laska' && !a.sa && a.el) { const k = clamp(a.t / ((BOSS().ataki.laska || {}).zapowiedz || 1), 0, 1), x = b.x + b.face * 28, y = b.y - b.h * 1.02; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, 30 + 50 * k, hexA(KOLORY5[a.el], .45 + .3 * Math.sin(G.t * 20))); c.restore(); }
-  if (a && a.n === 'marionetki') { const hx = b.x, hy = b.y - b.h * .5;
-    for (const e of G.enemies) if (e.nic5 && !e.dead) { const ty = e.y - e.h - 10, mx = (hx + e.x) / 2, my = Math.min(hy, ty) - 60;
-      c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(200,140,255,${.55 + .25 * Math.sin(G.t * 9 + e.x)})`; c.lineWidth = 3; c.beginPath(); c.moveTo(hx, hy); c.quadraticCurveTo(mx, my, e.x, ty); c.stroke(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,230,255,.8)'; c.stroke(); c.restore(); } } }
+  G.celNici = a && a.n === 'marionetki' ? { x: b.x, y: b.y - b.h * .5 } : null; }
+// nici marionetek: przedłużenie nici z klatki w górę (albo do dłoni Malgoroxa, gdy G.celNici)
+function rysujNici5(c, lista, x, yTop, w, odwr) { const cel = G.celNici && G.boss && G.boss.stan === 'walka' ? G.celNici : null;
+  c.save(); c.lineCap = 'round';
+  for (const [fx, sk] of lista) { const px = x + (odwr ? -1 : 1) * (-w / 2 + fx * w), dx = (odwr ? -1 : 1) * sk;
+    for (const [lw, col] of [[4, 'rgba(170,110,255,.28)'], [1.6, 'rgba(232,214,255,.9)']]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(px, yTop + 1);
+      if (cel) c.quadraticCurveTo(px + dx * 120, yTop - 140, cel.x, cel.y); else c.lineTo(px + dx * 700, yTop - 700); c.stroke(); } }
+  c.restore(); }
 function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${clamp(a, 0, 1)})`; }
 function linia5(o) { if (o.etykiety) G.etyk5 = { lista: o.etykiety, pokaz: new Set(), t: 0, tlo: G.tloSceny };
   if (o.pokaz && G.etyk5) { if (o.pokaz === 'wszystkie') G.etyk5.lista.forEach(e => G.etyk5.pokaz.add(e.id)); else { G.etyk5.pokaz = new Set([].concat(o.pokaz)); } G.etyk5.t = 0; } }
 function etykiety5(c, x0, y0, w, h) { const E = G.etyk5; if (!E || E.tlo !== G.tloSceny) return; E.t += 1 / 60;
   for (const e of E.lista) { const on = E.pokaz.has(e.id);
     if (on && e.kx != null) { const kx = x0 + e.kx * w, ky = y0 + e.ky * h, r = e.r * w, pul = .5 + .5 * Math.sin(G.t * 4); c.save(); c.globalCompositeOperation = 'lighter'; glow(c, kx, ky, r * 1.35, `rgba(255,235,190,${.18 + .12 * pul})`); c.restore(); c.save(); c.shadowColor = '#ffd27a'; c.shadowBlur = 14; c.strokeStyle = `rgba(255,214,110,${.75 + .25 * pul})`; c.lineWidth = 4; c.beginPath(); c.arc(kx, ky, r * 1.04, 0, 7); c.stroke(); c.restore(); }
-    const fs = Math.round(w * (e.mala ? .012 : .0145)); c.save(); c.font = `700 ${fs}px Cinzel, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = on ? 1 : (E.pokaz.size ? .45 : .9); c.fillStyle = on ? '#5a1e00' : '#3b2a18'; c.fillText(e.tekst, x0 + e.x * w, y0 + e.y * h); c.restore(); } }
+    if (!e.tekst) continue;
+    const fs = Math.round(w * (e.mala ? .0135 : .0145)); c.save(); c.font = `700 ${fs}px Cinzel, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = on ? 1 : (E.pokaz.size ? .5 : .92);
+    const tx = x0 + e.x * w, ty = y0 + e.y * h;
+    if (e.mala) { const tw = c.measureText(e.tekst).width + fs * 1.1, th = fs * 1.55; c.fillStyle = on ? 'rgba(70,32,6,.92)' : 'rgba(30,20,12,.82)'; c.beginPath(); rr(c, tx - tw / 2, ty - th / 2, tw, th, th / 2); c.fill(); c.strokeStyle = on ? '#ffd27a' : 'rgba(216,176,74,.7)'; c.lineWidth = 1.2; c.stroke(); c.fillStyle = on ? '#ffe2a0' : '#f1e6cf'; }
+    else c.fillStyle = on ? '#5a1e00' : '#3b2a18';
+    c.fillText(e.tekst, tx, ty + (e.mala ? fs * .06 : 0)); c.restore(); } }
 function faza12(b, F) { if (!BOSS().klatki12) return; G.drops.push({ x: b.x, y: Math.min(b.y, GROUND) - 60, vy: -320, vx: rnd(-80, 80), t: 0 }); G.kula12 = null; G.filary = []; G.lawy = []; G.wiatr = null; G.przyplyw = null; b.naZiemi = 0; b.cd12 = {}; }
 // linia dialogu { rozplyw: ['mag'] } — postać rozpływa się w fioletowym dymie
 function rozplyw12(o) { if (o.obroc) for (const n of G.npc) if (o.obroc.includes(n.postac)) n.face = -n.face; if (!o.rozplyw) return; for (const n of G.npc) if (o.rozplyw.includes(n.postac) && !n.ukryty) { n.ukryty = true; burst(n.x, n.y - 100, 46, '#b07cff', 300, .9, 5); G.fx.push({ k: 'ring', x: n.x, y: n.y - 4, r: 10, R: 220, t: 0, d: .6, col: '190,130,255', flat: 1 }); } }

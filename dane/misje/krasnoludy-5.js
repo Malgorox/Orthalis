@@ -11,10 +11,10 @@
 // Nazwy na planszy Mapy Mocy (x, y = środek wstążki; kx, ky, r = krąg, który się podświetla — wszystko w częściach obrazka)
 const MAPA_MOCY = [
   { id: 'orthalis', tekst: '', kx: 0.5, ky: 0.496, r: 0.05 },
-  { id: 'ziemia', tekst: 'Ziemia', x: 0.5, y: 0.3796, kx: 0.5, ky: 0.3413, r: 0.026, mala: true },
-  { id: 'wiatr', tekst: 'Wiatr', x: 0.4055, y: 0.5423, kx: 0.4003, ky: 0.496, r: 0.026, mala: true },
-  { id: 'ogien', tekst: 'Ogień', x: 0.5938, y: 0.5397, kx: 0.5952, ky: 0.5026, r: 0.026, mala: true },
-  { id: 'woda', tekst: 'Woda', x: 0.5, y: 0.6918, kx: 0.5, ky: 0.6481, r: 0.026, mala: true },
+  { id: 'ziemia', tekst: 'Ziemia', x: 0.565, y: 0.336, kx: 0.5, ky: 0.3413, r: 0.026, mala: true },
+  { id: 'wiatr', tekst: 'Wiatr', x: 0.4, y: 0.565, kx: 0.4003, ky: 0.496, r: 0.026, mala: true },
+  { id: 'ogien', tekst: 'Ogień', x: 0.598, y: 0.565, kx: 0.5952, ky: 0.5026, r: 0.026, mala: true },
+  { id: 'woda', tekst: 'Woda', x: 0.565, y: 0.648, kx: 0.5, ky: 0.6481, r: 0.026, mala: true },
   { id: 'swiatlosc', tekst: 'Światłość', x: 0.5, y: 0.2685, kx: 0.5, ky: 0.1257, r: 0.0707 },
   { id: 'natura', tekst: 'Natura', x: 0.2046, y: 0.4339, kx: 0.2046, ky: 0.2712, r: 0.0908 },
   { id: 'spaczenie', tekst: 'Spaczenie', x: 0.7961, y: 0.4312, kx: 0.7961, ky: 0.2712, r: 0.0908 },
@@ -77,13 +77,13 @@ MISJA('krasnoludy-5', {
       scenaStart: {
         sceny: [
           { tlo: 'assets/tla/ukryta-rzeczywistosc.jpg', bezBohatera: true,
-            postacie: [{ postac: 'harlan', ekranX: 320, patrzy: 1, anim: 'stoi' }, { postac: 'mag', ekranX: 615, patrzy: -1, anim: 'lewituje' }],
+            postacie: [{ postac: 'harlan', ekranX: 320, patrzy: 1, anim: 'stoi' }, { postac: 'mag', ekranX: 615, patrzy: -1, anim: 'stoi' }],
             dialog: [
               ['Malgorox', 'Jesteś. Kula przyprowadziła cię wiernie jak pies.', { anim: { mag: 'smiech' } }],
-              ['Harlan', 'Malgorox. Dra\'kiks mówił prawdę. To ty stoisz za trollami, za Volatoxem, za wszystkim.', { anim: { harlan: 'zly', mag: 'lewituje' } }],
+              ['Harlan', 'Malgorox. Dra\'kiks mówił prawdę. To ty stoisz za trollami, za Volatoxem, za wszystkim.', { anim: { harlan: 'zly', mag: 'stoi' } }],
               ['Malgorox', 'Dra\'kiks to stary troll, który boi się zmian. Ty jesteś inny. Masz w sobie ogień i głód. Rada nigdy cię nie doceni.', { anim: { harlan: 'stoi' } }],
               ['Malgorox', 'Dołącz do mnie, a dam ci więcej mocy, niż Arcanon ma w swoich księgach.', { anim: { mag: 'laska' } }],
-              ['Harlan', 'Mocy? Takiej, jaką dałeś trollom na swoich niciach?', { anim: { harlan: 'mowi', mag: 'lewituje' } }],
+              ['Harlan', 'Mocy? Takiej, jaką dałeś trollom na swoich niciach?', { anim: { harlan: 'mowi', mag: 'stoi' } }],
               ['Malgorox', 'Popatrz, chłopcze. Pokażę ci, jak naprawdę wygląda świat.', { anim: { harlan: 'stoi', mag: 'czar' }, blysk: '200,140,255' }]
             ] },
           { tlo: 'assets/ekrany/mapa-mocy.jpg', bezBohatera: true, plansza: true,
@@ -92,7 +92,8 @@ MISJA('krasnoludy-5', {
               ['Malgorox', 'Wokół niej Zasłona i cztery żywioły. Aranshe, Naquil, Ajris i Wazzum. Wyrywaliśmy ich dzieci przez Zasłonę, a oni nawet nie widzieli, kto to robi.', { pokaz: ['ziemia', 'woda', 'ogien', 'wiatr'] }],
               ['Malgorox', 'Dalej są Moce. Natura i jej bogowie. Jeden z nich, wilk Wortes, do dziś przeklina ludzi za dawny grzech.', { pokaz: ['natura'] }],
               ['Malgorox', 'Arkana. Czysta magia, bez żadnego boga nad sobą. Moja.', { pokaz: ['arkana'] }],
-              ['Malgorox', 'I to, czego wasze rasy nie praktykują, bo się boją. Światłość. Ciemność. Śmierć. I Spaczenie, magia zakazana.', { pokaz: ['swiatlosc', 'ciemnosc', 'smierc', 'spaczenie'] }],
+              ['Malgorox', 'Światłość. Ciemność. Śmierć. I Spaczenie, magia, której zakazano. Myślisz, że wasze rasy ich nie znają?', { pokaz: ['swiatlosc', 'ciemnosc', 'smierc', 'spaczenie'] }],
+              ['Malgorox', 'Kapłani modlą się do słońca, inni do księżyca, a szamani trolli szepczą do zmarłych. Wszyscy czerpią z Mocy, choć żaden nie wie z której.'],
               ['Malgorox', 'Trzy osie, sześć Mocy, cztery żywioły. Każda Moc ma swoich bogów i każdy bóg chce, żeby oddawano mu cześć.', { pokaz: 'wszystkie' }],
               ['Harlan', 'Po co mi to pokazujesz?'],
               ['Malgorox', 'Bo każdą z nich można zdobyć. Ta laska daje mi moc żywiołów i arkanów bez końca. Pozostałe Moce to kwestia czasu i artefaktów, które je otwierają.', { pokaz: ['ziemia', 'woda', 'ogien', 'wiatr', 'arkana'] }],
@@ -100,7 +101,7 @@ MISJA('krasnoludy-5', {
               ['Malgorox', 'A gdy to wszystko się skończy, zostanie tylko jeden bóg, któremu będą oddawać cześć. Ja.', { pokaz: 'wszystkie' }]
             ] },
           { tlo: 'assets/tla/ukryta-rzeczywistosc.jpg', bezBohatera: true,
-            postacie: [{ postac: 'harlan', ekranX: 320, patrzy: 1, anim: 'stoi' }, { postac: 'mag', ekranX: 615, patrzy: -1, anim: 'lewituje' }],
+            postacie: [{ postac: 'harlan', ekranX: 320, patrzy: 1, anim: 'stoi' }, { postac: 'mag', ekranX: 615, patrzy: -1, anim: 'stoi' }],
             dialog: [
               ['Harlan', 'Jesteś szaleńcem.', { anim: { harlan: 'zly' } }],
               ['Harlan', 'Nie będę twoją marionetką. Ani ja, ani nikt z Nerudii.'],
@@ -128,7 +129,7 @@ MISJA('krasnoludy-5', {
           ['Harlan', 'Rada?!'],
           ['Malgorox', 'Aldric, Seraphine, Vael, Brom. Czwórka. Wyczuliście mój portal? Zawsze mieliście czułe nosy.', { anim: { mag: 'smiech' } }],
           ['Seraphine', 'Jest nas czworo, a ty jesteś sam, Malgoroxie. Poddaj się.'],
-          ['Malgorox', 'Sam? Dziś tak. Wzmocnijcie się, póki możecie. Ja już wiem, skąd wziąć więcej mocy.', { anim: { mag: 'lewituje' } }],
+          ['Malgorox', 'Sam? Dziś tak. Wzmocnijcie się, póki możecie. Ja już wiem, skąd wziąć więcej mocy.', { anim: { mag: 'stoi' } }],
           ['Malgorox', 'Do zobaczenia, młody książę. Jeszcze zatańczysz.', { anim: { mag: 'teleport' } }],
           ['Brom', 'Uciekł. Znowu.', { rozplyw: ['mag'] }],
           ['Vael', 'Chodź, książę. Bez niego ten wymiar długo nie przetrwa.'],
