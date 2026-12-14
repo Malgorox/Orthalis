@@ -346,6 +346,7 @@ const kosztU = u => ZAS() && u.koszt ? Math.round(u.koszt * (MOD().berserker ? .
 function uzyj(k) {
   const p = G.p, u = U(k); if (!u.typ || p.cd[k] > 0 || p.dead) return;
   if (p.wyp > 0) { if (p.brakT <= 0) { text(p.x, p.y - 150, 'Wypalony!', '#c8b8a8', 15); p.brakT = .8; } return; }
+  if (M.cicho && k !== 'Shift') { if (p.brakT <= 0) { text(p.x, p.y - 150, 'Żadnych czarów — zdradzisz nas!', '#c8ffcf', 15); p.brakT = .9; } return; }
   if (p.cisza && k !== 'Q') { if (p.brakT <= 0) { text(p.x, p.y - 150, 'Pieczęć ciszy!', '#d6a8ff', 15); p.brakT = .8; } return; }
   if (p.akcja && !(u.typ === 'kombo' && p.akcja.typ === 'kombo' && p.akcja.t > p.akcja.dur * .6)) return;
   const koszt = p.przeg > 0 ? 0 : kosztU(u);
@@ -872,6 +873,7 @@ function specjalWroga(e, dt) {
   if (S.krysztal) { e.vx = 0; e.face = 1; return true; }
   if (S.odbicie) { e.vx = 0; e.face = Math.sign(p.x - e.x) || e.face; if (e.t > (S.odbicie.czas || 9)) { e.dead = true; burst(e.x, e.y - e.h / 2, 24, '#7fe0ff', 260, .5, 4); } return true; }
   if (specjalWroga3(e, dt, S, d, p)) return true;
+  if (specjalWroga6(e, dt, S, d, p)) return true;
   if (specjalWroga4(e, dt, S, d, p)) return true;
   if (specjalWroga7(e, dt, S, d, p)) return true;
   if (specjalWroga8(e, dt, S, d, p)) return true;
@@ -1061,7 +1063,7 @@ function rysuj10Gora(c) {
 }
 
 // --- żołnierze Koraga: dobosz, sieciarz, pieczętnik, psiarz i ogary, sztandar ---
-function klatka10(e, R) { const K4 = klatka4(e, R); if (K4) return K4; const K3 = klatka3(e, R); if (K3) return K3; const KT = klatkaT(e, R); if (KT) return KT; const K11 = klatka11w(e, R); if (K11) return K11; const ma = n => ileKlatek(R, n) > 0, S = e.def.spec || {};
+function klatka10(e, R) { const K6 = klatka6(e, R); if (K6) return K6; const K4 = klatka4(e, R); if (K4) return K4; const K3 = klatka3(e, R); if (K3) return K3; const KT = klatkaT(e, R); if (KT) return KT; const K11 = klatka11w(e, R); if (K11) return K11; const ma = n => ileKlatek(R, n) > 0, S = e.def.spec || {};
   if (S.ogar) { if (e.state === 'skokP' && ma('skok')) return ['skok', 0]; if (e.ucieka10 && ma('ucieka')) return ['ucieka', Math.floor(e.walk * .8)]; }
   if (S.beben) { if (e.state === 'bebni') return ['bebni', Math.floor(e.t * 5)]; if (e.state === 'uciekaB' || e.ucieka10) return ['ucieka', Math.floor(e.walk * 1.1)]; }
   if (S.siec) { if (e.state === 'siecZ') return ['siecZamach', 0]; if (e.state === 'siecR') return ['siecRzut', 0]; }
@@ -1401,7 +1403,7 @@ function poSmierciT(e, S) {
   if (S.pet) (e.pety || []).forEach(q => { if (q.dead) return; q.doping = 99; q.dopingMn = 1.4; q.szalT = 1; if (q.czai) { q.czai = 0; q.pod = false; q.state = 'skokP'; q.t = 0; q.wyskoczyl = 0; q.trafil = 0; } text(q.x, q.y - q.h - 12, 'Szał!', '#ff8a6a', 14); });
   if (S.szaman && G.laleczka && G.laleczka.e === e) G.laleczka = null;
   if (S.troll || S.pochodnia) odblokuj(e.type); }
-function initT() { init3(); init4(); init5(); G.kulaOff = 0; G.laleczka = null; G.porw = null; G.kulaP = null; G.regInfo = 0; }
+function initT() { init3(); init4(); init5(); init6(); G.kulaOff = 0; G.laleczka = null; G.porw = null; G.kulaP = null; G.regInfo = 0; }
 function aktualizujT(dt) { const p = G.p;
   for (const e of G.enemies) { if (e.dead) continue; const S0 = e.def.spec || {}; if (S0.wlocznia && e.inv > 0 && e.state !== 'unikW') e.inv = 0; if (S0.zasadzka && e.pod && !e.czai) e.pod = false; const T = S0.troll; if (!T) continue;
     if (e._hp != null && e.hp < e._hp - .01) e.ostTraf = G.t;
@@ -1722,6 +1724,61 @@ function etykiety5(c, x0, y0, w, h) { const E = G.etyk5; if (!E || E.tlo !== G.t
     if (e.mala) { const tw = c.measureText(e.tekst).width + fs * 1.1, th = fs * 1.55; c.fillStyle = on ? 'rgba(70,32,6,.92)' : 'rgba(30,20,12,.82)'; c.beginPath(); rr(c, tx - tw / 2, ty - th / 2, tw, th, th / 2); c.fill(); c.strokeStyle = on ? '#ffd27a' : 'rgba(216,176,74,.7)'; c.lineWidth = 1.2; c.stroke(); c.fillStyle = on ? '#ffe2a0' : '#f1e6cf'; }
     else c.fillStyle = on ? '#5a1e00' : '#3b2a18';
     c.fillText(e.tekst, tx, ty + (e.mala ? fs * .06 : 0)); c.restore(); } }
+/* ===================== KAMPANIA KRASNOLUDÓW 6: Puszcza Katurska (skradanka bez walki) =====================
+   Etap z polem cicho: { ... } — bohater i towarzyszka są niewidzialni, działa tylko Shift (bez śladu ognia), złapanie = porażka.
+   straznicy: [{ wrog, x, zakres, ... }] — wrogowie z specjalne.straznik (nie walczą, tylko patrolują):
+     straznik: 'latarnia' { szybkosc, zasieg, postojCo, postoj } — stożek światła z latarni; co jakiś czas staje i patrzy za siebie
+     straznik: 'oko' { co, zapowiedz, czas, promien } — szaman co jakiś czas otwiera oko duchów: krąg na ziemi widzi niewidzialnych
+     straznik: 'duch' { wys, szybkosc, promien } — duch lata na wysokości półek i widzi wszystko wokół siebie
+   platformy6: [{ x, wysokosc, szerokosc, wyglad }] — półki w etapie (x liczony od początku mapy)
+   towarzyszkaCicho: 'nadina' — postać, która idzie za bohaterem (przezroczysta) */
+function init6() { G.zlap6 = null; G.nad6 = null; G.spoz6 = null; }
+function spawnStraznikow6() { [...new Set(M.straznicy.map(S => S.wrog))].forEach(odblokuj); for (const S of M.straznicy) { spawnEnemy(S.wrog, S.x, false); const e = G.enemies[G.enemies.length - 1]; if (!e) continue;
+    const Z = Object.assign({}, (e.def.spec || {}).straznikOpcje || {}, S); e.str6 = Z; e.x0 = S.x; e.inv = 9999; e.in = false; e.face = S.patrzy || (Math.random() < .5 ? 1 : -1); e.st6 = 'idzie'; e.t6 = 0; e.post6 = rnd(3, 6); e.cykl6 = rnd(0, 2);
+    if (Z.typ === 'duch') e.y = GROUND - (Z.wys || 110); } }
+function zlapany6(e, powod) { if (G.zlap6 || window.NIEWIDZ6) return; const p = G.p; G.zlap6 = { t: 0, e, rog: 0 }; e.st6 = 'alarm'; e.t6 = 0; e.face = Math.sign(p.x - e.x) || e.face;
+  p.niew = 0; p.vx = 0; p.akcja = null; shake(8); G.fx.push({ k: 'flash', t: 0, d: .35, col: '190,255,200' }); text(e.x, e.y - (e.h || 150) - 30, powod || 'Intruzi!', '#c8ffcf', 22); graj(DZWIEKI_OGOLNE.porazka, null); }
+function swiatloLatarni6(e) { const Z = e.str6, dir = e.st6 === 'rozglada' && e.t6 > .35 && e.t6 < (Z.postoj || 2.2) - .35 ? -e.face : e.face; return { lx: e.x + e.face * 34, ly: e.y - 96, dir, len: Z.zasieg || 240 }; }
+function specjalWroga6(e, dt, S, d, p) { if (!e.str6) return false; const Z = e.str6; e.vx = 0; e.t6 += dt;
+  if (G.zlap6) { if (e === G.zlap6.e) e.face = Math.sign(p.x - e.x) || e.face; return true; }
+  const zakres = Z.zakres || 0, L = e.x0 - zakres, R = e.x0 + zakres, pc = { x: p.x, y: p.y - 50 };
+  if (Z.typ === 'latarnia') {
+    if (e.st6 === 'idzie') { if (zakres > 0) { e.x += e.face * (Z.szybkosc || 55) * dt; e.walk += dt * 2.2; if ((e.face > 0 && e.x >= R) || (e.face < 0 && e.x <= L)) { e.x = clamp(e.x, L, R); e.st6 = 'rozglada'; e.t6 = 0; e.zawroc6 = 1; } }
+      e.post6 -= dt; if (e.post6 <= 0) { e.st6 = 'rozglada'; e.t6 = 0; e.zawroc6 = 0; e.post6 = Z.postojCo || rnd(4.5, 7.5); } }
+    else if (e.st6 === 'rozglada' && e.t6 >= (Z.postoj || 2.2)) { e.st6 = 'idzie'; e.t6 = 0; if (e.zawroc6 || zakres <= 0) e.face = -e.face; }
+    const s = swiatloLatarni6(e), dx = (pc.x - s.lx) * s.dir; if (!p.dead && dx > -10 && dx < s.len) { const cy = s.ly + Math.max(0, dx) * .15, hh = 26 + Math.max(0, dx) * .12; if (Math.abs(pc.y - cy) < hh) zlapany6(e, 'Intruzi! W świetle!'); } }
+  else if (Z.typ === 'oko') { const co = Z.co || 4.5, zap = Z.zapowiedz || 1.2, cz = Z.czas || 1.8, T = (e.t6 + e.cykl6) % (co + zap + cz);
+    if (zakres > 0 && T < co) { e.x += e.face * 28 * dt; e.walk += dt * 1.2; if ((e.face > 0 && e.x >= R) || (e.face < 0 && e.x <= L)) { e.x = clamp(e.x, L, R); e.face = -e.face; } }
+    e.st6 = T < co ? (zakres > 0 ? 'idzie' : 'stoi') : T < co + zap ? 'zapowiedz' : 'oko'; e.k6 = T < co ? 0 : T < co + zap ? (T - co) / zap : 1;
+    if (e.st6 === 'zapowiedz' && !e.zap6) { e.zap6 = 1; text(e.x, e.y - 170, 'Oko duchów!', '#c8ffcf', 16); } if (e.st6 !== 'zapowiedz') e.zap6 = 0;
+    if (e.st6 === 'oko' && !p.dead && Math.abs(p.x - e.x) < (Z.promien || 190) && p.y > GROUND - 60) zlapany6(e, 'Oko duchów cię widzi!'); }
+  else if (Z.typ === 'duch') { const wy = GROUND - (Z.wys || 110); e.y = wy + Math.sin(G.t * 2 + e.x0) * 6; if (zakres > 0) { e.x += e.face * (Z.szybkosc || 70) * dt; if ((e.face > 0 && e.x >= R) || (e.face < 0 && e.x <= L)) { e.x = clamp(e.x, L, R); e.face = -e.face; } } e.walk += dt * 2;
+    const cx = e.x, cy = e.y - 60; if (!p.dead && Math.hypot(pc.x - cx, pc.y - cy) < (Z.promien || 90)) zlapany6(e, 'Duch cię wyczuł!'); }
+  return true; }
+function klatka6(e, R) { if (!e.str6) return null; const Z = e.str6, st = e.st6;
+  if (Z.typ === 'latarnia') { if (st === 'alarm') return e.t6 < .9 ? ['alarm', 0] : e.t6 < 1.8 ? ['rog', 0] : ['lapie', 0]; if (st === 'rozglada') return ['rozglada', 0]; if (Z.zakres > 0) return ['chod', Math.floor(e.walk) % 2]; return ['stoi', 0]; }
+  if (Z.typ === 'oko') { if (st === 'alarm') return ['oko', 0]; if (st === 'zapowiedz') return ['czar', 0]; if (st === 'oko') return ['oko', 0]; if (st === 'idzie') return [Math.floor(e.walk) % 2 ? 'chod' : 'stoi', 0]; return ['stoi', 0]; }
+  if (Z.typ === 'duch') { if (st === 'alarm') return ['krzyk', 0]; return ['duch', Math.floor(e.walk) % 2]; }
+  return null; }
+function aktualizuj6(dt) { const p = G.p; if (!M || !M.cicho) { G.nad6 = null; return; }
+  if (G.stan === 'gra' && M.straznicy && !G.enemies.some(e => e.str6)) spawnStraznikow6();
+  if (M.platformy6 && !G.bossStart && !(G.platformy || []).length) G.platformy = M.platformy6.map(q => ({ x: q.x, y: GROUND - (q.wysokosc || 85), w: q.szerokosc || 170, wyglad: q.wyglad || 'galaz' }));
+  if (!G.zlap6 && !p.dead) p.niew = 99; G.ognieH = [];
+  if (M.towarzyszkaCicho) { const N = G.nad6 = G.nad6 || { x: p.x - 80, face: 1, walk: 0, vx: 0 }; const cel = p.x - p.face * 78, d = cel - N.x;
+    if (Math.abs(d) > 420) N.x = cel; const v = clamp(d * 4, -300, 300); N.vx = Math.abs(d) > 8 ? v : 0; N.x += N.vx * dt; N.walk += Math.abs(N.vx) * dt / 40; N.face = Math.abs(N.vx) > 15 ? Math.sign(N.vx) : p.face; }
+  if (G.zlap6) { const Z = G.zlap6; Z.t += dt; p.vx = 0; p.akcja = null;
+    if (Z.t > .9 && !Z.rog) { Z.rog = 1; graj('assets/dzwieki/ogolne/start-fazy.ogg', 'roar'); text(Z.e.x, Z.e.y - 200, 'Hataxi! Do mnie!', '#c8ffcf', 18); }
+    if (Z.t > 1.8 && !Z.sieci) { Z.sieci = 1; burst(p.x, p.y - 60, 30, '#b9a67a', 260, .6, 4); text(p.x, p.y - 170, 'Złapani!', '#ffd34a', 22); shake(10); }
+    if (Z.t > 2.8 && G.stan === 'gra') { G.stan = 'smierc'; G.smierci++; pokazPanel('uprowadzeni'); } } }
+function rysuj6Ziemia(c) { if (!M || !M.cicho) return;
+  for (const e of G.enemies) { if (!e.str6 || e.dead) continue; const Z = e.str6;
+    if (Z.typ === 'latarnia') { const s = swiatloLatarni6(e), len = s.len; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(s.lx, 0, s.lx + s.dir * len, 0); g.addColorStop(0, 'rgba(190,255,200,.38)'); g.addColorStop(1, 'rgba(190,255,200,0)'); c.fillStyle = g;
+      c.beginPath(); c.moveTo(s.lx, s.ly - 8); c.lineTo(s.lx + s.dir * len, s.ly + len * .15 - (26 + len * .12)); c.lineTo(s.lx + s.dir * len, s.ly + len * .15 + (26 + len * .12)); c.lineTo(s.lx, s.ly + 8); c.closePath(); c.fill(); glow(c, s.lx, s.ly, 34, 'rgba(190,255,200,.45)'); c.restore(); }
+    else if (Z.typ === 'oko' && (e.st6 === 'zapowiedz' || e.st6 === 'oko' || e.st6 === 'alarm')) { const r = Z.promien || 190, k = e.st6 === 'zapowiedz' ? e.k6 : 1, wys = r * 207 / 389 * 2 / 2;
+      if (e.st6 === 'zapowiedz') { c.save(); c.strokeStyle = `rgba(190,255,200,${.35 + .4 * Math.sin(G.t * 16) ** 2})`; c.lineWidth = 3; c.setLineDash([12, 10]); c.beginPath(); c.ellipse(e.x, GROUND + 4, r, 18, 0, 0, 7); c.stroke(); c.restore(); }
+      rysujDoWys(c, 'hataxi_duch', 'kolo', 0, e.x, GROUND + 26, (2 * r) * 207 / 389, 1, e.st6 === 'zapowiedz' ? .25 * k : .85 + .15 * Math.sin(G.t * 9)); }
+    else if (Z.typ === 'duch') { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, e.x, e.y - 60, (Z.promien || 90) * 1.1, 'rgba(170,255,210,.16)'); c.restore(); } }
+  const N = G.nad6; if (N && M.towarzyszkaCicho && G.stan !== 'scena') { c.save(); c.globalAlpha = (G.zlap6 ? .95 : .38 + .08 * Math.sin(G.t * 3)); const bieg = Math.abs(N.vx) > 20; rysujKlatke(c, M.towarzyszkaCicho, bieg ? 'bieg' : 'stoi', N.x, GROUND, N.face, 1, { i: bieg ? Math.floor(N.walk) : 0 }); c.restore(); } }
 function faza12(b, F) { if (!BOSS().klatki12) return; G.drops.push({ x: b.x, y: Math.min(b.y, GROUND) - 60, vy: -320, vx: rnd(-80, 80), t: 0 }); G.kula12 = null; G.filary = []; G.lawy = []; G.wiatr = null; G.przyplyw = null; b.naZiemi = 0; b.cd12 = {}; }
 // linia dialogu { rozplyw: ['mag'] } — postać rozpływa się w fioletowym dymie
 function rozplyw12(o) { if (o.obroc) for (const n of G.npc) if (o.obroc.includes(n.postac)) n.face = -n.face; if (!o.rozplyw) return; for (const n of G.npc) if (o.rozplyw.includes(n.postac) && !n.ukryty) { n.ukryty = true; burst(n.x, n.y - 100, 46, '#b07cff', 300, .9, 5); G.fx.push({ k: 'ring', x: n.x, y: n.y - 4, r: 10, R: 220, t: 0, d: .6, col: '190,130,255', flat: 1 }); } }
@@ -1913,7 +1970,7 @@ function rysuj11Gora(c) { if (!G.lancuchy11) return; const p = G.p, b = G.boss;
 
 function startBoss() {
   // etap bez bossa (boss.przejscie): krótka rozmowa i przejście do następnego etapu misji
-  if (M.boss.przejscie) { G.bossStart = true; G.p.akcja = null; G.arena = null; const Pz = M.boss.przejscie, dalej = () => przejscie(() => zacznijEtap((M.etapIdx || 0) + 1), 1.2); if (Pz.dialog && Pz.dialog.length) scena(Pz.dialog, dalej); else dalej(); return; }
+  if (M.boss.przejscie) { G.bossStart = true; G.p.akcja = null; G.arena = null; const Pz = M.boss.przejscie, ost = !(M.etapy && (M.etapIdx || 0) < M.etapy.length - 1), sk = M.scenaKoniec || {}, wygraj = () => { G.stan = 'wygrana'; graj(DZWIEKI_OGOLNE.zwyciestwo, 'win'); pokazPanel('wygrana'); }, dalej = ost ? () => (G.enemies = G.enemies.filter(e => !e.str6), M.platformy6 && (G.platformy = []), sk.sceny && sk.sceny.length ? scenyKolejno(Object.assign(sk.sceny.slice(), { poKoncu: wygraj }), 0) : wygraj()) : () => przejscie(() => zacznijEtap((M.etapIdx || 0) + 1), 1.2); if (Pz.dialog && Pz.dialog.length) scena(Pz.dialog, dalej); else dalej(); return; }
   if (M.boss.obrona) return startObrony();
   const B = BOSS(), bx = M.boss.x; G.bossStart = true; G.arena = [bx - W / 2 + 10, bx + W / 2 - 10];
   G.platformy = (M.boss.platformy || []).map(p => ({ x: bx + p.x, y: GROUND - (p.wysokosc || 115), w: p.szerokosc || 170, wyglad: p.wyglad || '' }));
@@ -2406,7 +2463,7 @@ function aktualizujReszte(dt) {
   for (const f of (G.fale || [])) { f.t += dt; f.x += f.dir * f.v * dt; if (Math.random() < .9) G.parts.push({ x: f.x, y: GROUND - 4, vx: rnd(-40, 40), vy: rnd(-260, -120), life: .45, max: .45, col: f.kolor ? (Math.random() < .6 ? f.kolor : '#ffb0a0') : (Math.random() < .5 ? '#cfc6b8' : '#6a5a4a'), size: rnd(3, 6), grav: 900 });
     if (!f.hit && Math.abs(p.x - f.x) < 34 && p.y > GROUND - 28 && !p.dead) { f.hit = 1; if (ranRedan(f.dmg, f.x - f.dir * 10, { nieblok: 1 }) && f.ogl) ogluszRedana(f.ogl); }
     if (G.arena && (f.x < G.arena[0] || f.x > G.arena[1])) f.t = 99; } if (G.fale) G.fale = G.fale.filter(f => f.t < 5);
-  aktualizujTowarzysza(dt); zTow2(() => aktualizujTowarzysza(dt)); aktualizujTrucizny(dt); aktualizujH(dt); aktualizujK(dt); aktualizujT(dt); aktualizuj3(dt); aktualizuj4(dt); aktualizuj5(dt); aktualizujZew(dt);
+  aktualizujTowarzysza(dt); zTow2(() => aktualizujTowarzysza(dt)); aktualizujTrucizny(dt); aktualizujH(dt); aktualizujK(dt); aktualizujT(dt); aktualizuj3(dt); aktualizuj4(dt); aktualizuj5(dt); aktualizuj6(dt); aktualizujZew(dt);
   for (const k of (G.korzenie || [])) { k.t += dt; if (k.t >= k.war && !k.wyr) { k.wyr = 1; burst(k.x, GROUND, 12, '#2a2a1a', 220, .5, 3, 500); shake(3); if (k.dmg && Math.abs(p.x - k.x) < 48 && p.y > GROUND - 70 && !p.dead) ranRedan(k.dmg, k.x, { nieblok: 1 }); } }
   if (G.korzenie) G.korzenie = G.korzenie.filter(k => k.t < k.war + (k.trzyma || .55));
   if (G.kaluze) { for (const q of G.kaluze) q.t += dt; G.kaluze = G.kaluze.filter(q => q.t < q.czas); }
@@ -2515,7 +2572,7 @@ function rysujWroga(c, e) {
   if (e.state === 'przyciaga') { const p = G.p, pul = .5 + .5 * Math.sin(G.t * 20); glow(c, e.x, e.y - e.h * .55, 60, 'rgba(140,120,255,.35)'); c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(150,130,255,${.25 + .3 * pul})`; c.lineWidth = 3; c.setLineDash([8, 10]); c.lineDashOffset = G.t * 80 * Math.sign(p.x - e.x); c.beginPath(); c.moveTo(e.x, e.y - e.h * .55); c.lineTo(p.x, p.y - 55); c.stroke(); c.restore(); }
   rysujPasekWroga(c, e);
 }
-function rysujPasekWroga(c, e) { if (G.porw) return; const paski = OPT('paski', 'trafieni'); if (paski === 'zawsze' || (paski === 'trafieni' && e.hp < e.max)) { const b = box(e); c.fillStyle = 'rgba(0,0,0,.6)'; c.fillRect(e.x - 22, b.y - 14, 44, 6); c.fillStyle = '#d23a2a'; c.fillRect(e.x - 21, b.y - 13, 42 * Math.max(0, e.hp / e.max), 4); } }
+function rysujPasekWroga(c, e) { if (e.str6) return; if (G.porw) return; const paski = OPT('paski', 'trafieni'); if (paski === 'zawsze' || (paski === 'trafieni' && e.hp < e.max)) { const b = box(e); c.fillStyle = 'rgba(0,0,0,.6)'; c.fillRect(e.x - 22, b.y - 14, 44, 6); c.fillStyle = '#d23a2a'; c.fillRect(e.x - 21, b.y - 13, 42 * Math.max(0, e.hp / e.max), 4); } }
 function rysujTasak(c, x, y, rot, s = 1) { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.beginPath(); c.moveTo(-30, -8); c.quadraticCurveTo(10, -22, 34, -14); c.lineTo(40, 2); c.quadraticCurveTo(10, 10, -30, 6); c.closePath(); fillOut(c, '#c9c4bc', 2.5); c.fillStyle = 'rgba(255,255,255,.5)'; c.fillRect(-20, -10, 40, 3); c.fillStyle = '#7a1f1f'; c.fillRect(8, -6, 14, 4); limb(c, -30, -1, -46, 0, 6, '#5a3a1e'); c.restore(); }
 function rysujPocisk(c, q) {
   if (q.kind === 'pazur') { c.save(); c.translate(q.x, q.y); c.rotate(Math.atan2(q.vy, q.vx)); glow(c, 0, 0, 26, 'rgba(120,255,170,.25)'); c.lineCap = 'round'; for (let i = 0; i < 3; i++) { c.strokeStyle = i ? 'rgba(220,255,235,.9)' : (q.kolor || '#7dffb0'); c.lineWidth = i ? 2 : 6; c.beginPath(); c.arc(-14, (i - 1) * 7, 22, -.9, .9); c.stroke(); } c.restore(); return; }
@@ -2744,7 +2801,7 @@ function rysujHUD(c) {
   KLAWISZE.forEach((k, i) => { const u = U(k); if (!u.typ) return; const x = W / 2 - 160 + i * 64, y = H - 66, cd = p.cd[k], max = u.odnowienie || 1; c.fillStyle = 'rgba(16,10,6,.85)'; c.strokeStyle = cd <= 0 ? '#d8b04a' : '#5a4220'; c.lineWidth = 2; c.beginPath(); rr(c, x, y, 54, 54, 7); c.fill(); c.stroke();
     const im = obraz(u.ikona); if (im) { const s = Math.min(58 / im.naturalWidth, 58 / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s; c.drawImage(im, x + 27 - iw / 2, y + 27 - ih / 2, iw, ih); } else ikonaTypu(c, u.typ, x + 27, y + 28);
     if (cd > 0) { c.save(); c.beginPath(); rr(c, x, y, 54, 54, 7); c.clip(); c.fillStyle = 'rgba(0,0,0,.62)'; c.beginPath(); c.moveTo(x + 27, y + 27); c.arc(x + 27, y + 27, 40, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (cd / max)); c.fill(); c.restore(); if (cd > .5) { c.font = '700 15px "Alegreya Sans"'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(cd.toFixed(cd < 10 ? 1 : 0), x + 27, y + 33); c.textAlign = 'left'; } }
-    if (p.cisza && k !== 'Q') { c.save(); c.beginPath(); rr(c, x, y, 54, 54, 7); c.clip(); c.fillStyle = 'rgba(110,40,160,.55)'; c.fillRect(x, y, 54, 54); c.restore(); }
+    if ((p.cisza && k !== 'Q') || (M.cicho && k !== 'Shift')) { c.save(); c.beginPath(); rr(c, x, y, 54, 54, 7); c.clip(); c.fillStyle = 'rgba(110,40,160,.55)'; c.fillRect(x, y, 54, 54); c.restore(); }
     const ko = kosztU(u); if (ko > 0 && p.zas < ko) { c.save(); c.beginPath(); rr(c, x, y, 54, 54, 7); c.clip(); c.fillStyle = p.brak === k && p.brakT > 0 && Math.floor(G.t * 12) % 2 ? 'rgba(220,40,30,.55)' : 'rgba(90,10,10,.45)'; c.fillRect(x, y, 54, 54); c.restore(); }
     if (ko > 0) { c.font = '700 10px "Alegreya Sans"'; c.textAlign = 'right'; c.fillStyle = '#000'; c.fillText(ko, x + 52, y + 52); c.fillStyle = p.zas >= ko ? '#ff9a8a' : '#ff4a3a'; c.fillText(ko, x + 51, y + 51); c.textAlign = 'left'; }
     const kn = nazwaKl(k).replace('Shift', '⇧'); c.font = '700 10px Cinzel'; c.fillStyle = '#000'; c.fillText(kn, x + 5, y + 14); c.fillStyle = '#f3dd92'; c.fillText(kn, x + 4, y + 13); });
@@ -2779,7 +2836,7 @@ function rysuj(dt) {
     for (let i = 0; i < 5; i++) { c.strokeStyle = `rgba(${PK[3]},${.55 - i * .08})`; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 30 + i * 16, P.t * (2 + i * .4) + i, P.t * (2 + i * .4) + i + 3.6); c.stroke(); } c.restore();
     if (Math.random() < .5) G.parts.push({ x: P.x + rnd(-60, 60), y: fy + rnd(-90, 90), vx: rnd(-20, 20), vy: rnd(-50, -10), life: 1, max: 1, col: Math.random() < .5 ? PK[4] : PK[5], size: 2.5, grav: 0 }); }
   if (G.przedmiot && G.przedmiot.on) { const Pq = G.przedmiot, im = obraz(Pq.obraz); Pq.t += 1 / 60; if (im) { const px = G.p.x + G.p.face * 48, py = (G.podlogaSceny || GROUND) - 150 + Math.sin(Pq.t * 2.5) * 6, w = im.naturalWidth * Pq.skala, h = im.naturalHeight * Pq.skala; glow(c, px, py - h * .35, 50, 'rgba(170,230,255,.45)'); c.globalAlpha = Math.min(1, Pq.t * 1.5); c.drawImage(im, px - w / 2, py - h / 2, w, h); c.globalAlpha = 1; } }
-  rysujOltarz(c); rysujZywioly(c); rysuj10Ziemia(c); rysuj11Ziemia(c); rysuj12Ziemia(c); rysujHZiemia(c); rysujKZiemia(c); rysujTZiemia(c); rysuj3Ziemia(c); rysuj4Ziemia(c); rysuj5Ziemia(c);
+  rysujOltarz(c); rysujZywioly(c); rysuj10Ziemia(c); rysuj11Ziemia(c); rysuj12Ziemia(c); rysujHZiemia(c); rysujKZiemia(c); rysujTZiemia(c); rysuj3Ziemia(c); rysuj4Ziemia(c); rysuj5Ziemia(c); rysuj6Ziemia(c);
   for (const q of (G.kaluze || [])) { const a = clamp(Math.min(q.t / .3, (q.czas - q.t) / 1), 0, 1); rysujDoWys(c, q.rig || 'meduza', 'kaluza', 0, q.x, GROUND + 8, (q.szer || 55) * .32, 1, .8 * a); }
   for (const n of G.npc) { if (n.ukryty) continue; if (maKlatki(n.postac)) { const PN = POSTACIE[n.postac], idzie = Math.abs(n.vx) > 10 && PN.klatki.chod; const st = idzie ? 'chod' : (n.klatka && PN.klatki[n.klatka] ? n.klatka : 'stoi'); if (PN.cien !== false && !n.bezCienia) cien(n.x, n.y, 34 * (PN.cienSkala || 1));
       const iR = n.razT != null ? Math.min([].concat(PN.klatki[st]).length - 1, Math.floor((G.t - n.razT) * (PN.tempoRaz || 4))) : null;
@@ -2866,6 +2923,7 @@ function petla(now) {
 const panel = document.getElementById('graPanel');
 function pokazPanel(typ) {
   const P = { pauza: ['Pauza', '', [['Wznów', wznow], ['Opcje', otworzOpcje], ['Od punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
+    uprowadzeni: ['Zostaliście uprowadzeni', 'Hataxi was złapali. Zaczniecie ten etap od nowa.', [['Spróbuj jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     smierc: ['Poległeś', G.obrPotem ? 'Wrócisz na początek obrony — Generał pozostanie pokonany.' : G.bossStart ? 'Wrócisz na arenę bossa z pełnym zdrowiem.' : G.cp > 0 ? 'Wrócisz na koniec fazy ' + G.cp + '.' : 'Wrócisz na początek misji.', [['Wróć do punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     wygrana: ['Misja ukończona', M.nazwa + ' · Pokonani wrogowie: ' + G.zabici + ' · Czas: ' + Math.floor(G.t / 60) + ':' + String(Math.floor(G.t % 60)).padStart(2, '0') + ' · Śmierci: ' + G.smierci, [['Wróć do kampanii', () => zakoncz(true)]]] }[typ];
   panel.innerHTML = `<div class="ramka okno"><h2></h2><p class="maly"></p><div class="graPrzyciski"></div></div>`;
@@ -2883,6 +2941,7 @@ function odrodz() {
   if (G.obrPotem) { panel.classList.remove('on'); G.enemies = []; G.projs = []; G.fx = []; G.drops = []; G.dq = []; G.dlg = null; G.fale = []; G.slowmo = 0; init10(); if (G.p) G.p.ogl = 0; G.obr = null;
     const x = (G.arena[0] + G.arena[1]) / 2 - 120; spawnRedan(x); stworzTowarzysza(); stworzTowarzysza2(); G.stan = 'gra'; last = performance.now(); startObronyPotem(); return; }
   panel.classList.remove('on'); G.enemies = []; G.projs = []; G.fx = []; G.drops = []; G.trupy = []; G.dq = []; G.dlg = null; G.faza = -1; G.arena = null; G.slowmo = 0; G.platformy = []; G.npc = []; G.fale = []; G.dzialo = null; G.klatka = null; G.korzenie = []; G.stalaktyty = []; G.kaluze = []; G.filary = []; G.glazy = []; G.banki = []; G.przyplyw = null; G.ognie = []; G.lawy = []; G.slupy = []; G.tornada = []; G.pioruny = []; G.wiatr = null; G.burza = null; G.smoly = []; G.rzuty9 = []; G.runy = []; G.klatkaR = null; G.kolos = null; G.promien = null; G.duchy = []; G.mgly = []; if (G.p) G.p.ogl = 0; G.obr = null; G.soj = null; G.film = null; G.oltarzOn = false; G.oltarzT = 0; init10(); if (G.p) G.p.siec = null;
+  G.zlap6 = null; G.nad6 = null;
   przywrocBohatera11(); let x; if (G.bossStart) { G.bossStart = false; G.boss = null; G.bossy = []; G.obserwator = null; x = M.boss.x - 420; if (M.muzykaBoss && window.DZW) window.DZW.muzyka(M.muzyka || MUZYKA_MENU); } else x = G.cp > 0 ? G.fazy[G.cp - 1].x + 260 : M.start;
   G.fazy.forEach((f, i) => { if (i >= G.cp) f.done = false; }); const wed = M.wedrowcy || []; G.wedI = wed.findIndex(r => r[0] > x + W); if (G.wedI < 0) G.wedI = wed.length;
   spawnRedan(x); stworzTowarzysza(); stworzTowarzysza2(); G.camX = clamp(x - W * .42, 0, M.boss.x - W / 2); G.stan = 'gra'; last = performance.now();

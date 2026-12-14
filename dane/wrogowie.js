@@ -539,3 +539,25 @@ WROGOWIE.zniewolony = {
   specjalne: { nic: true },
   dzwieki: { atak: 'assets/dzwieki/garros/ciecie.ogg', trafiony: 'assets/dzwieki/garros/trafiony-1.ogg', smierc: 'assets/dzwieki/korag/lancuch.ogg' }
 };
+
+// ===================== Kampania Krasnoludów 6: Puszcza Katurska — Hataxi (skradanka, nie walczą) =====================
+// specjalne.straznik: wróg tylko pilnuje. straznikOpcje.typ: 'latarnia' (stożek światła), 'oko' (krąg oka duchów), 'duch' (lata, widzi wokół)
+// Wartości można nadpisać przy każdym strażniku w pliku misji (straznicy: [{ wrog, x, zakres, zasieg, promien, ... }]).
+WROGOWIE.hataxi_wartownik = {
+  nazwa: 'Wartownik Hataxi', typ: 'wrecz', postac: 'hataxi_wartownik', skala: 1,
+  doswiadczenie: 0, zdrowie: 999, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 1, odnowienie: 9,
+  specjalne: { straznik: true, straznikOpcje: { typ: 'latarnia', szybkosc: 55, zasieg: 240, postoj: 2.2 } },
+  dzwieki: {}
+};
+WROGOWIE.hataxi_szaman = {
+  nazwa: 'Szaman Hataxi', typ: 'wrecz', postac: 'hataxi_szaman', skala: 1,
+  doswiadczenie: 0, zdrowie: 999, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 1, odnowienie: 9,
+  specjalne: { straznik: true, straznikOpcje: { typ: 'oko', co: 4.5, zapowiedz: 1.2, czas: 1.8, promien: 190 } },
+  dzwieki: {}
+};
+WROGOWIE.hataxi_duch = {
+  nazwa: 'Duch-strażnik', typ: 'wrecz', postac: 'hataxi_duch', skala: 1,
+  doswiadczenie: 0, zdrowie: 999, obrazenia: 0, szybkosc: 0, zasieg: 0, zamach: 1, odnowienie: 9,
+  specjalne: { straznik: true, straznikOpcje: { typ: 'duch', wys: 110, szybkosc: 70, promien: 90 } },
+  dzwieki: {}
+};

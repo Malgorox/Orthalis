@@ -756,6 +756,13 @@ const POSTACIE = {
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], rzut: ['zamach1.png', 'zamach1.png', 'rzut1.png'], zamach: ['zamach1.png'], atak: ['rzut1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
   sniezny_nurek: { folder: 'assets/postacie/sniezny_nurek', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 125, skala: 1,
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'stoi1.png'], kopanie: ['kopanie1.png'], wyskok: ['wyskok1.png', 'zamach1.png'], kopiec: ['../lod_fx/kopiec.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
+  // Kampania Krasnoludów 6: Puszcza Katurska (Hataxi)
+  hataxi_wartownik: { folder: 'assets/postacie/hataxi_wartownik', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], rozglada: ['rozglada1.png'], alarm: ['alarm1.png'], lapie: ['lapie1.png'], rog: ['rog1.png'], trafiony: ['alarm1.png'], smierc: ['stoi1.png'] } },
+  hataxi_szaman: { folder: 'assets/postacie/hataxi_szaman', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 145, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png'], czar: ['czar1.png'], oko: ['oko1.png'], mowi: ['stoi1.png'], trafiony: ['czar1.png'], smierc: ['stoi1.png'] } },
+  hataxi_duch: { folder: 'assets/postacie/hataxi_duch', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 125, skala: 1,
+    klatki: { stoi: ['duch1.png', 'duch2.png'], duch: ['duch1.png', 'duch2.png'], chod: ['duch1.png', 'duch2.png'], krzyk: ['krzyk1.png'], kolo: ['kolo.png'], trafiony: ['krzyk1.png'], smierc: ['duch1.png'] } },
   // Kampania Krasnoludów 5: Ukryta rzeczywistość
   zniewolony: { folder: 'assets/postacie/zniewolony', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 170, skala: 1,
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] },

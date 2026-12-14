@@ -37,6 +37,7 @@ const PLATFORMY = {
   'kamien-flaga': { obraz: 'assets/platformy/kamien-flaga.png', gora: 80 },
   'skala':        { obraz: 'assets/platformy/skala.png',        gora: 26 },
   'lod':          { obraz: 'assets/platformy/lod.png',          gora: 22 },   // ośnieżona skała z soplami (Lodowy Szczyt)
+  'galaz':        { obraz: 'assets/platformy/galaz.png',        gora: 20 },   // omszała gałąź z lianami (Puszcza Katurska)
   'ruiny':        { obraz: 'assets/platformy/ruiny.png',        gora: 6 },
   'arkana':       { obraz: 'assets/postacie/moc_fx/platforma.png', gora: 40 }   // lewitująca półka z Krainy Arkanicznej
 };

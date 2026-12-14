@@ -751,3 +751,17 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Postać z polem nici (np. zniewolony w dane/postacie.js): dla każdej klatki lista [miejsce na górnej krawędzi, skos] —
   gra przedłuża nici z obrazka w górę (albo do dłoni Malgoroxa w fazie marionetek), więc łączą się z tymi na grafice.
 - Małe napisy na planszy (mala: true) mają ciemne tło, żeby dało się je przeczytać obok małych kul.
+
+42. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 6: PUSZCZA KATURSKA — SKRADANKA BEZ WALKI
+- Misja krasnoludy-6 (2 etapy: Skraj puszczy, Głębiny puszczy). Gra Harlan, Nadina idzie za nim (też niewidzialna).
+- Etap z polem cicho: true — bohater jest niewidzialny, działa tylko Shift (płomienny skok, bez śladu ognia), reszta czarów
+  jest wyszarzona. Złapanie = scena alarmu i okno „Zostaliście uprowadzeni” → etap od nowa.
+- towarzyszkaCicho: 'nadina' — postać, która idzie za bohaterem (przezroczysta).
+- straznicy: [{ wrog, x, zakres, patrzy, ...inne }] — strażnicy pojawiają się na starcie etapu. x = środek patrolu, zakres = ile
+  chodzi w lewo i w prawo (0 = stoi), patrzy: -1 lub 1 dla stojących. Każde pole z straznikOpcje można nadpisać.
+  hataxi_wartownik (typ 'latarnia'): szybkosc, zasieg (długość światła), postoj (ile patrzy za siebie), postojCo
+  hataxi_szaman (typ 'oko'): co (przerwa), zapowiedz (ostrzeżenie), czas (ile trwa oko), promien (krąg)
+  hataxi_duch (typ 'duch'): wys (wysokość lotu), szybkosc, promien (jak daleko widzi)
+- platformy6: [{ x, wysokosc, szerokosc, wyglad }] — półki w etapie, x od początku mapy (domyślny wygląd: 'galaz').
+- Etap bez bossa, który jest ostatni (boss.przejscie): po rozmowie leci scenaKoniec.sceny i misja jest ukończona.
+- Muzyka: Krasnoludy_6.mp3.

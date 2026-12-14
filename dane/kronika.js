@@ -168,7 +168,8 @@ const KRONIKA = {
           opis: 'Wielki kontynent za morzem, na wschód od ziem, na których leży Kraina Trzech Koron. Są tu góry, lasy, równiny, wielkie jeziora i wybrzeża, których żaden kartograf z Valdoru nigdy nie widział.\n\nPierwszym miejscem, do którego dotarli bohaterowie, jest Arcanon, miasto magów. Reszta Katurasu wciąż czeka na odkrycie.',
           dodatki: [
             { odblokowanie: 'krasnoludy-2', tekst: '## Północna Puszcza\n\nNa północ od Arcanonu ciągnie się prastara puszcza leśnych trolli. Magowie z Arcanonu omijają ją z daleka.' },
-            { odblokowanie: 'krasnoludy-4', tekst: '## Góry\n\nNa północny wschód od Północnej Puszczy ciągnie się pasmo śnieżnych gór. W ich skałach leży krasnoludzkie miasto Miedziany Oręż, a wyżej żyją lodowe trolle.' }
+            { odblokowanie: 'krasnoludy-4', tekst: '## Góry\n\nNa północny wschód od Północnej Puszczy ciągnie się pasmo śnieżnych gór. W ich skałach leży krasnoludzkie miasto Miedziany Oręż, a wyżej żyją lodowe trolle.' },
+            { odblokowanie: 'krasnoludy-6', tekst: '## Puszcza Katurska\n\nNa wschodzie kontynentu, między wielkim jeziorem a morzem, leży Puszcza Katurska, ziemia Hataxi.' }
           ] },
         { id: 'puszcza_polnocna', nazwa: 'Północna Puszcza', podtytul: 'Ziemie leśnych trolli', odblokowanie: 'krasnoludy-2',
           ikona: 'assets/kronika/ikony/puszcza_polnocna.png', obraz: '',
@@ -178,7 +179,10 @@ const KRONIKA = {
           opis: 'Najwyższa góra pasma za Miedzianym Orężem. Na jej szczycie stoi krąg pradawnych kamieni, a w jego środku rośnie wielki kryształ arkanów. Nad płaskowyżem zwisa ogromny nawis śniegu, który przy każdym krzyku może zejść lawiną.\n\nTu zdrajca Volatox spotykał się z Malgoroxem. Tu też otworzył się portal, który zostawił po sobie Malgorox.' },
         { id: 'ukryta_rzeczywistosc', nazwa: 'Ukryta rzeczywistość', podtytul: 'Wymiar Malgoroxa', odblokowanie: 'krasnoludy-5',
           ikona: 'assets/kronika/ikony/ukryta_rzeczywistosc.png', obraz: '',
-          opis: 'Za portalem z Lodowego Szczytu leży prywatny wymiar Malgoroxa. Nie ma tu nieba ani ziemi, tylko pustka w kolorze fioletu i czerni.\n\nW pustce wiszą kawałki innych miejsc: ruiny krasnoludzkiej hali, wyspa z umarłym lasem, lodowy szczyt i płonące gruzy. Jakby ktoś wyrwał je ze świata i zostawił tu na pamiątkę.\n\nPrzez całe niebo ciągną się fioletowe nici. Na końcu niektórych wiszą trolle, które Malgorox zamienił w marionetki.\n\nŚrodkiem wymiaru jest kamienna arena z wielkim kręgiem run. To tam Malgorox przyjmuje gości.' }
+          opis: 'Za portalem z Lodowego Szczytu leży prywatny wymiar Malgoroxa. Nie ma tu nieba ani ziemi, tylko pustka w kolorze fioletu i czerni.\n\nW pustce wiszą kawałki innych miejsc: ruiny krasnoludzkiej hali, wyspa z umarłym lasem, lodowy szczyt i płonące gruzy. Jakby ktoś wyrwał je ze świata i zostawił tu na pamiątkę.\n\nPrzez całe niebo ciągną się fioletowe nici. Na końcu niektórych wiszą trolle, które Malgorox zamienił w marionetki.\n\nŚrodkiem wymiaru jest kamienna arena z wielkim kręgiem run. To tam Malgorox przyjmuje gości.' },
+        { id: 'puszcza_katurska', nazwa: 'Puszcza Katurska', podtytul: 'Ziemia Hataxi', odblokowanie: 'krasnoludy-6',
+          ikona: 'assets/kronika/ikony/puszcza_katurska.png', obraz: '',
+          opis: 'Ogromna, stara puszcza na wschodzie Katurasu, między wielkim jeziorem a morzem. Drzewa są tu tak grube, że ich korzenie tworzą ściany, a pod koronami nawet w południe panuje półmrok.\n\nTo ziemia Hataxi, największego plemienia trolli. Na skraju puszczy stoją kamienne totemy z twarzami trolli, na palach wiszą czaszki, a na gałęziach laleczki voodoo. Krasnoludy z Miedzianego Oręża omijają to miejsce szerokim łukiem.\n\nGłębiej płoną ogniska rytualne o zielonym dymie, a między drzewami latają duchy. Z obrzeży słychać bębny i śpiewy, dzień i noc.' }
       ] },
 
     { id: 'postacie', nazwa: 'Postacie', opis: 'Bohaterowie, sojusznicy i wrogowie, których spotkasz na swojej drodze.',
@@ -284,7 +288,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-2', tekst: '## Porwana\n\nW wiosce leśnych trolli Nadina zasłoniła Harlana przed sieciami i sama w nie wpadła. Zanim trolle ją zawlokły, rzuciła na ucznia niewidzialność, żeby mógł uciec. Gdzie ją zabrali, nikt nie wie. Wie to tylko Kula przewodnia.' },
             { odblokowanie: 'krasnoludy-3', tekst: '## Opętana\n\nTrolle zawlekły Nadinę do kręgu szamanów i dręczyły ją przez całą noc. Najwyższy szaman Makako przelał w nią arkana i jej własna magia wody obróciła się przeciwko Harlanowi. Dopiero gdy jej siły prawie się wyczerpały, klątwa pękła. Nadina obudziła się na kolanach, słaba, ale wolna.' },
             { odblokowanie: 'krasnoludy-4', tekst: '## U uzdrowicieli\n\nPo klątwie Makako Nadina ledwo trzymała się na nogach. W Miedzianym Orężu uzdrowiciele Durgana zabrali ją do siebie, a Harlan musiał iść dalej sam.' },
-            { odblokowanie: 'krasnoludy-5', tekst: '## Wracają do siebie\n\nNadina doszła do siebie u uzdrowicieli Miedzianego Oręża. Gdy Harlan wrócił z Radą i opowiedział o planach Malgoroxa, pierwsza nazwała je tym, czym są: planem szaleńca.' }
+            { odblokowanie: 'krasnoludy-5', tekst: '## Wracają do siebie\n\nNadina doszła do siebie u uzdrowicieli Miedzianego Oręża. Gdy Harlan wrócił z Radą i opowiedział o planach Malgoroxa, pierwsza nazwała je tym, czym są: planem szaleńca.' },
+            { odblokowanie: 'krasnoludy-6', tekst: '## Tym razem razem\n\nPrzed wejściem do Puszczy Katurskiej Nadina rzuciła niewidzialność na siebie i na Harlana. Nie chciała, żeby historia z porwania się powtórzyła.' }
           ] },
         { id: 'tomir', nazwa: 'Tomir', podtytul: 'Zwiadowca Bractwa Szarego Kruka', odblokowanie: 'ludzie-9',
           ikona: 'assets/kronika/ikony/p_tomir.png', obraz: '',
@@ -316,7 +321,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-2', tekst: '## Za szybko\n\nKula przewodnia poprowadziła Harlana i Nadinę na północ od Arcanonu, w głąb puszczy leśnych trolli. Nadina chciała iść ostrożnie. Harlan chciał iść szybko.\n\nW wiosce plemienia, otoczony przez trolle, rzucił się za kulą, choć Nadina kazała się wycofać. Spadły sieci. Nadina odepchnęła go spod jednej i sama została schwytana. Ostatkiem sił rzuciła na niego zaklęcie niewidzialności.\n\nHarlan został sam, niewidzialny, z kulą w dłoniach. Po raz pierwszy nie miał na kogo krzyczeć.' },
             { odblokowanie: 'krasnoludy-3', tekst: '## Przeprosiny\n\nNiewidzialny Harlan przekradł się nocą przez wioskę trolli, omijając tropicieli z pochodniami. W kręgu szamanów musiał walczyć z Nadiną, opętaną przez Makako. Nie chciał jej skrzywdzić, ale nie miał wyboru.\n\nGdy klątwa pękła, książę Nerudii pierwszy raz w życiu powiedział „przepraszam” i naprawdę to miał na myśli.' },
             { odblokowanie: 'krasnoludy-4', tekst: '## Sam na szczycie\n\nW Miedzianym Orężu Harlan zostawił Nadinę u uzdrowicieli i poszedł za kulą sam. W śnieżnych górach przekonał do siebie wodza lodowych trolli, Dra\'kiksa, i pokonał zdrajcę Volatoxa na Lodowym Szczycie.\n\nTam stanął przed Malgoroxem. Mag zaprosił go za sobą, przez portal, obiecując prawdę.' },
-            { odblokowanie: 'krasnoludy-5', tekst: '## Nie będę marionetką\n\nMalgorox pokazał Harlanowi Mapę Mocy i obiecał mu więcej mocy, niż Arcanon ma w księgach. Harlan nazwał go szaleńcem i odmówił. Walczył z nim, choć Malgorox tylko się bawił, i przetrwał, dopóki nie przyszła Rada.\n\nPorywczy książę wrócił do Nadiny bardziej poważny niż kiedykolwiek.' }
+            { odblokowanie: 'krasnoludy-5', tekst: '## Nie będę marionetką\n\nMalgorox pokazał Harlanowi Mapę Mocy i obiecał mu więcej mocy, niż Arcanon ma w księgach. Harlan nazwał go szaleńcem i odmówił. Walczył z nim, choć Malgorox tylko się bawił, i przetrwał, dopóki nie przyszła Rada.\n\nPorywczy książę wrócił do Nadiny bardziej poważny niż kiedykolwiek.' },
+            { odblokowanie: 'krasnoludy-6', tekst: '## Ani iskry\n\nW Puszczy Katurskiej porywczy mag ognia musiał przejść przez ziemie Hataxi bez jednego czaru. Został mu tylko płomienny skok, a Nadina stłumiła nawet jego ogień.' }
           ] },
         { id: 'malgorox', nazwa: 'Malgorox', podtytul: 'Wygnany z Rady', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/ksiega.png', obraz: '',
@@ -327,7 +333,10 @@ const KRONIKA = {
           ] },
         { id: 'makako', nazwa: 'Makako', podtytul: 'Najwyższy szaman leśnych trolli', odblokowanie: 'krasnoludy-3',
           ikona: 'assets/kronika/ikony/p_makako.png', obraz: '',
-          opis: 'Najwyższy szaman plemienia z Północnej Puszczy. Stary, kościsty i wyższy od innych szamanów, nosi pióropusz z czarnych piór i małych poroży, płaszcz z mchu i czaszek, a w dłoni kostur z fioletowym kryształem oplecionym korzeniami. Po jego rękach i szyi biegną fioletowe żyły arkanów.\n\nTo on trzymał Nadinę w kręgu szamanów. Gdy przyszedł po nią Harlan, Makako wyssał arkana z innych szamanów, a ci padli martwi. Całą tę moc przelał w Nadinę i rzucił na nią klątwę opętania.\n\nOdchodząc, powiedział, że ma ważniejsze sprawy do załatwienia dla swojego mistrza. Kim jest ten mistrz, Makako nie zdradził. Kryształ na jego kosturze świeci jednak tym samym fioletem co komnaty Malgoroxa.' },
+          opis: 'Najwyższy szaman plemienia z Północnej Puszczy. Stary, kościsty i wyższy od innych szamanów, nosi pióropusz z czarnych piór i małych poroży, płaszcz z mchu i czaszek, a w dłoni kostur z fioletowym kryształem oplecionym korzeniami. Po jego rękach i szyi biegną fioletowe żyły arkanów.\n\nTo on trzymał Nadinę w kręgu szamanów. Gdy przyszedł po nią Harlan, Makako wyssał arkana z innych szamanów, a ci padli martwi. Całą tę moc przelał w Nadinę i rzucił na nią klątwę opętania.\n\nOdchodząc, powiedział, że ma ważniejsze sprawy do załatwienia dla swojego mistrza. Kim jest ten mistrz, Makako nie zdradził. Kryształ na jego kosturze świeci jednak tym samym fioletem co komnaty Malgoroxa.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-6', tekst: '## Skąd przyszedł\n\nTylko Hataxi z Puszczy Katurskiej znają voodoo. Nadina jest pewna, że Makako był jednym z nich, a nie leśnym trollem.' }
+          ] },
         { id: 'durgan', nazwa: 'Durgan Miedziobrody', podtytul: 'Władca Miedzianego Oręża', odblokowanie: 'krasnoludy-4',
           ikona: 'assets/kronika/ikony/p_durgan.png', obraz: '',
           opis: 'Stary, krępy władca krasnoludów z gór Katurasu. Nosi miedzianą zbroję pokrytą zieloną patyną, futrzany płaszcz i prostą miedzianą obręcz, a jego rudą brodę spinają miedziane pierścienie.\n\nDurgan jest dumny i podejrzliwy wobec obcych, nawet wobec krasnoludów z dalekiej Nerudii. Gdy jednak zobaczył ranną Nadinę i usłyszał o trollach napojonych arkanami, otworzył przed nimi swoje bramy i oddał Nadinę pod opiekę uzdrowicieli.' },
@@ -391,11 +400,18 @@ const KRONIKA = {
           opis: 'Trolle żyją w różnych zakątkach Orthalis, ale nigdy nie zbudowały królestwa ani imperium. Żyją w wielkich plemionach, każde na swoim terytorium. Na pierwszy rzut oka wyglądają na prymitywną rasę: chodzą w skórach, polują z łukami i włóczniami, mieszkają w chatach na drzewach.\n\nTo złudzenie. Trolle są wysokie, smukłe i szybkie, a do tego bardzo terytorialne. Każdego, kto bez pozwolenia wejdzie na ich ziemię, traktują jak zwierzynę. Polują razem z oswojonymi zwierzętami, najczęściej z rysiami.\n\nWierzą w voodoo i w duchy przodków, a plemieniem kierują szamani. Ich totemy leczą wojowników, a laleczki potrafią ranić z daleka.\n\n## Regeneracja\n\nRany trolli zrastają się same, jeśli nikt ich przez chwilę nie bije. Ogień jest jedyną rzeczą, która to powstrzymuje.\n\n## Nasyceni arkanami\n\nPlemię z Północnej Puszczy jest inne niż wszystkie. Jego wojownicy mają fioletowe żyły i świecące oczy, biją mocniej i leczą się szybciej. Ktoś napoił ich arkanami. Trolle nie znają tej magii same z siebie.',
           dodatki: [
             { odblokowanie: 'krasnoludy-3', tekst: '## Krąg szamanów\n\nSercem plemienia jest święty krąg głęboko w puszczy, z totemami, kamieniami i kryształami arkanów. Rządzi nim najwyższy szaman Makako. Pozostali szamani byli dla niego tylko naczyniami z mocą: wyssał ją z nich, a oni padli martwi.\n\nMakako mówi o swoim mistrzu. Ktoś daje plemieniu arkana i ktoś wydaje mu rozkazy.' },
-            { odblokowanie: 'krasnoludy-4', tekst: '## Zdanie Dra\'kiksa\n\nWódz lodowych trolli, Dra\'kiks, nie ma dla leśnych pobratymców litości. Mówi, że ich szamani dali się kupić za odrobinę mocy jak dzieci za świecidełko.' }
+            { odblokowanie: 'krasnoludy-4', tekst: '## Zdanie Dra\'kiksa\n\nWódz lodowych trolli, Dra\'kiks, nie ma dla leśnych pobratymców litości. Mówi, że ich szamani dali się kupić za odrobinę mocy jak dzieci za świecidełko.' },
+            { odblokowanie: 'krasnoludy-6', tekst: '## Na\'kari\n\nLeśne trolle z północy nazywają siebie Na\'kari. Według Durgana tylko Hataxi znają voodoo. Nadina podejrzewa więc, że szamani, których spotkali wśród Na\'kari, i sam Makako przyszli z Puszczy Katurskiej.' }
           ] },
         { id: 'lodowe_trolle', nazwa: 'Lodowe trolle', podtytul: 'Plemię z gór Katurasu', odblokowanie: 'krasnoludy-4',
           ikona: 'assets/kronika/ikony/lodowe_trolle.png', obraz: '',
-          opis: 'Krewniacy leśnych trolli, którzy osiedlili się wysoko w śnieżnych górach. Mają bladą, szaroniebieską skórę, białe włosy i futrzane okrycia. Są wyżsi i ciężsi od leśnych pobratymców, a ich wojownicy noszą topory i włócznie z niebieskiego kryształu lodu.\n\nPlemieniem rządził Dra\'kiks, dopóki jego prawa ręka, Volatox, nie przyjął mocy od obcego czarodzieja. Opętani arkanami berserkerzy, miotacze lodu i śnieżni nurkowie wybili prawie wszystkich, którzy nie chcieli się poddać.\n\n## Śnieżni nurkowie\n\nNiektórzy lodowi łowcy potrafią zanurkować w głębokim śniegu i sunąć pod nim jak ryba w wodzie. Wyskakują dopiero pod stopami ofiary.' }
+          opis: 'Krewniacy leśnych trolli, którzy osiedlili się wysoko w śnieżnych górach. Mają bladą, szaroniebieską skórę, białe włosy i futrzane okrycia. Są wyżsi i ciężsi od leśnych pobratymców, a ich wojownicy noszą topory i włócznie z niebieskiego kryształu lodu.\n\nPlemieniem rządził Dra\'kiks, dopóki jego prawa ręka, Volatox, nie przyjął mocy od obcego czarodzieja. Opętani arkanami berserkerzy, miotacze lodu i śnieżni nurkowie wybili prawie wszystkich, którzy nie chcieli się poddać.\n\n## Śnieżni nurkowie\n\nNiektórzy lodowi łowcy potrafią zanurkować w głębokim śniegu i sunąć pod nim jak ryba w wodzie. Wyskakują dopiero pod stopami ofiary.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-6', tekst: '## Derakti\n\nLodowe trolle z gór to Derakti, plemię Dra\'kiksa. Durgan wymienia je jako jedno z trzech plemion trolli Katurasu.' }
+          ] },
+        { id: 'hataxi', nazwa: 'Hataxi', podtytul: 'Trolle z Puszczy Katurskiej', odblokowanie: 'krasnoludy-6',
+          ikona: 'assets/kronika/ikony/hataxi.png', obraz: '',
+          opis: 'Hataxi to największe z trzech plemion trolli Katurasu. Żyją w Puszczy Katurskiej i mają skórę szarą jak popiół. Noszą drewniane maski, kościane naszyjniki i białe malunki na twarzach.\n\nJako jedyni z trolli znają voodoo. Ich szamani rozmawiają z duchami przodków, a wartownicy noszą latarnie zrobione z czaszek, w których płonie blady, zielony ogień. Światło tych latarni i oko duchów, które szamani otwierają na masce, przebija nawet zaklęcie niewidzialności.\n\n## Trzy plemiona\n\nDurgan z Miedzianego Oręża wymienia trzy plemiona trolli Katurasu: Na\'kari w lasach na północy, Derakti w lodzie gór i Hataxi w puszczy. Dawniej trolle co roku szły na Miedziany Oręż walczyć o ziemię. Wtedy też słychać było bębny z puszczy.\n\n## Wielki rytuał\n\nHarlan i Nadina weszli niewidzialni w głąb puszczy. Zobaczyli dziesiątki szamanów, którzy razem otworzyli oko duchów, i duchy krążące nad polaną. Co Hataxi tworzą, tego jeszcze nie wiadomo.' }
       ] }
   ],
 
@@ -419,7 +435,7 @@ const KRONIKA = {
     obraz: 'assets/kronika/mapa-swiata.jpg', nazwa: 'Orthalis',
     opis: 'Świat Orthalis. Na zachodzie leży kontynent z Krainą Trzech Koron, za morzem na wschodzie wielki Katuras. Kliknij miejsce, aby dowiedzieć się więcej.',
     region: { nazwa: 'Kraina Trzech Koron' },
-    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras' },
+    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras' },
     kontynenty: [
       { id: 'pierwszy', nazwa: 'Pierwszy kontynent', obszar: [[2, 5], [52, 3], [55, 30], [50, 50], [38, 62], [20, 72], [2, 72]] },
       { id: 'katuras', nazwa: 'Katuras', odblokowanie: 'krasnoludy-1', obszar: [[56, 12], [100, 4], [100, 100], [35, 100], [36, 72], [41, 55], [52, 46], [56, 30]] }
@@ -434,7 +450,7 @@ const KRONIKA = {
     katuras: {
       obraz: 'assets/kronika/mapa-katuras.jpg', nazwa: 'Katuras',
       opis: 'Katuras — wielki kontynent za morzem, na wschód od Krainy Trzech Koron. Kartografowie Arcanonu znają tylko jego skrawki.',
-      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt', 'krasnoludy-5': 'Miedziany Oręż' },
+      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt', 'krasnoludy-5': 'Miedziany Oręż', 'krasnoludy-6': 'Puszcza Katurska' },
       punkty: [
         { nazwa: 'Arcanon', typ: 'krolestwo', x: 45.2, y: 57.5, odblokowanie: 'krasnoludy-1', wpis: 'arcanon',
           opis: 'Miasto magów i siedziba Rady. Białe i fioletowe mury, wieże z pierścieniami światła i brama, nad którą unosi się kryształ.' },
@@ -442,6 +458,8 @@ const KRONIKA = {
           opis: 'Krasnoludzkie miasto wykute w skałach gór. Miedziane bramy, posągi dawnych władców i uzdrowiciele, którzy zaopiekowali się Nadiną.' },
         { nazwa: 'Lodowy Szczyt', typ: 'miejsce', x: 70, y: 14, odblokowanie: 'krasnoludy-4', wpis: 'lodowy_szczyt',
           opis: 'Najwyższa góra pasma, z kręgiem pradawnych kamieni i kryształem arkanów. Tu walczył Volatox i tu Malgorox otworzył portal.' },
+        { nazwa: 'Puszcza Katurska', typ: 'miejsce', x: 72.5, y: 63, odblokowanie: 'krasnoludy-6', wpis: 'puszcza_katurska',
+          opis: 'Ogromna puszcza na wschodzie Katurasu, ziemia Hataxi. Na skraju totemy i czaszki, w głębi rytuały voodoo i duchy.' },
         { nazwa: 'Północna Puszcza', typ: 'miejsce', x: 53.6, y: 33.5, odblokowanie: 'krasnoludy-2', wpis: 'puszcza_polnocna',
           opis: 'Prastara puszcza na północ od Arcanonu, terytorium leśnych trolli. W jej sercu leży wioska plemienia napojonego arkanami.' }
       ]
