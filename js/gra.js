@@ -1781,7 +1781,7 @@ function rysuj6Ziemia(c) { if (!M || !M.cicho) return;
       if (e.st6 === 'zapowiedz') { c.save(); c.strokeStyle = `rgba(190,255,200,${.35 + .4 * Math.sin(G.t * 16) ** 2})`; c.lineWidth = 3; c.setLineDash([12, 10]); c.beginPath(); c.ellipse(e.x, GROUND + 4, r, 18, 0, 0, 7); c.stroke(); c.restore(); }
       rysujDoWys(c, 'hataxi_duch', 'kolo', 0, e.x, GROUND + 26, (2 * r) * 207 / 389, 1, e.st6 === 'zapowiedz' ? .25 * k : .85 + .15 * Math.sin(G.t * 9)); }
     else if (Z.typ === 'duch') { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, e.x, e.y - 60, (Z.promien || 90) * 1.1, 'rgba(170,255,210,.16)'); c.restore(); } }
-  const N = G.nad6; if (N && M.towarzyszkaCicho && G.stan !== 'scena') { c.save(); c.globalAlpha = (G.zlap6 ? .95 : .38 + .08 * Math.sin(G.t * 3)); const bieg = Math.abs(N.vx) > 20; rysujKlatke(c, M.towarzyszkaCicho, bieg ? 'bieg' : 'stoi', N.x, GROUND, N.face, 1, { i: bieg ? Math.floor(N.walk) : 0 }); c.restore(); } }
+  const N = G.nad6; if (N && M.towarzyszkaCicho && G.stan !== 'scena') { c.save(); c.globalAlpha = (G.zlap6 ? .95 : .38 + .08 * Math.sin(G.t * 3)); const bieg = Math.abs(N.vx) > 20; rysujKlatke(c, M.towarzyszkaCicho === 'inny' ? (M.bohater === 'nadina' ? 'harlan' : 'nadina') : M.towarzyszkaCicho, bieg ? 'bieg' : 'stoi', N.x, GROUND, N.face, 1, { i: bieg ? Math.floor(N.walk) : 0 }); c.restore(); } }
 /* ===================== KAMPANIA KRASNOLUDÓW 7: Trzy plemiona (barykada, ucieczka, lawina) =====================
    Wróg z specjalne.trup { wstaje, razy } — żywy trup: po „śmierci” leży i po `wstaje` s podnosi się z połową zdrowia (najwyżej `razy` razy).
      Trafiony, gdy leży (albo zabity płonący/zamrożony), ginie na dobre.
@@ -1824,7 +1824,7 @@ function rysuj7Ziemia(c) { const O7 = G.ob7; if (!O7) return; const k = O7.hp / 
   if (O7.faza === 'obrona') { const w = 110, x = O7.bx - w / 2, y = GROUND - 140; c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(x - 2, y - 2, w + 4, 10); c.fillStyle = k > .5 ? '#d8b04a' : k > .25 ? '#e07a30' : '#d83a2a'; c.fillRect(x, y, w * clamp(k, 0, 1), 6); c.font = '700 11px Cinzel, serif'; c.textAlign = 'center'; c.fillStyle = '#f1e6cf'; c.fillText('Barykada', O7.bx, y - 6);
     const zostalo = Math.max(0, O7.O.czas - O7.t); c.font = '700 15px Cinzel, serif'; c.fillStyle = '#ffd34a'; c.fillText('Utrzymaj barykadę: ' + Math.ceil(zostalo) + ' s', G.camX + W / 2, 150); c.textAlign = 'left'; }
   if (O7.faza === 'ucieczka') { const x = O7.cel, a = .6 + .4 * Math.sin(G.t * 8); c.save(); c.globalAlpha = a; c.fillStyle = '#ffd34a'; c.beginPath(); c.moveTo(x - 18, GROUND - 150); c.lineTo(x + 18, GROUND - 150); c.lineTo(x, GROUND - 120); c.closePath(); c.fill(); c.font = '700 14px Cinzel, serif'; c.textAlign = 'center'; c.fillText('Brama', x, GROUND - 160); c.restore(); c.textAlign = 'left'; }
-  if (G.law7) { const L = G.law7, x0 = O7.cel + 80, prog = clamp(L.t / .9, 0, 1); c.save(); for (let i = 0; i < 6; i++) { const xx = x0 + i * 170, yy = -200 + (GROUND - 40 + 200) * clamp(prog * 1.2 - i * .05, 0, 1); rysujDoWys(c, 'lod_fx', 'lawina', 0, xx, yy + 60, 220, -1, clamp(1.3 - Math.max(0, L.t - 2.2), 0, 1)); } if (L.t > .5) { c.fillStyle = `rgba(235,242,250,${clamp((L.t - .5) * .8, 0, .85)})`; c.fillRect(x0 - 40, GROUND - 120, 1400, 140); } c.restore(); } }
+  if (G.law7) { const L = G.law7, x0 = O7.cel + 80, prog = clamp(L.t / .9, 0, 1); c.save(); for (let i = 0; i < 6; i++) { const xx = x0 + i * 170, yy = -200 + (GROUND - 40 + 200) * clamp(prog * 1.2 - i * .05, 0, 1); rysujDoWys(c, 'lod_fx', 'lawina', 0, xx, yy + 60, 220, -1, clamp(1.3 - Math.max(0, L.t - 2.2), 0, 1)); } for (let i = 0; i < 26; i++) { const k = (i * 53) % 100 / 100, px = x0 + 40 + i * 48, a = clamp(Math.min((L.t - .4) * 2, (2.8 - L.t) * 1.2), 0, .8); if (a > 0) { c.globalAlpha = a; glow(c, px, GROUND - 30 - k * 40, 70 + k * 40, 'rgba(240,246,252,.55)'); } } c.restore(); } }
 function faza12(b, F) { if (!BOSS().klatki12) return; G.drops.push({ x: b.x, y: Math.min(b.y, GROUND) - 60, vy: -320, vx: rnd(-80, 80), t: 0 }); G.kula12 = null; G.filary = []; G.lawy = []; G.wiatr = null; G.przyplyw = null; b.naZiemi = 0; b.cd12 = {}; }
 // linia dialogu { rozplyw: ['mag'] } — postać rozpływa się w fioletowym dymie
 function rozplyw12(o) { if (o.obroc) for (const n of G.npc) if (o.obroc.includes(n.postac)) n.face = -n.face; if (!o.rozplyw) return; for (const n of G.npc) if (o.rozplyw.includes(n.postac) && !n.ukryty) { n.ukryty = true; burst(n.x, n.y - 100, 46, '#b07cff', 300, .9, 5); G.fx.push({ k: 'ring', x: n.x, y: n.y - 4, r: 10, R: 220, t: 0, d: .6, col: '190,130,255', flat: 1 }); } }
@@ -2973,18 +2973,18 @@ function pokazPanel(typ) {
     barykada: ['Barykada padła', 'Trolle wdarły się do miasta. Zaczniesz obronę od nowa.', [['Spróbuj jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     uprowadzeni: ['Zostaliście uprowadzeni', 'Hataxi was złapali. Zaczniecie ten etap od nowa.', [['Spróbuj jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     smierc: ['Poległeś', G.obrPotem ? 'Wrócisz na początek obrony — Generał pozostanie pokonany.' : G.bossStart ? 'Wrócisz na arenę bossa z pełnym zdrowiem.' : G.cp > 0 ? 'Wrócisz na koniec fazy ' + G.cp + '.' : 'Wrócisz na początek misji.', [['Wróć do punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
-    wygrana: ['Misja ukończona', M.nazwa + ' · Pokonani wrogowie: ' + G.zabici + ' · Czas: ' + Math.floor(G.t / 60) + ':' + String(Math.floor(G.t % 60)).padStart(2, '0') + ' · Śmierci: ' + G.smierci, [['Wróć do kampanii', () => zakoncz(true)]]] }[typ];
+    wygrana: ['Misja ukończona', M.nazwa + ' · Pokonani wrogowie: ' + G.zabici + ' · Czas: ' + Math.floor(G.t / 60) + ':' + String(Math.floor(G.t % 60)).padStart(2, '0') + ' · Śmierci: ' + G.smierci, (window.MA_NASTEPNA && window.MA_NASTEPNA(M.id) ? [['Kontynuuj', () => zakoncz(true, true)], ['Wróć do kampanii', () => zakoncz(true)]] : [['Wróć do kampanii', () => zakoncz(true)]])] }[typ];
   panel.innerHTML = `<div class="ramka okno"><h2></h2><p class="maly"></p><div class="graPrzyciski"></div></div>`;
   panel.querySelector('h2').textContent = P[0]; panel.querySelector('p').textContent = P[1];
   P[2].forEach(([t, fn], i) => { const b = document.createElement('button'); b.className = 'przycisk' + (i ? ' ciemny' : ''); b.textContent = t; b.onclick = fn; panel.querySelector('.graPrzyciski').appendChild(b); });
   panel.classList.add('on');
 }
 // okno talentów w trakcie misji (gra stoi; resetować talentów tu nie można)
-function otworzTalenty() { if (G.stan !== 'gra' || !window.TALENTY_W_GRZE) return; G.stan = 'pauza'; G.talentyOkno = true;
-  window.TALENTY_W_GRZE(M.bohater || 'redan', () => { G.talentyOkno = false; const r = G.p.hp / G.p.max; wczytajMody(); G.p.max = maxZdrowie(); G.p.hp = Math.min(G.p.max, Math.max(1, Math.round(G.p.max * r))); wznow(); }); }
+function otworzTalenty() { if (G.stan !== 'gra' || !window.TALENTY_W_GRZE) return; if ((G.boss && G.boss.stan === 'pokonany') || G.law7 || G.koniecObr5 || (G.ob7 && G.ob7.faza === 'lawina')) return; G.stan = 'pauza'; G.talentyOkno = true;
+  window.TALENTY_W_GRZE(M.bohater || 'redan', () => { G.talentyOkno = false; const r = G.p.hp / G.p.max; wczytajMody(); G.p.max = maxZdrowie(); G.p.hp = Math.min(G.p.max, Math.max(1, Math.round(G.p.max * r))); if (G.stan === 'pauza') wznow(); else { panel.classList.remove('on'); last = performance.now(); } }); }
 function otworzOpcje() { if (!window.OPCJE_W_GRZE) return; panel.classList.remove('on'); G.opcjeOkno = true; window.OPCJE_W_GRZE(() => { G.opcjeOkno = false; pokazPanel('pauza'); }); }
 function pauza() { if (G.stan !== 'gra') return; G.stan = 'pauza'; pokazPanel('pauza'); }
-function wznow() { panel.classList.remove('on'); G.stan = 'gra'; last = performance.now(); }
+function wznow() { panel.classList.remove('on'); if (G.stan === 'pauza') G.stan = 'gra'; last = performance.now(); }
 function odrodz() {
   if (G.obrPotem) { panel.classList.remove('on'); G.enemies = []; G.projs = []; G.fx = []; G.drops = []; G.dq = []; G.dlg = null; G.fale = []; G.slowmo = 0; init10(); if (G.p) G.p.ogl = 0; G.obr = null;
     const x = (G.arena[0] + G.arena[1]) / 2 - 120; spawnRedan(x); stworzTowarzysza(); stworzTowarzysza2(); G.stan = 'gra'; last = performance.now(); startObronyPotem(); return; }
@@ -2994,7 +2994,7 @@ function odrodz() {
   G.fazy.forEach((f, i) => { if (i >= G.cp) f.done = false; }); const wed = M.wedrowcy || []; G.wedI = wed.findIndex(r => r[0] > x + W); if (G.wedI < 0) G.wedI = wed.length;
   spawnRedan(x); stworzTowarzysza(); stworzTowarzysza2(); G.camX = clamp(x - W * .42, 0, M.boss.x - W / 2); G.stan = 'gra'; last = performance.now();
 }
-function zakoncz(wygrana) { wlaczona = false; panel.classList.remove('on'); glos(null); if (naKoniec) naKoniec(wygrana); }
+function zakoncz(wygrana, dalej) { wlaczona = false; panel.classList.remove('on'); glos(null); if (naKoniec) naKoniec(wygrana, !!dalej); }
 
 /* ---------- portrety do Bestiariusza ---------- */
 function portretWroga(canvas, id) {

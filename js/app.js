@@ -252,6 +252,9 @@ const HERB = {
 const herb = h => HERB[h] || (h && h.includes('/') ? `<img class="herb" src="${esc(h)}" alt="">` : HERB.gwiazda);
 const postep = () => (USER && DB.konta[USER].postep) || {};
 // misja grywalna = ma plik, ma dostepna: true i (jeśli ma "wymaga") tamta misja jest ukończona
+// następna misja w tej samej kampanii (do przycisku „Kontynuuj” po wygranej)
+function nastepnaMisja(id) { for (const k of KAMPANIE) { const i = k.misje.findIndex(x => x.id === id); if (i >= 0) return k.misje[i + 1] || null; } return null; }
+window.MA_NASTEPNA = id => { const n = nastepnaMisja(id); return !!(n && n.dostepna && MISJE[n.id]); };
 function stanMisji(m) { if (!m.dostepna) return 'wkrotce'; if (bledyMisji[m.id] || !MISJE[m.id]) return 'blad'; if (m.wymaga && !postep()[m.wymaga]) return 'zablokowana'; return 'ok'; }
 let wybKamp = KAMPANIE[0] && KAMPANIE[0].id, wybMisja = null;
 // poziom trudny: dostępny, gdy misja jest ukończona na normalnym, a bohater, którym grasz, ma maksymalny poziom. Nie daje PD — przejście zapisuje się w koncie (trudne) pod przyszłe osiągnięcia.
@@ -381,9 +384,10 @@ $('#btnGraj').onclick = () => {
   const m = MISJE[wybMisja]; if (!m) return; const k = KAMPANIE.find(x => x.id === wybKamp); wyrownajPD();
   m.kampaniaNazwa = k ? k.nazwa : ''; const id = wybMisja; m.id = id; m.trudny = !!(wybTrud[id] && trudnyDostepny(m)); m.bohater = kimGrasz(m); const LT = listaTow(m); m.towarzysz = LT.length ? (wybTow[id] === undefined ? LT[0] : wybTow[id]) || null : null;
   document.activeElement && document.activeElement.blur(); pokaz('ekGra'); wGrze = true; muzyka(m.muzyka || MUZYKA_MENU);
-  setTimeout(() => window.GRA.start(m, wygrana => {
+  setTimeout(() => window.GRA.start(m, (wygrana, dalej) => {
     if (wygrana && USER) { const K = DB.konta[USER]; K.postep = K.postep || {}; K.postep[id] = K.postep[id] || Date.now(); if (m.trudny) { K.trudne = K.trudne || {}; K.trudne[id] = K.trudne[id] || Date.now(); } zapis.set('orthalis2_konta', DB); }
     wGrze = false; muzyka(MUZYKA_MENU); pokaz('ekKampania');
+    if (wygrana && dalej) { const nx = nastepnaMisja(id); if (nx && stanMisji(nx) === 'ok') { wybMisja = nx.id; rysujKampanie(); setTimeout(() => { const b = $('#btnStart'); if (b) b.click(); }, 60); } }
   }), 450);
 };
 

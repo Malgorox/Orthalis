@@ -57,8 +57,7 @@ const KAMPANIE = [
       { id: 'krasnoludy-4', nazwa: 'Rozdział 4: Lodowy Szczyt', dostepna: true, wymaga: 'krasnoludy-3' },
       { id: 'krasnoludy-5', nazwa: 'Rozdział 5: Ukryta rzeczywistość', dostepna: true, wymaga: 'krasnoludy-4' },
       { id: 'krasnoludy-6', nazwa: 'Rozdział 6: Puszcza Katurska', dostepna: true, wymaga: 'krasnoludy-5' },
-      { id: 'krasnoludy-7', nazwa: 'Rozdział 7: Trzy plemiona', dostepna: true, wymaga: 'krasnoludy-6' },
-      { id: 'krasnoludy-8', nazwa: 'Rozdział 8', dostepna: false }
+      { id: 'krasnoludy-7', nazwa: 'Rozdział 7', dostepna: false }
     ]
   }
   // Nowa kampania (np. Orków): skopiuj cały blok { id: 'ludzie', ... } i zmień nazwy.

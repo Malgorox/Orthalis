@@ -766,8 +766,11 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Etap bez bossa, który jest ostatni (boss.przejscie): po rozmowie leci scenaKoniec.sceny i misja jest ukończona.
 - Muzyka: Krasnoludy_6.mp3.
 
-43. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 7: TRZY PLEMIONA — BARYKADA, UCIECZKA, LAWINA
-- Misja krasnoludy-7. Przed misją wybierasz: Harlan albo Nadina (grywalni: ['harlan', 'nadina']).
+43. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 6, ETAP III: TRZY PLEMIONA — BARYKADA, UCIECZKA, LAWINA
+- Etap III misji krasnoludy-6 (dawny Rozdział 7 — misje połączone). Przed misją wybierasz: Harlan albo Nadina
+  (grywalni: ['harlan', 'nadina']). Ten bohater prowadzi w puszczy, a drugi idzie za nim (towarzyszkaCicho: 'inny').
+- W etapie, który kończy skradankę, ustaw cicho: null, towarzyszkaCicho: null, straznicy: null, platformy6: null
+  (pola etapów się dziedziczą).
 - bezTowarzysza: true — w briefingu nie ma wyboru towarzysza.
 - skalujDoBohatera: true — gdy bohater ma wyższy poziom niż misja (np. Nadina 20), wrogowie dostają +8% zdrowia i +4,5% obrażeń
   za każdy poziom różnicy (jak w trybie trudnym, bez innych zmian).
@@ -780,4 +783,6 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   Barykada padnie przed czasem = okno „Barykada padła” i obrona od nowa. Po czasie barykada pęka, trzeba dobiec do bramy
   (strzałka), a wtedy lawina zasypuje przełęcz i leci scenaKoniec.
 - W liniach dialogu '@gracz' = ten, kim grasz; { gracz: 'nadina' } = linia tylko dla tego bohatera.
-- Muzyka: Krasnoludy_7.mp3.
+- Muzyka etapu III: Krasnoludy_6_2.mp3.
+- Po wygranej misji jest przycisk „Kontynuuj” (od razu briefing następnej misji), jeśli następna misja jest gotowa.
+- Okno talentów (T) i pauza nie psują już scen po walce: po zamknięciu gra wraca tylko, jeśli nic się w tym czasie nie zaczęło.
