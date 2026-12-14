@@ -774,3 +774,37 @@ BOSSOWIE.malgorox = {
     fazy: { 1: { dodaj: ['laska'] } }
   }
 };
+
+// ===================== Kampania Krasnoludów 8: Ra'kali =====================
+// Wódz Derakti, syn Dra'kiksa. klatkiVO (klatki z assets/postacie/rakali). Ataki jak u Volatoxa (ciecie, szarza, skok, kolceL)
+//  i toporRk: rzuca lodowym toporem, który wraca jak bumerang — przeskocz go w tę i z powrotem (razy: ile razy leci).
+//  wskrzeszenie: gdy padnie, Zulin podnosi go z częścią zdrowia (czas w sekundach, faza po wskrzeszeniu).
+//  auraVoodoo: w fazie po wskrzeszeniu wysysa zdrowie bohatera, który stoi blisko (promien, obrazenia, co ile s, leczy = ile razy więcej leczy siebie).
+BOSSOWIE.rakali = {
+  nazwa: "Ra'kali", tytul: 'Wódz Derakti, syn Dra\'kiksa', postac: 'rakali', skala: 1, szerokoscCiala: 64,
+  zdrowie: 2700, doswiadczenie: 500, szybkosc: 165, klatkiVO: true, przerwa: 0.6, klatkaPokonany: 'smierc', zostajeCialo: true,
+  dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'], smierc: 'assets/dzwieki/garros/smierc.ogg' },
+  wskrzeszenie: { czas: 8, zdrowie: 0.6, faza: 2, tytul: "Ra'kali pada...", podtytul: 'Zulin!' },
+  auraVoodoo: { promien: 150, obrazenia: 7, co: 1, leczy: 2 },
+  fazy: [
+    { od: 1.0, nazwa: 'Syn Dra\'kiksa', ataki: ['ciecie', 'szarza', 'skok', 'kolceL', 'toporRk', 'podejscie'] },
+    { od: 0, nazwa: 'Wskrzeszony', przyspieszenie: 0.85, poswiata: '#7dffa0', ataki: ['ciecie', 'toporRk', 'kolceL', 'skok', 'przywolanie', 'podejscie'] }
+  ],
+  ataki: {
+    podejscie: {},
+    ciecie: { zamach: 0.45, obrazenia: 26, zasieg: 160, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    szarza: { zamach: 0.6, predkosc: 780, obrazenia: 26, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    skok: { zamach: 0.6, lot: 0.6, wysokosc: 200, obrazenia: 28, zasieg: 110, ogluszenie: 0.8, ciosy: 1, obrazeniaSzalu: 8, coSzal: 0.3, dzwiek: 'assets/dzwieki/garros/ryk.ogg' },
+    kolceL: { zamach: 0.55, ile: 7, odstep: 85, co: 0.1, ostrzezenie: 0.45, obrazenia: 24, dzwiek: 'assets/dzwieki/nadina/r-roztrzaskanie.ogg' },
+    toporRk: { zamach: 0.5, predkosc: 640, zasieg: 560, wys: 62, obrazenia: 24, razy: 1, dzwiek: 'assets/dzwieki/garros/rzut.ogg', odnowienie: 5 },
+    przywolanie: { wrog: 'zywy_trup', ile: 2, dzwiek: 'assets/dzwieki/korag/pietno.ogg', odnowienie: 14 }
+  },
+  trudny: {
+    mechanika: 'Topór od razu leci dwa razy (w tę i z powrotem, dwa razy pod rząd), aura wysysa mocniej, a po wskrzeszeniu przyzywa też Martwych obrońców.',
+    zdrowie: 6500, przerwa: 0.45,
+    auraVoodoo: { promien: 170, obrazenia: 10, co: 0.9, leczy: 3 },
+    ataki: { toporRk: { zamach: 0.45, predkosc: 700, zasieg: 600, wys: 62, obrazenia: 26, razy: 2, dzwiek: 'assets/dzwieki/garros/rzut.ogg', odnowienie: 5 },
+             przywolanie: { wrog: 'trup_krasnoluda', ile: 2, dzwiek: 'assets/dzwieki/korag/pietno.ogg', odnowienie: 12 } }
+  }
+};
+

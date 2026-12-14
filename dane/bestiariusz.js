@@ -384,5 +384,10 @@ const BESTIARIUSZ = [
     ikona: 'assets/bestiariusz/ikony/trup_krasnoluda.png', obraz: 'assets/bestiariusz/trup_krasnoluda.png',
     bron: 'Wyszczerbiony topór i rozbita okrągła tarcza.',
     wyglad: 'Krasnolud w podartej kolczudze i pogiętym hełmie. Skórę ma szarozieloną, brodę zlepioną krwią, a w oczach tli mu się zielone światło voodoo. Unosi się z niego zielonkawy dym.',
-    opis: 'Jeszcze przed chwilą bronił bramy Miedzianego Oręża. Padł, a szaman Hataxi podniósł go z ziemi i kazał walczyć przeciw swoim.\n\nMartwy obrońca jest wolny, ale bije ciężko toporem. Tak jak żywy trup, po „śmierci” pada i po chwili wstaje jeszcze raz. Na dobre kończy go ogień, lód albo cios, gdy leży.\n\nKrasnoludy nie mówią o nich „wrogowie”. Mówią: nasi bracia, którym trzeba dać spokój.' }
+    opis: 'Jeszcze przed chwilą bronił bramy Miedzianego Oręża. Padł, a szaman Hataxi podniósł go z ziemi i kazał walczyć przeciw swoim.\n\nMartwy obrońca jest wolny, ale bije ciężko toporem. Tak jak żywy trup, po „śmierci” pada i po chwili wstaje jeszcze raz. Na dobre kończy go ogień, lód albo cios, gdy leży.\n\nKrasnoludy nie mówią o nich „wrogowie”. Mówią: nasi bracia, którym trzeba dać spokój.' },
+  { id: 'rakali', nazwa: "Ra'kali", ranga: 'Wódz Derakti · Boss', boss: true, trudnosc: 5,
+    ikona: 'assets/bestiariusz/ikony/rakali.png', obraz: 'assets/bestiariusz/rakali.png',
+    bron: 'Ogromny dwuręczny topór z lodu na kościanym trzonku.',
+    wyglad: 'Młody, potężny lodowy troll o szaroniebieskiej skórze i białych włosach, z zielonymi znakami voodoo na ciele. Nosi futro, czaszkę z rogami na barku i lodowe karwasze.',
+    opis: 'Syn Dra\'kiksa, który zabił własnego ojca, bo stary wódz nie chciał połączyć plemion. Teraz prowadzi Derakti u boku Zulina.\n\nWalczy jak każdy wódz lodowych trolli: tnie, szarżuje, skacze z toporem nad głową, a spod ziemi wyrastają za nim lodowe kolce. Najgroźniejszy jest jego rzut: topór leci przez pole bitwy i wraca do ręki jak bumerang. Trzeba go przeskoczyć dwa razy, w tę i z powrotem.\n\n## Wskrzeszony\n\nGdy Ra\'kali padł, przyszedł po niego Zulin i podniósł go zielonym światłem voodoo. Wskrzeszony wódz jest wolniejszy, ale otacza go aura, która wysysa życie z każdego, kto stanie za blisko, i leczy jego samego. Woła też żywe trupy.' }
 ];

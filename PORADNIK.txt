@@ -801,3 +801,18 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Wskrzesiciel Hataxi (specjalne.wskrzesza: zasieg, czas, co) podnosi poległych: krasnoluda jako Martwego obrońcę
   (trup_krasnoluda), trolla jako Żywego trupa. Troll zabity, gdy płonął albo był zamrożony, nie zostawia ciała.
 - Muzyka: Krasnoludy_7.mp3.
+
+45. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 8: PĘKNIĘTY MUR — RA'KALI, WSKRZESZENIE, ODWRÓT
+- Misja krasnoludy-8. Gra Harlan, Nadina idzie jako towarzyszka. Pole misji polegliWstaja: true — Wskrzesiciele Hataxi
+  podnoszą poległych także poza obroną (krasnolud → Martwy obrońca, troll → Żywy trup).
+- Boss Ra'kali (dane/bossowie.js, BOSSOWIE.rakali):
+    toporRk { zamach, predkosc, zasieg, wys, obrazenia, razy } — rzut toporem, który wraca jak bumerang (przeskocz go w tę i z powrotem)
+    wskrzeszenie { czas, zdrowie, faza } — gdy padnie, Zulin go podnosi (faza po wskrzeszeniu ma od: 0)
+    auraVoodoo { promien, obrazenia, co, leczy } — w fazie po wskrzeszeniu wysysa zdrowie, gdy stoisz blisko
+    klatkaPokonany, zostajeCialo — ciało zostaje na ziemi po walce
+- W pliku misji: boss.dialogWyznanie (przy 50% zdrowia; Harlanowi Żar skacze prawie do Przegrzania),
+  dialogWskrzeszenie, dialogPoWskrzeszeniu, odwrot { dialog, wrogowie, cel, tytul, podtytul, napis, dialogFali, dialogKoniec }
+  — po walce nadchodzi fala i trzeba dobiec w lewo do strzałki.
+- Linia dialogu { tytul: ['Trzy dni później', 'podtytuł', sekundy] } — duży napis na ekranie w scenie.
+- Linia dialogu { strzal: ['harlan', 'zulin', 'ogien'] } — pocisk ognia przelatuje przez postać (np. iluzję).
+- Muzyka: Krasnoludy_8.mp3.

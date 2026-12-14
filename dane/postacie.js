@@ -762,13 +762,20 @@ const POSTACIE = {
   zulin: { folder: 'assets/postacie/zulin', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 180, skala: 1,
     klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], smiech: ['smiech1.png'], znika: ['znika1.png'] } },
   rakali: { folder: 'assets/postacie/rakali', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 170, skala: 1,
-    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], ryk: ['ryk1.png'], smiech: ['smiech1.png'] } },
+    klatki: { stoi: ['walka1.png'], mowi: ['mowi1.png'], ryk: ['ryk1.png'], smiech: ['smiech1.png'], naRamieniu: ['stoi1.png'],
+              // walka (Rozdział 8): pusty = bez topora (topór leci), lezy/smierc = martwy, wstaje = podnosi się po wskrzeszeniu
+              bieg: ['walka2.png', 'stoi1.png'], chod: ['walka2.png', 'stoi1.png'], zamach: ['zamach1.png'], ciecie: ['ciecie1.png'], skok: ['zamach1.png'], ladowanie: ['ciecie1.png'],
+              trafiony: ['walka1.png'], kleczy: ['ciecie1.png'], pusty: ['pusty1.png'], lezy: ['lezy1.png'], smierc: ['lezy1.png'], wstaje: ['ciecie1.png'],
+              topor: ['topor1.png', 'topor2.png', 'topor3.png', 'topor4.png'] } },
   zywy_trup: { folder: 'assets/postacie/zywy_trup', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1,
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['chod2.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'],
               kleczy: ['kleczy1.png'], lezy: ['lezy1.png'], wstaje: ['wstaje1.png'], smierc: ['kleczy1.png', 'lezy1.png'] } },
   // Kampania Krasnoludów 7: Mur Barny'ego
   barny: { folder: 'assets/postacie/barny', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 120, skala: 1, tempoAnim: 4,
-    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], wskazuje: ['mowi2.png'], czar: ['czar1.png'], medytuje: ['medytuje1.png', 'medytuje2.png', 'medytuje3.png', 'medytuje4.png'] } },
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], wskazuje: ['mowi2.png'], czar: ['czar1.png'], medytuje: ['medytuje1.png', 'medytuje2.png', 'medytuje3.png', 'medytuje4.png'] , zmeczony: ['zmeczony1.png'], kleczy: ['kleczy1.png'], podtrzymuje: ['podtrzymuje1.png'], lezy: ['lezy1.png'] } },
+  // Kampania Krasnoludów 8: Magister Corvin, dowódca armii magów Arcanonu
+  corvin: { folder: 'assets/postacie/corvin', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 178, skala: 1,
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], wskazuje: ['wskazuje1.png'], czar: ['czar1.png'] } },
   trup_krasnoluda: { folder: 'assets/postacie/trup_krasnoluda', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 111, skala: 1,
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], trafiony: ['stoi1.png'],
               kleczy: ['wstaje1.png'], lezy: ['lezy1.png'], wstaje: ['wstaje1.png'], smierc: ['smierc1.png'] } },
