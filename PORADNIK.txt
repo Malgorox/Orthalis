@@ -828,3 +828,16 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Etap II: boss Mo'zuka (BOSSOWIE.mozuka, klatki szamana Hataxi). Atak falaUm { ile, max, typy } — podnosi ciała z pola
   i nowe trupy spod ziemi (najwyżej max wrogów naraz). Salwa z zielonym pociskiem voodoo (rekwizyty/pocisk_voodoo.png).
 - Muzyka: Krasnoludy_9.mp3.
+
+47. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 10: KOPUŁA VOODOO — ZNIEWOLONY DURGAN, ZULIN Z KOPIAMI
+- Misja krasnoludy-10 (2 etapy). Gra Harlan, Nadina jako towarzyszka.
+- Etap I: boss.mur z koniec: 'etap' — po czasie `czas` nie przychodzą nowi wrogowie (napis dobijTytul), a gdy wszyscy
+  padną, zaczyna się następny etap. zniewolony: { postac, x } — postać klęczy oplatana nićmi voodoo;
+  cialaStart — ile ciał obrońców leży od początku (szamani mogą je podnieść); obroncy.ile: 0 — bez obrońców.
+- Etap II: boss Durgan zniewolony (BOSSOWIE.durgan_zniewolony, klatki postaci 'durgan'), kapituluje: 0.05,
+  oczy: '#7dffa0' (świecące oczy), półki 'galaz' na różnych wysokościach.
+  Pole bossa zulin { co: [faza I, II, III], kopieOd, salwa { ile, obrazenia }, promien { obrazenia, ostrzezenie },
+  nekro { ile, obrazenia, czas, promien } } — Zulin (od fazy kopieOd z dwiema kopiami: góra, lewo, prawo) rzuca czaszki,
+  promienie (zielony pas ostrzega: dolny = wskocz na półkę, górny = zejdź na ziemię) albo kręgi nekromancji.
+- Atak 'uderzenie' (fala w obie strony) ma teraz klatki zamachu i uderzenia u bossów z klatkiVO.
+- Muzyka: Krasnoludy_10.mp3.

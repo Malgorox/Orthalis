@@ -60,7 +60,7 @@ MISJA('krasnoludy-7', {
       wrogowie: ['troll_wojownik', 'troll_lowca', 'troll_szaman', 'lodowy_berserker', 'miotacz_lodu', 'hataxi_wskrzesiciel', 'zywy_trup', 'troll_wojownik'],
       wrogowieBrama: ['troll_wojownik', 'lodowy_berserker', 'hataxi_wskrzesiciel', 'zywy_trup', 'zywy_trup', 'troll_lowca'],
       co: 2.6, coKoniec: 1.2, limit: 6, limitKoniec: 10,
-      obroncy: { ile: 5, zdrowie: 150, obrazenia: 12, odnowienie: 1.2, posilki: [{ t: 60, ile: 2 }, { t: 110, ile: 2 }] },
+      obroncy: { postac: 'obronca', ile: 5, zdrowie: 150, obrazenia: 12, odnowienie: 1.2, posilki: [{ t: 60, ile: 2 }, { t: 110, ile: 2 }] },
       brama: { t: 150, tTrudny: 120, wrogowie: ['lodowy_berserker', 'troll_wojownik', 'hataxi_wskrzesiciel', 'zywy_trup', 'zywy_trup'],
                dialog: [['Durgan', 'Brama! Brama puściła! Wszyscy na plac!'], ['@gracz', 'Nie oddamy placu! Jeszcze tylko chwila!']] },
       doswiadczenie: 600,

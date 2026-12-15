@@ -47,7 +47,10 @@ const KRONIKA = {
           opis: 'Na Mapie Mocy Malgoroxa Ciemność leży na samym dole, naprzeciw Światłości. Jej krąg to czarno-fioletowa otchłań, z której patrzą oczy.\n\nCiemność to nie tylko mrok i zło. To także noc i księżyc. Ci, którzy modlą się do księżyca, czerpią z niej, choć sami może nawet o tym nie wiedzą.\n\nKto naprawdę sięga po tę Moc i jak daleko, dopiero się okaże.' },
         { id: 'smierc', nazwa: 'Śmierć', podtytul: 'Moc zmarłych', odblokowanie: 'krasnoludy-5',
           ikona: 'assets/kronika/ikony/smierc.png', obraz: '',
-          opis: 'Na Mapie Mocy Malgoroxa Śmierć leży naprzeciw Natury: szara mgła, kości i zimne światła dusz. Oś Życia łączy je ze sobą, jakby jedno nie mogło istnieć bez drugiego.\n\nZ tej Mocy czerpią ci, którzy rozmawiają ze zmarłymi. Malgorox wspomniał szamanów trolli, którzy szepczą do duchów przodków. Ich voodoo, laleczki i totemy to według niego cząstka Śmierci.\n\nIle jeszcze z tą Mocą łączy się w Orthalis, nie wiadomo.' },
+          opis: 'Na Mapie Mocy Malgoroxa Śmierć leży naprzeciw Natury: szara mgła, kości i zimne światła dusz. Oś Życia łączy je ze sobą, jakby jedno nie mogło istnieć bez drugiego.\n\nZ tej Mocy czerpią ci, którzy rozmawiają ze zmarłymi. Malgorox wspomniał szamanów trolli, którzy szepczą do duchów przodków. Ich voodoo, laleczki i totemy to według niego cząstka Śmierci.\n\nIle jeszcze z tą Mocą łączy się w Orthalis, nie wiadomo.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-10', tekst: '## Voodoo trolli\n\nKopuła nad Puszczą Katurską pokazuje, jak wielką moc daje voodoo trolli. Zulin czerpie ją z ciał poległych i zmienia zmarłych w żołnierzy. To Moc Śmierci, choć trolle nigdy jej tak nie nazwały.' }
+          ] },
         { id: 'spaczenie', nazwa: 'Spaczenie', podtytul: 'Magia, której zakazano', odblokowanie: 'krasnoludy-5',
           ikona: 'assets/kronika/ikony/spaczenie.png', obraz: '',
           opis: 'Na Mapie Mocy Malgoroxa Spaczenie leży naprzeciw Arkanów, na tej samej osi. Jeśli arkana to magia czysta, Spaczenie jest magią zepsutą: spękana, czarna ziemia krwawi w nim ciemną czerwienią, a nad nią wiszą skręcone ciernie.\n\nMalgorox nazwał je magią, której zakazano. Nie powiedział, kto jej zakazał ani kto mimo zakazu po nią sięga. Powiedział tylko, że kiedyś ją zdobędzie.' }
@@ -192,7 +195,13 @@ const KRONIKA = {
           opis: 'Za portalem z Lodowego Szczytu leży prywatny wymiar Malgoroxa. Nie ma tu nieba ani ziemi, tylko pustka w kolorze fioletu i czerni.\n\nW pustce wiszą kawałki innych miejsc: ruiny krasnoludzkiej hali, wyspa z umarłym lasem, lodowy szczyt i płonące gruzy. Jakby ktoś wyrwał je ze świata i zostawił tu na pamiątkę.\n\nPrzez całe niebo ciągną się fioletowe nici. Na końcu niektórych wiszą trolle, które Malgorox zamienił w marionetki.\n\nŚrodkiem wymiaru jest kamienna arena z wielkim kręgiem run. To tam Malgorox przyjmuje gości.' },
         { id: 'puszcza_katurska', nazwa: 'Puszcza Katurska', podtytul: 'Ziemia Hataxi', odblokowanie: 'krasnoludy-6',
           ikona: 'assets/kronika/ikony/puszcza_katurska.png', obraz: '',
-          opis: 'Ogromna, stara puszcza na wschodzie Katurasu, między wielkim jeziorem a morzem. Drzewa są tu tak grube, że ich korzenie tworzą ściany, a pod koronami nawet w południe panuje półmrok.\n\nTo ziemia Hataxi, największego plemienia trolli. Na skraju puszczy stoją kamienne totemy z twarzami trolli, na palach wiszą czaszki, a na gałęziach laleczki voodoo. Krasnoludy z Miedzianego Oręża omijają to miejsce szerokim łukiem.\n\nGłębiej płoną ogniska rytualne o zielonym dymie, a między drzewami latają duchy. Z obrzeży słychać bębny i śpiewy, dzień i noc.' }
+          opis: 'Ogromna, stara puszcza na wschodzie Katurasu, między wielkim jeziorem a morzem. Drzewa są tu tak grube, że ich korzenie tworzą ściany, a pod koronami nawet w południe panuje półmrok.\n\nTo ziemia Hataxi, największego plemienia trolli. Na skraju puszczy stoją kamienne totemy z twarzami trolli, na palach wiszą czaszki, a na gałęziach laleczki voodoo. Krasnoludy z Miedzianego Oręża omijają to miejsce szerokim łukiem.\n\nGłębiej płoną ogniska rytualne o zielonym dymie, a między drzewami latają duchy. Z obrzeży słychać bębny i śpiewy, dzień i noc.',
+          dodatki: [
+            { odblokowanie: 'krasnoludy-10', tekst: '## Pod kopułą\n\nCała puszcza znalazła się pod zieloną kopułą voodoo. Na jej skraju leżą porzucone tarcze i sztandary armii Miedzianego Oręża.' }
+          ] },
+        { id: 'kopula_voodoo', nazwa: 'Kopuła voodoo', podtytul: 'Bariera nad Puszczą Katurską', odblokowanie: 'krasnoludy-10',
+          ikona: 'assets/kronika/ikony/puszcza_katurska.png', obraz: '',
+          opis: 'Nad Puszczą Katurską wznosi się ogromna zielona kopuła. Jej ściana pulsuje runami, a w środku krążą upiorne twarze i szkielety.\n\nTo voodoo zebrane z ciał wszystkich, którzy zginęli, walcząc z trollami: krasnoludów, magów, ludzi i każdego innego wroga trzech plemion. Im więcej poległych, tym mocniejsza bariera.\n\nPrzez kopułę może przejść tylko troll. Żaden mag Katurasu nie znalazł w niej szczeliny, a jedyni, którzy mogliby spróbować, czyli magowie Rady, wyruszyli za Malgoroxem. Corvin przyznał, że to nie jest magia znana w Arcanonie.' }
       ] },
 
     { id: 'postacie', nazwa: 'Postacie', opis: 'Bohaterowie, sojusznicy i wrogowie, których spotkasz na swojej drodze.',
@@ -303,7 +312,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-6', tekst: '## Tylne wyjście albo brama\n\nRano trolle zaatakowały Miedziany Oręż. Nadina i Harlan rozdzielili się: jedno broniło tylnego wyjścia, drugie walczyło przy głównej bramie.' },
             { odblokowanie: 'krasnoludy-7', tekst: '## Przyjaciele za morzem\n\nNadina chciała wezwać na pomoc Redana, Matroxa i królów Trzech Koron. Barny przypomniał jej, że armia płynęłaby przez morze tygodniami. Została jedna droga: Arcanon i Rada.' },
             { odblokowanie: 'krasnoludy-8', tekst: '## Gniew to nie ogień\n\nW walce z Ra\'kalim Nadina musiała studzić nie tylko trolle, ale i swojego ucznia. Przypomniała Harlanowi, że gniew to nie ogień, i to ona kazała mu się wycofać, gdy nadeszła kolejna fala.' },
-            { odblokowanie: 'krasnoludy-9', tekst: '## Moc puszczy\n\nNadina zauważyła, że Zulin nie przegrał. Zabrał swoich zmarłych i wrócił tam, gdzie jest najsilniejszy: do Puszczy Katurskiej.' }
+            { odblokowanie: 'krasnoludy-9', tekst: '## Moc puszczy\n\nNadina zauważyła, że Zulin nie przegrał. Zabrał swoich zmarłych i wrócił tam, gdzie jest najsilniejszy: do Puszczy Katurskiej.' },
+            { odblokowanie: 'krasnoludy-10', tekst: '## Nici voodoo\n\nTo Nadina pierwsza wyczuła, z czego zbudowana jest kopuła. Widziała też, jak nici Zulina oplatają Durgana, i przekonała króla, że to nie on trzymał młot.' }
           ] },
         { id: 'tomir', nazwa: 'Tomir', podtytul: 'Zwiadowca Bractwa Szarego Kruka', odblokowanie: 'ludzie-9',
           ikona: 'assets/kronika/ikony/p_tomir.png', obraz: '',
@@ -340,7 +350,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-6', tekst: '## Tylne wyjście albo brama\n\nRano trolle zaatakowały Miedziany Oręż. Harlan i Nadina rozdzielili się: jedno broniło tylnego wyjścia, drugie walczyło przy głównej bramie.' },
             { odblokowanie: 'krasnoludy-7', tekst: '## Do Arcanonu\n\nPo obronie głównej bramy Harlan stał z Nadiną przed kamiennym murem Barny\'ego i pierwszy raz w życiu nie miał nic do powiedzenia. Durgan wysłał ich oboje do Arcanonu po armię.' },
             { odblokowanie: 'krasnoludy-8', tekst: '## Gniew\n\nKiedy Ra\'kali przyznał się do zabicia ojca, Harlan wpadł w gniew. Sam jest synem króla i nie mieściło mu się w głowie, że ktoś mógł podnieść topór na własnego ojca.' },
-            { odblokowanie: 'krasnoludy-9', tekst: '## Za Zulinem\n\nPo bitwie Harlan zdecydował, że pójdzie za Zulinem do Puszczy Katurskiej. Tym razem nie po to, żeby się skradać, tylko żeby skończyć to, co trolle zaczęły.' }
+            { odblokowanie: 'krasnoludy-9', tekst: '## Za Zulinem\n\nPo bitwie Harlan zdecydował, że pójdzie za Zulinem do Puszczy Katurskiej. Tym razem nie po to, żeby się skradać, tylko żeby skończyć to, co trolle zaczęły.' },
+            { odblokowanie: 'krasnoludy-10', tekst: '## Nie dziś\n\nHarlan obiecał Zulinowi, że wróci po niego z kopułą czy bez. Ale pierwszy raz zgodził się, że trzeba najpierw odpocząć, a potem szukać kogoś, kto zna taką magię.' }
           ] },
         { id: 'malgorox', nazwa: 'Malgorox', podtytul: 'Wygnany z Rady', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/ksiega.png', obraz: '',
@@ -360,7 +371,8 @@ const KRONIKA = {
           opis: 'Stary, krępy władca krasnoludów z gór Katurasu. Nosi miedzianą zbroję pokrytą zieloną patyną, futrzany płaszcz i prostą miedzianą obręcz, a jego rudą brodę spinają miedziane pierścienie.\n\nDurgan jest dumny i podejrzliwy wobec obcych, nawet wobec krasnoludów z dalekiej Nerudii. Gdy jednak zobaczył ranną Nadinę i usłyszał o trollach napojonych arkanami, otworzył przed nimi swoje bramy i oddał Nadinę pod opiekę uzdrowicieli.',
           dodatki: [
             { odblokowanie: 'krasnoludy-7', tekst: '## Za murem\n\nDurgan wie, że Miedziany Oręż sam się nie obroni. Gdy Barny zamknął miasto w skale, władca wysłał Harlana i Nadinę do Arcanonu po wojsko.' },
-            { odblokowanie: 'krasnoludy-9', tekst: '## Ramię w ramię\n\nW wyrwie muru Durgan walczył w pierwszym szeregu, obok Harlana i Nadiny. Kiedy armia Arcanonu przegnała trolle, podziękował wszystkim po kolei i obiecał, że Miedziany Oręż nie zapomni tej pomocy.' }
+            { odblokowanie: 'krasnoludy-9', tekst: '## Ramię w ramię\n\nW wyrwie muru Durgan walczył w pierwszym szeregu, obok Harlana i Nadiny. Kiedy armia Arcanonu przegnała trolle, podziękował wszystkim po kolei i obiecał, że Miedziany Oręż nie zapomni tej pomocy.' },
+            { odblokowanie: 'krasnoludy-10', tekst: '## Zniewolony\n\nPod kopułą Zulin oplótł Durgana nićmi voodoo i zmusił go do walki przeciw Harlanowi i Nadinie. Gdy król był bliski śmierci, Zulin go puścił. Durgan pamięta każdy cios, który zadał.' }
           ] },
         { id: 'drakiks', nazwa: "Dra'kiks", podtytul: 'Dawny wódz Derakti', odblokowanie: 'krasnoludy-4',
           ikona: 'assets/kronika/ikony/p_drakiks.png', obraz: '',
@@ -375,7 +387,8 @@ const KRONIKA = {
           dodatki: [
             { odblokowanie: 'krasnoludy-7', tekst: '## Pod murem\n\nKiedy kamienny mur zamknął Miedziany Oręż, Zulin nie wpadł w gniew. Powiedział trollom, że ich czas jeszcze przyjdzie, bo każdy, kto padł, wstanie i zasili armię trzech plemion. Kazał szamanom zbierać poległych, wszystkich.' },
             { odblokowanie: 'krasnoludy-8', tekst: '## Iluzja\n\nGdy mur Barny\'ego pękł, Zulin pojawił się w wyrwie i ogłosił, że trolle zawładną całym Katurasem. Pocisk ognia Harlana przeleciał przez niego na wylot: była to tylko iluzja. Później Zulin przyszedł naprawdę, by wskrzesić pokonanego Ra\'kalego. Powiedział, że nie nadszedł jeszcze czas na jego śmierć.' },
-            { odblokowanie: 'krasnoludy-9', tekst: '## Odwrót\n\nGdy przyszła armia Arcanonu, Zulin znów pojawił się jako iluzja. Przyznał, że krasnoludy wygrały bitwę, ale nie wojnę, i ogłosił odwrót trzech plemion do Puszczy Katurskiej. Osłonę zostawił swojemu głosowi, arcyszamanowi Mo\'zuce.' }
+            { odblokowanie: 'krasnoludy-9', tekst: '## Odwrót\n\nGdy przyszła armia Arcanonu, Zulin znów pojawił się jako iluzja. Przyznał, że krasnoludy wygrały bitwę, ale nie wojnę, i ogłosił odwrót trzech plemion do Puszczy Katurskiej. Osłonę zostawił swojemu głosowi, arcyszamanowi Mo\'zuce.' },
+            { odblokowanie: 'krasnoludy-10', tekst: '## Kopuła\n\nZulin zamknął Puszczę Katurską pod kopułą voodoo, przez którą przechodzą tylko trolle. Zniewolił Durgana, rozbił armię Miedzianego Oręża i podniósł jej żołnierzy. Zapowiedział, że trolle mają teraz większą armię niż kiedykolwiek w dziejach Orthalis, a polegli wrogowie służą im jako mięso armatnie.' }
           ] },
         { id: 'rakali', nazwa: "Ra'kali", podtytul: 'Wódz Derakti, syn Dra\'kiksa', odblokowanie: 'krasnoludy-6',
           ikona: 'assets/kronika/ikony/p_rakali.png', obraz: '',
@@ -390,13 +403,15 @@ const KRONIKA = {
           dodatki: [
             { odblokowanie: 'krasnoludy-7', tekst: '## Mur\n\nGdy trzy plemiona trolli wdarły się przez główną bramę, Barny wzniósł się nad placem i przez trzy minuty medytował w powietrzu, a obrońcy walczyli pod nim. W ostatniej chwili z ziemi wyrosły kamienne mury i zamknęły całe miasto przed światem.\n\nBarny przyznał potem, że mur utrzyma się kilka dni, może krócej. To on otworzył Harlanowi i Nadinie portal pod bramy Arcanonu.' },
             { odblokowanie: 'krasnoludy-8', tekst: '## Trzy dni\n\nBarny trzymał mur przez trzy dni. Na koniec ledwo klęczał, podpierając kamień kosturem i resztką sił. Zanim mur pękł, kazał wysłać wiadomość do Arcanonu. Potem stracił przytomność.' },
-            { odblokowanie: 'krasnoludy-9', tekst: '## Bez sił\n\nPo upadku muru Barny nie miał już sił na kolejne zaklęcie. Siedział przy gruzach i patrzył, jak inni walczą za miasto, które obronił przez trzy dni.' }
+            { odblokowanie: 'krasnoludy-9', tekst: '## Bez sił\n\nPo upadku muru Barny nie miał już sił na kolejne zaklęcie. Siedział przy gruzach i patrzył, jak inni walczą za miasto, które obronił przez trzy dni.' },
+            { odblokowanie: 'krasnoludy-10', tekst: '## Przy ogniu\n\nPo bitwie pod kopułą Barny zebrał wszystkich przy ogniu w sali Miedzianego Oręża i kazał im odpocząć. Jak powiedział, nawet królowie muszą czasem odpocząć.' }
           ] },
         { id: 'corvin', nazwa: 'Magister Corvin', podtytul: 'Dowódca armii Arcanonu', odblokowanie: 'krasnoludy-8',
           ikona: 'assets/kronika/ikony/p_corvin.png', obraz: '',
           opis: 'Magister Corvin dowodzi armią magów Arcanonu. To wysoki, szczupły człowiek po pięćdziesiątce, z krótką siwą brodą i blizną przez policzek. Pod fioletową szatą nosi lekką srebrną zbroję, a w ręku trzyma srebrny kostur z unoszącym się kryształem.\n\nNie jest członkiem Rady, ale Rada mu ufa. Gdy jej magowie wyruszyli śladem Malgoroxa, to on został w Arcanonie z rozkazem, by pomóc każdemu, kto przyjdzie po pomoc przeciw trzem plemionom.\n\nCorvin mówi krótko i myśli jak żołnierz. Zamiast prowadzić magów przez portal w pośpiechu, wolał obejść góry i uderzyć na trolle od tyłu, w chwili, gdy najmniej się tego spodziewają.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-9', tekst: '## Ratunek\n\nCorvin dotrzymał słowa. Gdy obrońcy Miedzianego Oręża byli już otoczeni w wyrwie muru, armia Arcanonu zeszła z grzbietu i wybiła trolle potężnymi zaklęciami. Przyznał potem, że góry okazały się wyższe, niż wyglądały na mapach.' }
+            { odblokowanie: 'krasnoludy-9', tekst: '## Ratunek\n\nCorvin dotrzymał słowa. Gdy obrońcy Miedzianego Oręża byli już otoczeni w wyrwie muru, armia Arcanonu zeszła z grzbietu i wybiła trolle potężnymi zaklęciami. Przyznał potem, że góry okazały się wyższe, niż wyglądały na mapach.' },
+            { odblokowanie: 'krasnoludy-10', tekst: '## Bezradny\n\nNawet Corvin i jego magowie nie znaleźli w kopule żadnej szczeliny. Przyznał, że to magia, której w Arcanonie nie znają.' }
           ] }
       ] },
 
@@ -473,7 +488,8 @@ const KRONIKA = {
           dodatki: [
             { odblokowanie: 'krasnoludy-6', tekst: '## Trzy plemiona w jedno\n\nDuch Zulin ogłosił, że dzięki niemu i dzięki voodoo Na\'kari, Derakti i Hataxi połączyły się w jedno. Następnego ranka trolle uderzyły na Miedziany Oręż z kilku stron naraz.\n\nVoodoo Hataxi przywraca poległych jako żywe trupy, które walczą dalej.' },
             { odblokowanie: 'krasnoludy-7', tekst: '## Wskrzesiciele\n\nPod główną bramą Miedzianego Oręża walczyli szamani Hataxi, którzy podnosili poległych zielonym światłem voodoo. Krasnolud wstawał jako martwy obrońca, troll jako żywy trup. Tylko ogień i lód odbierały im ciała.' },
-            { odblokowanie: 'krasnoludy-9', tekst: '## Mo\'zuka\n\nNajwyższym z szamanów Hataxi był Mo\'zuka, nazywany Głosem Zulina. Osłaniał odwrót plemion, zalewając pole bitwy umarłymi. Zginął z ręki Harlana, ale Zulin zdążył zabrać swoich zmarłych do puszczy.' }
+            { odblokowanie: 'krasnoludy-9', tekst: '## Mo\'zuka\n\nNajwyższym z szamanów Hataxi był Mo\'zuka, nazywany Głosem Zulina. Osłaniał odwrót plemion, zalewając pole bitwy umarłymi. Zginął z ręki Harlana, ale Zulin zdążył zabrać swoich zmarłych do puszczy.' },
+            { odblokowanie: 'krasnoludy-10', tekst: '## Za kopułą\n\nHataxi i pozostałe dwa plemiona schroniły się pod kopułą voodoo. Z zewnątrz nikt nie może ich dosięgnąć.' }
           ] },
         { id: 'armia_arcanonu', nazwa: 'Armia Arcanonu', podtytul: 'Magowie na wojnie', odblokowanie: 'krasnoludy-8',
           ikona: 'assets/kronika/ikony/arcanon.png', obraz: '',
@@ -504,7 +520,7 @@ const KRONIKA = {
     obraz: 'assets/kronika/mapa-swiata.jpg', nazwa: 'Orthalis',
     opis: 'Świat Orthalis. Na zachodzie leży kontynent z Krainą Trzech Koron, za morzem na wschodzie wielki Katuras. Kliknij miejsce, aby dowiedzieć się więcej.',
     region: { nazwa: 'Kraina Trzech Koron' },
-    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras', 'krasnoludy-7': 'Katuras', 'krasnoludy-8': 'Katuras', 'krasnoludy-9': 'Katuras' },
+    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras', 'krasnoludy-7': 'Katuras', 'krasnoludy-8': 'Katuras', 'krasnoludy-9': 'Katuras', 'krasnoludy-10': 'Katuras' },
     kontynenty: [
       { id: 'pierwszy', nazwa: 'Pierwszy kontynent', obszar: [[2, 5], [52, 3], [55, 30], [50, 50], [38, 62], [20, 72], [2, 72]] },
       { id: 'katuras', nazwa: 'Katuras', odblokowanie: 'krasnoludy-1', obszar: [[56, 12], [100, 4], [100, 100], [35, 100], [36, 72], [41, 55], [52, 46], [56, 30]] }
@@ -519,7 +535,7 @@ const KRONIKA = {
     katuras: {
       obraz: 'assets/kronika/mapa-katuras.jpg', nazwa: 'Katuras',
       opis: 'Katuras — wielki kontynent za morzem, na wschód od Krainy Trzech Koron. Kartografowie Arcanonu znają tylko jego skrawki.',
-      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt', 'krasnoludy-5': 'Miedziany Oręż', 'krasnoludy-6': 'Puszcza Katurska', 'krasnoludy-7': 'Miedziany Oręż', 'krasnoludy-8': 'Miedziany Oręż', 'krasnoludy-9': 'Miedziany Oręż' },
+      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt', 'krasnoludy-5': 'Miedziany Oręż', 'krasnoludy-6': 'Puszcza Katurska', 'krasnoludy-7': 'Miedziany Oręż', 'krasnoludy-8': 'Miedziany Oręż', 'krasnoludy-9': 'Miedziany Oręż', 'krasnoludy-10': 'Puszcza Katurska' },
       punkty: [
         { nazwa: 'Arcanon', typ: 'krolestwo', x: 45.2, y: 57.5, odblokowanie: 'krasnoludy-1', wpis: 'arcanon',
           opis: 'Miasto magów i siedziba Rady. Białe i fioletowe mury, wieże z pierścieniami światła i brama, nad którą unosi się kryształ.' },

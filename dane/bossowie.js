@@ -835,3 +835,34 @@ BOSSOWIE.mozuka = {
   }
 };
 
+// ===================== Kampania Krasnoludów 10: Durgan zniewolony =====================
+// Władca Miedzianego Oręża w niewoli voodoo Zulina. klatkiVO (klatki z assets/postacie/durgan), świecące oczy (oczy).
+//  kapituluje: 0.05 — przy 5% zdrowia Zulin traci nad nim panowanie i walka się kończy.
+//  zulin: co kilka sekund pojawia się Zulin (od fazy kopieOd z dwiema kopiami) — salwa czaszek, promień (dolny/górny), kręgi nekromancji.
+BOSSOWIE.durgan_zniewolony = {
+  nazwa: 'Durgan', tytul: 'Zniewolony władca Miedzianego Oręża', postac: 'durgan', skala: 1.2, szerokoscCiala: 56,
+  zdrowie: 3600, doswiadczenie: 650, szybkosc: 150, klatkiVO: true, przerwa: 0.65, kapituluje: 0.05, klatkaPokonany: 'kleczy', zostajeCialo: true,
+  aura: '#7dffa0', oczy: '#7dffa0',
+  dzwieki: { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'], smierc: 'assets/dzwieki/garros/smierc.ogg' },
+  zulin: { co: [10, 7.5, 6.5], kopieOd: 2, salwa: { ile: 3, obrazenia: 15 }, promien: { obrazenia: 30, ostrzezenie: 1.0 }, nekro: { ile: 3, obrazenia: 9, czas: 4, promien: 75 } },
+  fazy: [
+    { od: 1.0, nazwa: 'Zniewolony król', ataki: ['ciecie', 'szarza', 'uderzenie', 'skok', 'podejscie'] },
+    { od: 0.6, nazwa: 'Taniec Zulina', przyspieszenie: 1.1, poswiata: '#7dffa0', ataki: ['ciecie', 'szarza', 'uderzenie', 'skok', 'podejscie'] },
+    { od: 0.3, nazwa: 'Nekromancja', przyspieszenie: 1.15, poswiata: '#7dffa0', ataki: ['ciecie', 'uderzenie', 'przywolanie', 'skok', 'szarza', 'podejscie'] }
+  ],
+  ataki: {
+    podejscie: {},
+    ciecie: { zamach: 0.5, obrazenia: 26, zasieg: 150, dzwiek: 'assets/dzwieki/balkar/mlot.ogg' },
+    szarza: { zamach: 0.6, predkosc: 720, obrazenia: 24, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    uderzenie: { zamach: 0.85, predkoscFali: 500, obrazenia: 24, ogluszenie: 0.8, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg', odnowienie: 4 },
+    skok: { zamach: 0.6, lot: 0.6, wysokosc: 190, obrazenia: 26, zasieg: 110, ogluszenie: 0.7, ciosy: 1, obrazeniaSzalu: 8, coSzal: 0.3, dzwiek: 'assets/dzwieki/garros/ryk.ogg' },
+    przywolanie: { wrog: 'trup_krasnoluda', ile: 2, dzwiek: 'assets/dzwieki/korag/pietno.ogg', odnowienie: 12 }
+  },
+  trudny: {
+    mechanika: 'Zulin od początku przychodzi z dwiema kopiami i częściej, promienie lecą po dwa, a Durgan podnosi po trzech martwych obrońców.',
+    zdrowie: 7500, przerwa: 0.5,
+    zulin: { co: [8, 6.5, 5.5], kopieOd: 1, salwa: { ile: 4, obrazenia: 17 }, promien: { obrazenia: 34, ostrzezenie: 0.9 }, nekro: { ile: 4, obrazenia: 11, czas: 4.5, promien: 80 } },
+    ataki: { przywolanie: { wrog: 'trup_krasnoluda', ile: 3, dzwiek: 'assets/dzwieki/korag/pietno.ogg', odnowienie: 11 } }
+  }
+};
+

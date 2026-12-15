@@ -394,5 +394,10 @@ const BESTIARIUSZ = [
     ikona: 'assets/bestiariusz/ikony/mozuka.png', obraz: 'assets/bestiariusz/mozuka.png',
     bron: 'Kostur ze zmniejszoną głową, pociski voodoo i moc nad zmarłymi.',
     wyglad: 'Wysoki, zgarbiony szaman Hataxi o szarej skórze, w płaszczu z piór i kości i w dużej drewnianej masce z jednym okiem. Otacza go zielona mgła.',
-    opis: 'Najwyższy z szamanów Hataxi i prawa ręka Zulina. Trolle nazywają go Głosem Zulina, bo to on przekazuje plemionom wolę ducha.\n\nMo\'zuka nie walczy bronią. Rzuca serie zielonych pocisków voodoo i podnosi zmarłych: wszystkie ciała na polu bitwy wstają na jego wezwanie, a spod ziemi wychodzą kolejne trupy. Gdy jest ranny, otacza się leczącą mgłą, którą gasi dopiero ogień.\n\nPod Miedzianym Orężem został sam, by osłaniać odwrót trzech plemion do Puszczy Katurskiej.' }
+    opis: 'Najwyższy z szamanów Hataxi i prawa ręka Zulina. Trolle nazywają go Głosem Zulina, bo to on przekazuje plemionom wolę ducha.\n\nMo\'zuka nie walczy bronią. Rzuca serie zielonych pocisków voodoo i podnosi zmarłych: wszystkie ciała na polu bitwy wstają na jego wezwanie, a spod ziemi wychodzą kolejne trupy. Gdy jest ranny, otacza się leczącą mgłą, którą gasi dopiero ogień.\n\nPod Miedzianym Orężem został sam, by osłaniać odwrót trzech plemion do Puszczy Katurskiej.' },
+  { id: 'durgan_zniewolony', nazwa: 'Durgan zniewolony', ranga: 'Władca Miedzianego Oręża w niewoli voodoo · Boss', boss: true, trudnosc: 5,
+    ikona: 'assets/bestiariusz/ikony/durgan_zniewolony.png', obraz: 'assets/bestiariusz/durgan_zniewolony.png',
+    bron: 'Dwuręczny młot bojowy z miedzianą głowicą.',
+    wyglad: 'Krępy krasnoludzki król w miedzianej zbroi z futrem i czerwonym płaszczem, z długą rudą brodą zaplecioną w warkocze. Oczy świecą mu na zielono, a wokół unosi się zielona mgła voodoo.',
+    opis: 'Pod kopułą nad Puszczą Katurską Zulin oplótł Durgana nićmi voodoo i zmusił go do walki z tymi, których przyszedł chronić.\n\nZniewolony król bije młotem, szarżuje i skacze z młotem nad głową, a po uderzeniu w ziemię rozchodzi się fala. W czasie walki co chwilę pojawia się Zulin, często z dwiema kopiami: rzuca czaszki voodoo, pali zielonymi promieniami ziemię albo półki i rozlewa kręgi nekromancji. Pod koniec Durgan podnosi własnych poległych żołnierzy.\n\nNie można go zabić. Trzeba go zmęczyć, aż Zulin sam go puści.' }
 ];

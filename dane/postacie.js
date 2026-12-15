@@ -760,7 +760,9 @@ const POSTACIE = {
   barykada: { folder: 'assets/postacie/barykada', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 110, skala: 1,
     klatki: { stoi: ['cala.png'], cala: ['cala.png'], uszkodzona: ['uszkodzona.png'], rozbita: ['rozbita.png'] } },
   zulin: { folder: 'assets/postacie/zulin', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 180, skala: 1,
-    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], smiech: ['smiech1.png'], znika: ['znika1.png'] } },
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], smiech: ['smiech1.png'], znika: ['znika1.png'],
+              // walka (Rozdział 10): zbiera moc, rzuca czaszkę, promień, nekromancja
+              zbiera: ['zbiera1.png'], rzut: ['rzut1.png'], promien: ['promien1.png'], nekro: ['nekro1.png'] } },
   rakali: { folder: 'assets/postacie/rakali', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 170, skala: 1,
     klatki: { stoi: ['walka1.png'], mowi: ['mowi1.png'], ryk: ['ryk1.png'], smiech: ['smiech1.png'], naRamieniu: ['stoi1.png'],
               // walka (Rozdział 8): pusty = bez topora (topór leci), lezy/smierc = martwy, wstaje = podnosi się po wskrzeszeniu
@@ -773,6 +775,15 @@ const POSTACIE = {
   // Kampania Krasnoludów 7: Mur Barny'ego
   barny: { folder: 'assets/postacie/barny', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 120, skala: 1, tempoAnim: 4,
     klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], wskazuje: ['mowi2.png'], czar: ['czar1.png'], medytuje: ['medytuje1.png', 'medytuje2.png', 'medytuje3.png', 'medytuje4.png'] , zmeczony: ['zmeczony1.png'], kleczy: ['kleczy1.png'], podtrzymuje: ['podtrzymuje1.png'], lezy: ['lezy1.png'] } },
+  // Kampania Krasnoludów 9: Durgan w walce i krasnoludzki obrońca (sojusznicy w boss.mur)
+  durgan: { folder: 'assets/postacie/durgan', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 106, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], cios: ['cios1.png'],
+              trafiony: ['trafiony1.png'], kleczy: ['kleczy1.png'], okrzyk: ['okrzyk1.png'], mowi: ['okrzyk1.png'],
+              // jako boss (klatkiVO, Rozdział 10)
+              ciecie: ['cios1.png'], skok: ['zamach1.png'], ladowanie: ['cios1.png'], ryk: ['okrzyk1.png'], smierc: ['kleczy1.png'] } },
+  obronca: { folder: 'assets/postacie/obronca', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 100, skala: 1,
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], cios: ['cios1.png'],
+              blok: ['blok1.png'], trafiony: ['blok1.png'], kleczy: ['kleczy1.png'], lezy: ['lezy1.png'], smierc: ['kleczy1.png', 'lezy1.png'] } },
   // Kampania Krasnoludów 8: Magister Corvin, dowódca armii magów Arcanonu
   corvin: { folder: 'assets/postacie/corvin', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 178, skala: 1,
     klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], wskazuje: ['wskazuje1.png'], czar: ['czar1.png'] } },
