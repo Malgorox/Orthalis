@@ -63,7 +63,7 @@ MISJA('krasnoludy-9', {
             85: [['Harlan', 'Corvin, gdzie jesteś?!']],
             135: [['Nadina', 'Nie dam rady dłużej... Harlan!'], ['Harlan', 'Trzymaj się! Słyszysz? Coś się dzieje na grzbiecie!']]
           },
-          armia: { ile: 7 },
+          armia: { ile: 7 }, murTytul: 'Armia Arcanonu!',
           murDialog: [['Corvin', 'Armio Arcanonu! Ognia!'], ['Durgan', 'Na brodę Matki Ziemi... Przyszli!']]
         }
       }

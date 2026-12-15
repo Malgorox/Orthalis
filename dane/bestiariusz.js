@@ -374,7 +374,7 @@ const BESTIARIUSZ = [
     ikona: 'assets/bestiariusz/ikony/zywy_trup.png', obraz: 'assets/bestiariusz/zywy_trup.png',
     bron: 'Złamana włócznia i gołe, zgniłe dłonie.',
     wyglad: 'Gnijący troll o szarozielonej skórze, z odsłoniętymi żebrami i zszytymi ranami. W ciało ma wbite gwoździe i laleczki voodoo, a w pustych oczodołach tli się zielone światło.',
-    opis: 'Voodoo Hataxi potrafi przywołać poległych. Nie wracają jako żywi, tylko jako trupy, ale walczą dalej, za trzy plemiona.\n\nŻywy trup po „śmierci” pada na ziemię, a po kilku chwilach wstaje z połową sił. Zrobi to nawet dwa razy. Na dobre gasi go dopiero ogień, lód albo cios zadany, gdy leży. Harlan pali je płomieniem, Nadina zamraża i roztrzaskuje.' },,
+    opis: 'Voodoo Hataxi potrafi przywołać poległych. Nie wracają jako żywi, tylko jako trupy, ale walczą dalej, za trzy plemiona.\n\nŻywy trup po „śmierci” pada na ziemię, a po kilku chwilach wstaje z połową sił. Zrobi to nawet dwa razy. Na dobre gasi go dopiero ogień, lód albo cios zadany, gdy leży. Harlan pali je płomieniem, Nadina zamraża i roztrzaskuje.' },
   { id: 'hataxi_wskrzesiciel', nazwa: 'Wskrzesiciel Hataxi', ranga: 'Szaman voodoo w bitwie', trudnosc: 4,
     ikona: 'assets/bestiariusz/ikony/hataxi_szaman.png', obraz: 'assets/bestiariusz/hataxi_szaman.png',
     bron: 'Kostur ze zmniejszoną głową i zielone światło voodoo.',
