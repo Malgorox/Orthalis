@@ -866,3 +866,94 @@ BOSSOWIE.durgan_zniewolony = {
   }
 };
 
+// ===================== Kampania Krasnoludów 11: Turniej Trzech Koron — championi =====================
+// Przeciwnicy z klatek bohaterów (klatkiMapa: który atak = która klatka). kapituluje: 0.1 — walka kończy się przy 10% zdrowia.
+// Ataki specjalne: postawa, wirCH (Redan), nozeCH, truciznaCH, znikCH (Matrox), wybuchCH, przegrzanie (Harlan) — opis w PORADNIKU, sekcja 48.
+const _DZW_M = { ryk: 'assets/dzwieki/garros/ryk.ogg', trafiony: ['assets/dzwieki/garros/trafiony-1.ogg', 'assets/dzwieki/garros/trafiony-2.ogg'], smierc: 'assets/dzwieki/garros/smierc.ogg' };
+BOSSOWIE.champion_redan = {
+  nazwa: 'Sir Redan', tytul: 'Kapitan straży Valdoru', postac: 'redan_klatki', skala: 1, szerokoscCiala: 60,
+  zdrowie: 3000, doswiadczenie: 400, szybkosc: 175, przerwa: 0.6, kapituluje: 0.1, dzwieki: _DZW_M,
+  klatkiMapa: { stoi: 'stoi', chod: 'chod', pokonany: 'przysiad',
+    akty: { ciecie: ['unies', 'ciecie'], tarcza: ['przysiad', 'tarcza'], szarza: ['przysiad', 'szarza'], skok: ['przysiad', 'skok'], postawa: ['straz', 'straz'], wirCH: ['wir', 'wir'] },
+    poza: { zamach: 'unies', tarcza: 'tarcza' } },
+  fazy: [
+    { od: 1.0, nazwa: 'Kapitan straży', ataki: ['ciecie', 'tarcza', 'szarza', 'postawa', 'skok', 'podejscie'] },
+    { od: 0.5, nazwa: 'Wir ostrzy', przyspieszenie: 1.15, ataki: ['ciecie', 'tarcza', 'wirCH', 'postawa', 'szarza', 'podejscie'] }
+  ],
+  ataki: {
+    podejscie: {},
+    ciecie: { zamach: 0.42, obrazenia: 24, zasieg: 150, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    tarcza: { zamach: 0.4, doskok: 520, obrazenia: 18, ogluszenie: 0.9, zasieg: 130, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    szarza: { zamach: 0.5, predkosc: 760, obrazenia: 22, dzwiek: 'assets/dzwieki/garros/szarza.ogg' },
+    skok: { zamach: 0.5, lot: 0.55, wysokosc: 180, obrazenia: 24, zasieg: 110, ogluszenie: 0.6, ciosy: 1, obrazeniaSzalu: 6, coSzal: 0.3, dzwiek: 'assets/dzwieki/garros/ryk.ogg' },
+    postawa: { czas: 2.4, odnowienie: 7, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    wirCH: { czas: 1.8, predkosc: 130, obrazenia: 9, zasieg: 115, sila: 120, odnowienie: 8, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' }
+  },
+  trudny: { mechanika: 'Wir ostrzy od początku walki, postawa obronna trwa dłużej, a uderzenie tarczą ogłusza mocniej.', zdrowie: 5400, przerwa: 0.45,
+    fazy: { 1: { dodaj: ['wirCH'] } }, ataki: { postawa: { czas: 3, odnowienie: 6 }, tarcza: { zamach: 0.35, doskok: 560, obrazenia: 20, ogluszenie: 1.2, zasieg: 130, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' } } }
+};
+BOSSOWIE.champion_matrox = {
+  nazwa: 'Matrox', tytul: 'Cień Bractwa Szarego Kruka', postac: 'matrox', skala: 0.8, szerokoscCiala: 56,
+  zdrowie: 2650, doswiadczenie: 400, szybkosc: 210, przerwa: 0.5, kapituluje: 0.1, dzwieki: _DZW_M,
+  klatkiMapa: { stoi: 'stoi', chod: 'chod', pokonany: 'trafiony',
+    akty: { ciecie: ['stoi', 'atak'], nozeCH: ['rzut', 'rzut'], truciznaCH: ['trucizna', 'atak'], cien: ['cien', 'atak'], znikCH: ['znikniecie', 'cien'] },
+    poza: { mgla: 'znikniecie', zamach: 'cien', ciecie: 'atak' } },
+  fazy: [
+    { od: 1.0, nazwa: 'Ostrza w mroku', ataki: ['ciecie', 'nozeCH', 'truciznaCH', 'cien', 'podejscie'] },
+    { od: 0.5, nazwa: 'Zniknięcie', przyspieszenie: 1.15, ataki: ['ciecie', 'nozeCH', 'znikCH', 'truciznaCH', 'cien', 'podejscie'] }
+  ],
+  ataki: {
+    podejscie: {},
+    ciecie: { zamach: 0.3, obrazenia: 18, zasieg: 130, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    nozeCH: { zamach: 0.4, ile: 4, co: 0.12, predkosc: 640, obrazenia: 11, dzwiek: 'assets/dzwieki/balkar/rzut.ogg', odnowienie: 4 },
+    truciznaCH: { zamach: 0.35, obrazenia: 14, trucizna: 3, czasTrucizny: 4, odnowienie: 6, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    cien: { ukrycie: 0.5, zamach: 0.3, obrazenia: 22, zasieg: 150, kolor: '#0b0b10', kolor2: '#20202a', odnowienie: 6, dzwiek: 'assets/dzwieki/garros/ciecie.ogg' },
+    znikCH: { czekaj: 0.9, obrazenia: 26, odnowienie: 9, dzwiek: 'assets/dzwieki/korag/iluzje.ogg' }
+  },
+  trudny: { mechanika: 'Cienie od początku walki, a noże lecą po sześć.', zdrowie: 4800, przerwa: 0.4,
+    fazy: { 1: { dodaj: ['znikCH'] } }, ataki: { nozeCH: { zamach: 0.35, ile: 6, co: 0.1, predkosc: 680, obrazenia: 12, dzwiek: 'assets/dzwieki/balkar/rzut.ogg', odnowienie: 4 } } }
+};
+BOSSOWIE.champion_nadina = {
+  nazwa: 'Nadina', tytul: 'Czarodziejka wody z Nerudii', postac: 'nadina', skala: 1, szerokoscCiala: 50,
+  zdrowie: 2650, doswiadczenie: 400, szybkosc: 150, przerwa: 0.6, kapituluje: 0.1,
+  dzwieki: { ryk: 'assets/dzwieki/nadina/w-fala.ogg', trafiony: ['assets/dzwieki/nadina/obrazenia-1.ogg', 'assets/dzwieki/nadina/obrazenia-2.ogg'], smierc: 'assets/dzwieki/nadina/smierc.ogg' },
+  klatkiMapa: { stoi: 'stoi', chod: 'chod', pokonany: 'kleczy',
+    akty: { salwa: ['czar', 'odlamek'], fala: ['czar', 'fala'], runa: ['czar', 'wiezienie'], mglaNO: ['mgla', 'mgla'], odskok: ['slizg', 'slizg'], banki: ['czar', 'fala'] } },
+  fazy: [
+    { od: 1.0, nazwa: 'Przypływ', ataki: ['salwa', 'fala', 'runa', 'odskok', 'podejscie'] },
+    { od: 0.5, nazwa: 'Szron i mgła', przyspieszenie: 1.15, ataki: ['salwa', 'fala', 'runa', 'mglaNO', 'banki', 'odskok'] }
+  ],
+  ataki: {
+    podejscie: {},
+    salwa: { zamach: 0.45, ile: 3, co: 0.18, predkosc: 560, obrazenia: 13, obraz: 'assets/postacie/nadina/efekty/odlamek_lot.png', sc: 0.35, promienPocisku: 10, dzwiek: 'assets/dzwieki/nadina/q-odlamek-1.ogg' },
+    fala: { zamach: 0.5, predkosc: 540, obrazenia: 18, kolor: '#7fd4ff', dzwiek: 'assets/dzwieki/nadina/w-fala.ogg' },
+    runa: { zamach: 0.45, ile: 3, odstep: 130, ostrzezenie: 1.0, obrazenia: 18, promien: 52, zwiazanie: 0.8, dzwiek: 'assets/dzwieki/nadina/r-wiezienie.ogg', odnowienie: 6 },
+    mglaNO: { czas: 4, leczy: 0.008, odnowienie: 12, dzwiek: 'assets/dzwieki/nadina/e-mgla.ogg' },
+    banki: { ile: 4, co: 0.25, obrazenia: 11, dzwiek: 'assets/dzwieki/nadina/w-fala.ogg', odnowienie: 8 },
+    odskok: { dzwiek: 'assets/dzwieki/nadina/s-slizg.ogg' }
+  },
+  trudny: { mechanika: 'Lecząca mgła od początku walki, salwy po pięć odłamków.', zdrowie: 4800, przerwa: 0.45,
+    fazy: { 1: { dodaj: ['mglaNO'] } }, ataki: { salwa: { zamach: 0.4, ile: 5, co: 0.15, predkosc: 600, obrazenia: 14, obraz: 'assets/postacie/nadina/efekty/odlamek_lot.png', sc: 0.35, promienPocisku: 10, dzwiek: 'assets/dzwieki/nadina/q-odlamek-1.ogg' } } }
+};
+BOSSOWIE.champion_harlan = {
+  nazwa: 'Harlan', tytul: 'Książę Nerudii, czarodziej ognia', postac: 'harlan', skala: 1, szerokoscCiala: 50,
+  zdrowie: 2650, doswiadczenie: 400, szybkosc: 150, przerwa: 0.6, kapituluje: 0.1, dzwieki: _DZW_M,
+  przegrzanie: { co: 5, ile: 8, odstep: 0.3, obrazenia: 13, wypalenie: 2.6 },
+  klatkiMapa: { stoi: 'stoi', chod: 'chod', pokonany: 'kleczy', przegrzanie: 'przegrzanie', wypalenie: 'wypalenie',
+    akty: { salwa: ['czar', 'pocisk'], slupy: ['czar', 'sciana'], wybuchCH: ['czar', 'wybuch'], skok: ['teleport', 'teleport'], kule: ['meteor', 'meteor'] } },
+  fazy: [
+    { od: 1.0, nazwa: 'Ogień Nerudii', ataki: ['salwa', 'slupy', 'wybuchCH', 'skok', 'podejscie'] },
+    { od: 0.5, nazwa: 'Pożoga', przyspieszenie: 1.15, poswiata: '#ff9a3a', ataki: ['salwa', 'slupy', 'wybuchCH', 'kule', 'skok'] }
+  ],
+  ataki: {
+    podejscie: {},
+    salwa: { zamach: 0.45, ile: 3, co: 0.18, predkosc: 560, obrazenia: 15, obraz: 'assets/postacie/rekwizyty/kula_ognia.png', sc: 0.32, promienPocisku: 10, dzwiek: 'assets/dzwieki/harlan/q-pocisk-1.ogg' },
+    slupy: { zamach: 0.7, ile: 3, co: 0.22, odstep: 150, ostrzezenie: 1.0, czas: 0.7, obrazenia: 28, odnowienie: 6, dzwiek: 'assets/dzwieki/balkar/wybuch.ogg' },
+    wybuchCH: { zamach: 0.7, promien: 170, obrazenia: 26, odnowienie: 5, dzwiek: 'assets/dzwieki/balkar/wybuch.ogg' },
+    skok: { zamach: 0.45, lot: 0.5, wysokosc: 170, obrazenia: 20, zasieg: 110, ogluszenie: 0.5, ciosy: 1, obrazeniaSzalu: 6, coSzal: 0.3, dzwiek: 'assets/dzwieki/balkar/wybuch.ogg' },
+    kule: { zamach: 0.6, ile: 3, obrazenia: 22, promien: 70, rozrzut: 140, odnowienie: 8, ogien: { czas: 2, obrazenia: 6 }, dzwiek: 'assets/dzwieki/balkar/rzut.ogg' }
+  },
+  trudny: { mechanika: 'Meteory od początku walki, przegrzanie przychodzi szybciej, a wypalenie trwa krócej.', zdrowie: 4800, przerwa: 0.45,
+    przegrzanie: { co: 4, ile: 10, odstep: 0.26, obrazenia: 14, wypalenie: 2 }, fazy: { 1: { dodaj: ['kule'] } } }
+};
+

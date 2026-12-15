@@ -405,6 +405,7 @@ function trafWroga0(e, dmg, dir, o = {}) {
   if (e.dead || e.inv > 0 || e.pod) return;
   { const r11 = trafWroga11(e, dmg, dir, o); if (r11 === true) return; if (typeof r11 === 'number') dmg = r11; }
   { const r5 = trafWroga5(e, dmg, dir, o); if (r5 === true) return; if (typeof r5 === 'number') dmg = r5; }
+  { const rC = trafWrogaCH(e, dmg, dir); if (typeof rC === 'number') dmg = rC; }
   if (trafWroga7(e, dmg, dir, o)) return;
   if (e.bariera) { if (!(e.barTxt > G.t)) { e.barTxt = G.t + .8; text(e.x, e.y - e.h - 22, 'Bariera! Rozbij kotwice!', '#d6a8ff', 15); } burst(e.x + rnd(-30, 30), e.y - e.h * .5, 8, '#d6a8ff', 160, .4, 3); e.inv = .12; return; }
   if ((e.def.spec || {}).nietykalny) { if (!(e.oslTxt > G.t)) { e.oslTxt = G.t + .9; text(e.x, e.y - e.h - 22, ((e.def.spec || {}).nietykalny.napis) || 'Tarcza ołtarza', '#ffb347', 15); } burst(e.x, e.y - e.h * .5, 8, '#ffb347', 160, .4, 3); e.inv = .15; return; }
@@ -1407,7 +1408,7 @@ function poSmierciT(e, S) {
   if (S.pet) (e.pety || []).forEach(q => { if (q.dead) return; q.doping = 99; q.dopingMn = 1.4; q.szalT = 1; if (q.czai) { q.czai = 0; q.pod = false; q.state = 'skokP'; q.t = 0; q.wyskoczyl = 0; q.trafil = 0; } text(q.x, q.y - q.h - 12, 'Szał!', '#ff8a6a', 14); });
   if (S.szaman && G.laleczka && G.laleczka.e === e) G.laleczka = null;
   if (S.troll || S.pochodnia) odblokuj(e.type); }
-function initT() { init3(); init4(); init5(); init6(); init7(); initMur(); initRk(); initZu(); G.kulaOff = 0; G.laleczka = null; G.porw = null; G.kulaP = null; G.regInfo = 0; }
+function initT() { init3(); init4(); init5(); init6(); init7(); initMur(); initRk(); initZu(); initCH(); G.kulaOff = 0; G.laleczka = null; G.porw = null; G.kulaP = null; G.regInfo = 0; }
 function aktualizujT(dt) { const p = G.p;
   for (const e of G.enemies) { if (e.dead) continue; const S0 = e.def.spec || {}; if (S0.wlocznia && e.inv > 0 && e.state !== 'unikW') e.inv = 0; if (S0.zasadzka && e.pod && !e.czai) e.pod = false; const T = S0.troll; if (!T) continue;
     if (e._hp != null && e.hp < e._hp - .01) e.ostTraf = G.t;
@@ -2018,6 +2019,72 @@ function rysujZuGora(c) { const b = G.boss, B = b && BOSS();
   if (A.pas) { const [y0, y1] = A.pas === 'dol' ? [GROUND - 75, GROUND + 5] : [GROUND - 250, GROUND - 82]; if (A.lt < A.ost) { c.save(); c.globalAlpha = .18 + .18 * Math.sin(G.t * 22); c.fillStyle = '#7dffa0'; c.fillRect(L, y0, R - L, y1 - y0); c.restore(); }
     else if (A.lt < A.ost + .45) { const a = 1 - (A.lt - A.ost) / .45; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .8 * a; c.fillStyle = '#9dffb8'; c.fillRect(L, (y0 + y1) / 2 - (y1 - y0) * .35, R - L, (y1 - y0) * .7); c.globalAlpha = a; c.fillStyle = '#ffffff'; c.fillRect(L, (y0 + y1) / 2 - 4, R - L, 8); c.restore(); } }
   for (const f of A.fig) { const a = clamp(A.t / .4, 0, 1) * (f.real ? 1 : .7); glow(c, f.x, f.y - 90, 70, `rgba(120,255,160,${.25 * a})`); rysujDoWys(c, 'zulin', f.kl || 'zbiera', 0, f.x, f.y, 150, f.f, a); } }
+/* ===================== KAMPANIA KRASNOLUDÓW 11: Turniej Trzech Koron (championi: Redan, Matrox, Nadina, Harlan) =====================
+   Boss z klatkiMapa { akty: { atak: [klatka przed zamachem, klatka po] }, poza: { poza: klatka }, pokonany, wypalenie } — klatki z bohatera.
+   Ataki championów: postawa (Redan: blok z przodu, zajdź od tyłu), wirCH (Redan: wir ostrzy, przyciąga), nozeCH (Matrox: noże),
+     truciznaCH (Matrox: cięcie z trucizną), znikCH (Matrox: znika, trzy cienie, tylko jeden prawdziwy), wybuchCH (Harlan: wybuch żaru wokół),
+     przegrzanie (Harlan, pole bossa przegrzanie { co, czas, wypalenie }) — po kilku atakach seria pocisków, potem wypalenie (+50% obrażeń).
+   M.boss.turniej: 'polfinal' (gracz wybiera rywala) / 'final' (losowo z pozostałych). Przy 10% zdrowia gracza walka jest przegrana
+   (dialog z TURNIEJ.dialogi, potem okno „Przegrana walka”). Dialogi par: TURNIEJ.dialogi['gracz>rywal'] = { start, wygrana, przegrana }. */
+const CH_IMIONA = { harlan: 'Harlan', nadina: 'Nadina', redan: 'Redan', matrox: 'Matrox' };
+function initCH() { G.cienieCH = null; G.truCH = 0; if (!AI.postawa) Object.assign(AI, AICH); }
+const AICH = {
+  postawa(b, a, dt, p, A) { b.vx = 0; b.face = Math.sign(p.x - b.x) || b.face; if (!a.go) { a.go = 1; text(b.x, b.y - b.h - 20, 'Postawa obronna!', '#cfd8ff', 15); graj(A.dzwiek, 'shield'); } return a.t > (A.czas || 2.4); },
+  wirCH(b, a, dt, p, A) { b.vx = Math.sign(p.x - b.x) * (A.predkosc || 130); if (p.onGround && !p.dead && Math.abs(p.x - b.x) < 260) p.ciag = (p.ciag || 0) + Math.sign(b.x - p.x) * (A.sila || 120);
+    a.tick = (a.tick || 0) - dt; if (a.tick <= 0) { a.tick = .3; graj(A.dzwiek, 'swing'); if (Math.abs(p.x - b.x) < (A.zasieg || 115) && Math.abs(p.y - b.y) < 120) ranRedan(A.obrazenia || 9, b.x, { bezOdrzutu: 1 }); }
+    if (Math.random() < dt * 30) G.parts.push({ x: b.x + rnd(-80, 80), y: b.y - rnd(20, 120), vx: rnd(-200, 200), vy: rnd(-40, 40), life: .3, max: .3, col: '#e6ebef', size: 2.5, grav: 0 });
+    if (a.t > (A.czas || 1.8)) { b.vx = 0; return true; } return false; },
+  nozeCH(b, a, dt, p, A) { const z = A.zamach || .4; b.vx = 0; b.face = Math.sign(p.x - b.x) || 1; if (a.t < z) return false; const n = A.ile || 4, co = A.co || .12; a.k = a.k || 0;
+    while (a.k < n && a.t - z >= a.k * co) { a.k++; const sx = b.x + b.face * 40, sy = b.y - b.h * .6, ang = Math.atan2(p.y - 60 - sy, p.x - sx) + (a.k - n / 2) * .07, v = A.predkosc || 640; proj('e', 'noz', sx, sy, Math.cos(ang) * v, Math.sin(ang) * v, A.obrazenia || 12, { r: 8 }); graj(A.dzwiek, 'rzut'); }
+    return a.t > z + n * co + .2; },
+  truciznaCH(b, a, dt, p, A) { const z = A.zamach || .4; if (a.t < z) { b.vx = 0; b.face = Math.sign(p.x - b.x) || 1; return false; }
+    if (!a.go) { a.go = 1; b.vx = b.face * 420; graj(A.dzwiek, 'swing'); } b.vx *= Math.pow(.02, dt);
+    if (!a.hit && rectHit({ x: b.face > 0 ? b.x : b.x - 140, y: b.y - 150, w: 140, h: 150 }, box(p))) { a.hit = 1; if (ranRedan(A.obrazenia || 16, b.x)) { G.truCH = A.czasTrucizny || 4; G.truDmg = A.trucizna || 3; text(p.x, p.y - p.h - 20, 'Zatruty!', '#7dff4a', 16); } }
+    return a.t > z + .5; },
+  znikCH(b, a, dt, p, A) { const [L, R] = granicaAreny(); b.vx = 0;
+    if (!a.etap) { a.etap = 1; b.inv = 9; graj(A.dzwiek, 'czar'); for (let i = 0; i < 26; i++) G.parts.push({ x: b.x + rnd(-40, 40), y: b.y - rnd(0, b.h), vx: rnd(-80, 80), vy: rnd(-80, 0), life: .7, max: .7, col: '#15151c', size: rnd(4, 9), grav: 0 }); }
+    if (a.etap === 1) { b.alpha = clamp(1 - a.t / .35, 0, 1); if (a.t > .4) { a.etap = 2; a.t0 = a.t; const xs = [p.x - 230, p.x + 230, p.x + (p.face || 1) * -150].map(x => clamp(x, L + 40, R - 40)), real = Math.floor(Math.random() * 3); G.cienieCH = xs.map((x, i) => ({ x, x0: x, real: i === real, face: Math.sign(p.x - x) || 1, t: 0 })); } return false; }
+    if (a.etap === 2) { const C = G.cienieCH || [], lt = a.t - a.t0; for (const c of C) { c.t = lt; if (lt > (A.czekaj || .9)) { const d = p.x - c.x; c.x += Math.sign(d) * Math.min(Math.abs(d), 760 * dt); } }
+      if (lt > (A.czekaj || .9) + .3) { const R0 = C.find(c => c.real); for (const c of C) { if (c.real) { b.x = c.x; b.face = c.face; b.alpha = 1; b.inv = 0; if (Math.abs(p.x - c.x) < 90 && Math.abs(p.y - b.y) < 140) ranRedan(A.obrazenia || 24, c.x); } else burst(c.x, GROUND - 70, 20, '#15151c', 200, .6, 5); } G.cienieCH = null; a.etap = 3; a.t0 = a.t; shake(5); } return false; }
+    return a.t - a.t0 > .35; },
+  wybuchCH(b, a, dt, p, A) { const z = A.zamach || .7; b.vx = 0; if (a.t < z) { a.ost = 1; return false; } a.ost = 0;
+    if (!a.go) { a.go = 1; shake(10); graj(A.dzwiek, 'boom'); burst(b.x, b.y - 60, 50, '#ff9a3a', 380, .7, 5); G.fx.push({ k: 'ring', x: b.x, y: GROUND - 4, r: 10, R: A.promien || 170, t: 0, d: .4, col: '255,160,70', flat: 1 }); if (Math.abs(p.x - b.x) < (A.promien || 170) && Math.abs(p.y - b.y) < 160) ranRedan(A.obrazenia || 26, b.x); }
+    return a.t > z + .4; },
+  przegrzanieCH(b, a, dt, p, A) { b.vx = 0; b.face = Math.sign(p.x - b.x) || 1; const P = BOSS().przegrzanie || {}; a.k = a.k || 0;
+    while (a.t > .3 && a.k < (P.ile || 8) && a.t - .3 >= a.k * (P.odstep || .32)) { a.k++; const sx = b.x + b.face * 40, sy = b.y - b.h * .62, ang = Math.atan2(p.y - 60 - sy, p.x - sx) + rnd(-.1, .1); proj('e', 'noz', sx, sy, Math.cos(ang) * 600, Math.sin(ang) * 600, P.obrazenia || 14, { r: 10, obraz: 'assets/postacie/rekwizyty/kula_ognia.png', sc: .32 }); graj('assets/dzwieki/harlan/q-pocisk-1.ogg', 'zap'); }
+    if (a.k >= (P.ile || 8) && a.t > .3 + (P.ile || 8) * (P.odstep || .32) + .2) { b.wypalCH = P.wypalenie || 2.4; text(b.x, b.y - b.h - 20, 'Wypalenie!', '#bbbbbb', 18); return true; } return false; }
+};
+function trafWrogaCH(e, dmg, dir) { if (!e.isBoss) return; const a = e.act; if (a && a.n === 'postawa' && dir === -e.face) { text(e.x, e.y - e.h - 10, 'Blok!', '#cfd8ff', 14); burst(e.x + e.face * 30, e.y - 80, 8, '#e6ebef', 200, .3, 3); return Math.max(1, Math.round(dmg * .15)); }
+  if (e.wypalCH > 0) return Math.round(dmg * 1.5); }
+function klatkaMapa(b) { const Mp = BOSS().klatkiMapa, a = b.act, n = a && a.n, A = (BOSS().ataki || {})[n] || {}, R = BOSS().postac, ile = k => ileKlatek(R, k);
+  if (b.stan === 'pokonany') return [Mp.pokonany || 'stoi', 0];
+  if (b.wypalCH > 0 && !a) return [Mp.wypalenie || 'stoi', 0];
+  if (n === 'przegrzanieCH') return [Mp.przegrzanie || 'czar', 0];
+  if (a && b.poza && Mp.poza && Mp.poza[b.poza]) return [Mp.poza[b.poza], 0];
+  if (n && Mp.akty && Mp.akty[n]) { const m = Mp.akty[n], po = a.go || a.done || a.k > 0 || a.etap || a.t >= (A.zamach || .5), k = po ? m[1] : m[0]; return [k, Math.min(Math.max(0, ile(k) - 1), Math.floor(Math.max(0, a.t - (A.zamach || 0)) / .1))]; }
+  if (Math.abs(b.vx) > 20 || (n === 'podejscie')) return [Mp.chod || 'chod', Math.floor(b.t2 * 8) % Math.max(1, ile(Mp.chod || 'chod'))];
+  return [Mp.stoi || 'stoi', Math.floor(b.t2 * 2) % Math.max(1, ile(Mp.stoi || 'stoi'))]; }
+function wyborTurnieju() { const ja = M.bohater, B = M.boss, inni = ['harlan', 'nadina', 'redan', 'matrox'].filter(k => k !== ja);
+  const ustaw = rywal => { M._rywal = rywal; B.id = 'champion_' + rywal; const D = (window.TURNIEJ && TURNIEJ.dialogi[ja + '>' + rywal]) || {}; B.dialogStart = D.start; M._dlgCH = D;
+    if (B.turniej === 'polfinal') { M._polfinal = rywal; const reszta = inni.filter(k => k !== rywal), fin = reszta[Math.floor(Math.random() * reszta.length)], E = M.etapy && M.etapy[(M.etapIdx || 0) + 1];
+      M.scenaKoniec = { dialog: D.wygrana || [] }; if (E) { E._finalista = fin; E.scenaStart = { sceny: [Object.assign({}, (TURNIEJ.scenaFinalu || {}), { dialog: (TURNIEJ.zapowiedzFinalu || []).map(l => [l[0], l[1].replace('{gracz}', CH_IMIONA[ja]).replace('{rywal}', CH_IMIONA[fin]).replace('{pokonany}', CH_IMIONA[rywal]), l[2] || {}]),
+        postacie: [{ postac: CH_POSTAC(ja), ekranX: 300, patrzy: 1, anim: 'stoi' }, { postac: CH_POSTAC(fin), ekranX: 660, patrzy: -1, anim: 'stoi' }] })] }; } }
+    else { const sk = M.scenaKoniec || {}; M.scenaKoniec = Object.assign({}, sk, { sceny: [{ tlo: 'assets/tla/wielka-arena.jpg', bezBohatera: true, postacie: [{ postac: CH_POSTAC(ja), ekranX: 330, patrzy: 1, anim: 'stoi' }, { postac: CH_POSTAC(rywal), ekranX: 620, patrzy: -1, anim: 'stoi' }], dialog: D.wygrana || [] }].concat((sk.sceny || []).map(sc => Object.assign({}, sc, { postacie: (sc.postacie || []).map(n => n.postac === '@gracz' ? Object.assign({}, n, { postac: CH_POSTAC(ja) }) : n) }))) }); }
+    startBoss(); };
+  if (B.turniej === 'final') { const fin = M._finalista || inni.filter(k => k !== M._polfinal)[0]; G.stan = 'gra'; return ustaw(fin); }
+  pokazWybor('Półfinał · Z kim walczysz?', inni.map(k => ({ tekst: CH_IMIONA[k], opis: (TURNIEJ.opisy || {})[k] || '' })), i => { G.stan = 'gra'; ustaw(inni[i]); }); }
+function CH_POSTAC(k) { return k === 'redan' ? 'redan' : k; }
+function aktualizujCH(dt) { const p = G.p, b = G.boss;
+  if (G.truCH > 0 && G.stan === 'gra' && !p.dead) { G.truCH -= dt; G.truTick = (G.truTick || 0) - dt; if (G.truTick <= 0) { G.truTick = .5; p.hp = Math.max(1, p.hp - (G.truDmg || 3)); text(p.x, p.y - p.h, '-' + (G.truDmg || 3), '#7dff4a', 12); } }
+  if (b && b.wypalCH > 0) { b.wypalCH -= dt; if (Math.random() < dt * 20) G.parts.push({ x: b.x + rnd(-30, 30), y: b.y - rnd(40, 120), vx: 0, vy: -50, life: .8, max: .8, col: '#555', size: 5, grav: 0 }); if (b.act && b.wypalCH > 0) { b.act = null; } }
+  const P = b && BOSS().przegrzanie; if (P && b.stan === 'walka' && G.stan === 'gra') { if (b.act && b.act !== b.ostAktCH) { b.ostAktCH = b.act; if (b.act.n !== 'przegrzanieCH' && b.act.n !== 'podejscie') b.zarCH = (b.zarCH || 0) + 1; }
+    if (!b.act && !(b.wypalCH > 0) && (b.zarCH || 0) >= (P.co || 5)) { b.zarCH = 0; b.act = { n: 'przegrzanieCH', t: 0 }; tytul('Przegrzanie!', '', 1.2); } }
+  if (M.boss && M.boss.turniej && b && b.stan === 'walka' && G.stan === 'gra' && !p.dead && p.hp <= p.max * .1 && !G.przegranaCH) { G.przegranaCH = 1; p.hp = Math.max(1, Math.ceil(p.max * .1)); G.projs = []; G.cienieCH = null; b.act = null; b.vx = 0;
+    const D = M._dlgCH || {}; scena(D.przegrana && D.przegrana.length ? D.przegrana : [['Herold', 'Walka zakończona! Zwycięża ' + CH_IMIONA[M._rywal] + '!']], () => { G.stan = 'smierc'; G.smierci = (G.smierci || 0) + 1; graj(DZWIEKI_OGOLNE.porazka, null); pokazPanel('przegrana'); }); } }
+function rysujCHGora(c) { const b = G.boss;
+  if (b && b.act && b.act.n === 'wybuchCH' && b.act.ost) { const r = (BOSS().ataki.wybuchCH || {}).promien || 170, a = .2 + .2 * Math.sin(G.t * 20); c.save(); c.globalAlpha = a; c.fillStyle = '#ff8a3a'; c.beginPath(); c.ellipse(b.x, GROUND + 4, r, r * .25, 0, 0, 7); c.fill(); c.restore(); }
+  if (b && BOSS().przegrzanie && b.stan === 'walka') { const z = clamp((b.zarCH || 0) / ((BOSS().przegrzanie || {}).co || 5), 0, 1); if (b.act && b.act.n === 'przegrzanieCH') glow(c, b.x, b.y - 70, 110, 'rgba(255,140,40,.45)'); else if (z > 0) glow(c, b.x, b.y - 70, 40 + 50 * z, `rgba(255,150,60,${.12 + .2 * z})`); }
+  for (const s of (G.cienieCH || [])) { rysujDoWys(c, 'matrox', s.t > .9 ? 'atak' : 'cien', 0, s.x, GROUND, 104, s.face, .75); glow(c, s.x, GROUND - 60, 50, 'rgba(20,20,28,.35)'); } }
 function faza12(b, F) { if (!BOSS().klatki12) return; G.drops.push({ x: b.x, y: Math.min(b.y, GROUND) - 60, vy: -320, vx: rnd(-80, 80), t: 0 }); G.kula12 = null; G.filary = []; G.lawy = []; G.wiatr = null; G.przyplyw = null; b.naZiemi = 0; b.cd12 = {}; }
 // linia dialogu { rozplyw: ['mag'] } — postać rozpływa się w fioletowym dymie
 function rozplyw12(o) { if (o.obroc) for (const n of G.npc) if (o.obroc.includes(n.postac)) n.face = -n.face; if (!o.rozplyw) return; for (const n of G.npc) if (o.rozplyw.includes(n.postac) && !n.ukryty) { n.ukryty = true; burst(n.x, n.y - 100, 46, '#b07cff', 300, .9, 5); G.fx.push({ k: 'ring', x: n.x, y: n.y - 4, r: 10, R: 220, t: 0, d: .6, col: '190,130,255', flat: 1 }); } }
@@ -2213,6 +2280,7 @@ function startBoss() {
   if (M.boss.obrona) return startObrony();
   if (M.boss.oblezenie) return start7();
   if (M.boss.mur) return startMur();
+  if (M.boss.turniej && !M.boss._wybrano) { M.boss._wybrano = 1; return wyborTurnieju(); }
   const B = BOSS(), bx = M.boss.x; G.bossStart = true; G.arena = [bx - W / 2 + 10, bx + W / 2 - 10];
   G.platformy = (M.boss.platformy || []).map(p => ({ x: bx + p.x, y: GROUND - (p.wysokosc || 115), w: p.szerokosc || 170, wyglad: p.wyglad || '' }));
   const nowyB = (id, x) => { const BB = bossDef(id); return { isBoss: 1, bid: id, def: { heavy: 1 }, x, y: GROUND, vx: 0, w: BB.szerokoscCiala || 70, h: wzrost(BB.postac, BB.skala, .95), face: -1, faza: 1, stan: 'intro', t: 0, t2: 0, act: null, flash: 0, inv: 0, gap: 1 + G.bossy.length * .8, last: '', hp: BB.zdrowie, max: BB.zdrowie, anim: {}, walk: 0, maBron: true, alpha: 1 }; };
@@ -2705,7 +2773,7 @@ function aktualizujReszte(dt) {
   for (const f of (G.fale || [])) { f.t += dt; f.x += f.dir * f.v * dt; if (Math.random() < .9) G.parts.push({ x: f.x, y: GROUND - 4, vx: rnd(-40, 40), vy: rnd(-260, -120), life: .45, max: .45, col: f.kolor ? (Math.random() < .6 ? f.kolor : '#ffb0a0') : (Math.random() < .5 ? '#cfc6b8' : '#6a5a4a'), size: rnd(3, 6), grav: 900 });
     if (!f.hit && Math.abs(p.x - f.x) < 34 && p.y > GROUND - 28 && !p.dead) { f.hit = 1; if (ranRedan(f.dmg, f.x - f.dir * 10, { nieblok: 1 }) && f.ogl) ogluszRedana(f.ogl); }
     if (G.arena && (f.x < G.arena[0] || f.x > G.arena[1])) f.t = 99; } if (G.fale) G.fale = G.fale.filter(f => f.t < 5);
-  aktualizujTowarzysza(dt); zTow2(() => aktualizujTowarzysza(dt)); aktualizujTrucizny(dt); aktualizujH(dt); aktualizujK(dt); aktualizujT(dt); aktualizuj3(dt); aktualizuj4(dt); aktualizuj5(dt); aktualizuj6(dt); aktualizuj7(dt); aktualizujMur(dt); aktualizujRk(dt); aktualizujZu(dt); aktualizujZew(dt);
+  aktualizujTowarzysza(dt); zTow2(() => aktualizujTowarzysza(dt)); aktualizujTrucizny(dt); aktualizujH(dt); aktualizujK(dt); aktualizujT(dt); aktualizuj3(dt); aktualizuj4(dt); aktualizuj5(dt); aktualizuj6(dt); aktualizuj7(dt); aktualizujMur(dt); aktualizujRk(dt); aktualizujZu(dt); aktualizujCH(dt); aktualizujZew(dt);
   for (const k of (G.korzenie || [])) { k.t += dt; if (k.t >= k.war && !k.wyr) { k.wyr = 1; burst(k.x, GROUND, 12, '#2a2a1a', 220, .5, 3, 500); shake(3); if (k.dmg && Math.abs(p.x - k.x) < 48 && p.y > GROUND - 70 && !p.dead) ranRedan(k.dmg, k.x, { nieblok: 1 }); } }
   if (G.korzenie) G.korzenie = G.korzenie.filter(k => k.t < k.war + (k.trzyma || .55));
   if (G.kaluze) { for (const q of G.kaluze) q.t += dt; G.kaluze = G.kaluze.filter(q => q.t < q.czas); }
@@ -2834,6 +2902,7 @@ function klatkaBossa0(b) {
   if (BOSS().klatkiTwor) return klatkaTwor(b);
   if (BOSS().klatkiNO) return klatkaNO(b);
   if (BOSS().klatkiVO) return klatkaVO(b);
+  if (BOSS().klatkiMapa) return klatkaMapa(b);
   if (BOSS().klatkiMG) return klatkaMG(b);
   if (BOSS().klatki11) return klatka11(b);
   const R = BOSS().postac, ma = n => ileKlatek(R, n) > 0, ile = n => ileKlatek(R, n), a = b.act, n = a && a.n;
@@ -3117,7 +3186,7 @@ function rysuj(dt) {
   if (p.ogl > 0) for (let i = 0; i < 4; i++) { const a = G.t * 6 + i * 1.57; c.fillStyle = '#ffd34a'; c.beginPath(); c.arc(p.x + Math.cos(a) * 22, p.y - 150 + Math.sin(a) * 6, 4, 0, 7); c.fill(); }
   rysujSlady(c, p, G.t);
   for (const q of G.projs) rysujPocisk(c, q);
-  rysuj10Gora(c); rysuj11Gora(c); rysuj12Gora(c); rysujHGora(c); rysujKGora(c); rysujTGora(c); rysuj3Gora(c); rysuj4Gora(c); rysuj5Gora(c); rysujRkGora(c); rysujZuGora(c);
+  rysuj10Gora(c); rysuj11Gora(c); rysuj12Gora(c); rysujHGora(c); rysujKGora(c); rysujTGora(c); rysuj3Gora(c); rysuj4Gora(c); rysuj5Gora(c); rysujRkGora(c); rysujZuGora(c); rysujCHGora(c);
   for (const f of (G.fale || [])) if (f.obraz) rysujDoWys(c, 'rekwizyty', f.obraz, 0, f.x, GROUND + 8, 95, f.dir < 0 ? 1 : -1, .95);
   for (const f of (G.fale || [])) if (f.kolor) { c.save(); c.globalAlpha = .85; c.strokeStyle = f.kolor; c.lineWidth = 8; c.shadowColor = f.kolor; c.shadowBlur = 18; c.beginPath(); c.arc(f.x - f.dir * 36, GROUND - 6, 56, f.dir > 0 ? -1.3 : Math.PI + 1.3 - 2.2, f.dir > 0 ? .1 : Math.PI + 1.2, false); c.stroke(); c.restore(); }
   for (const f of G.fx) if (f.k === 'wybuch') { const P = POSTACIE.wybuch; if (P) { const im = obraz(P.folder + '/' + P.klatki.wybuch[0]); const s = im ? f.R * 2.3 / im.naturalWidth : .6; c.save(); c.globalAlpha = Math.min(1, 2.2 * (1 - f.t / f.d)); rysujKlatke(c, 'wybuch', 'wybuch', f.x, f.y + 8, 1, s, { i: f.t / f.d < .35 ? 0 : 1 }); c.restore(); } else glow(c, f.x, f.y - 30, f.R, 'rgba(255,140,40,.6)'); }
@@ -3167,6 +3236,7 @@ function pokazPanel(typ) {
   const P = { pauza: ['Pauza', '', [['Wznów', wznow], ['Opcje', otworzOpcje], ['Od punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     barykada: ['Barykada padła', 'Trolle wdarły się do miasta. Zaczniesz obronę od nowa.', [['Spróbuj jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     uprowadzeni: ['Zostaliście uprowadzeni', 'Hataxi was złapali. Zaczniecie ten etap od nowa.', [['Spróbuj jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
+    przegrana: ['Przegrana walka', 'Spróbuj jeszcze raz — walka zacznie się od nowa.', [['Walcz jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     smierc: ['Poległeś', G.obrPotem ? 'Wrócisz na początek obrony — Generał pozostanie pokonany.' : G.bossStart ? 'Wrócisz na arenę bossa z pełnym zdrowiem.' : G.cp > 0 ? 'Wrócisz na koniec fazy ' + G.cp + '.' : 'Wrócisz na początek misji.', [['Wróć do punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     wygrana: ['Misja ukończona', M.nazwa + ' · Pokonani wrogowie: ' + G.zabici + ' · Czas: ' + Math.floor(G.t / 60) + ':' + String(Math.floor(G.t % 60)).padStart(2, '0') + ' · Śmierci: ' + G.smierci, (window.MA_NASTEPNA && window.MA_NASTEPNA(M.id) ? [['Kontynuuj', () => zakoncz(true, true)], ['Wróć do kampanii', () => zakoncz(true)]] : [['Wróć do kampanii', () => zakoncz(true)]])] }[typ];
   panel.innerHTML = `<div class="ramka okno"><h2></h2><p class="maly"></p><div class="graPrzyciski"></div></div>`;
@@ -3184,7 +3254,7 @@ function odrodz() {
   if (G.obrPotem) { panel.classList.remove('on'); G.enemies = []; G.projs = []; G.fx = []; G.drops = []; G.dq = []; G.dlg = null; G.fale = []; G.slowmo = 0; init10(); if (G.p) G.p.ogl = 0; G.obr = null;
     const x = (G.arena[0] + G.arena[1]) / 2 - 120; spawnRedan(x); stworzTowarzysza(); stworzTowarzysza2(); G.stan = 'gra'; last = performance.now(); startObronyPotem(); return; }
   panel.classList.remove('on'); G.enemies = []; G.projs = []; G.fx = []; G.drops = []; G.trupy = []; G.dq = []; G.dlg = null; G.faza = -1; G.arena = null; G.slowmo = 0; G.platformy = []; G.npc = []; G.fale = []; G.dzialo = null; G.klatka = null; G.korzenie = []; G.stalaktyty = []; G.kaluze = []; G.filary = []; G.glazy = []; G.banki = []; G.przyplyw = null; G.ognie = []; G.lawy = []; G.slupy = []; G.tornada = []; G.pioruny = []; G.wiatr = null; G.burza = null; G.smoly = []; G.rzuty9 = []; G.runy = []; G.klatkaR = null; G.kolos = null; G.promien = null; G.duchy = []; G.mgly = []; if (G.p) G.p.ogl = 0; G.obr = null; G.soj = null; G.film = null; G.oltarzOn = false; G.oltarzT = 0; init10(); if (G.p) G.p.siec = null;
-  G.zlap6 = null; G.nad6 = null; G.ob7 = null; G.law7 = null; G.mur = null; G.toporRk = null; G.odwrotRk = null; if (G.pole8) G.pole8.ciala = []; G.zul = null; G.kregi = [];
+  G.zlap6 = null; G.nad6 = null; G.ob7 = null; G.law7 = null; G.mur = null; G.toporRk = null; G.odwrotRk = null; if (G.pole8) G.pole8.ciala = []; G.zul = null; G.kregi = []; G.przegranaCH = 0; G.truCH = 0; G.cienieCH = null;
   przywrocBohatera11(); let x; if (G.bossStart) { G.bossStart = false; G.boss = null; G.bossy = []; G.obserwator = null; x = M.boss.x - 420; if (M.muzykaBoss && window.DZW) window.DZW.muzyka(M.muzyka || MUZYKA_MENU); } else x = G.cp > 0 ? G.fazy[G.cp - 1].x + 260 : M.start;
   G.fazy.forEach((f, i) => { if (i >= G.cp) f.done = false; }); const wed = M.wedrowcy || []; G.wedI = wed.findIndex(r => r[0] > x + W); if (G.wedI < 0) G.wedI = wed.length;
   spawnRedan(x); stworzTowarzysza(); stworzTowarzysza2(); G.camX = clamp(x - W * .42, 0, M.boss.x - W / 2); G.stan = 'gra'; last = performance.now();

@@ -132,7 +132,16 @@ const KRONIKA = {
           dodatki: [
             { odblokowanie: 'krasnoludy-7', tekst: '## Przepustki\n\nRada zostawiła strażnikom rozkaz: Harlan i Nadina wchodzą do Arcanonu bez czekania. Dostali przepustki, które otwierają przed nimi każdą wieżę miasta.' },
             { odblokowanie: 'krasnoludy-8', tekst: '## Pusta sala Rady\n\nKiedy Harlan i Nadina przybyli po pomoc, Rady nie było w Arcanonie. Jej magowie wyruszyli śladem Malgoroxa. W mieście została armia magów pod wodzą Magistra Corvina.' }
-          ] }
+          ] },
+        { id: 'cztery_krolestwa', nazwa: 'Cztery królestwa krasnoludów', podtytul: 'Dziedzictwo czterech braci', odblokowanie: 'krasnoludy-11',
+          ikona: 'assets/kronika/ikony/nerudia.png', obraz: '',
+          opis: 'Krasnoludy od wieków żyły w zgodzie. Stare opowieści, które powtarza Ondar Kamienna Broda, mówią jednak o czterech braciach, którzy kiedyś postanowili się rozstać.\n\nKażdy z nich poszedł w inne góry i założył własne królestwo. Tak powstały cztery królestwa krasnoludów: Nerudia, Miedziany Oręż, Żelazny Młot i Kazorak.\n\nNerudia i Miedziany Oręż utrzymują ze sobą kontakt. Co dzieje się w Żelaznym Młocie i w Kazoraku, nie wie dziś ani Thorvald, ani Durgan. Ostatnie spotkanie czterech królestw odbyło się tak dawno, że obecni królowie byli wtedy dziećmi.' },
+        { id: 'zelazny_mlot', nazwa: 'Żelazny Młot', podtytul: 'Jedno z czterech królestw krasnoludów', odblokowanie: 'krasnoludy-11',
+          ikona: 'assets/kronika/ikony/kopalnie_nerudii.png', obraz: '',
+          opis: 'Jedno z czterech królestw krasnoludów, założone przez jednego z czterech braci. Nerudia od dawna nie ma z nim kontaktu.\n\nNikt w Nerudii ani w Miedzianym Orężu nie wie, kto dziś rządzi Żelaznym Młotem i co się tam dzieje.' },
+        { id: 'kazorak', nazwa: 'Kazorak', podtytul: 'Jedno z czterech królestw krasnoludów', odblokowanie: 'krasnoludy-11',
+          ikona: 'assets/kronika/ikony/hala_nerudii.png', obraz: '',
+          opis: 'Czwarte z królestw krasnoludów, założone przez jednego z czterech braci. Nie należy go mylić z ludzkim Kazoranem króla Kaza.\n\nTak jak o Żelaznym Młocie, o Kazoraku od dawna nie ma żadnych wieści.' }
       ] },
 
     { id: 'krainy', nazwa: 'Krainy', opis: 'Góry, lasy i szlaki, przez które prowadzi droga bohaterów.',
@@ -201,7 +210,10 @@ const KRONIKA = {
           ] },
         { id: 'kopula_voodoo', nazwa: 'Kopuła voodoo', podtytul: 'Bariera nad Puszczą Katurską', odblokowanie: 'krasnoludy-10',
           ikona: 'assets/kronika/ikony/puszcza_katurska.png', obraz: '',
-          opis: 'Nad Puszczą Katurską wznosi się ogromna zielona kopuła. Jej ściana pulsuje runami, a w środku krążą upiorne twarze i szkielety.\n\nTo voodoo zebrane z ciał wszystkich, którzy zginęli, walcząc z trollami: krasnoludów, magów, ludzi i każdego innego wroga trzech plemion. Im więcej poległych, tym mocniejsza bariera.\n\nPrzez kopułę może przejść tylko troll. Żaden mag Katurasu nie znalazł w niej szczeliny, a jedyni, którzy mogliby spróbować, czyli magowie Rady, wyruszyli za Malgoroxem. Corvin przyznał, że to nie jest magia znana w Arcanonie.' }
+          opis: 'Nad Puszczą Katurską wznosi się ogromna zielona kopuła. Jej ściana pulsuje runami, a w środku krążą upiorne twarze i szkielety.\n\nTo voodoo zebrane z ciał wszystkich, którzy zginęli, walcząc z trollami: krasnoludów, magów, ludzi i każdego innego wroga trzech plemion. Im więcej poległych, tym mocniejsza bariera.\n\nPrzez kopułę może przejść tylko troll. Żaden mag Katurasu nie znalazł w niej szczeliny, a jedyni, którzy mogliby spróbować, czyli magowie Rady, wyruszyli za Malgoroxem. Corvin przyznał, że to nie jest magia znana w Arcanonie.' },
+        { id: 'wielka_arena', nazwa: 'Wielka Arena', podtytul: 'Turniej Trzech Koron, Kazoran', odblokowanie: 'krasnoludy-11',
+          ikona: 'assets/kronika/ikony/kazoran.png', obraz: '',
+          opis: 'Ogromny kamienny amfiteatr w Kazoranie, w środkowym królestwie Krainy Trzech Koron. Nad trybunami wiszą sztandary Valdoru, Kazoranu i Nerudii, a w loży królewskiej stoją trzy trony.\n\nRaz na trzy lata odbywa się tu Turniej Trzech Koron. Staje do niego sześćdziesięciu czterech uczestników: najbardziej znane postacie krainy, które w ostatnim czasie zdobyły sławę i prestiż. Walczą parami, aż zostanie dwóch finalistów. Zwycięzca dostaje tytuł Championa Trzech Koron.\n\nTytuł nie jest jednak pełny, dopóki Champion nie przejdzie ostatniej próby.' }
       ] },
 
     { id: 'postacie', nazwa: 'Postacie', opis: 'Bohaterowie, sojusznicy i wrogowie, których spotkasz na swojej drodze.',
@@ -218,7 +230,8 @@ const KRONIKA = {
             { odblokowanie: 'ludzie-10', wybor: { 'ludzie-10': 'armia' }, tekst: '## Kapitan Valdoru\n\nW obozie trzech armii nad Valdorem król Mael przypomniał, że żołnierze Valdoru walczą bez dowódcy od dnia, w którym zginął Lorat. Redan zrozumiał, że jego miejsce jest wśród nich. Przekazał misję w zamku Matroxowi i Nadinie, a sam stanął na czele armii swojego króla.\n\nPoprowadził natarcie na czarne mury i przedarł się przez wyłom razem z żołnierzami, którzy pamiętali go jeszcze z ostatniej barykady Lorata. Gdy na moście zamkowym jego przyjaciele padali już z wyczerpania, to armia Valdoru, z Redanem w pierwszym szeregu, wbiła się w szeregi Koraga u boku trzech królów.\n\nOd tego dnia nikt w Valdorze nie mówi już o nim „rekrut”.' },
             { odblokowanie: 'ludzie-10', wybor: { 'ludzie-10': 'zamek' }, tekst: '## Na moście zamkowym\n\nW obozie trzech armii nad Valdorem Redan zdecydował, że pójdzie po Koraga sam, razem z Nadiną. Znał zamek swojego króla lepiej niż ktokolwiek: każdy korytarz, każdą furtę i każdy skrót przez ulice miasta.\n\nPrzebił się przez przedpole pod ostrzałem dział, przez okupowane ulice Valdoru i dotarł do mostu zamkowego. Tam pokonał Generała Koraga, a potem razem z Nadiną bronił mostu przed całą załogą miasta, aż obydwoje padli na kolana z wyczerpania. Ocalił ich dopiero róg Valdoru i szarża trzech królów.\n\nNa moście, patrząc na Koraga stojącego na balkonie jego własnego zamku, Redan przypomniał sobie obietnicę złożoną w Brennie. Valdor będzie wolny.' },
             { odblokowanie: 'ludzie-11', tekst: '## Pojedynek w sali tronowej\n\nW sali tronowej zamku Valdoru to Redan stanął do walki z Koragiem jako pierwszy, za Lorata i za swoje miasto. Korag walczył toporem z siłą, jakiej Redan nie spotkał nigdy wcześniej, a gdy zaświeciła jego runa odwetu, każdy cios wracał do rycerza. Redan wytrzymał, dopóki Korag nie rzucił go na kolana. Wtedy na jego miejsce wskoczył Matrox.\n\nPo walce na szczycie zamku, gdy trzej królowie przyszli po swoich bohaterów, Redan powtórzył słowa Lorata: rycerz idzie tam, gdzie go potrzebują. I ruszył za Koragiem w portal.' },
-            { odblokowanie: 'ludzie-12', tekst: '## Sir Redan\n\nW Krainie Arkanicznej Redan stanął do ostatniej walki z Koragiem, tym razem razem z Matroxem i Nadiną. Po powrocie do Valdoru król Mael kazał mu uklęknąć przed całym dworem i pasował go na rycerza. Rekrut z Brenny, który przyszedł bez tytułu i majątku, wstał jako sir Redan, rycerz Valdoru i kapitan królewskiej straży.' }
+            { odblokowanie: 'ludzie-12', tekst: '## Sir Redan\n\nW Krainie Arkanicznej Redan stanął do ostatniej walki z Koragiem, tym razem razem z Matroxem i Nadiną. Po powrocie do Valdoru król Mael kazał mu uklęknąć przed całym dworem i pasował go na rycerza. Rekrut z Brenny, który przyszedł bez tytułu i majątku, wstał jako sir Redan, rycerz Valdoru i kapitan królewskiej straży.' },
+            { odblokowanie: 'krasnoludy-11', tekst: '## Turniej Trzech Koron\n\nSir Redan stanął do Turnieju Trzech Koron i doszedł do najlepszej czwórki, razem z Nadiną, Harlanem i Matroxem.' }
           ] },
         { id: 'matrox', nazwa: 'Matrox', podtytul: 'Kruk króla Kaza · Łotrzyk', odblokowanie: 'ludzie-2',
           ikona: 'assets/kronika/ikony/p_matrox.png', obraz: '',
@@ -229,7 +242,8 @@ const KRONIKA = {
             { odblokowanie: 'ludzie-10', wybor: { 'ludzie-10': 'armia' }, tekst: '## Do zamku\n\nGdy w obozie nad Valdorem Redan postanowił poprowadzić armię swojego króla, to Matrox poszedł po Koraga, a z nim Nadina. Kruk prowadził ją przez przedpole i ulice miasta skrótami, które znał tylko on i Bractwo.\n\nNa moście zamkowym obydwoje walczyli do ostatka sił. Otoczony przez całą załogę Valdoru Matrox stwierdził, że zawsze sądził, że zginie w jakimś ciemnym zaułku, a nie na moście przed całą widownią. Nadina kazała mu nie umierać z tym jego poczuciem humoru. Nie umarł: ocalił ich róg Valdoru.' },
             { odblokowanie: 'ludzie-10', wybor: { 'ludzie-10': 'zamek' }, tekst: '## Kruki przy bramie\n\nGdy w obozie nad Valdorem Redan i Nadina wyruszyli po Koraga, Matrox został z Krukami Bractwa. W czasie szturmu zakradł się do miasta przed armią i otworzył bramę od środka, dzięki czemu wojska trzech koron wdarły się na ulice szybciej, niż ktokolwiek się spodziewał.\n\nTo on przybiegł na most zamkowy razem z królami i wbił się w szeregi Koraga u boku Redana i Nadiny. Król Kaz zażartował jeszcze w obozie, żeby Matrox nie dał się znowu zamknąć w klatce. Matrox do dziś twierdzi, że to był tylko jeden raz.' },
             { odblokowanie: 'ludzie-11', tekst: '## Iluzje Koraga\n\nGdy Korag powalił Redana w sali tronowej, do walki wskoczył Matrox. Korag drwił z kruka bez gniazda i zasypywał go iluzjami: trzy postacie Koraga, z których tylko jedna rzucała cień, i łańcuchy arkanów, które przecinały salę nisko i wysoko. Matrox tropił prawdziwego Koraga tak, jak w Bractwie uczono go tropić zdrajców, aż ten uciekł w dymie na szczyt wieży.\n\nNa koniec, gdy królowie posłali drużynę za Koragiem w portal, Matrox uznał, że pogoń w nieznane za facetem z toporem to zwykły dzień w Bractwie.' },
-            { odblokowanie: 'ludzie-12', tekst: '## Jeremiasz\n\nPo wyzwoleniu Valdoru król Kaz dał Matroxowi czyste imię w każdym rejestrze królestwa i własny oddział Cieni Bractwa.\n\nWieczorem, na moście zamkowym, Matrox powierzył Redanowi coś, czego nie wiedział nikt w Valdorze. Jego prawdziwe imię to Jeremiasz. Matrox to płaszcz, który dostał, gdy wstąpił do Bractwa. Redan przysiągł na miecz ojca, że dochowa tajemnicy.' }
+            { odblokowanie: 'ludzie-12', tekst: '## Jeremiasz\n\nPo wyzwoleniu Valdoru król Kaz dał Matroxowi czyste imię w każdym rejestrze królestwa i własny oddział Cieni Bractwa.\n\nWieczorem, na moście zamkowym, Matrox powierzył Redanowi coś, czego nie wiedział nikt w Valdorze. Jego prawdziwe imię to Jeremiasz. Matrox to płaszcz, który dostał, gdy wstąpił do Bractwa. Redan przysiągł na miecz ojca, że dochowa tajemnicy.' },
+            { odblokowanie: 'krasnoludy-11', tekst: '## Turniej Trzech Koron\n\nMatrox, dowódca Cieni króla Kaza, doszedł na Turnieju Trzech Koron do najlepszej czwórki. Na arenie walczył dokładnie tak jak w cieniu: znikał, wracał za plecami i zostawiał przeciwnikom trzy cienie do wyboru.' }
           ] },
         { id: 'lorat', nazwa: 'Lorat', podtytul: 'Kapitan straży Valdoru', odblokowanie: '',
           ikona: 'assets/kronika/ikony/p_lorat.png', obraz: '',
@@ -266,7 +280,8 @@ const KRONIKA = {
           ikona: 'assets/kronika/ikony/ondar.png', obraz: '',
           opis: 'Najstarszy i najmądrzejszy z krasnoludów Nerudii. Jego biała broda sięga pasa, łysą głowę zdobią runiczne tatuaże, a na nosie nosi małe okulary do czytania. Wspiera się na kamiennym kosturze z bursztynową runą.\n\nOndar od pół wieku opiekuje się tablicami odkopanymi pod stolicą i zna je lepiej niż ktokolwiek. To on wyjaśnił Redanowi i Matroxowi, czym są żywioły, Wymiar Żywiołów i żywiołaki — i ostrzegł, że Dzieci Ziemi czytają tylko tę połowę tablic, która im pasuje.\n\nPod łagodnym uśmiechem kryje się ogromny niepokój. Ondar wie, co się stanie, jeśli ktoś naprawdę przemówi do Matki Ziemi.',
           dodatki: [
-            { odblokowanie: 'ludzie-8', tekst: '## Kronikarz bogów\n\nOndar wysłuchał opowieści o próbach z niedowierzaniem, ale szybko zrozumiał, dlaczego góra śpiewała: sekta rozdarła szew między światami. Obiecał spisać każde słowo, które bohaterowie przynieśli z Wymiaru Żywiołów — dzięki niemu tajemnice zasłony nie zginą razem z nimi.' }
+            { odblokowanie: 'ludzie-8', tekst: '## Kronikarz bogów\n\nOndar wysłuchał opowieści o próbach z niedowierzaniem, ale szybko zrozumiał, dlaczego góra śpiewała: sekta rozdarła szew między światami. Obiecał spisać każde słowo, które bohaterowie przynieśli z Wymiaru Żywiołów — dzięki niemu tajemnice zasłony nie zginą razem z nimi.' },
+            { odblokowanie: 'krasnoludy-11', tekst: '## Czterej bracia\n\nTo Ondar opowiedział Harlanowi i Nadinie o czterech braciach i czterech królestwach krasnoludów: Nerudii, Miedzianym Orężu, Żelaznym Młocie i Kazoraku.' }
           ] },
         { id: 'thorvald', nazwa: 'Thorvald Żelaznooki', podtytul: 'Król Nerudii', odblokowanie: 'ludzie-6',
           ikona: 'assets/kronika/ikony/p_thorvald.png', obraz: '',
@@ -276,7 +291,8 @@ const KRONIKA = {
             { odblokowanie: 'ludzie-9', tekst: '## Trzy korony\n\nThorvald przybył do Kazoranu na naradę z królami Maelem i Kazem. Zapowiedział, że Nerudia da stal, topory i ludzi do odbicia Valdoru, i przyprowadził ze sobą Nadinę, najlepszą czarodziejkę wody w swoim królestwie.' },
             { odblokowanie: 'ludzie-10', tekst: '## Topory Nerudii\n\nPod Valdorem Thorvald dotrzymał słowa. Nerudia przysłała dwa tysiące toporów, a jej działa wybiły wyłom w czarnym murze okupantów. Król sam poprowadził krasnoludów do szarży na most zamkowy i z młotem w dłoni rozbijał szeregi Koraga.\n\nPo bitwie oznajmił, że Nerudia spłaciła dług wobec bohaterów. Dodał jednak, że coś mu mówi, że to jeszcze nie koniec rachunków. Gdy Czarodziejka ostrzegła, że ktoś uczy Koraga arkanów, Thorvald odpowiedział tylko, że w takim razie niech uczy szybciej, bo jutro wchodzą do zamku.' },
             { odblokowanie: 'ludzie-12', tekst: '## Toast trzech koron\n\nNa święcie w Valdorze Thorvald wzniósł toast za trzy korony i za trójkę, która przeszła przez portal i wróciła. Nadinie powierzył misję posłanki Nerudii w mieście magów, do którego prowadzi znak zostawiony przez zakapturzonego maga.' },
-            { odblokowanie: 'krasnoludy-1', tekst: '## Ojciec księcia\n\nThorvald oddał swojego syna Harlana na nauki Nadinie i wysłał oboje do Arcanonu ze swoją pieczęcią. Twierdzi, że ogień słucha Harlana lepiej niż własny ojciec.' }
+            { odblokowanie: 'krasnoludy-1', tekst: '## Ojciec księcia\n\nThorvald oddał swojego syna Harlana na nauki Nadinie i wysłał oboje do Arcanonu ze swoją pieczęcią. Twierdzi, że ogień słucha Harlana lepiej niż własny ojciec.' },
+            { odblokowanie: 'krasnoludy-11', tekst: '## Turniej\n\nPo powrocie Harlana i Nadiny Thorvald przyznał, że Nerudia może tylko się zbroić i czekać na atak trolli. Zapytał Nadinę, jak sprawował się jego syn, a potem wpisał oboje na listę Turnieju Trzech Koron.' }
           ] },
         { id: 'garros', nazwa: 'Garros', podtytul: 'Pan Czerwonej Przełęczy', odblokowanie: 'prolog-1',
           ikona: 'assets/kronika/ikony/p_garros.png', obraz: '',
@@ -313,7 +329,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-7', tekst: '## Przyjaciele za morzem\n\nNadina chciała wezwać na pomoc Redana, Matroxa i królów Trzech Koron. Barny przypomniał jej, że armia płynęłaby przez morze tygodniami. Została jedna droga: Arcanon i Rada.' },
             { odblokowanie: 'krasnoludy-8', tekst: '## Gniew to nie ogień\n\nW walce z Ra\'kalim Nadina musiała studzić nie tylko trolle, ale i swojego ucznia. Przypomniała Harlanowi, że gniew to nie ogień, i to ona kazała mu się wycofać, gdy nadeszła kolejna fala.' },
             { odblokowanie: 'krasnoludy-9', tekst: '## Moc puszczy\n\nNadina zauważyła, że Zulin nie przegrał. Zabrał swoich zmarłych i wrócił tam, gdzie jest najsilniejszy: do Puszczy Katurskiej.' },
-            { odblokowanie: 'krasnoludy-10', tekst: '## Nici voodoo\n\nTo Nadina pierwsza wyczuła, z czego zbudowana jest kopuła. Widziała też, jak nici Zulina oplatają Durgana, i przekonała króla, że to nie on trzymał młot.' }
+            { odblokowanie: 'krasnoludy-10', tekst: '## Nici voodoo\n\nTo Nadina pierwsza wyczuła, z czego zbudowana jest kopuła. Widziała też, jak nici Zulina oplatają Durgana, i przekonała króla, że to nie on trzymał młot.' },
+            { odblokowanie: 'krasnoludy-11', tekst: '## Szczerze\n\nNadina opowiedziała Thorvaldowi całą prawdę o naukach Harlana: o porywczości, o porwaniu w Północnej Puszczy i o tym, jak w końcu nauczył się czekać. Na turnieju doszła do najlepszej czwórki.' }
           ] },
         { id: 'tomir', nazwa: 'Tomir', podtytul: 'Zwiadowca Bractwa Szarego Kruka', odblokowanie: 'ludzie-9',
           ikona: 'assets/kronika/ikony/p_tomir.png', obraz: '',
@@ -351,7 +368,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-7', tekst: '## Do Arcanonu\n\nPo obronie głównej bramy Harlan stał z Nadiną przed kamiennym murem Barny\'ego i pierwszy raz w życiu nie miał nic do powiedzenia. Durgan wysłał ich oboje do Arcanonu po armię.' },
             { odblokowanie: 'krasnoludy-8', tekst: '## Gniew\n\nKiedy Ra\'kali przyznał się do zabicia ojca, Harlan wpadł w gniew. Sam jest synem króla i nie mieściło mu się w głowie, że ktoś mógł podnieść topór na własnego ojca.' },
             { odblokowanie: 'krasnoludy-9', tekst: '## Za Zulinem\n\nPo bitwie Harlan zdecydował, że pójdzie za Zulinem do Puszczy Katurskiej. Tym razem nie po to, żeby się skradać, tylko żeby skończyć to, co trolle zaczęły.' },
-            { odblokowanie: 'krasnoludy-10', tekst: '## Nie dziś\n\nHarlan obiecał Zulinowi, że wróci po niego z kopułą czy bez. Ale pierwszy raz zgodził się, że trzeba najpierw odpocząć, a potem szukać kogoś, kto zna taką magię.' }
+            { odblokowanie: 'krasnoludy-10', tekst: '## Nie dziś\n\nHarlan obiecał Zulinowi, że wróci po niego z kopułą czy bez. Ale pierwszy raz zgodził się, że trzeba najpierw odpocząć, a potem szukać kogoś, kto zna taką magię.' },
+            { odblokowanie: 'krasnoludy-11', tekst: '## Na arenie\n\nPrzed ojcem Harlan przyznał się do błędów, ale niczego nie żałował. Na Turnieju Trzech Koron doszedł do najlepszej czwórki.' }
           ] },
         { id: 'malgorox', nazwa: 'Malgorox', podtytul: 'Wygnany z Rady', odblokowanie: 'krasnoludy-1',
           ikona: 'assets/kronika/ikony/ksiega.png', obraz: '',
@@ -520,7 +538,7 @@ const KRONIKA = {
     obraz: 'assets/kronika/mapa-swiata.jpg', nazwa: 'Orthalis',
     opis: 'Świat Orthalis. Na zachodzie leży kontynent z Krainą Trzech Koron, za morzem na wschodzie wielki Katuras. Kliknij miejsce, aby dowiedzieć się więcej.',
     region: { nazwa: 'Kraina Trzech Koron' },
-    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras', 'krasnoludy-7': 'Katuras', 'krasnoludy-8': 'Katuras', 'krasnoludy-9': 'Katuras', 'krasnoludy-10': 'Katuras' },
+    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras', 'krasnoludy-7': 'Katuras', 'krasnoludy-8': 'Katuras', 'krasnoludy-9': 'Katuras', 'krasnoludy-10': 'Katuras', 'krasnoludy-11': 'Kraina Trzech Koron' },
     kontynenty: [
       { id: 'pierwszy', nazwa: 'Pierwszy kontynent', obszar: [[2, 5], [52, 3], [55, 30], [50, 50], [38, 62], [20, 72], [2, 72]] },
       { id: 'katuras', nazwa: 'Katuras', odblokowanie: 'krasnoludy-1', obszar: [[56, 12], [100, 4], [100, 100], [35, 100], [36, 72], [41, 55], [52, 46], [56, 30]] }
@@ -556,7 +574,7 @@ const KRONIKA = {
     // przy misji, którą masz do zrobienia (albo przy ostatniej ukończonej). Nową misję dopisz tutaj.
     misje: {
       'prolog-1': 'Czerwona Przełęcz', 'prolog-2': 'Mroźne Turnie', 'prolog-3': 'Twierdza Balkara',
-      'ludzie-1': 'Valdor', 'ludzie-2': 'Szlak do Nerudii', 'ludzie-3': 'Czarnobór', 'ludzie-4': 'Chata Broksa', 'ludzie-5': 'Kopalnie Nerudii', 'ludzie-6': 'Kopalnie Nerudii', 'ludzie-8': 'Nerudia', 'ludzie-9': 'Brenna', 'ludzie-10': 'Valdor', 'ludzie-11': 'Valdor', 'ludzie-12': 'Valdor'
+      'ludzie-1': 'Valdor', 'ludzie-2': 'Szlak do Nerudii', 'ludzie-3': 'Czarnobór', 'ludzie-4': 'Chata Broksa', 'ludzie-5': 'Kopalnie Nerudii', 'ludzie-6': 'Kopalnie Nerudii', 'ludzie-8': 'Nerudia', 'ludzie-9': 'Brenna', 'ludzie-10': 'Valdor', 'ludzie-11': 'Valdor', 'ludzie-12': 'Valdor', 'krasnoludy-11': 'Kazoran'
     },
     nazwa: 'Kraina Trzech Koron',
     opis: 'Kraina Trzech Koron — ziemie Valdoru, Kazoranu i Nerudii, zaledwie skrawek Orthalis. Mapę kreślili kartografowie Kazoranu, a miejsca pojawiają się na niej w miarę, jak poznajesz świat.',

@@ -111,6 +111,7 @@ const PORTRETY = {
   'Zulin': 'assets/portrety/zulin.png',
   'Barny': 'assets/portrety/barny.png',
   'Corvin': 'assets/portrety/corvin.png',
+  'Herold': 'assets/portrety/straznik-kazoranu.png',
   "Mo'zuka": 'assets/portrety/mozuka.png',
   "Ra'kali": 'assets/portrety/rakali.png',
   'Derakti': 'assets/portrety/drakiks.png',

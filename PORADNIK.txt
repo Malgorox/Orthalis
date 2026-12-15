@@ -844,3 +844,17 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   promienie (zielony pas ostrzega: dolny = wskocz na półkę, górny = zejdź na ziemię) albo kręgi nekromancji.
 - Atak 'uderzenie' (fala w obie strony) ma teraz klatki zamachu i uderzenia u bossów z klatkiVO.
 - Muzyka: Krasnoludy_10.mp3.
+
+48. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 11: TURNIEJ TRZECH KORON — CHAMPIONI
+- Misja krasnoludy-11 (2 etapy: półfinał, finał). grywalni: harlan, nadina, redan, matrox (wybór w briefingu).
+- boss.turniej: 'polfinal' — przed walką okno wyboru rywala; 'final' — rywal losowany z dwóch pozostałych.
+  Walka kończy się przy 10% zdrowia: rywal ma kapituluje: 0.1, a gracz przy 10% przegrywa (dialog, okno „Przegrana walka”,
+  walkę można powtórzyć).
+- window.TURNIEJ w pliku misji: opisy (opisy rywali w oknie wyboru), dialogi['gracz>rywal'] = { start, wygrana, przegrana },
+  zapowiedzFinalu (w tekście {gracz}, {rywal}, {pokonany}).
+- Championi w bossowie.js: champion_redan, champion_matrox, champion_nadina, champion_harlan. klatkiMapa: { stoi, chod,
+  pokonany, akty: { atak: [klatka przed zamachem, klatka po] }, poza: { poza: klatka } } — boss z klatek bohatera.
+  Ataki: postawa (blok z przodu), wirCH (wir ostrzy), nozeCH (noże), truciznaCH (cięcie z trucizną), znikCH (trzy cienie,
+  jeden prawdziwy), wybuchCH (wybuch żaru wokół), pole przegrzanie { co, ile, odstep, obrazenia, wypalenie } (seria
+  pocisków po `co` atakach, potem wypalenie: +50% obrażeń).
+- Muzyka: Krasnoludy_11.mp3.
