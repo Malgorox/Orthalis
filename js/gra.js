@@ -3272,7 +3272,7 @@ function portretWroga(canvas, id) {
 }
 
 return {
-  start(misja, cb) { M = misja; resetTrudny(); M._bohOryg = { b: M.bohater, t: M.towarzysz }; M._kp11 = null; if (M.etapy) ustawEtap(0); HB = BOHATEROWIE[M.bohater] || BOHATEROWIE.redan; HB.dzwieki = HB.dzwieki || {}; naKoniec = cb; fit(); if (window.DZW && DZW.wczytaj) DZW.wczytaj(plikiDzwiekow()); nowaGra(); wlaczona = true; audio(); last = performance.now(); requestAnimationFrame(petla); },
+  start(misja, cb) { M = misja; if (misja.etapy && misja.etapy.some(e => e.boss && e.boss.turniej)) M = Object.assign({}, misja, { _rywal: null, _polfinal: null, _finalista: null, _dlgCH: null, etapy: misja.etapy.map(e => Object.assign({}, e, { boss: Object.assign({}, e.boss) })) }); resetTrudny(); M._bohOryg = { b: M.bohater, t: M.towarzysz }; M._kp11 = null; if (M.etapy) ustawEtap(0); HB = BOHATEROWIE[M.bohater] || BOHATEROWIE.redan; HB.dzwieki = HB.dzwieki || {}; naKoniec = cb; fit(); if (window.DZW && DZW.wczytaj) DZW.wczytaj(plikiDzwiekow()); nowaGra(); wlaczona = true; audio(); last = performance.now(); requestAnimationFrame(petla); },
   portretWroga, get G() { return G; }, spawn: (typ, x) => spawnEnemy(typ, x, false), dbgEtap: i => { if (M && M.etapy) przejscie(() => zacznijEtap(i), .5); }
 };
 })();
