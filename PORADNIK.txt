@@ -834,6 +834,9 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Etap I: boss.mur z koniec: 'etap' — po czasie `czas` nie przychodzą nowi wrogowie (napis dobijTytul), a gdy wszyscy
   padną, zaczyna się następny etap. zniewolony: { postac, x } — postać klęczy oplatana nićmi voodoo;
   cialaStart — ile ciał obrońców leży od początku (szamani mogą je podnieść); obroncy.ile: 0 — bez obrońców.
+- Zamiast czasu można dać fale: fale: [[wrogowie fali 1], [fali 2], ...] — bez paska, następna fala przychodzi, gdy
+  padną wszyscy, po ostatniej zaczyna się następny etap. wstajaNaStart: ile martwych obrońców wstaje na początku.
+- Linia dialogu { przemien: ['obronca', 'trup_krasnoluda'] } — wszystkie postacie 'obronca' w scenie wstają jako trupy.
 - Etap II: boss Durgan zniewolony (BOSSOWIE.durgan_zniewolony, klatki postaci 'durgan'), kapituluje: 0.05,
   oczy: '#7dffa0' (świecące oczy), półki 'galaz' na różnych wysokościach.
   Pole bossa zulin { co: [faza I, II, III], kopieOd, salwa { ile, obrazenia }, promien { obrazenia, ostrzezenie },

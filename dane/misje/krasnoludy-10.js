@@ -1,7 +1,7 @@
 // ============================================================
 //  MISJA: Kampania Krasnoludów — Rozdział 10: Kopuła voodoo
 //  (budowa taka sama jak w prolog-1.js — tam są opisy wszystkich pól)
-//  Etap I: fale w miejscu (boss.mur, koniec: 'etap'), Durgan klęczy oplatany nićmi Zulina.
+//  Etap I: fale w miejscu (boss.mur z fale, bez paska), polegli żołnierze Durgana wstają; Durgan klęczy oplatany nićmi Zulina.
 //  Etap II: zniewolony Durgan + Zulin z kopiami, półki na różnych wysokościach (PORADNIK, sekcja 47).
 // ============================================================
 
@@ -31,8 +31,9 @@ MISJA('krasnoludy-10', {
         sceny: [
           { tlo: 'assets/tla/kopula-puszcza.jpg', bezBohatera: true,
             postacie: [{ postac: 'nadina', ekranX: 140, patrzy: 1, anim: 'stoi' }, { postac: 'harlan', ekranX: 230, patrzy: 1, anim: 'stoi' },
-                       { postac: 'corvin', ekranX: 330, patrzy: 1, anim: 'stoi' }, { postac: 'obronca', ekranX: 430, patrzy: 1, anim: 'stoi' },
-                       { postac: 'durgan', ekranX: 540, patrzy: 1, anim: 'stoi' }, { postac: 'obronca', ekranX: 620, patrzy: 1, anim: 'stoi' },
+                       { postac: 'corvin', ekranX: 330, patrzy: 1, anim: 'stoi' }, { postac: 'obronca', ekranX: 420, patrzy: 1, anim: 'stoi' },
+                       { postac: 'obronca', ekranX: 480, patrzy: 1, anim: 'stoi' }, { postac: 'durgan', ekranX: 560, patrzy: 1, anim: 'stoi' },
+                       { postac: 'obronca', ekranX: 640, patrzy: 1, anim: 'stoi' }, { postac: 'obronca', ekranX: 700, patrzy: 1, anim: 'stoi' },
                        { postac: 'zulin', ekranX: 800, ekranY: 430, patrzy: -1, anim: 'stoi', ukryty: true, bezCienia: true }],
             dialog: [
               ['Durgan', 'Na brodę Matki Ziemi... Co to jest?', { anim: { durgan: 'okrzyk' } }],
@@ -44,9 +45,10 @@ MISJA('krasnoludy-10', {
               ['Durgan', 'Duchu! Zejdź tu i walcz jak...', { anim: { zulin: 'nekro', durgan: 'trafiony' } }],
               ['Zulin', 'Klęknij, królu.', { anim: { zulin: 'zbiera', durgan: 'kleczy' }, wstrzas: 8, blysk: '120,255,160' }],
               ['Nadina', 'Durgan! Nici voodoo... Oplatają go!', { anim: { nadina: 'mowi' } }],
-              ['Zulin', 'A wy, krasnoludy... Padnijcie.', { anim: { nadina: 'stoi', zulin: 'rzut' }, wstrzas: 14, blysk: '160,255,180' }],
-              ['Zulin', 'Powstańcie, moi żołnierze! Powstańcie i walczcie raz jeszcze!', { anim: { zulin: 'nekro' }, wstrzas: 10 }],
-              ['Harlan', 'Nadina, do mnie! Nie dajmy się otoczyć!', { anim: { harlan: 'mowi' } }]
+              ['Zulin', 'A wy, krasnoludy... Padnijcie.', { anim: { nadina: 'stoi', zulin: 'rzut', obronca: 'kleczy' }, wstrzas: 14, blysk: '160,255,180' }],
+              ['Nadina', 'Nie! Żołnierze Durgana... Wszyscy padli!', { anim: { zulin: 'stoi', obronca: 'lezy', nadina: 'mowi' } }],
+              ['Zulin', 'Powstańcie, moi żołnierze! Powstańcie i walczcie raz jeszcze!', { anim: { nadina: 'stoi', zulin: 'nekro' }, przemien: ['obronca', 'trup_krasnoluda'], wstrzas: 10, blysk: '120,255,160' }],
+              ['Harlan', 'Wstają... i idą na nas! Nadina, do mnie! Nie dajmy się otoczyć!', { anim: { zulin: 'stoi', trup_krasnoluda: 'stoi', harlan: 'mowi' } }]
             ] }
         ]
       },
@@ -55,17 +57,19 @@ MISJA('krasnoludy-10', {
       boss: {
         x: 900, platformy: [],
         mur: {
-          czas: 75, koniec: 'etap', barny: null, obieStrony: true, cialaStart: 6,
-          tytul: 'Pod kopułą', podtytul: 'Odeprzyj fale umarłych', pasek: 'Fale Zulina', dobijTytul: 'Ostatnia fala!',
+          barny: null, wstajaNaStart: 5, dobijTytul: 'Ostatnia fala!',
+          tytul: 'Pod kopułą', podtytul: 'Polegli krasnoludowie walczą dla Zulina',
+          fale: [['trup_krasnoluda', 'troll_wojownik', 'trup_krasnoluda', 'troll_lowca'],
+                 ['hataxi_wskrzesiciel', 'lodowy_berserker', 'trup_krasnoluda', 'zywy_trup', 'miotacz_lodu'],
+                 ['troll_szaman', 'trup_krasnoluda', 'lodowy_berserker', 'zywy_trup', 'troll_wojownik', 'hataxi_wskrzesiciel'],
+                 ['lodowy_berserker', 'trup_krasnoluda', 'troll_wojownik', 'zywy_trup', 'trup_krasnoluda', 'miotacz_lodu', 'troll_lowca']],
           zniewolony: { postac: 'durgan', x: 0.88 },
-          wrogowie: ['troll_wojownik', 'troll_lowca', 'lodowy_berserker', 'miotacz_lodu', 'hataxi_wskrzesiciel', 'zywy_trup', 'trup_krasnoluda', 'trup_krasnoluda', 'troll_szaman'],
-          co: 2.6, coKoniec: 1.3, limit: 6, limitKoniec: 10,
           obroncy: { postac: 'obronca', ile: 0 },
           doswiadczenie: 500,
-          dialog: [['Nadina', 'Nasi żołnierze wstają! Harlan, to już nie są krasnoludy!']],
+          dialog: [['Nadina', 'To już nie są nasi żołnierze, Harlan! Pal ich, zanim znowu wstaną!']],
           dialogi: {
-            25: [['Harlan', 'Durgan! Słyszysz mnie? Walcz z tym!']],
-            50: [['Nadina', 'Nici są coraz grubsze... Zulin go zabiera!']]
+            30: [['Harlan', 'Durgan! Słyszysz mnie? Walcz z tym!']],
+            70: [['Nadina', 'Nici są coraz grubsze... Zulin go zabiera!']]
           },
           murDialog: [['Zulin', 'Wstań, królu. Twoi ludzie już mi służą. Teraz ty.'], ['Harlan', 'Nie... Durgan, nie!']]
         }
