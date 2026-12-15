@@ -893,7 +893,7 @@ BOSSOWIE.champion_redan = {
     fazy: { 1: { dodaj: ['wirCH'] } }, ataki: { postawa: { czas: 3, odnowienie: 6 }, tarcza: { zamach: 0.35, doskok: 560, obrazenia: 20, ogluszenie: 1.2, zasieg: 130, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' } } }
 };
 BOSSOWIE.champion_matrox = {
-  nazwa: 'Matrox', tytul: 'Cień Bractwa Szarego Kruka', postac: 'matrox', skala: 0.8, szerokoscCiala: 56,
+  nazwa: 'Matrox', tytul: 'Cień Bractwa Szarego Kruka', postac: 'matrox', skala: 0.66, szerokoscCiala: 50,
   zdrowie: 2650, doswiadczenie: 400, szybkosc: 210, przerwa: 0.5, kapituluje: 0.1, dzwieki: _DZW_M,
   klatkiMapa: { stoi: 'stoi', chod: 'chod', pokonany: 'trafiony',
     akty: { ciecie: ['stoi', 'atak'], nozeCH: ['rzut', 'rzut'], truciznaCH: ['trucizna', 'atak'], cien: ['cien', 'atak'], znikCH: ['znikniecie', 'cien'] },
