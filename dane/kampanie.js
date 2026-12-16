@@ -5,7 +5,7 @@
 //
 //  dostepna: false        -> misja na szaro z napisem "Wkrótce"
 //  wymaga: 'prolog-1'     -> misja odblokuje się dopiero po ukończeniu tamtej
-//  herb: 'gwiazda' | 'lew' | ścieżka do obrazka (np. 'assets/herby/orkowie.png')
+//  herb: 'gwiazda' | 'lew' | 'mlot' | ścieżka do obrazka (np. 'assets/herby/orkowie.png')
 //  tlo: obrazek tła ekranu kampanii, gdy ta kampania jest wybrana (bez pola = tło domyślne)
 // ============================================================
 
@@ -49,7 +49,8 @@ const KAMPANIE = [
     id: 'krasnoludy',
     nazwa: 'Kampania Krasnoludów',
     podtytul: 'Śladami Malgoroxa',
-    herb: 'gwiazda',
+    herb: 'mlot',
+    tlo: 'assets/ekrany/kampania-krasnoludow.jpg',
     misje: [
       { id: 'krasnoludy-1', nazwa: 'Rozdział 1: Arcanon', dostepna: true, wymaga: 'ludzie-12' },
       { id: 'krasnoludy-2', nazwa: 'Rozdział 2: Terytorium trolli', dostepna: true, wymaga: 'krasnoludy-1' },

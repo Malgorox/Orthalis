@@ -15,8 +15,11 @@ MISJA('krasnoludy-10', {
   bohater: 'harlan',
   towarzysze: ['nadina'],
   towarzyszPoziomGracza: true,
-  poziom: 16,
-  mnoznikPD: 1,
+  poziom: 17,
+  poziomStatow: 16,   // wrogowie i bossowie są ustawieni pod ten poziom; gdy bohater ma wyższy, rosną razem z nim (skalujDoBohatera)
+  skalujDoBohatera: true,
+  pdZaUkonczenie: 3300,   // PD za ukończenie misji (Harlan ma mieć 20 poziom pod koniec Rozdziału 11)
+  mnoznikPD: 2,
   polegliWstaja: true,
   muzyka: 'assets/muzyka/Krasnoludy_10.mp3',
   muzykaBoss: '',

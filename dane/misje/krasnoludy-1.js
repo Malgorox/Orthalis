@@ -20,6 +20,8 @@ MISJA('krasnoludy-1', {
   towarzysze: ['nadina'],
   towarzyszPoziomGracza: true,
   poziom: 1,
+  poziomStatow: 1,   // wrogowie i bossowie są ustawieni pod ten poziom; gdy bohater ma wyższy, rosną razem z nim (skalujDoBohatera)
+  skalujDoBohatera: true,
   mnoznikPD: 1,
   muzyka: 'assets/muzyka/Krasnoludy_1.mp3',
   muzykaBoss: 'assets/muzyka/Krasnoludy_1_2.mp3',

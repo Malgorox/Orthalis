@@ -880,3 +880,12 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
 - Klatki golema (assets/postacie/golem, patrzy w prawo): stoi1-2, chod1-2, blok1, kontra1, zamach1, szarza1, podnosi1
   (ręce nad głową, bez głazu — głaz rysuje gra), piesc1, rzut1, kolce1, promien1, ryk1, oszolom1, smierc1.
 - Muzyka: Krasnoludy_11.mp3 (ta sama co w turnieju).
+
+50. ROZWÓJ BOHATERA W KAMPANII (poziomy i trudność) — od 16.12.2026
+- poziom: zalecany poziom misji (tyle mniej więcej ma bohater na starcie; kara do PD liczy się od niego).
+- poziomStatow: pod jaki poziom bohatera są ustawieni wrogowie i bossowie tej misji. Razem ze skalujDoBohatera: true
+  wrogowie dostają +8% zdrowia i +4,5% obrażeń, a bossowie +10% zdrowia i +4,5% obrażeń za każdy poziom bohatera ponad poziomStatow.
+  Dzięki temu silniejszy bohater nie ma za łatwo.
+- pdZaUkonczenie: PD za ukończenie misji (pokazuje się w oknie „Misja ukończona”; na trudnym nic). mnoznikPD mnoży PD z wrogów.
+- Kampania Krasnoludów: Harlan ma ok. 3 poziom po Rozdziale 1, 9 po 4, 13 po 6, 16 po 8, 18 po 10 i 20 po Rozdziale 11.
+- Herb kampanii: herb: 'gwiazda' | 'lew' | 'mlot'. Tło ekranu kampanii: tlo (Krasnoludy: assets/ekrany/kampania-krasnoludow.jpg).

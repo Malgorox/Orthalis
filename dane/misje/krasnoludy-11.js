@@ -96,8 +96,10 @@ MISJA('krasnoludy-11', {
   bezTowarzysza: true,
   zapiszChampiona: true,   // zwycięzca zostaje Championem — gra nim Rozdział 12 (pole championem)
   skalujDoBohatera: true,
-  poziom: 17,
-  mnoznikPD: 1,
+  poziom: 18,
+  poziomStatow: 17,   // wrogowie i bossowie są ustawieni pod ten poziom; gdy bohater ma wyższy, rosną razem z nim (skalujDoBohatera)
+  pdZaUkonczenie: 13550,   // PD za ukończenie misji (Harlan ma mieć 20 poziom pod koniec Rozdziału 11)
+  mnoznikPD: 3,
   muzyka: 'assets/muzyka/Krasnoludy_11.mp3',
   muzykaBoss: '',
 

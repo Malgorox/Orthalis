@@ -111,7 +111,7 @@ const TYP_WROGA = { wrecz: { strike: .25, rec: .55 }, dystans: { strike: .25, re
 function defWroga(id) {
   let d = WROGOWIE[id]; if (!d) { console.warn('Brak wroga w dane/wrogowie.js:', id); return null; }
   if (M && M.trudny) { const K = TRUDNY_WROG, L = lukTrudny(); d = Object.assign({}, d, { zdrowie: Math.round((d.zdrowie || 100) * K.zdrowie * L.h), obrazenia: Math.round((d.obrazenia || 10) * K.obrazenia * L.d), odnowienie: +((d.odnowienie || 1) * K.odnowienie).toFixed(2), doswiadczenie: 0 }, d.trudny || {}); }
-  else if (M && M.skalujDoBohatera && window.ROZWOJ_API) { const g = Math.max(0, ROZWOJ_API.poziom(M.bohater || 'redan').poziom - (M.poziom || 1)); if (g) d = Object.assign({}, d, { zdrowie: Math.round((d.zdrowie || 100) * (1 + TRUDNY_ZA_POZIOM.zdrowie * g)), obrazenia: Math.round((d.obrazenia || 10) * (1 + TRUDNY_ZA_POZIOM.obrazenia * g)) }); }
+  else if (M && M.skalujDoBohatera && window.ROZWOJ_API) { const g = Math.max(0, ROZWOJ_API.poziom(M.bohater || 'redan').poziom - (M.poziomStatow || M.poziom || 1)); if (g) d = Object.assign({}, d, { zdrowie: Math.round((d.zdrowie || 100) * (1 + TRUDNY_ZA_POZIOM.zdrowie * g)), obrazenia: Math.round((d.obrazenia || 10) * (1 + TRUDNY_ZA_POZIOM.obrazenia * g)) }); }
   const t = TYP_WROGA[d.typ] || TYP_WROGA.wrecz, sk = d.skala || .29, kl = POSTACIE[d.postac] && POSTACIE[d.postac].klatki;
   return Object.assign({ id, n: d.nazwa, hp: d.zdrowie, dmg: d.obrazenia, spd: d.szybkosc, range: d.zasieg, wind: d.zamach, cd: d.odnowienie, keep: d.dystans || 320, pspd: d.predkoscPocisku || 560, w: t.wolf ? 70 : t.heavy ? 64 : 44, h: t.wolf ? (kl ? 66 : 42) : wzrost(d.postac, sk, .97), rig: d.postac, sc: sk, col: d.kolor || '#8a8692', snd: d.dzwieki || {}, xp: d.doswiadczenie != null ? d.doswiadczenie : Math.round((d.zdrowie || 100) / 10), klatki: !!(POSTACIE[d.postac] && POSTACIE[d.postac].klatki), wycie: d.szansaWycia || 0, szer: d.szerokosc || 1, przyzywa: d.przyzywa || null, lob: d.pocisk === 'bomba', R: d.promienWybuchu || 75, wrecz: d.wrecz || null, spec: d.specjalne || {} }, t, d.ciezki ? { heavy: 1 } : {}, d.wysokoscCiala ? { h: d.wysokoscCiala, w: d.szerokoscCiala || 40 } : {});
 }
@@ -177,10 +177,16 @@ const TRUDNY_BOSS = { zdrowie: 1.4, obrazenia: 1.25, odnowienie: .75, przerwa: .
 const TRUDNY_WROG = { zdrowie: 1.5, obrazenia: 1.35, odnowienie: .75, kontraPo: [3, 4] };
 // trudny jest dla bohatera z maksymalnym poziomem, więc wcześniejsze misje dociągamy do niego: za każdy poziom różnicy
 // między maksem a zalecanym poziomem misji wrogowie mają +8% zdrowia, bossowie +16% zdrowia, a wszyscy +4,5% obrażeń
-const TRUDNY_ZA_POZIOM = { zdrowie: .08, obrazenia: .045, zdrowieBossa: .16 };
-function lukTrudny() { const mx = (typeof ROZWOJ !== 'undefined' && ROZWOJ.maxPoziom) || 20; const g = Math.max(0, mx - ((M && M.poziom) || 1)); return { h: 1 + TRUDNY_ZA_POZIOM.zdrowie * g, hb: 1 + TRUDNY_ZA_POZIOM.zdrowieBossa * g, d: 1 + TRUDNY_ZA_POZIOM.obrazenia * g }; }
+const TRUDNY_ZA_POZIOM = { zdrowie: .08, obrazenia: .045, zdrowieBossa: .16, zdrowieBossaNorm: .1 };
+function lukTrudny() { const mx = (typeof ROZWOJ !== 'undefined' && ROZWOJ.maxPoziom) || 20; const g = Math.max(0, mx - ((M && (M.poziomStatow || M.poziom)) || 1)); return { h: 1 + TRUDNY_ZA_POZIOM.zdrowie * g, hb: 1 + TRUDNY_ZA_POZIOM.zdrowieBossa * g, d: 1 + TRUDNY_ZA_POZIOM.obrazenia * g }; }
 const _bossT = {};
-function bossDef(id) { const B = BOSSOWIE[id]; if (!B || !(M && M.trudny)) return B; if (_bossT[id]) return _bossT[id];
+// skalujDoBohatera: boss rośnie razem z bohaterem, gdy ten ma wyższy poziom niż poziomStatow misji (albo poziom) — +10% zdrowia i +4,5% obrażeń za poziom
+const _bossS = {};
+function bossSkal(id, B) { if (!(M && M.skalujDoBohatera && window.ROZWOJ_API)) return B; const g = Math.max(0, ROZWOJ_API.poziom(M.bohater || 'redan').poziom - (M.poziomStatow || M.poziom || 1)); if (!g) return B;
+  const k = id + ':' + g; if (_bossS[k]) return _bossS[k]; const ataki = {}, mn = 1 + TRUDNY_ZA_POZIOM.obrazenia * g;
+  for (const [n, a] of Object.entries(B.ataki || {})) { const q = Object.assign({}, a); for (const x of Object.keys(q)) if (/^obrazenia/.test(x) && typeof q[x] === 'number') q[x] = Math.round(q[x] * mn); ataki[n] = q; }
+  return _bossS[k] = Object.assign({}, B, { zdrowie: Math.round(B.zdrowie * (1 + (TRUDNY_ZA_POZIOM.zdrowieBossaNorm || .1) * g)), ataki }); }
+function bossDef(id) { const B = BOSSOWIE[id]; if (!B) return B; if (!(M && M.trudny)) return bossSkal(id, B); if (_bossT[id]) return _bossT[id];
   const T = B.trudny || {}, K = TRUDNY_BOSS, L = lukTrudny(), ataki = {};
   for (const [n, a] of Object.entries(B.ataki || {})) { const q = Object.assign({}, a); for (const k of Object.keys(q)) if (/^obrazenia/.test(k) && typeof q[k] === 'number') q[k] = Math.round(q[k] * K.obrazenia * L.d);
     if (typeof q.odnowienie === 'number') q.odnowienie = +(q.odnowienie * K.odnowienie).toFixed(2); ataki[n] = Object.assign(q, (T.ataki || {})[n] || {}); }
@@ -188,7 +194,7 @@ function bossDef(id) { const B = BOSSOWIE[id]; if (!B || !(M && M.trudny)) retur
   const fazy = (B.fazy || []).map((F, i) => { const t = (T.fazy || {})[i + 1]; if (!t) return F; const q = Object.assign({}, F, t); if (t.dodaj) q.ataki = (F.ataki || []).concat(t.dodaj); delete q.dodaj; return q; });
   const inne = Object.assign({}, T); ['mechanika', 'ataki', 'fazy', 'zdrowie', 'przerwa'].forEach(k => delete inne[k]);
   return _bossT[id] = Object.assign({}, B, inne, { zdrowie: T.zdrowie || Math.round(B.zdrowie * K.zdrowie * L.hb), przerwa: T.przerwa || +((B.przerwa || .75) * K.przerwa).toFixed(2), ataki, fazy }); }
-function resetTrudny() { for (const k in _bossT) delete _bossT[k]; }
+function resetTrudny() { for (const k in _bossT) delete _bossT[k]; for (const k in _bossS) delete _bossS[k]; }
 const BOSS = () => bossDef((BIEZ && BIEZ.bid) || M.boss.id);
 function dlaBossow(fn) { const pb = BIEZ; for (const b of (G.bossy || (G.boss ? [G.boss] : []))) { BIEZ = b; fn(b); } BIEZ = pb; }
 function zBossem(b, fn) { const pb = BIEZ; BIEZ = b && b.isBoss ? b : pb; try { return fn(); } finally { BIEZ = pb; } }
@@ -3344,13 +3350,17 @@ function petla(now) {
 
 /* ---------- panele (pauza / śmierć / wygrana) ---------- */
 const panel = document.getElementById('graPanel');
-function pokazPanel(typ) {
+// pdZaUkonczenie w misji: PD za ukończenie (raz na wygraną, bez mnożnika; na trudnym nic); dostaje je też pdTez
+function bonusPD() { if (!M.pdZaUkonczenie || M.trudny || !window.ROZWOJ_API || G._bonusPD) return ''; G._bonusPD = 1;
+  if (M.pdTez && M.pdTez !== M.bohater) ROZWOJ_API.dodajPD(M.pdTez, M.pdZaUkonczenie, M.poziom || 1); const w = ROZWOJ_API.dodajPD(M.bohater || 'redan', M.pdZaUkonczenie, M.poziom || 1);
+  return w.dodane ? ' · +' + w.dodane + ' PD za ukończenie' + (w.awans ? ' · Poziom ' + w.poziom + '!' : '') : ''; }
+function pokazPanel(typ) { const bonus = typ === 'wygrana' ? bonusPD() : '';
   const P = { pauza: ['Pauza', '', [['Wznów', wznow], ['Opcje', otworzOpcje], ['Od punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     barykada: ['Barykada padła', 'Trolle wdarły się do miasta. Zaczniesz obronę od nowa.', [['Spróbuj jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     uprowadzeni: ['Zostaliście uprowadzeni', 'Hataxi was złapali. Zaczniecie ten etap od nowa.', [['Spróbuj jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     przegrana: ['Przegrana walka', 'Spróbuj jeszcze raz — walka zacznie się od nowa.', [['Walcz jeszcze raz', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
     smierc: ['Poległeś', G.obrPotem ? 'Wrócisz na początek obrony — Generał pozostanie pokonany.' : G.bossStart ? 'Wrócisz na arenę bossa z pełnym zdrowiem.' : G.cp > 0 ? 'Wrócisz na koniec fazy ' + G.cp + '.' : 'Wrócisz na początek misji.', [['Wróć do punktu kontrolnego', odrodz], ['Wyjdź do kampanii', () => zakoncz(false)]]],
-    wygrana: ['Misja ukończona', M.nazwa + ' · Pokonani wrogowie: ' + G.zabici + ' · Czas: ' + Math.floor(G.t / 60) + ':' + String(Math.floor(G.t % 60)).padStart(2, '0') + ' · Śmierci: ' + G.smierci, (window.MA_NASTEPNA && window.MA_NASTEPNA(M.id) ? [['Kontynuuj', () => zakoncz(true, true)], ['Wróć do kampanii', () => zakoncz(true)]] : [['Wróć do kampanii', () => zakoncz(true)]])] }[typ];
+    wygrana: ['Misja ukończona', M.nazwa + ' · Pokonani wrogowie: ' + G.zabici + ' · Czas: ' + Math.floor(G.t / 60) + ':' + String(Math.floor(G.t % 60)).padStart(2, '0') + ' · Śmierci: ' + G.smierci + bonus, (window.MA_NASTEPNA && window.MA_NASTEPNA(M.id) ? [['Kontynuuj', () => zakoncz(true, true)], ['Wróć do kampanii', () => zakoncz(true)]] : [['Wróć do kampanii', () => zakoncz(true)]])] }[typ];
   panel.innerHTML = `<div class="ramka okno"><h2></h2><p class="maly"></p><div class="graPrzyciski"></div></div>`;
   panel.querySelector('h2').textContent = P[0]; panel.querySelector('p').textContent = P[1];
   P[2].forEach(([t, fn], i) => { const b = document.createElement('button'); b.className = 'przycisk' + (i ? ' ciemny' : ''); b.textContent = t; b.onclick = fn; panel.querySelector('.graPrzyciski').appendChild(b); });

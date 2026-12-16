@@ -20,7 +20,8 @@ MISJA('krasnoludy-12', {
   championZ: 'Rozdział 11',
   bezTowarzysza: true,
   skalujDoBohatera: true,
-  poziom: 18,
+  poziom: 20,
+  poziomStatow: 18,   // wrogowie i bossowie są ustawieni pod ten poziom; gdy bohater ma wyższy, rosną razem z nim (skalujDoBohatera)
   mnoznikPD: 1,
   muzyka: 'assets/muzyka/Krasnoludy_11.mp3',
   muzykaBoss: '',

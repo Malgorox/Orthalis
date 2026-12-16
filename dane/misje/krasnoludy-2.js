@@ -24,7 +24,9 @@ MISJA('krasnoludy-2', {
   grywalni: ['harlan'],
   towarzysze: ['nadina'],
   towarzyszPoziomGracza: true,
-  poziom: 4,
+  poziom: 3,
+  poziomStatow: 4,   // wrogowie i bossowie są ustawieni pod ten poziom; gdy bohater ma wyższy, rosną razem z nim (skalujDoBohatera)
+  skalujDoBohatera: true,
   mnoznikPD: 1,
   kulaPrzewodnia: true,
   muzyka: 'assets/muzyka/Krasnoludy_2.mp3',

@@ -21,7 +21,9 @@ MISJA('krasnoludy-7', {
   skalujDoBohatera: true,
   pdTez: 'harlan',
   poziom: 13,
-  mnoznikPD: 1,
+  poziomStatow: 13,   // wrogowie i bossowie są ustawieni pod ten poziom; gdy bohater ma wyższy, rosną razem z nim (skalujDoBohatera)
+  pdZaUkonczenie: 1050,   // PD za ukończenie misji (Harlan ma mieć 20 poziom pod koniec Rozdziału 11)
+  mnoznikPD: 1.5,
   muzyka: 'assets/muzyka/Krasnoludy_7.mp3',
   muzykaBoss: 'assets/muzyka/Krasnoludy_7.mp3',
   tlo: { obraz: 'assets/tla/oreza-plac.jpg', kolorDrogi: '#9aa2aa', kolorTrawy: '#7d868e' },

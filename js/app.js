@@ -247,7 +247,8 @@ $('#btnWyloguj').onclick = () => { USER = null; try { sessionStorage.removeItem(
 /* ---------- kampania ---------- */
 const HERB = {
   gwiazda: '<svg class="herb" viewBox="0 0 40 40"><path d="M20 3l4 12h12l-10 7 4 13-10-8-10 8 4-13L4 15h12z" fill="#d8b04a" stroke="#2a1806" stroke-width="2"/></svg>',
-  lew: '<svg class="herb" viewBox="0 0 40 40"><path d="M6 4h28v14c0 10-7 16-14 19C13 34 6 28 6 18z" fill="#2f4fa8" stroke="#cfd6dc" stroke-width="2.5"/><path d="M14 26c2-6 4-10 9-12-1 3 0 5 3 6-3 0-4 2-5 5 2-1 4 0 5 2-4-1-8 0-12-1z" fill="#e3b43a"/></svg>'
+  lew: '<svg class="herb" viewBox="0 0 40 40"><path d="M6 4h28v14c0 10-7 16-14 19C13 34 6 28 6 18z" fill="#2f4fa8" stroke="#cfd6dc" stroke-width="2.5"/><path d="M14 26c2-6 4-10 9-12-1 3 0 5 3 6-3 0-4 2-5 5 2-1 4 0 5 2-4-1-8 0-12-1z" fill="#e3b43a"/></svg>',
+  mlot: '<svg class="herb" viewBox="0 0 40 40"><path d="M6 4h28v14c0 10-7 16-14 19C13 34 6 28 6 18z" fill="#8a3b1c" stroke="#c9a46a" stroke-width="2.5"/><g transform="rotate(-35 20 20)"><rect x="18.6" y="11" width="2.8" height="20" rx="1" fill="#6b4a2a" stroke="#2a1806" stroke-width=".8"/><rect x="12" y="7.5" width="16" height="7" rx="1.2" fill="#d8b04a" stroke="#2a1806" stroke-width="1.2"/><rect x="18" y="30" width="4" height="3" rx="1" fill="#d8b04a"/></g></svg>'
 };
 const herb = h => HERB[h] || (h && h.includes('/') ? `<img class="herb" src="${esc(h)}" alt="">` : HERB.gwiazda);
 const postep = () => (USER && DB.konta[USER].postep) || {};
