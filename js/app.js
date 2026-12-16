@@ -293,10 +293,8 @@ function rysujOpis() {
   $('#btnStart').onclick = () => { $('#misjaZnacznik').textContent = k.nazwa.toUpperCase(); $('#misjaTytul').textContent = m.nazwa || wpis.nazwa; $('#misjaTekst').textContent = m.opis || ''; sterOtwarte = false; rysujTowarzyszy(m); $('#misjaTekst').insertAdjacentHTML('beforeend', '<span class="misjaPoziom"></span>'); odswiezBriefing(m); pokaz('ekMisja'); };
 }
 
-/* ---------- wersja gry w prawym dolnym rogu ----------
-   Bierze się sama z dopisku ?v=RRRRMMDDx w index.html (np. 20261216f = 16.12.2026 f). */
-{ const s = document.querySelector('script[src*="js/app.js"]'), m = /v=(\d{4})(\d\d)(\d\d)(\w*)/.exec(s ? s.getAttribute('src') : '');
-  if (m) { const d = document.createElement('div'); d.id = 'wersjaGry'; d.textContent = `wersja ${m[3]}.${m[2]}.${m[1]}${m[4] ? ' ' + m[4] : ''}`; document.body.appendChild(d); } }
+/* ---------- wersja gry w prawym dolnym rogu (numer i nazwa z dane/ustawienia.js) ---------- */
+{ const W = typeof WERSJA_GRY !== 'undefined' && WERSJA_GRY; if (W) { const d = document.createElement('div'); d.id = 'wersjaGry'; d.textContent = 'wersja ' + W.numer + (W.nazwa ? ' · ' + W.nazwa : ''); document.body.appendChild(d); } }
 /* ---------- sterowanie i opcje ---------- */
 const AKCJE = H => [['left', 'Ruch w lewo'], ['right', 'Ruch w prawo'], ['jump', 'Skok'], ['down', 'Zeskok z platformy'],
   ...['Q', 'W', 'E', 'R', 'Shift'].filter(k => H.umiejetnosci && H.umiejetnosci[k]).map(k => [k, H.umiejetnosci[k].nazwa]), ['pauza', 'Pauza'], ['pomin', 'Pomiń rozmowę'], ['talenty', 'Talenty (w misji)']];

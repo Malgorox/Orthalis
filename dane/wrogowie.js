@@ -22,7 +22,7 @@
 const WROGOWIE = {};
 
 WROGOWIE.bandit = {
-  nazwa: 'Bandyta', typ: 'wrecz', postac: 'czerwony_bandyta', skala: 0.72, szerokosc: 0.82,
+  nazwa: 'Bandyta', typ: 'wrecz', postac: 'czerwony_bandyta', skala: 0.74, szerokosc: 1,
   doswiadczenie: 10, zdrowie: 100, obrazenia: 13, szybkosc: 100, zasieg: 85, zamach: 0.45, odnowienie: 1.2,
   dzwieki: { atak: 'assets/dzwieki/wrogowie/miecz-zamach.ogg',
              trafiony: ['assets/dzwieki/wrogowie/trafiony-1.ogg', 'assets/dzwieki/wrogowie/trafiony-2.ogg', 'assets/dzwieki/wrogowie/trafiony-3.ogg'],
@@ -30,7 +30,7 @@ WROGOWIE.bandit = {
 };
 
 WROGOWIE.nozownik = {
-  nazwa: 'Nożownik', typ: 'dystans', postac: 'nozownik_klatki', skala: 0.76, szerokosc: 0.82,
+  nazwa: 'Nożownik', typ: 'dystans', postac: 'nozownik_klatki', skala: 0.74, szerokosc: 1,
   doswiadczenie: 12, zdrowie: 100, obrazenia: 14, szybkosc: 150, zasieg: 560, zamach: 0.55, odnowienie: 2,
   dystans: 320, predkoscPocisku: 800,
   dzwieki: { atak: 'assets/dzwieki/wrogowie/noz-rzut.ogg',
@@ -39,7 +39,7 @@ WROGOWIE.nozownik = {
 };
 
 WROGOWIE.zbir = {
-  nazwa: 'Zbir', typ: 'ciezki', postac: 'zbir_klatki', skala: 1.0, szerokosc: 0.82,
+  nazwa: 'Zbir', typ: 'ciezki', postac: 'zbir_klatki', skala: 1.0, szerokosc: 1,
   doswiadczenie: 25, zdrowie: 200, obrazenia: 25, szybkosc: 60, zasieg: 115, zamach: 0.85, odnowienie: 2.1,
   dzwieki: { atak: 'assets/dzwieki/wrogowie/zbir-zamach.ogg',
              trafiony: 'assets/dzwieki/wrogowie/zbir-trafiony.ogg',
@@ -66,7 +66,7 @@ WROGOWIE.alfa = {
 
 // Prochownik — sługus Balkara. Z daleka rzuca garnki z prochem, z bliska tnie toporkiem.
 WROGOWIE.prochownik = {
-  nazwa: 'Prochownik', typ: 'dystans', postac: 'prochownik', skala: 0.56, szerokosc: 0.82,
+  nazwa: 'Prochownik', typ: 'dystans', postac: 'prochownik', skala: 0.56, szerokosc: 1,
   doswiadczenie: 18, zdrowie: 110, obrazenia: 20, szybkosc: 130, zasieg: 520, zamach: 0.6, odnowienie: 2.3,
   dystans: 300, pocisk: 'bomba', promienWybuchu: 75,
   wrecz: { zasieg: 85, obrazenia: 14 },

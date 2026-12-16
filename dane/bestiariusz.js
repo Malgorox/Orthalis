@@ -16,11 +16,11 @@ const BESTIARIUSZ = [
     opis: 'Kiedyś był zwykłym mieszkańcem jednej z niewielkich ludzkich wiosek. Pracował przy koniach i pomagał przewozić towary między osadami. Wszystko zmieniło się po wojnie, która spustoszyła okoliczne ziemie. Gospodarstwo jego rodziny zostało zniszczone, pracy zabrakło, a dawni żołnierze zaczęli rabować tych, których wcześniej mieli chronić.' },
 
   { id: 'nozownik', nazwa: 'Nożownik', ranga: 'Bandyta', trudnosc: 2,
-    ikona: 'assets/bestiariusz/ikony/nozownik.png', obraz: '',
+    ikona: 'assets/bestiariusz/ikony/nozownik.png', obraz: 'assets/bestiariusz/nozownik.png',
     opis: 'Nie każdy bandyta nadaje się do otwartej walki. Nożownicy wolą działać szybko i z zaskoczenia, wykorzystując leśne ścieżki oraz gęste zarośla. Wielu z nich to dawni złodzieje i dezerterzy, którzy znaleźli schronienie pod czerwonym sztandarem Garrosa. W zamian za lojalność otrzymali miejsce w jego bandzie, a ich zadaniem jest pilnowanie szlaków i pozbywanie się tych, którzy stawiają opór. Podróżni opowiadają, że najgorsze w spotkaniu z Nożownikiem jest to, że często zauważasz go dopiero wtedy, gdy jest już za blisko.'},
 
   { id: 'zbir', nazwa: 'Zbir', ranga: 'Bandyta', trudnosc: 3,
-    ikona: 'assets/bestiariusz/ikony/zbir.png', obraz: '',
+    ikona: 'assets/bestiariusz/ikony/zbir.png', obraz: 'assets/bestiariusz/zbir.png',
      opis: 'Zbiry to najpotężniejsi spośród zwykłych ludzi Garrosa. Silni, zahartowani w bójkach i przyzwyczajeni do zastraszania słabszych, stanowią główną siłę jego bandy. Niektórzy byli niegdyś najemnikami, inni zostali wygnani z miast za brutalne wybryki. Garros zapewnia im łupy i swobodę, a w zamian oczekuje bezwzględnego posłuszeństwa. Na Czerwonej Przełęczy ich widok wystarczy, by większość kupców bez sprzeciwu oddała część towarów. Zbir nie potrzebuje finezji ani sprytu — jego argumentem jest siła.' },
 
   { id: 'wolf', nazwa: 'Wilk górski', ranga: 'Bestia', trudnosc: 2,

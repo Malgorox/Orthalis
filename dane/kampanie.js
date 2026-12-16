@@ -27,7 +27,7 @@ const KAMPANIE = [
   {
     id: 'ludzie',
     nazwa: 'Kampania Ludzi',
-    podtytul: '12 rozdziałów',
+    podtytul: 'O tron Valdoru',
     herb: 'lew',
     tlo: 'assets/ekrany/kampania-ludzi.jpg',
     misje: [
@@ -48,7 +48,7 @@ const KAMPANIE = [
   {
     id: 'krasnoludy',
     nazwa: 'Kampania Krasnoludów',
-    podtytul: 'Śladami Malgoroxa',
+    podtytul: 'Ogień Nerudii',
     herb: 'mlot',
     tlo: 'assets/ekrany/kampania-krasnoludow.jpg',
     misje: [

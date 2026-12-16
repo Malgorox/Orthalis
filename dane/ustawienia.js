@@ -70,7 +70,7 @@ const STEROWANIE = {
 // Lewa strona = imię dokładnie tak, jak w dialogach. Prawa = postać z dane/postacie.js
 // albo ścieżka do obrazka portretu (np. 'assets/portrety/kapitan.png').
 const PORTRETY = {
-  'Redan':   'redan',
+  'Redan':   'assets/portrety/redan.png',
   'Kapitan': 'assets/portrety/lorat.png',
   'Lorat':   'assets/portrety/lorat.png',
   'Mael':    'assets/portrety/mael.png',
@@ -134,8 +134,12 @@ const PORTRETY = {
   'Kapłan Dzieci Ziemi': 'assets/bestiariusz/ikony/kultysta.png',
   'Bestia Redana':  'assets/portrety/bestia_redana.png',
   'Bestia Matroxa': 'assets/portrety/bestia_matroxa.png',
-  'Garros':  'garros',
-  'Bandyta': 'bandyta',
+  'Garros':  'assets/portrety/garros.png',
+  'Bandyta': 'assets/portrety/bandyta.png',
   'Nadu':    'assets/bestiariusz/ikony/nadu.png',
   'Balkar':  'assets/bestiariusz/ikony/balkar.png'
 };
+
+// Wersja gry w prawym dolnym rogu: numer i krótka nazwa tego, co się zmieniło.
+// Claude podnosi numer przy każdej zmianie (0.4.5 -> 0.4.6), a środkową liczbę przy nowym rozdziale (0.5.0).
+const WERSJA_GRY = { numer: '0.4.6', nazwa: 'Nowy Prolog' };

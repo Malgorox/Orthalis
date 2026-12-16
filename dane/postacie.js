@@ -44,29 +44,24 @@ const POSTACIE = {
   nozownik: { jak: 'bandyta', folder: 'assets/postacie/nozownik' },
 
   wilk: {
-    folder: 'assets/postacie/wilk', skalaObrazkow: 0.5, patrzy: 'prawo',
+    folder: 'assets/postacie/wilk2', skalaObrazkow: 0.57, patrzy: 'prawo',   // nowa grafika 16.12.2026 (stara: wilk)
     klatki: {
-      stoi:     'stoi.png',                                   // spoczynek
-      bieg:     ['bieg1.png', 'bieg2.png', 'bieg3.png'],      // ruch
-      szarza:   ['szarza1.png', 'szarza2.png', 'szarza3.png'],// przygotowanie i wybicie do skoku
-      atak:     ['atak1.png', 'atak2.png', 'atak3.png'],      // ugryzienie
-      trafiony: ['trafiony1.png', 'trafiony2.png', 'trafiony3.png'],
-      smierc:   ['smierc1.png', 'smierc2.png', 'smierc3.png']
+      stoi: ['stoi1.png'],
+      bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      szarza: ['czai1.png', 'czai1.png', 'skok1.png'],          // przyczajenie i skok
+      atak: ['stoi1.png', 'skok1.png', 'skok1.png'],            // ugryzienie
+      smierc: ['lezy1.png']
     }
   },
   zbir:     { jak: 'bandyta', folder: 'assets/postacie/zbir' },
 
   // Czerwony bandyta z klatek (arkusz od Gemini). wysokosc = wzrost postaci na obrazku (px)
   czerwony_bandyta: {
-    folder: 'assets/postacie/bandyta-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 152,
+    folder: 'assets/postacie/bandyta2', skalaObrazkow: 0.428, patrzy: 'prawo', wysokosc: 152,   // nowa grafika 16.12.2026 (stara: bandyta-klatki)
     klatki: {
-      stoi:     ['stoi1.png', 'stoi2.png'],
-      chod:     ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
-      zamach:   ['atak1.png'],
-      atak:     ['atak2.png', 'atak3.png'],                   // cięcie
-      powrot:   ['atak3.png'],
-      trafiony: ['trafiony1.png', 'trafiony2.png'],
-      smierc:   ['smierc1.png', 'smierc2.png', 'smierc3.png']
+      stoi: ['stoi1.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'stoi1.png'],
+      smierc: ['lezy1.png']
     }
   },
 
@@ -84,121 +79,89 @@ const POSTACIE = {
 
   // Nożownik z klatek. pocisk = obrazek rzucanego noża
   nozownik_klatki: {
-    folder: 'assets/postacie/nozownik-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 147, pocisk: 'noz.png', 
+    folder: 'assets/postacie/nozownik2', skalaObrazkow: 0.4, patrzy: 'prawo', wysokosc: 147, pocisk: 'noz.png',   // nowa grafika 16.12.2026 (stara: nozownik-klatki)
     klatki: {
-      atak: ['atak1.png', 'atak2.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
-      powrot: ['powrot1.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png', 'trafiony2.png', 'trafiony3.png'],
-      zamach: ['zamach1.png']
+      stoi: ['stoi1.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'stoi1.png'],
+      smierc: ['lezy1.png']
     }
   },
 
   // Zbir z klatek (uderzenie w ziemię w klatkach ataku)
   zbir_klatki: {
-    folder: 'assets/postacie/zbir-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, 
+    folder: 'assets/postacie/zbir2', skalaObrazkow: 0.35, patrzy: 'prawo', wysokosc: 150,   // nowa grafika 16.12.2026 (stara: zbir-klatki)
     klatki: {
-      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
-      powrot: ['powrot1.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png', 'smierc5.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png', 'trafiony2.png', 'trafiony3.png', 'trafiony4.png'],
-      zamach: ['zamach1.png', 'zamach2.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'stoi1.png'],
+      smierc: ['lezy1.png']
     }
   },
 
   // Redan z klatek: ciecie = zamach + 3 ciosy kombo, tarcza, wir, unies/lot/przysiad = skok bojowy
   redan_klatki: {
-    folder: 'assets/postacie/redan-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 181,
+    folder: 'assets/postacie/redan2', skalaObrazkow: 0.48, patrzy: 'prawo', wysokosc: 181,   // nowa grafika 16.12.2026 (stara: redan-klatki)
     klatki: {
-      stoi: ['stoi1.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      skok: ['skok1.png'], lot: ['lot1.png'], przysiad: ['przysiad1.png'], unies: ['unies1.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png', 'ciecie4.png'],   // zamach + 3 ciosy kombo Q
-      tarcza: ['tarcza1.png'], szarza: ['szarza1.png'],
-      wir: ['wir1.png', 'wir2.png'],
+      stoi: ['stoi1.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], chod: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      skok: ['skok1.png'], lot: ['spadanie1.png'], przysiad: ['przysiad1.png'], unies: ['unies1.png'],
+      ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie2.png', 'ciecie3.png'],   // zamach + 3 ciosy kombo Q
+      tarcza: ['tarcza1.png'], szarza: ['szarza1.png'], wir: ['wir1.png'],
       trafiony: ['trafiony1.png'], straz: ['straz1.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png']
+      smierc: ['trafiony1.png', 'kleczy1.png', 'lezy1.png']
     }
   },
 
   // Garros z klatek. pocisk = rzucany tasak
   garros_klatki: {
-    folder: 'assets/postacie/garros-klatki', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 226, pocisk: 'tasak.png',
+    folder: 'assets/postacie/garros2', skalaObrazkow: 0.54, patrzy: 'prawo', wysokosc: 226, pocisk: 'tasak.png',   // nowa grafika 16.12.2026 (stara: garros-klatki)
     klatki: {
-      stoi: ['stoi1.png', 'stoi2.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      rzut: ['rzut1.png', 'rzut2.png', 'rzut3.png'],
-      tornado: ['tornado1.png', 'tornado2.png', 'tornado3.png'],
-      szarza: ['szarza1.png', 'szarza2.png'],
-      ryk: ['ryk1.png'], trafiony: ['trafiony1.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'],
+      rzut: ['rzut1.png', 'rzut2.png', 'rzut2.png'],
+      tornado: ['rzut1.png', 'wir1.png', 'ciecie1.png'],
+      szarza: ['zamach1.png', 'wir1.png'],
+      ryk: ['ryk1.png'], smierc: ['kleczy1.png']
     }
   },
 
   // Wilk alfa (misja 2): szarza = przyczajenie, warknięcie, skok; atak = ugryzienie; wycie = przyzywa wilki
   alfa: {
-    folder: 'assets/postacie/alfa', patrzy: 'prawo', wysokosc: 219,
+    folder: 'assets/postacie/alfa2', skalaObrazkow: 1.1, patrzy: 'prawo', wysokosc: 219,   // nowa grafika 16.12.2026 (stara: alfa)
     klatki: {
-      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
-      bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      szarza: ['szarza1.png', 'szarza2.png', 'szarza3.png'],
-      trafiony: ['trafiony1.png', 'trafiony2.png'],
-      wycie: ['wycie1.png']
+      stoi: ['stoi1.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      szarza: ['stoi1.png', 'stoi1.png', 'skok1.png'], atak: ['stoi1.png', 'skok1.png', 'skok1.png'],
+      wycie: ['wycie1.png'], smierc: ['lezy1.png']
     }
   },
 
   // Nadu, boss misji 2. Nazwy klatek = nazwy ataków z bossowie.js (ciecie = ugryzienie, ogon, szarza, przywolanie)
   nadu: {
-    folder: 'assets/postacie/nadu', patrzy: 'prawo', wysokosc: 216,
+    folder: 'assets/postacie/nadu2', skalaObrazkow: 0.68, patrzy: 'prawo', wysokosc: 216,   // nowa grafika 16.12.2026 (stara: nadu)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      ogon: ['ogon1.png', 'ogon2.png', 'ogon3.png', 'ogon4.png'],
-      przywolanie: ['przywolanie1.png', 'przywolanie2.png'],
-      ryk: ['ryk1.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      szarza: ['szarza1.png', 'szarza2.png'],
-      trafiony: ['trafiony1.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['zamach1.png', 'gryzie1.png', 'gryzie1.png'], ogon: ['stoi1.png', 'stoi1.png', 'ogon1.png', 'ogon1.png'],
+      szarza: ['stoi1.png', 'szarza1.png'], uderzenie: ['ryk1.png', 'ryk1.png', 'lapy1.png', 'lapy1.png'],
+      przywolanie: ['zamach1.png', 'ryk1.png'], ryk: ['ryk1.png'], smierc: ['lezy1.png']
     }
   },
 
   // Balkar, boss misji 3. szarza = ciągnie młot (ciecie3) i biegnie (chod3)
   balkar: {
-    folder: 'assets/postacie/balkar', patrzy: 'prawo', wysokosc: 182, pocisk: 'bomba1.png',
+    folder: 'assets/postacie/balkar2', skalaObrazkow: 0.37, patrzy: 'prawo', wysokosc: 182, pocisk: 'bomba1.png', skalaPocisku: 0.5,   // nowa grafika 16.12.2026 (stara: balkar)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      podpalenie: ['podpalenie1.png', 'podpalenie2.png'],
-      ryk: ['ryk1.png'],
-      rzut: ['rzut1.png', 'rzut2.png', 'rzut3.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png'],
-      uderzenie: ['uderzenie1.png', 'uderzenie2.png', 'uderzenie3.png', 'uderzenie4.png'],
-      szarza: ['ciecie3.png', 'chod3.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['zamach1.png', 'mlot1.png', 'mlot1.png'], uderzenie: ['zamach1.png', 'zamach1.png', 'mlot1.png', 'mlot1.png'],
+      rzut: ['rzut1.png', 'rzut1.png', 'rzut2.png'], podpalenie: ['podpala1.png'], szarza: ['stoi1.png', 'chod1.png'],
+      ryk: ['zamach1.png'], smierc: ['kleczy1.png', 'kleczy1.png', 'lezy1.png']
     }
   },
 
   // Prochownik: wręcz = zamach/atak/powrot (toporek), rzut = garnek z prochem
   prochownik: {
-    folder: 'assets/postacie/prochownik', patrzy: 'prawo', wysokosc: 225, pocisk: 'garnek1.png',
+    folder: 'assets/postacie/prochownik2', skalaObrazkow: 0.42, patrzy: 'prawo', wysokosc: 225, pocisk: 'garnek1.png', skalaPocisku: 0.5,   // nowa grafika 16.12.2026 (stara: prochownik)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      rzut: ['rzut1.png', 'rzut2.png', 'rzut3.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png'],
-      zamach: ['atak1.png'],
-      atak: ['atak2.png'],
-      powrot: ['atak3.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      rzut: ['rzut1.png', 'rzut1.png', 'rzut2.png'],
+      zamach: ['stoi1.png'], atak: ['rzut2.png'], powrot: ['rzut2.png', 'stoi1.png'], smierc: ['lezy1.png']
     }
   },
 
@@ -216,17 +179,12 @@ const POSTACIE = {
 
   // Kapitan Lorat (NPC w scenach i sojusznik w obronie). skala = wielkość w grze
   lorat: {
-    folder: 'assets/postacie/lorat', patrzy: 'prawo', wysokosc: 243, skala: 0.545,
+    folder: 'assets/postacie/lorat2', skalaObrazkow: 0.59, patrzy: 'prawo', wysokosc: 243, skala: 0.545,   // nowa grafika 16.12.2026 (stara: lorat)
     klatki: {
-      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
-      blok: ['blok1.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      okrzyk: ['okrzyk1.png', 'okrzyk2.png'],
-      pchniecie: ['pchniecie1.png', 'pchniecie2.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      tarcza: ['tarcza1.png', 'tarcza2.png'],
-      trafiony: ['trafiony1.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      atak: ['zamach1.png', 'atak1.png', 'atak1.png'], pchniecie: ['zamach1.png', 'pchniecie1.png'],
+      tarcza: ['stoi1.png', 'tarcza1.png'], blok: ['tarcza1.png'], okrzyk: ['okrzyk1.png'], trafiony: ['atak1.png'],
+      smierc: ['kleczy1.png', 'kleczy1.png', 'lezy1.png']
     }
   },
 
