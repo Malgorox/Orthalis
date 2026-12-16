@@ -5,7 +5,7 @@
 //
 //  dostepna: false        -> misja na szaro z napisem "Wkrótce"
 //  wymaga: 'prolog-1'     -> misja odblokuje się dopiero po ukończeniu tamtej
-//  herb: 'gwiazda' | 'lew' | 'mlot' | ścieżka do obrazka (np. 'assets/herby/orkowie.png')
+//  herb: 'gwiazda' | 'lew' | 'mlot' | 'maska' | ścieżka do obrazka (np. 'assets/herby/orkowie.png')
 //  tlo: obrazek tła ekranu kampanii, gdy ta kampania jest wybrana (bez pola = tło domyślne)
 // ============================================================
 
@@ -64,6 +64,17 @@ const KAMPANIE = [
       { id: 'krasnoludy-10', nazwa: 'Rozdział 10: Kopuła voodoo', dostepna: true, wymaga: 'krasnoludy-9' },
       { id: 'krasnoludy-11', nazwa: 'Rozdział 11: Turniej Trzech Koron', dostepna: true, wymaga: 'krasnoludy-10' },
       { id: 'krasnoludy-12', nazwa: 'Rozdział 12: Ostatnia próba', dostepna: true, wymaga: 'krasnoludy-11' }
+    ]
+  },
+  {
+    id: 'trolle',
+    nazwa: 'Kampania Trolli',
+    podtytul: 'Imperium Hataxi',
+    herb: 'maska',
+    tlo: 'assets/ekrany/kampania-trolli.jpg',
+    misje: [
+      { id: 'trolle-1', nazwa: 'Rozdział 1: Wędrówka duszy', dostepna: true, wymaga: 'krasnoludy-12' },
+      { id: 'trolle-2', nazwa: 'Rozdział 2', dostepna: false }
     ]
   }
   // Nowa kampania (np. Orków): skopiuj cały blok { id: 'ludzie', ... } i zmień nazwy.

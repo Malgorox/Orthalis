@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261216c">
+<link rel="stylesheet" href="css/style.css?v=20261216f">
 </head>
 <body>
 <div id="scena">
@@ -77,6 +77,7 @@
       <h2>Opcje</h2>
       <div class="opcja"><label for="opMuzyka">Głośność muzyki</label><span class="suwak"><input id="opMuzyka" type="range" min="0" max="100" step="5"><output id="opMuzykaW"></output></span></div>
       <div class="opcja"><label for="opEfekty">Głośność efektów</label><span class="suwak"><input id="opEfekty" type="range" min="0" max="100" step="5"><output id="opEfektyW"></output></span></div>
+      <div class="opcja"><span>Głosy i okrzyki <small style="opacity:.6">(ryki bossów, jęki)</small></span><button class="przycisk ciemny maly" id="opOkrzyki"></button></div>
       <div class="opcja"><span>Pełny ekran <small style="opacity:.6">(klawisz F)</small></span><button class="przycisk ciemny maly" id="opPelny"></button></div>
       <div class="opcja"><span>Trzęsienie ekranu</span><button class="przycisk ciemny maly" id="opWstrzas"></button></div>
       <div class="opcja"><span>Liczby obrażeń</span><button class="przycisk ciemny maly" id="opLiczby"></button></div>
@@ -145,16 +146,16 @@ window.SPRAWDZ = function (plik, ok) {
   d.style.display = 'block';
 };
 </script>
-<script src="dane/ustawienia.js?v=20261216c"></script><script>SPRAWDZ('dane/ustawienia.js', typeof EKRANY !== 'undefined')</script>
-<script src="dane/postacie.js?v=20261216c"></script><script>SPRAWDZ('dane/postacie.js', typeof POSTACIE !== 'undefined')</script>
-<script src="dane/bohaterowie.js?v=20261216c"></script><script>SPRAWDZ('dane/bohaterowie.js', typeof BOHATEROWIE !== 'undefined')</script>
-<script src="dane/wrogowie.js?v=20261216c"></script><script>SPRAWDZ('dane/wrogowie.js', typeof WROGOWIE !== 'undefined')</script>
-<script src="dane/bossowie.js?v=20261216c"></script><script>SPRAWDZ('dane/bossowie.js', typeof BOSSOWIE !== 'undefined')</script>
-<script src="dane/kampanie.js?v=20261216c"></script><script>SPRAWDZ('dane/kampanie.js', typeof KAMPANIE !== 'undefined')</script>
-<script src="dane/bestiariusz.js?v=20261216c"></script><script>SPRAWDZ('dane/bestiariusz.js', typeof BESTIARIUSZ !== 'undefined')</script>
-<script src="dane/kronika.js?v=20261216c"></script><script>SPRAWDZ('dane/kronika.js', typeof KRONIKA !== 'undefined')</script>
-<script src="dane/rozwoj.js?v=20261216c"></script><script>SPRAWDZ('dane/rozwoj.js', typeof ROZWOJ !== 'undefined' && typeof TALENTY !== 'undefined')</script>
-<script src="js/app.js?v=20261216c"></script>
-<script src="js/gra.js?v=20261216c"></script>
+<script src="dane/ustawienia.js?v=20261216f"></script><script>SPRAWDZ('dane/ustawienia.js', typeof EKRANY !== 'undefined')</script>
+<script src="dane/postacie.js?v=20261216f"></script><script>SPRAWDZ('dane/postacie.js', typeof POSTACIE !== 'undefined')</script>
+<script src="dane/bohaterowie.js?v=20261216f"></script><script>SPRAWDZ('dane/bohaterowie.js', typeof BOHATEROWIE !== 'undefined')</script>
+<script src="dane/wrogowie.js?v=20261216f"></script><script>SPRAWDZ('dane/wrogowie.js', typeof WROGOWIE !== 'undefined')</script>
+<script src="dane/bossowie.js?v=20261216f"></script><script>SPRAWDZ('dane/bossowie.js', typeof BOSSOWIE !== 'undefined')</script>
+<script src="dane/kampanie.js?v=20261216f"></script><script>SPRAWDZ('dane/kampanie.js', typeof KAMPANIE !== 'undefined')</script>
+<script src="dane/bestiariusz.js?v=20261216f"></script><script>SPRAWDZ('dane/bestiariusz.js', typeof BESTIARIUSZ !== 'undefined')</script>
+<script src="dane/kronika.js?v=20261216f"></script><script>SPRAWDZ('dane/kronika.js', typeof KRONIKA !== 'undefined')</script>
+<script src="dane/rozwoj.js?v=20261216f"></script><script>SPRAWDZ('dane/rozwoj.js', typeof ROZWOJ !== 'undefined' && typeof TALENTY !== 'undefined')</script>
+<script src="js/app.js?v=20261216f"></script>
+<script src="js/gra.js?v=20261216f"></script>
 </body>
 </html>

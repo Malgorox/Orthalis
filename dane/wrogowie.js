@@ -589,3 +589,33 @@ WROGOWIE.trup_krasnoluda = {
   specjalne: { trup: { wstaje: 4, razy: 2, zdrowie: 0.5 } },
   dzwieki: { atak: 'assets/dzwieki/balkar/mlot.ogg', trafiony: 'assets/dzwieki/garros/trafiony-2.ogg', smierc: 'assets/dzwieki/garros/smierc.ogg' }
 };
+
+// ===== Kampania Trolli, Rozdział 1: wymiar duchów (specjalne: dusza, przodek, cien, waz; duchS = sam wlatuje na arenę) — PORADNIK, sekcja 51 =====
+// Zagubiona dusza — uczeń, któremu próba się nie udała. Rzuca się na bohatera, czepia się go, spowalnia i wysysa Dusze. Strząsa ją Wędrówka duszy.
+WROGOWIE.zagubiona_dusza = {
+  nazwa: 'Zagubiona dusza', typ: 'wrecz', postac: 'zagubiona_dusza', skala: 1,
+  doswiadczenie: 13, zdrowie: 72, obrazenia: 7, szybkosc: 82, zasieg: 60, zamach: 0.4, odnowienie: 2.4,
+  specjalne: { duchS: 1, dusza: { zasieg: 190, zamach: 0.55, predkosc: 430, trzyma: 5 } },
+  dzwieki: { krzyk: 'assets/dzwieki/umezar/mgla.ogg', trafiony: 'assets/dzwieki/darkas/q-trafienie.ogg', smierc: 'assets/dzwieki/darkas/dusza.ogg' }
+};
+// Gniewny przodek — krąży wysoko, potem krzyczy w zaznaczony krąg na ziemi. Po krzyku opada zmęczony i wtedy najłatwiej go bić.
+WROGOWIE.gniewny_przodek = {
+  nazwa: 'Gniewny przodek', typ: 'wrecz', postac: 'hataxi_duch', skala: 1,
+  doswiadczenie: 16, zdrowie: 105, obrazenia: 15, szybkosc: 120, zasieg: 60, zamach: 0.4, odnowienie: 2.2,
+  specjalne: { duchS: 1, przodek: { zamach: 0.9, promien: 125, zmeczony: 1.8 } },
+  dzwieki: { krzyk: 'assets/dzwieki/umezar/krzyk.ogg', trafiony: 'assets/dzwieki/darkas/q-trafienie.ogg', smierc: 'assets/dzwieki/wrogowie/smierc.ogg' }
+};
+// Cień Darkasa — powtarza ruchy i ciosy gracza z opóźnieniem. Nie stój tam, gdzie przed chwilą biłeś.
+WROGOWIE.cien_darkasa = {
+  nazwa: 'Cień Darkasa', typ: 'wrecz', postac: 'cien_darkasa', skala: 1,
+  doswiadczenie: 20, zdrowie: 140, obrazenia: 10, szybkosc: 240, zasieg: 125, zamach: 0.45, odnowienie: 2.2,
+  specjalne: { duchS: 1, cien: { opoznienie: 1.15 } },
+  dzwieki: { atak: 'assets/dzwieki/umezar/pazur.ogg', trafiony: 'assets/dzwieki/darkas/q-trafienie.ogg', smierc: 'assets/dzwieki/umezar/mgla.ogg' }
+};
+// Wąż przodków — leci falą przez arenę; ranić można tylko głowę, a tułów też parzy. Przed atakiem zwalnia i celuje.
+WROGOWIE.waz_przodkow = {
+  nazwa: 'Wąż przodków', typ: 'wrecz', postac: 'waz_przodkow', skala: 1, ciezki: true, wysokoscCiala: 74, szerokoscCiala: 66,
+  doswiadczenie: 26, zdrowie: 210, obrazenia: 16, szybkosc: 215, zasieg: 60, zamach: 0.4, odnowienie: 4,
+  specjalne: { duchS: 1, waz: { dlugosc: 10, zamach: 0.65, predkoscAtaku: 640 } },
+  dzwieki: { syk: 'assets/dzwieki/umezar/syk.ogg', trafiony: 'assets/dzwieki/umezar/waz.ogg', smierc: 'assets/dzwieki/nadina/r-roztrzaskanie.ogg' }
+};

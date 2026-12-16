@@ -888,4 +888,25 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   Dzięki temu silniejszy bohater nie ma za łatwo.
 - pdZaUkonczenie: PD za ukończenie misji (pokazuje się w oknie „Misja ukończona”; na trudnym nic). mnoznikPD mnoży PD z wrogów.
 - Kampania Krasnoludów: Harlan ma ok. 3 poziom po Rozdziale 1, 9 po 4, 13 po 6, 16 po 8, 18 po 10 i 20 po Rozdziale 11.
-- Herb kampanii: herb: 'gwiazda' | 'lew' | 'mlot'. Tło ekranu kampanii: tlo (Krasnoludy: assets/ekrany/kampania-krasnoludow.jpg).
+- Herb kampanii: herb: 'gwiazda' | 'lew' | 'mlot' | 'maska'. Tło ekranu kampanii: tlo (Krasnoludy: assets/ekrany/kampania-krasnoludow.jpg).
+
+51. KAMPANIA TROLLI, ROZDZIAŁ 1: WĘDRÓWKA DUSZY — DARKAS (SZAMAN), WYMIAR DUCHÓW, UME'ZAR
+- Darkas (bohaterowie.js): zasob.dusze: true = zasób to ogniki. max = ile miejsc, start = ile na początku misji. Duszę daje co trzeci celny cios Q i każdy pokonany wróg.
+- Typy umiejętności: widmo (zasieg), totemS (czas, tempo = co ile s bije, promien), lalka (ile wrogów, czas, nic = jaka część obrażeń przechodzi na pozostałych, obrazenia = ukłucie co 1 s),
+  przodkowie (ile wojowników), dusza (dystans, powrot = ile s na drugie naciśnięcie Shift).
+- Wrogowie (wrogowie.js, specjalne): duchS = wróg sam wlatuje na arenę;
+  dusza { zasieg, zamach, predkosc, trzyma } = Zagubiona dusza czepia się bohatera, spowalnia i zabiera Dusze;
+  przodek { zamach, promien, zmeczony } = krzyk w zaznaczony krąg, potem duch opada;
+  cien { opoznienie } = powtarza ruchy i ciosy gracza po tylu sekundach;
+  waz { dlugosc, zamach, predkoscAtaku } = wąż z segmentów, rani się go tylko w głowę.
+- Grafiki węża: assets/postacie/waz_przodkow/ (glowa.png, glowa_atak.png, segment.png). Można podmienić pod tymi samymi nazwami.
+- Boss Ume'zar (bossowie.js, klatkiUM: true): skokUM (zamach = ile s świecą oczy w mgle, odslona = ile s stoi po skoku), pazurUM, plucieUM (czas = jak długo leżą kałuże),
+  wezeUM (ile, co, ostrzezenie), kragUM (promien bezpiecznego kręgu), bebenUM (ile fal, co ile s, predkosc),
+  wyrwanieUM (czas = ile s na powrót do ciała, odslona = ile s boss jest potem odsłonięty). pierwszy w fazie = atak, od którego faza się zaczyna.
+  Przy zmianie maski boss gubi kulę zdrowia. Walka kończy się przy 10% zdrowia (kapituluje).
+- Misja: duchowy: true w etapie = bohater jest duszą (blada poświata).
+
+52. WERSJA GRY I WYCISZENIE GŁOSÓW
+- Wersja w prawym dolnym rogu bierze się sama z dopisku ?v=... w index.html (20261216f = wersja 16.12.2026 f). Po wrzuceniu na GitHuba widać po niej, czy przeglądarka ma już nowe pliki.
+- Opcje -> Głosy i okrzyki: Wył. wycisza ryki, krzyki, jęki i stęknięcia bohaterów, wrogów i bossów. Uderzenia, zaklęcia i muzyka grają dalej.
+- Gra poznaje głos po nazwie pliku: ryk, krzyk, wycie, obrazenia, smierc, skok, przywolanie (także z numerem, np. ryk-2.ogg). Nowe głosy nazywaj tak samo.

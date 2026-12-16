@@ -14,7 +14,7 @@ const zapis = {
   set(k, v) { pam[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 let DB = zapis.get('orthalis2_konta', { konta: {} });
-let OPC = Object.assign({ anim: true, muzyka: 10, efekty: 80, glosy: 90, jakosc: 'wysoka', fps: false }, zapis.get('orthalis2_opcje', {}));
+let OPC = Object.assign({ anim: true, muzyka: 10, efekty: 80, glosy: 90, okrzyki: true, jakosc: 'wysoka', fps: false }, zapis.get('orthalis2_opcje', {}));
 if (!OPC.v2) { OPC.muzyka = 10; OPC.v2 = 1; zapis.set('orthalis2_opcje', OPC); }   // nowa domyślna głośność muzyki: 10%
 OPC = Object.assign({ wstrzas: true, liczby: true, paski: 'trafieni' }, OPC);
 window.OPCJE = OPC;
@@ -248,7 +248,8 @@ $('#btnWyloguj').onclick = () => { USER = null; try { sessionStorage.removeItem(
 const HERB = {
   gwiazda: '<svg class="herb" viewBox="0 0 40 40"><path d="M20 3l4 12h12l-10 7 4 13-10-8-10 8 4-13L4 15h12z" fill="#d8b04a" stroke="#2a1806" stroke-width="2"/></svg>',
   lew: '<svg class="herb" viewBox="0 0 40 40"><path d="M6 4h28v14c0 10-7 16-14 19C13 34 6 28 6 18z" fill="#2f4fa8" stroke="#cfd6dc" stroke-width="2.5"/><path d="M14 26c2-6 4-10 9-12-1 3 0 5 3 6-3 0-4 2-5 5 2-1 4 0 5 2-4-1-8 0-12-1z" fill="#e3b43a"/></svg>',
-  mlot: '<svg class="herb" viewBox="0 0 40 40"><path d="M6 4h28v14c0 10-7 16-14 19C13 34 6 28 6 18z" fill="#8a3b1c" stroke="#c9a46a" stroke-width="2.5"/><g transform="rotate(-35 20 20)"><rect x="18.6" y="11" width="2.8" height="20" rx="1" fill="#6b4a2a" stroke="#2a1806" stroke-width=".8"/><rect x="12" y="7.5" width="16" height="7" rx="1.2" fill="#d8b04a" stroke="#2a1806" stroke-width="1.2"/><rect x="18" y="30" width="4" height="3" rx="1" fill="#d8b04a"/></g></svg>'
+  mlot: '<svg class="herb" viewBox="0 0 40 40"><path d="M6 4h28v14c0 10-7 16-14 19C13 34 6 28 6 18z" fill="#8a3b1c" stroke="#c9a46a" stroke-width="2.5"/><g transform="rotate(-35 20 20)"><rect x="18.6" y="11" width="2.8" height="20" rx="1" fill="#6b4a2a" stroke="#2a1806" stroke-width=".8"/><rect x="12" y="7.5" width="16" height="7" rx="1.2" fill="#d8b04a" stroke="#2a1806" stroke-width="1.2"/><rect x="18" y="30" width="4" height="3" rx="1" fill="#d8b04a"/></g></svg>',
+  maska: '<svg class="herb" viewBox="0 0 40 40"><path d="M6 4h28v14c0 10-7 16-14 19C13 34 6 28 6 18z" fill="#1f4a42" stroke="#9fe0d4" stroke-width="2.5"/><path d="M13 9h14l1.5 8-3 9-5.5 5-5.500-5-3-9z" fill="#8a5a30" stroke="#2a1806" stroke-width="1.2"/><path d="M14.500 15l4 1.500-1 2.500-3-1zM25.500 15l-4 1.500 1 2.500 3-1z" fill="#8ff5e6"/><path d="M15.500 24h9l-1.500 2.500h-6z" fill="#2a1806"/><path d="M15 25l-2-5M25 25l2-5" stroke="#efe6cf" stroke-width="1.800" fill="none"/><path d="M20 9v9" stroke="#5a3818" stroke-width="1.200"/></svg>'
 };
 const herb = h => HERB[h] || (h && h.includes('/') ? `<img class="herb" src="${esc(h)}" alt="">` : HERB.gwiazda);
 const postep = () => (USER && DB.konta[USER].postep) || {};
@@ -292,6 +293,10 @@ function rysujOpis() {
   $('#btnStart').onclick = () => { $('#misjaZnacznik').textContent = k.nazwa.toUpperCase(); $('#misjaTytul').textContent = m.nazwa || wpis.nazwa; $('#misjaTekst').textContent = m.opis || ''; sterOtwarte = false; rysujTowarzyszy(m); $('#misjaTekst').insertAdjacentHTML('beforeend', '<span class="misjaPoziom"></span>'); odswiezBriefing(m); pokaz('ekMisja'); };
 }
 
+/* ---------- wersja gry w prawym dolnym rogu ----------
+   Bierze się sama z dopisku ?v=RRRRMMDDx w index.html (np. 20261216f = 16.12.2026 f). */
+{ const s = document.querySelector('script[src*="js/app.js"]'), m = /v=(\d{4})(\d\d)(\d\d)(\w*)/.exec(s ? s.getAttribute('src') : '');
+  if (m) { const d = document.createElement('div'); d.id = 'wersjaGry'; d.textContent = `wersja ${m[3]}.${m[2]}.${m[1]}${m[4] ? ' ' + m[4] : ''}`; document.body.appendChild(d); } }
 /* ---------- sterowanie i opcje ---------- */
 const AKCJE = H => [['left', 'Ruch w lewo'], ['right', 'Ruch w prawo'], ['jump', 'Skok'], ['down', 'Zeskok z platformy'],
   ...['Q', 'W', 'E', 'R', 'Shift'].filter(k => H.umiejetnosci && H.umiejetnosci[k]).map(k => [k, H.umiejetnosci[k].nazwa]), ['pauza', 'Pauza'], ['pomin', 'Pomiń rozmowę'], ['talenty', 'Talenty (w misji)']];
@@ -338,7 +343,7 @@ function rysujOpcje() {
   const NJ = { wysoka: 'Wysoka', srednia: 'Średnia', niska: 'Niska' }, KJ = ['wysoka', 'srednia', 'niska'];
   const bj = $('#opJakosc'); bj.textContent = NJ[OPC.jakosc] || 'Wysoka'; bj.onclick = () => { OPC.jakosc = KJ[(KJ.indexOf(OPC.jakosc) + 1) % 3]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); dispatchEvent(new Event('resize')); };
   const przel = (id, k) => { const b = $('#' + id); b.textContent = OPC[k] ? 'Wł.' : 'Wył.'; b.onclick = () => { OPC[k] = !OPC[k]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); }; };
-  przel('opWstrzas', 'wstrzas'); przel('opLiczby', 'liczby');
+  przel('opOkrzyki', 'okrzyki'); przel('opWstrzas', 'wstrzas'); przel('opLiczby', 'liczby');
   const NP = { zawsze: 'Zawsze', trafieni: 'Po trafieniu', nigdy: 'Nigdy' }, KP = ['zawsze', 'trafieni', 'nigdy'];
   const bp = $('#opPaski'); bp.textContent = NP[OPC.paski] || 'Po trafieniu'; bp.onclick = () => { OPC.paski = KP[(KP.indexOf(OPC.paski) + 1) % 3]; zapis.set('orthalis2_opcje', OPC); rysujOpcje(); };
   const pe = $('#opPelny'), jest = !!document.fullscreenElement; pe.textContent = jest ? 'Wł.' : 'Wył.';

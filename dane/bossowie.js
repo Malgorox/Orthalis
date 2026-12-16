@@ -987,3 +987,33 @@ BOSSOWIE.golem = {
     fazy: { 1: { dodaj: ['promienGL', 'kolceGL'] }, 3: { deszczGL: { co: 5, ile: 4, obrazenia: 22 } } },
     ataki: { promienGL: { sledzenie: 420, czas: 3.4 }, blokGL: { progKontry: 2, obrot: 0.3 }, kolceGL: { ile: 8 }, szarzaGL: { predkosc: 1400, zamach: 0.5, razyWFazie3: 2 } } }
 };
+
+// ===== Kampania Trolli, Rozdział 1 =====
+// Ume'zar, Strażnik Progu — sprawdza młodych szamanów Hataxi. Trzy fazy = trzy maski. klatkiUM, ataki opisane w PORADNIKU, sekcja 51.
+//  I   Maska Rysia    — znika we mgle (prawdziwe oczy świecą do końca, fałszywe gasną) i skacze, doskakuje z pazurami
+//  II  Maska Węża     — pluje jadem (kałuże), woła węże spod ziemi, zaciska krąg węży (bezpieczny tylko słup światła)
+//  III Maska Przodka  — bije w bęben (fale po ziemi) i wyrywa duszę z ciała: kto zdąży wrócić, zastaje bossa odsłoniętego
+//  Walka kończy się przy 10% zdrowia (kapituluje).
+BOSSOWIE.umezar = {
+  nazwa: "Ume'zar", tytul: 'Strażnik Progu', postac: 'umezar', skala: 1, szerokoscCiala: 92, klatkiUM: true, zostajeCialo: true, kapituluje: 0.1,
+  zdrowie: 1850, doswiadczenie: 160, szybkosc: 120, przerwa: 0.8,
+  dzwieki: { ryk: 'assets/dzwieki/umezar/ryk.ogg', trafiony: ['assets/dzwieki/umezar/trafiony-1.ogg', 'assets/dzwieki/umezar/trafiony-2.ogg'], smierc: 'assets/dzwieki/umezar/ryk.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Maska Rysia', pierwszy: 'skokUM', ataki: ['skokUM', 'pazurUM', 'podejscie'] },
+    { od: 0.68, nazwa: 'Maska Węża', pierwszy: 'kragUM', animacja: 'waz_wzywa', czasAnimacji: 1.5, ataki: ['plucieUM', 'wezeUM', 'kragUM', 'podejscie'] },
+    { od: 0.38, nazwa: 'Maska Przodka', pierwszy: 'wyrwanieUM', animacja: 'przodek_stoi', czasAnimacji: 1.6, przyspieszenie: 1.06, ataki: ['bebenUM', 'wyrwanieUM', 'skokUM', 'plucieUM'] }
+  ],
+  ataki: {
+    podejscie:  {},
+    skokUM:     { ile: 2, dodatkoweWFazie3: 0, zamach: 1.0, lot: 0.52, odslona: 1.3, obrazenia: 15, odnowienie: 7, dzwiek: 'assets/dzwieki/umezar/pazur.ogg', dzwiekMgly: 'assets/dzwieki/umezar/mgla.ogg' },
+    pazurUM:    { zamach: 0.55, doskok: 520, zasieg: 165, obrazenia: 14, dzwiek: 'assets/dzwieki/umezar/pazur.ogg' },
+    plucieUM:   { zamach: 0.7, ile: 3, rozrzut: 150, obrazenia: 10, czas: 5, odnowienie: 4, dzwiek: 'assets/dzwieki/umezar/jad.ogg' },
+    wezeUM:     { zamach: 0.5, ile: 5, co: 0.45, ostrzezenie: 0.65, obrazenia: 12, odnowienie: 3, dzwiek: 'assets/dzwieki/umezar/waz.ogg' },
+    kragUM:     { zamach: 1.5, promien: 80, obrazenia: 20, odnowienie: 9, dzwiek: 'assets/dzwieki/umezar/waz.ogg', dzwiekOstrz: 'assets/dzwieki/umezar/syk.ogg' },
+    bebenUM:    { zamach: 0.6, ile: 3, co: 0.85, predkosc: 460, obrazenia: 11, odnowienie: 3, dzwiek: 'assets/dzwieki/umezar/beben.ogg' },
+    wyrwanieUM: { zamach: 1.1, czas: 6.5, coFala: 1.5, odslona: 2.8, bonusObrazen: 1.4, obrazenia: 36, odnowienie: 15, dzwiek: 'assets/dzwieki/umezar/krzyk.ogg' }
+  },
+  trudny: { mechanika: "Ume'zar nosi dwie maski naraz: pluje jadem już jako Ryś, skacze z mgły jako Wąż, a w ostatniej fazie używa wszystkiego. Na powrót do ciała jest mniej czasu.", zdrowie: 5200, przerwa: 0.55,
+    fazy: { 1: { dodaj: ['plucieUM'] }, 2: { dodaj: ['skokUM'] }, 3: { dodaj: ['wezeUM', 'kragUM'] } },
+    ataki: { skokUM: { ile: 2, zamach: 0.85, odslona: 1.1 }, wyrwanieUM: { czas: 4.6, coFala: 1.15 }, bebenUM: { ile: 4 }, kragUM: { zamach: 1.25, promien: 68 } } }
+};

@@ -280,3 +280,5 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 /* poziom trudny */
 .czaszka { color: #d8c8b0; font-size: .9em; margin-left: 4px; text-shadow: 0 0 4px rgba(255,60,40,.5); }
+/* wersja gry w prawym dolnym rogu */
+#wersjaGry{position:fixed;right:8px;bottom:5px;z-index:60;pointer-events:none;font:500 12px "Alegreya Sans",sans-serif;color:#e8dcc0;opacity:.6;text-shadow:0 1px 2px #000,0 0 3px #000}

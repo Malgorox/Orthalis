@@ -249,3 +249,49 @@ BOHATEROWIE.harlan = {
 BOHATEROWIE.harlan.sojuszniczka = { postac: 'harlan', obrazenia: 16, odnowienie: 1.6, ogien: 1, dzwiek: 'assets/dzwieki/harlan/q-pocisk-1.ogg',
   fala: { co: 9, ile: 2, obrazenia: 26 } };
 
+// Darkas — młody troll Hataxi, szaman voodoo (Kampania Trolli). Zaczyna od 1 poziomu.
+//  zasob.dusze: true — zasób to ogniki (Dusze). Nie odnawiają się same: daje je co trzeci celny cios Q i każdy pokonany wróg. start = ile ma na początku.
+//  Nowe typy umiejętności: 'widmo' (cios dłonią ducha; trzymaj klawisz), 'totemS' (totem bije co tempo s), 'lalka' (nić: część obrażeń — nic — przechodzi na pozostałych związanych),
+//  'przodkowie' (duchy szarżują przez arenę), 'dusza' (lot duszy; drugie naciśnięcie w ciągu powrot s = powrót). Opis: PORADNIK, sekcja 51.
+BOHATEROWIE.darkas = {
+  imie: 'Darkas',
+  klasa: 'Szaman',
+  tytul: 'Uczeń Talana z Imperium Hataxi',
+  bron: 'Krzywy kostur z ogniem duchów, laleczka voodoo i przodkowie, którzy przychodzą na wezwanie.',
+  wyglad: 'Młody, żylasty troll o skórze szarej jak popiół, z krótkimi białymi dredami i małymi kłami. Na piersi ma odcisk białej dłoni, na głowie prostą, niedokończoną maskę, a przy kościanym pasie laleczkę voodoo.',
+  opis: 'Darkas jest jednym z uczniów Talana, Najwyższego Szamana Voodoo. Wychował się w Puszczy Katurskiej, w cieniu wojny z krasnoludami, i pamięta czasy, gdy trzy plemiona trolli biły się także między sobą. Zjednoczenie pod wodzą Zulina zmieniło wszystko: Hataxi, Na\'kari i Derakti stoją dziś przy jednym ogniu. Darkas jest cichy, uparty i uważny. Maski nie skończył rzeźbić celowo, bo szaman Hataxi kończy ją dopiero wtedy, gdy uznają go przodkowie.',
+  drzewko: 'darkas',
+  odblokowanie: 'krasnoludy-12',   // pojawia się w menu Bohater po ukończeniu Kampanii Krasnoludów
+  postac: 'darkas',
+  skala: 1,
+  zdrowie: 220,
+  szybkosc: 240,
+  skok: 715,
+  zasob: { nazwa: 'Dusze', max: 6, start: 2, kolor: '#7fe8de', dusze: true, zaTrafienie: 0, zaObrazenia: 0 },
+  staty: ['zdrowie', 'obrazenia', { nazwa: 'Zasięg dłoni', klucz: 'dlonZasieg', format: '+%' }, { nazwa: 'Siła nici', klucz: 'grubaNic', baza: 0.4, format: '%' }, { nazwa: 'Czas totemu', klucz: 'totemCzas', baza: 8, format: 's' }, 'zasob'],
+  dzwieki: {
+    obrazenia: ['assets/dzwieki/darkas/obrazenia-1.ogg', 'assets/dzwieki/darkas/obrazenia-2.ogg'],
+    smierc: 'assets/dzwieki/darkas/smierc.ogg',
+    skok: ['assets/dzwieki/darkas/skok-1.ogg', 'assets/dzwieki/darkas/skok-2.ogg'],
+    ladowanie: 'assets/dzwieki/darkas/ladowanie.ogg',
+    kroki: ['assets/dzwieki/darkas/kroki-1.ogg', 'assets/dzwieki/darkas/kroki-2.ogg', 'assets/dzwieki/darkas/kroki-3.ogg', 'assets/dzwieki/darkas/kroki-4.ogg'],
+    dusza: 'assets/dzwieki/darkas/dusza.ogg', powrot: 'assets/dzwieki/darkas/s-powrot.ogg', beben: 'assets/dzwieki/darkas/w-beben.ogg', uklucie: 'assets/dzwieki/darkas/e-uklucie.ogg'
+  },
+  umiejetnosci: {
+    Q: { nazwa: 'Widmowa dłoń', typ: 'widmo', obrazenia: 19, odnowienie: 0.42, zasieg: 165,
+         opis: 'Wielka dłoń ducha tnie wszystkich przed Darkasem (trzymaj Q). Co trzecie celne cięcie wyrywa z wroga Duszę.', ikona: 'assets/ikony/Darkas/Q.png',
+         dzwiek: ['assets/dzwieki/darkas/q-dlon-1.ogg', 'assets/dzwieki/darkas/q-dlon-2.ogg'], dzwiekTrafienia: 'assets/dzwieki/darkas/q-trafienie.ogg' },
+    W: { nazwa: 'Totem przodków', typ: 'totemS', obrazenia: 14, czas: 8, tempo: 1.2, promien: 170, odnowienie: 10, koszt: 2,
+         opis: 'Darkas wbija w ziemię totem. Przez 8 s bęben totemu bije falą duchów we wszystkich wrogów dookoła.', ikona: 'assets/ikony/Darkas/W.png',
+         dzwiek: 'assets/dzwieki/darkas/w-totem.ogg' },
+    E: { nazwa: 'Laleczka voodoo', typ: 'lalka', obrazenia: 8, ile: 3, czas: 6, nic: 0.4, zasieg: 460, odnowienie: 11, koszt: 1,
+         opis: 'Związuje nicią do 3 wrogów na 6 s. Laleczka kłuje każdego z nich co sekundę, a 40% obrażeń zadanych jednemu dostają też pozostali.', ikona: 'assets/ikony/Darkas/E.png',
+         dzwiek: 'assets/dzwieki/darkas/e-lalka.ogg' },
+    R: { nazwa: 'Wezwanie przodków', typ: 'przodkowie', obrazenia: 38, ile: 3, odnowienie: 18, koszt: 4,
+         opis: 'Trzej duchowi wojownicy szarżują przez całą arenę i przebijają każdego wroga na swojej drodze.', ikona: 'assets/ikony/Darkas/R.png',
+         dzwiek: 'assets/dzwieki/darkas/r-przodkowie.ogg' },
+    Shift: { nazwa: 'Wędrówka duszy', typ: 'dusza', obrazenia: 14, dystans: 260, powrot: 2.5, odnowienie: 7,
+         opis: 'Dusza Darkasa przelatuje przez wrogów. Naciśnij drugi raz w ciągu 2,5 s, żeby wrócić tam, skąd ruszyła.', ikona: 'assets/ikony/Darkas/S.png',
+         dzwiek: 'assets/dzwieki/darkas/s-dusza.ogg' }
+  }
+};

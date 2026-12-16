@@ -54,6 +54,9 @@ const ROZWOJ = {
 //    wiezienieZasieg +X zasięgu Lodowego więzienia, zmarzlinaSlad ślad ślizgu zamraża wrogów, mglaLeczy +X leczenia mgły,
 //    rosa +X Many za każde zamrożenie, mglaPudlo X szansy, że wróg w mgle chybi, para ślizg zostawia oślepiający obłok (X s),
 //    skorupa mgła daje tarczę lodu, która pękając zamraża wrogów obok
+//  (Szaman) grubaNic +X obrażeń przenoszonych nicią, nicCzas +X s nici, szpile +X związanych wrogów, uklucie ostatnie ukłucie (20% sumy nici), marionetka nić przeskakuje po śmierci,
+//    totemCzas +X s totemu, totemTempo +X szybszego bicia, totemTwarz przyciąga i zatrzymuje wrogów, totemWybuch wybuch na koniec (30 obrażeń), dwaTotemy +X totemów naraz,
+//    dlonZasieg +X zasięgu Widmowej dłoni, duszeMax +X miejsc na Dusze, sciezka raniący ślad po Wędrówce duszy, ostatniRozkaz zabici przez przodków walczą dla ciebie, olbrzym dodatkowy duch olbrzyma
 // ------------------------------------------------------------
 
 const TALENTY = {};
@@ -238,6 +241,52 @@ TALENTY.harlan = {
           opis: 'Po Przegrzaniu zostaje 30% Żaru za każdy punkt, więc następne Przegrzanie przychodzi szybciej.' },
         { id: 'feniks', nazwa: 'Feniks', rzad: 3, max: 1, efekt: { feniks: 1 }, ikona: 'assets/ikony/talenty/harlan/feniks.png',
           opis: 'Raz na życie, gdy Harlan miałby zginąć, odradza się z 40% zdrowia w wybuchu ognia.' }
+      ] }
+  ]
+};
+
+// Drzewko Darkasa (Szaman, Kampania Trolli): klątwa, totemy i przodkowie. Nazwy, opisy i wartości możesz dowolnie zmieniać.
+TALENTY.darkas = {
+  progiRzedow: [0, 3, 6],
+  galezie: [
+    { id: 'klatwa', nazwa: 'Klątwa', kolor: '#c77dff', opis: 'Nici i szpile. Laleczka, która wiąże więcej wrogów i boli mocniej.',
+      talenty: [
+        { id: 'grubaNic', nazwa: 'Grubsza nić', rzad: 1, max: 3, efekt: { grubaNic: 0.1 }, ikona: 'assets/ikony/talenty/darkas/grubaNic.png',
+          opis: 'Nić przenosi na pozostałych związanych o 10 punktów procentowych obrażeń więcej za każdy punkt.' },
+        { id: 'dlugaNic', nazwa: 'Długa nić', rzad: 1, max: 3, efekt: { nicCzas: 1 }, ikona: 'assets/ikony/talenty/darkas/dlugaNic.png',
+          opis: 'Laleczka voodoo działa o 1 s dłużej za każdy punkt.' },
+        { id: 'dodatkowaSzpila', nazwa: 'Dodatkowa szpila', rzad: 2, max: 2, efekt: { szpile: 1 }, ikona: 'assets/ikony/talenty/darkas/dodatkowaSzpila.png',
+          opis: 'Laleczka wiąże o 1 wroga więcej za każdy punkt.' },
+        { id: 'ostatnieUklucie', nazwa: 'Ostatnie ukłucie', rzad: 2, max: 2, efekt: { uklucie: 1 }, ikona: 'assets/ikony/talenty/darkas/ostatnieUklucie.png',
+          opis: 'Gdy nić się kończy, ofiara dostaje jeszcze raz 20% obrażeń z nici i szpil za każdy punkt.' },
+        { id: 'marionetka', nazwa: 'Marionetka', rzad: 3, max: 1, efekt: { marionetka: 1 }, ikona: 'assets/ikony/talenty/darkas/marionetka.png',
+          opis: 'Gdy związany wróg ginie, jego nić przeskakuje na najbliższego wolnego wroga.' }
+      ] },
+    { id: 'totemy', nazwa: 'Totemy', kolor: '#e0a04a', opis: 'Drewno, kość i bęben. Silniejszy totem, który trzyma pole walki.',
+      talenty: [
+        { id: 'staryDab', nazwa: 'Stary dąb', rzad: 1, max: 3, efekt: { totemCzas: 1.5 }, ikona: 'assets/ikony/talenty/darkas/staryDab.png',
+          opis: 'Totem stoi o 1,5 s dłużej za każdy punkt.' },
+        { id: 'szybkiBeben', nazwa: 'Szybki bęben', rzad: 1, max: 3, efekt: { totemTempo: 0.12 }, ikona: 'assets/ikony/talenty/darkas/szybkiBeben.png',
+          opis: 'Totem bije o 12% szybciej za każdy punkt.' },
+        { id: 'twarzStraznika', nazwa: 'Twarz strażnika', rzad: 2, max: 2, efekt: { totemTwarz: 1 }, ikona: 'assets/ikony/talenty/darkas/twarzStraznika.png',
+          opis: 'Wbijany totem przyciąga lżejszych wrogów z okolicy i zatrzymuje ich na 0,6 s za każdy punkt.' },
+        { id: 'pozegnalnyKrzyk', nazwa: 'Pożegnalny krzyk', rzad: 2, max: 2, efekt: { totemWybuch: 1 }, ikona: 'assets/ikony/talenty/darkas/pozegnalnyKrzyk.png',
+          opis: 'Gdy totem znika, wybucha i zadaje 30 obrażeń dookoła za każdy punkt.' },
+        { id: 'dwieTwarze', nazwa: 'Dwie twarze', rzad: 3, max: 1, efekt: { dwaTotemy: 1 }, ikona: 'assets/ikony/talenty/darkas/dwieTwarze.png',
+          opis: 'Mogą stać dwa totemy naraz.' }
+      ] },
+    { id: 'przodkowie', nazwa: 'Przodkowie', kolor: '#7fe8de', opis: 'Duchy, które walczą po twojej stronie. Dłuższe ręce i więcej Dusz.',
+      talenty: [
+        { id: 'chciweDlonie', nazwa: 'Chciwe dłonie', rzad: 1, max: 3, efekt: { dlonZasieg: 0.1 }, ikona: 'assets/ikony/talenty/darkas/chciweDlonie.png',
+          opis: 'Widmowa dłoń sięga o 10% dalej za każdy punkt.' },
+        { id: 'pojemnaDusza', nazwa: 'Pojemna dusza', rzad: 1, max: 2, efekt: { duszeMax: 1 }, ikona: 'assets/ikony/talenty/darkas/pojemnaDusza.png',
+          opis: 'Darkas może nosić o 1 Duszę więcej za każdy punkt.' },
+        { id: 'sciezkaDuchow', nazwa: 'Ścieżka duchów', rzad: 2, max: 2, efekt: { sciezka: 1 }, ikona: 'assets/ikony/talenty/darkas/sciezkaDuchow.png',
+          opis: 'Wędrówka duszy zostawia na 3 s świetlisty ślad, który rani wrogów (8 obrażeń co pół sekundy za każdy punkt).' },
+        { id: 'ostatniRozkaz', nazwa: 'Ostatni rozkaz', rzad: 2, max: 1, efekt: { ostatniRozkaz: 1 }, ikona: 'assets/ikony/talenty/darkas/ostatniRozkaz.png',
+          opis: 'Wróg zabity przez wezwanych przodków wstaje jako duch i przez 6 s walczy dla ciebie (najwyżej 3 naraz).' },
+        { id: 'olbrzym', nazwa: 'Olbrzym', rzad: 3, max: 1, efekt: { olbrzym: 1 }, ikona: 'assets/ikony/talenty/darkas/olbrzym.png',
+          opis: 'Za wojownikami z Wezwania przodków biegnie duch olbrzyma: zadaje ponad dwa razy więcej obrażeń i ogłusza.' }
       ] }
   ]
 };

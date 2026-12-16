@@ -125,7 +125,7 @@ MISJA('krasnoludy-12', {
                        { postac: 'corvin', ekranX: 500, patrzy: -1, anim: 'stoi' },
                        { postac: 'mael', ekranX: 640, patrzy: -1, anim: 'stoi' }, { postac: 'kaz', ekranX: 740, patrzy: -1, anim: 'stoi' }, { postac: 'thorvald', ekranX: 850, patrzy: -1, anim: 'stoi' }],
             dialog: [
-              ['Kaz', 'Dość już pojedynków. Opowiedzcie, co naprawdę dzieje się na północy.', { tytul: ['Wieczorem', 'Loża królów, Wielka Arena', 2.6] }],
+              ['Kaz', 'Dość już pojedynków. Opowiedzcie, co naprawdę dzieje się za morzem, w Katurasie.', { tytul: ['Wieczorem', 'Loża królów, Wielka Arena', 2.6] }],
               ['Nadina', 'Arcanon bez Rady. Trolle Hataxi pod murami Miedzianego Oręża. A teraz kopuła nad Puszczą Katurską.', { anim: { nadina: 'mowi' } }],
               ['Harlan', 'Zulin zbudował ją z ciał poległych. Zniewolił Durgana i podniósł jego żołnierzy przeciwko nam.', { anim: { nadina: 'stoi', harlan: 'mowi' } }],
               ['Corvin', 'Moi magowie szukali w niej szczeliny przez trzy dni. Nie znaleźliśmy żadnej. Arcanon nie zna takiej magii.', { anim: { harlan: 'stoi', corvin: 'mowi' } }],
@@ -143,7 +143,7 @@ MISJA('krasnoludy-12', {
               ['Nadina', 'Arcymag... Dziękuję, Corvinie. Ale połowa tego tytułu należy do Harlana. To on nauczył mnie cierpliwości.', { anim: { corvin: 'stoi', nadina: 'mowi' } }],
               ['Harlan', 'Połowa? Biorę! ...Żartuję. Zasłużyłaś, mistrzyni.', { anim: { nadina: 'stoi', harlan: 'mowi' } }],
               ['Thorvald', 'Za Championa, za Arcymaga i za Trzy Korony!', { anim: { harlan: 'stoi', thorvald: 'toast' } }],
-              ['Herold', 'I tak zakończył się Turniej Trzech Koron. Ale na północy, pod zieloną kopułą, trolle wciąż czekają.', { anim: { thorvald: 'stoi' }, tytul: ['Koniec kampanii Krasnoludów', 'Orthalis', 4] }]
+              ['Herold', 'I tak zakończył się Turniej Trzech Koron. Ale za morzem, pod zieloną kopułą, trolle wciąż czekają.', { anim: { thorvald: 'stoi' }, tytul: ['Koniec kampanii Krasnoludów', 'Orthalis', 4] }]
             ] }
         ]
       }

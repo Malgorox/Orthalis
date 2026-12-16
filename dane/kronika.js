@@ -49,7 +49,8 @@ const KRONIKA = {
           ikona: 'assets/kronika/ikony/smierc.png', obraz: '',
           opis: 'Na Mapie Mocy Malgoroxa Śmierć leży naprzeciw Natury: szara mgła, kości i zimne światła dusz. Oś Życia łączy je ze sobą, jakby jedno nie mogło istnieć bez drugiego.\n\nZ tej Mocy czerpią ci, którzy rozmawiają ze zmarłymi. Malgorox wspomniał szamanów trolli, którzy szepczą do duchów przodków. Ich voodoo, laleczki i totemy to według niego cząstka Śmierci.\n\nIle jeszcze z tą Mocą łączy się w Orthalis, nie wiadomo.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-10', tekst: '## Voodoo trolli\n\nKopuła nad Puszczą Katurską pokazuje, jak wielką moc daje voodoo trolli. Zulin czerpie ją z ciał poległych i zmienia zmarłych w żołnierzy. To Moc Śmierci, choć trolle nigdy jej tak nie nazwały.' }
+            { odblokowanie: 'krasnoludy-10', tekst: '## Voodoo trolli\n\nKopuła nad Puszczą Katurską pokazuje, jak wielką moc daje voodoo trolli. Zulin czerpie ją z ciał poległych i zmienia zmarłych w żołnierzy. To Moc Śmierci, choć trolle nigdy jej tak nie nazwały.' },
+            { odblokowanie: 'trolle-1', tekst: '## Próg\n\nUczniowie Talana wędrują jako dusze do wymiaru duchów, aż pod bramę, za którą idą umarli. Trolle mówią o tym miejscu: dom przodków. Nazwy Mocy, z której czerpią, wciąż nie znają.' }
           ] },
         { id: 'spaczenie', nazwa: 'Spaczenie', podtytul: 'Magia, której zakazano', odblokowanie: 'krasnoludy-5',
           ikona: 'assets/kronika/ikony/spaczenie.png', obraz: '',
@@ -140,6 +141,10 @@ const KRONIKA = {
         { id: 'zelazny_mlot', nazwa: 'Żelazny Młot', podtytul: 'Jedno z czterech królestw krasnoludów', odblokowanie: 'krasnoludy-11',
           ikona: 'assets/kronika/ikony/kopalnie_nerudii.png', obraz: '',
           opis: 'Jedno z czterech królestw krasnoludów, założone przez jednego z czterech braci. Nerudia od dawna nie ma z nim kontaktu.\n\nNikt w Nerudii ani w Miedzianym Orężu nie wie, kto dziś rządzi Żelaznym Młotem i co się tam dzieje.' },
+        { id: 'imperium_hataxi', nazwa: 'Imperium Hataxi', podtytul: 'Zjednoczone plemiona trolli', odblokowanie: 'trolle-1',
+          ikona: 'assets/kronika/ikony/imperium_hataxi.png', obraz: '',
+          opis: 'Pierwsze imperium w dziejach trolli. Leży pod zieloną kopułą voodoo, w Puszczy Katurskiej, i obejmuje trzy plemiona Katurasu: Hataxi, Na\'kari i Derakti. Nosi imię Hataxi, bo to oni zjednoczyli pozostałych.\n\nPrzez całe pokolenia trolle żyły osobno i biły się o ziemię tak samo chętnie między sobą, jak z krasnoludami. Zmienił to duch Zulina i magia voodoo. Po raz pierwszy wszyscy wyruszyli na jedną wojnę i po raz pierwszy tak dotkliwie osłabili Miedziany Oręż.\n\n## Serce imperium\n\nPośrodku puszczy, między korzeniami największych drzew, stoi świątynia voodoo. Twarze trolli wyrzeźbiono tu w żywym drewnie, chaty wiszą na gałęziach, a nad wszystkim płonie blady ogień duchów. To tutaj Najwyższy Szaman uczy następców.\n\n## Kto rządzi\n\nImperium przewodzi Zulin, duch pierwszego wodza Hataxi. Jego wolę przekazuje Talan, Najwyższy Szaman Voodoo i duchowy przywódca wszystkich trzech plemion.',
+          dodatki: [] },
         { id: 'kazorak', nazwa: 'Kazorak', podtytul: 'Jedno z czterech królestw krasnoludów', odblokowanie: 'krasnoludy-11',
           ikona: 'assets/kronika/ikony/hala_nerudii.png', obraz: '',
           opis: 'Czwarte z królestw krasnoludów, założone przez jednego z czterech braci. Nie należy go mylić z ludzkim Kazoranem króla Kaza.\n\nTak jak o Żelaznym Młocie, o Kazoraku od dawna nie ma żadnych wieści.' }
@@ -207,13 +212,19 @@ const KRONIKA = {
           ikona: 'assets/kronika/ikony/puszcza_katurska.png', obraz: '',
           opis: 'Ogromna, stara puszcza na wschodzie Katurasu, między wielkim jeziorem a morzem. Drzewa są tu tak grube, że ich korzenie tworzą ściany, a pod koronami nawet w południe panuje półmrok.\n\nTo ziemia Hataxi, największego plemienia trolli. Na skraju puszczy stoją kamienne totemy z twarzami trolli, na palach wiszą czaszki, a na gałęziach laleczki voodoo. Krasnoludy z Miedzianego Oręża omijają to miejsce szerokim łukiem.\n\nGłębiej płoną ogniska rytualne o zielonym dymie, a między drzewami latają duchy. Z obrzeży słychać bębny i śpiewy, dzień i noc.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-10', tekst: '## Pod kopułą\n\nCała puszcza znalazła się pod zieloną kopułą voodoo. Na jej skraju leżą porzucone tarcze i sztandary armii Miedzianego Oręża.' }
+            { odblokowanie: 'krasnoludy-10', tekst: '## Pod kopułą\n\nCała puszcza znalazła się pod zieloną kopułą voodoo. Na jej skraju leżą porzucone tarcze i sztandary armii Miedzianego Oręża.' },
+            { odblokowanie: 'trolle-1', tekst: '## Serce imperium\n\nPod kopułą płoną tysiące ognisk trzech plemion. Puszcza jest teraz sercem Imperium Hataxi, a w jej środku stoi świątynia voodoo, w której uczy Talan.' }
           ] },
+        { id: 'wymiar_duchow', nazwa: 'Wymiar duchów', podtytul: 'Tam, gdzie czekają przodkowie', odblokowanie: 'trolle-1',
+          ikona: 'assets/kronika/ikony/wymiar_duchow.png', obraz: '',
+          opis: 'Miejsce, do którego trafiają dusze trolli. Wygląda jak martwe odbicie puszczy: blade drzewa bez liści, czarne niebo bez dnia i powolne rzeki dusz, które płyną między gałęziami. Z ziemi wystają kamienne twarze dawnych wodzów, a w powietrzu wiszą maski uczniów.\n\nŻywy troll może wejść tu tylko jako dusza. Szaman wprowadza go w trans, a ciało zostaje przy ogniu. Każda próba to rozmowa z przodkami, ale nie na słowa.\n\n## Dwie próby\n\nPróba Strachu sprawdza, czy uczeń zawróci, gdy zobaczy tych, którym się nie udało. Próba Krwi stawia go przeciwko własnemu cieniowi i Wężowi przodków, który pamięta wszystkich wodzów trolli.\n\n## Próg\n\nNa końcu stoi brama z kości i masek, a za nią jest światło. Przechodzą przez nią ci, którzy umarli. Przed bramą czeka Strażnik Progu, który sprawdza ręce młodych szamanów. Dusza, która u niego przegra, nie wraca do ciała i zostaje tu na zawsze.',
+          dodatki: [] },
         { id: 'kopula_voodoo', nazwa: 'Kopuła voodoo', podtytul: 'Bariera nad Puszczą Katurską', odblokowanie: 'krasnoludy-10',
           ikona: 'assets/kronika/ikony/puszcza_katurska.png', obraz: '',
           opis: 'Nad Puszczą Katurską wznosi się ogromna zielona kopuła. Jej ściana pulsuje runami, a w środku krążą upiorne twarze i szkielety.\n\nTo voodoo zebrane z ciał wszystkich, którzy zginęli, walcząc z trollami: krasnoludów, magów, ludzi i każdego innego wroga trzech plemion. Im więcej poległych, tym mocniejsza bariera.\n\nPrzez kopułę może przejść tylko troll. Żaden mag Katurasu nie znalazł w niej szczeliny, a jedyni, którzy mogliby spróbować, czyli magowie Rady, wyruszyli za Malgoroxem. Corvin przyznał, że to nie jest magia znana w Arcanonie.',
           dodatki: [
-            { odblokowanie: 'krasnoludy-12', tekst: '## Czekają\n\nKopuła wciąż stoi. Trzy plemiona trolli siedzą pod nią, a Valdor, Kazoran, Nerudia, Miedziany Oręż i Arcanon czekają, aż z niej wyjdą.' }
+            { odblokowanie: 'krasnoludy-12', tekst: '## Czekają\n\nKopuła wciąż stoi. Trzy plemiona trolli siedzą pod nią, a Valdor, Kazoran, Nerudia, Miedziany Oręż i Arcanon czekają, aż z niej wyjdą.' },
+            { odblokowanie: 'trolle-1', tekst: '## Od środka\n\nDla trolli kopuła jest dachem nad głową. Pod nią Hataxi, Na\'kari i Derakti budują wspólne imperium i czekają na znak Zulina.' }
           ] },
         { id: 'wielka_arena', nazwa: 'Wielka Arena', podtytul: 'Turniej Trzech Koron, Kazoran', odblokowanie: 'krasnoludy-11',
           ikona: 'assets/kronika/ikony/kazoran.png', obraz: '',
@@ -420,8 +431,21 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-7', tekst: '## Pod murem\n\nKiedy kamienny mur zamknął Miedziany Oręż, Zulin nie wpadł w gniew. Powiedział trollom, że ich czas jeszcze przyjdzie, bo każdy, kto padł, wstanie i zasili armię trzech plemion. Kazał szamanom zbierać poległych, wszystkich.' },
             { odblokowanie: 'krasnoludy-8', tekst: '## Iluzja\n\nGdy mur Barny\'ego pękł, Zulin pojawił się w wyrwie i ogłosił, że trolle zawładną całym Katurasem. Pocisk ognia Harlana przeleciał przez niego na wylot: była to tylko iluzja. Później Zulin przyszedł naprawdę, by wskrzesić pokonanego Ra\'kalego. Powiedział, że nie nadszedł jeszcze czas na jego śmierć.' },
             { odblokowanie: 'krasnoludy-9', tekst: '## Odwrót\n\nGdy przyszła armia Arcanonu, Zulin znów pojawił się jako iluzja. Przyznał, że krasnoludy wygrały bitwę, ale nie wojnę, i ogłosił odwrót trzech plemion do Puszczy Katurskiej. Osłonę zostawił swojemu głosowi, arcyszamanowi Mo\'zuce.' },
-            { odblokowanie: 'krasnoludy-10', tekst: '## Kopuła\n\nZulin zamknął Puszczę Katurską pod kopułą voodoo, przez którą przechodzą tylko trolle. Zniewolił Durgana, rozbił armię Miedzianego Oręża i podniósł jej żołnierzy. Zapowiedział, że trolle mają teraz większą armię niż kiedykolwiek w dziejach Orthalis, a polegli wrogowie służą im jako mięso armatnie.' }
+            { odblokowanie: 'krasnoludy-10', tekst: '## Kopuła\n\nZulin zamknął Puszczę Katurską pod kopułą voodoo, przez którą przechodzą tylko trolle. Zniewolił Durgana, rozbił armię Miedzianego Oręża i podniósł jej żołnierzy. Zapowiedział, że trolle mają teraz większą armię niż kiedykolwiek w dziejach Orthalis, a polegli wrogowie służą im jako mięso armatnie.' },
+            { odblokowanie: 'trolle-1', tekst: '## Pierwszy wódz\n\nTalan opowiada uczniom, kim Zulin był za życia. Ponad trzysta lat temu został pierwszym przywódcą Hataxi. Gdy trolle z Puszczy Katurskiej zaczęły praktykować voodoo, odpowiedział na wezwanie Talana i wrócił jako duch. Od tamtej pory znowu prowadzi swój lud, a Talan jest jego prawą ręką.' }
           ] },
+        { id: 'talan', nazwa: 'Talan', podtytul: 'Najwyższy Szaman Voodoo', odblokowanie: 'trolle-1',
+          ikona: 'assets/kronika/ikony/p_talan.png', obraz: '',
+          opis: 'Duchowy przywódca Imperium Hataxi i prawa ręka Zulina. Wśród trolli nie ma nikogo silniejszego od niego, oprócz samego Zulina.\n\nTalan był młody, gdy trolle z Puszczy Katurskiej pierwszy raz sięgnęły po voodoo. Nikt ich nie uczył. Wielu wołało przodków, a jemu odpowiedziało kilku. Wśród nich był Zulin.\n\nDziś jest stary. Nosi koronę z piór i drewna, płaszcz z czarnych piór i ptasich czaszek oraz kostur z czaszką, w której płonie blady ogień. Mówi cicho i nigdy się nie spieszy.\n\n## Nauczyciel\n\nTalan uczy w świątyni tych, którzy kiedyś poprowadzą trolle. Powtarza im, że szaman, który zapomina o przodkach, mówi do pustego lasu. Ucznia gotowego do próby sam wprowadza w trans. O tym, co grozi duszy, która przegra, mówi dopiero po jej powrocie.',
+          dodatki: [] },
+        { id: 'darkas', nazwa: 'Darkas', podtytul: 'Szaman Imperium Hataxi', odblokowanie: 'trolle-1',
+          ikona: 'assets/kronika/ikony/p_darkas.png', obraz: '',
+          opis: 'Młody troll z plemienia Hataxi, uczeń Talana. Cichy, uparty i uważny. Wychował się w cieniu wojny z krasnoludami i pamięta czasy, gdy trolle ginęły także z rąk innych trolli.\n\nOgień duchów słuchał go szybciej niż innych uczniów, więc Talan uznał, że czas na próbę. Darkas nie skończył nawet swojej maski, ale maskę szaman Hataxi kończy dopiero po próbie.\n\n## Wędrówka duszy\n\nTalan oddzielił jego duszę od ciała. Darkas przeszedł Próbę Strachu wśród Zagubionych dusz i Próbę Krwi przeciw własnemu cieniowi i Wężowi przodków. Gdy przodkowie zapytali, o co będzie walczył, odpowiedział: o to, żeby żaden troll nie ginął już z ręki trolla.\n\nNa Progu pokonał trzy maski Ume\'zara i został uznany. Dopiero po przebudzeniu dowiedział się, że gdyby przegrał, jego ciało by umarło. Jest teraz szamanem imperium, a Talan kazał mu być gotowym na kolejne zadania.',
+          dodatki: [] },
+        { id: 'umezar', nazwa: "Ume'zar", podtytul: 'Strażnik Progu', odblokowanie: 'trolle-1',
+          ikona: 'assets/kronika/ikony/p_umezar.png', obraz: '',
+          opis: 'Pradawny duch trolla, który pilnuje bramy na końcu wymiaru duchów. Sprawdzał ręce szamanów, zanim Zulin dostał pierwszą włócznię.\n\nMa granatowe, półprzezroczyste ciało, przez które świecą kości, białą grzywę z dymu i płaszcz z drewnianych masek. Każda z nich należała do ucznia, który przestał próbować.\n\n## Trzy twarze\n\nUme\'zar walczy w trzech maskach. Ryś poluje z mgły, Wąż otacza i pluje jadem, a Przodek wyrywa duszę i patrzy, czy znajdzie drogę do ciała. Kto pokona wszystkie trzy, zobaczy jego prawdziwą twarz: starą i spokojną.\n\nNie jest zły. Nie zabija też dla przyjemności. Uznał Darkasa, odesłał jego duszę do ciała i zapowiedział, że przodkowie staną za nim, gdy zawoła.',
+          dodatki: [] },
         { id: 'rakali', nazwa: "Ra'kali", podtytul: 'Wódz Derakti, syn Dra\'kiksa', odblokowanie: 'krasnoludy-6',
           ikona: 'assets/kronika/ikony/p_rakali.png', obraz: '',
           opis: 'Ra\'kali to młody, potężny lodowy troll, syn Dra\'kiksa. Nosi zbroję z futra i lodu, trofea z kości i wielki dwuręczny topór z lodu. Na skórze ma zielone znaki voodoo.\n\nOdsunął od władzy własnego ojca, bo „stary głupiec” nie chciał połączyć trzech plemion. Teraz to on prowadzi Derakti razem z Hataxi i Na\'kari.\n\nPrzy tylnym wyjściu Miedzianego Oręża powiedział, że czarodziej z arkanami wybił wielu jego braci, ale voodoo Hataxi przywraca poległych. Jego armia rośnie z każdym, kto padnie.',
@@ -506,7 +530,8 @@ const KRONIKA = {
             { odblokowanie: 'krasnoludy-3', tekst: '## Krąg szamanów\n\nSercem plemienia jest święty krąg głęboko w puszczy, z totemami, kamieniami i kryształami arkanów. Rządzi nim najwyższy szaman Makako. Pozostali szamani byli dla niego tylko naczyniami z mocą: wyssał ją z nich, a oni padli martwi.\n\nMakako mówi o swoim mistrzu. Ktoś daje plemieniu arkana i ktoś wydaje mu rozkazy.' },
             { odblokowanie: 'krasnoludy-4', tekst: '## Zdanie Dra\'kiksa\n\nWódz lodowych trolli, Dra\'kiks, nie ma dla leśnych pobratymców litości. Mówi, że ich szamani dali się kupić za odrobinę mocy jak dzieci za świecidełko.' },
             { odblokowanie: 'krasnoludy-6', tekst: '## Na\'kari\n\nLeśne trolle z północy nazywają siebie Na\'kari. Według Durgana tylko Hataxi znają voodoo. Nadina podejrzewa więc, że szamani, których spotkali wśród Na\'kari, i sam Makako przyszli z Puszczy Katurskiej.' },
-            { odblokowanie: 'krasnoludy-6', tekst: '## Straty\n\nWedług Ra\'kalego Na\'kari także stracili wielu przez arkana tego samego czarodzieja. Ich polegli wracają teraz jako żywe trupy.' }
+            { odblokowanie: 'krasnoludy-6', tekst: '## Straty\n\nWedług Ra\'kalego Na\'kari także stracili wielu przez arkana tego samego czarodzieja. Ich polegli wracają teraz jako żywe trupy.' },
+            { odblokowanie: 'trolle-1', tekst: '## W imperium\n\nNa\'kari jedzą dziś z jednego kotła z Hataxi i Derakti. Trolle, które nigdy nie miały imperium, zbudowały pierwsze.' }
           ] },
         { id: 'lodowe_trolle', nazwa: 'Derakti', podtytul: 'Lodowe trolle z gór Katurasu', odblokowanie: 'krasnoludy-4',
           ikona: 'assets/kronika/ikony/lodowe_trolle.png', obraz: '',
@@ -521,8 +546,9 @@ const KRONIKA = {
           dodatki: [
             { odblokowanie: 'krasnoludy-6', tekst: '## Trzy plemiona w jedno\n\nDuch Zulin ogłosił, że dzięki niemu i dzięki voodoo Na\'kari, Derakti i Hataxi połączyły się w jedno. Następnego ranka trolle uderzyły na Miedziany Oręż z kilku stron naraz.\n\nVoodoo Hataxi przywraca poległych jako żywe trupy, które walczą dalej.' },
             { odblokowanie: 'krasnoludy-7', tekst: '## Wskrzesiciele\n\nPod główną bramą Miedzianego Oręża walczyli szamani Hataxi, którzy podnosili poległych zielonym światłem voodoo. Krasnolud wstawał jako martwy obrońca, troll jako żywy trup. Tylko ogień i lód odbierały im ciała.' },
-            { odblokowanie: 'krasnoludy-9', tekst: '## Mo\'zuka\n\nNajwyższym z szamanów Hataxi był Mo\'zuka, nazywany Głosem Zulina. Osłaniał odwrót plemion, zalewając pole bitwy umarłymi. Zginął z ręki Harlana, ale Zulin zdążył zabrać swoich zmarłych do puszczy.' },
-            { odblokowanie: 'krasnoludy-10', tekst: '## Za kopułą\n\nHataxi i pozostałe dwa plemiona schroniły się pod kopułą voodoo. Z zewnątrz nikt nie może ich dosięgnąć.' }
+            { odblokowanie: 'krasnoludy-9', tekst: '## Mo\'zuka\n\nW bitwie szamanów Hataxi prowadził arcyszaman Mo\'zuka, nazywany Głosem Zulina. Osłaniał odwrót plemion, zalewając pole bitwy umarłymi. Zginął z ręki Harlana, ale Zulin zdążył zabrać swoich zmarłych do puszczy.' },
+            { odblokowanie: 'krasnoludy-10', tekst: '## Za kopułą\n\nHataxi i pozostałe dwa plemiona schroniły się pod kopułą voodoo. Z zewnątrz nikt nie może ich dosięgnąć.' },
+            { odblokowanie: 'trolle-1', tekst: '## Imperium\n\nHataxi dali imię zjednoczonemu państwu trolli: Imperium Hataxi. Duchowym przywódcą wszystkich trzech plemion jest Najwyższy Szaman Voodoo, Talan.' }
           ] },
         { id: 'armia_arcanonu', nazwa: 'Armia Arcanonu', podtytul: 'Magowie na wojnie', odblokowanie: 'krasnoludy-8',
           ikona: 'assets/kronika/ikony/arcanon.png', obraz: '',
@@ -553,7 +579,7 @@ const KRONIKA = {
     obraz: 'assets/kronika/mapa-swiata.jpg', nazwa: 'Orthalis',
     opis: 'Świat Orthalis. Na zachodzie leży kontynent z Krainą Trzech Koron, za morzem na wschodzie wielki Katuras. Kliknij miejsce, aby dowiedzieć się więcej.',
     region: { nazwa: 'Kraina Trzech Koron' },
-    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras', 'krasnoludy-7': 'Katuras', 'krasnoludy-8': 'Katuras', 'krasnoludy-9': 'Katuras', 'krasnoludy-10': 'Katuras', 'krasnoludy-11': 'Kraina Trzech Koron', 'krasnoludy-12': 'Kraina Trzech Koron' },
+    misje: { 'krasnoludy-1': 'Katuras', 'krasnoludy-2': 'Katuras', 'krasnoludy-3': 'Katuras', 'krasnoludy-4': 'Katuras', 'krasnoludy-5': 'Katuras', 'krasnoludy-6': 'Katuras', 'krasnoludy-7': 'Katuras', 'krasnoludy-8': 'Katuras', 'krasnoludy-9': 'Katuras', 'krasnoludy-10': 'Katuras', 'trolle-1': 'Katuras', 'krasnoludy-11': 'Kraina Trzech Koron', 'krasnoludy-12': 'Kraina Trzech Koron' },
     kontynenty: [
       { id: 'pierwszy', nazwa: 'Pierwszy kontynent', obszar: [[2, 5], [52, 3], [55, 30], [50, 50], [38, 62], [20, 72], [2, 72]] },
       { id: 'katuras', nazwa: 'Katuras', odblokowanie: 'krasnoludy-1', obszar: [[56, 12], [100, 4], [100, 100], [35, 100], [36, 72], [41, 55], [52, 46], [56, 30]] }
@@ -568,7 +594,7 @@ const KRONIKA = {
     katuras: {
       obraz: 'assets/kronika/mapa-katuras.jpg', nazwa: 'Katuras',
       opis: 'Katuras — wielki kontynent za morzem, na wschód od Krainy Trzech Koron. Kartografowie Arcanonu znają tylko jego skrawki.',
-      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt', 'krasnoludy-5': 'Miedziany Oręż', 'krasnoludy-6': 'Puszcza Katurska', 'krasnoludy-7': 'Miedziany Oręż', 'krasnoludy-8': 'Miedziany Oręż', 'krasnoludy-9': 'Miedziany Oręż', 'krasnoludy-10': 'Puszcza Katurska' },
+      misje: { 'krasnoludy-1': 'Arcanon', 'krasnoludy-2': 'Północna Puszcza', 'krasnoludy-3': 'Północna Puszcza', 'krasnoludy-4': 'Lodowy Szczyt', 'krasnoludy-5': 'Miedziany Oręż', 'krasnoludy-6': 'Puszcza Katurska', 'krasnoludy-7': 'Miedziany Oręż', 'krasnoludy-8': 'Miedziany Oręż', 'krasnoludy-9': 'Miedziany Oręż', 'krasnoludy-10': 'Puszcza Katurska', 'trolle-1': 'Puszcza Katurska' },
       punkty: [
         { nazwa: 'Arcanon', typ: 'krolestwo', x: 45.2, y: 57.5, odblokowanie: 'krasnoludy-1', wpis: 'arcanon',
           opis: 'Miasto magów i siedziba Rady. Białe i fioletowe mury, wieże z pierścieniami światła i brama, nad którą unosi się kryształ.' },
