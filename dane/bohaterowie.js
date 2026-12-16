@@ -50,7 +50,9 @@ BOHATEROWIE.redan = {
     smierc: 'assets/dzwieki/redan/smierc.ogg',             // gdy Redan polegnie
     blok: 'assets/dzwieki/redan/blok.ogg',               // gdy tarcza zablokuje cios
     skok: ['assets/dzwieki/redan/skok-1.ogg', 'assets/dzwieki/redan/skok-2.ogg', 'assets/dzwieki/redan/skok-3.ogg'],               // skok Spacją
-    ladowanie: 'assets/dzwieki/redan/ladowanie.ogg'           // lądowanie po skoku
+    ladowanie: 'assets/dzwieki/redan/ladowanie.ogg',          // lądowanie po skoku
+    kroki: ['assets/dzwieki/redan/kroki-1.ogg', 'assets/dzwieki/redan/kroki-2.ogg', 'assets/dzwieki/redan/kroki-3.ogg', 'assets/dzwieki/redan/kroki-4.ogg'],   // kroki w zbroi przy biegu
+    krokiTempo: 0.475                                         // dopasowane do klatek biegu (większa liczba = częściej)
   },
   umiejetnosci: {
     Q: { nazwa: 'Cięcie', typ: 'kombo', obrazenia: 20, odnowienie: 0.36,

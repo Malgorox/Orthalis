@@ -171,6 +171,15 @@ const POSTACIE = {
     klatki: { dzialo: ['dzialo1.png', 'dzialo2.png', 'dzialo3.png'] }
   },
 
+  // Namalowane efekty walki (arkusze autora): wybuch, uderzenie w ziemię, uderzenie tarczą Redana
+  efekty: {
+    folder: 'assets/postacie/efekty',
+    klatki: { wybuch: ['wybuch1.png', 'wybuch2.png', 'wybuch3.png', 'wybuch4.png'], uderz: ['uderz1.png', 'uderz2.png', 'uderz3.png', 'uderz4.png'], tarcza: ['tarcza1.png', 'tarcza2.png', 'tarcza3.png', 'tarcza4.png'],
+      szarza: ['szarza1.png', 'szarza2.png', 'szarza3.png', 'szarza4.png'], wir: ['wir1.png', 'wir2.png', 'wir3.png', 'wir4.png'], tornado: ['tornado1.png', 'tornado2.png', 'tornado3.png', 'tornado4.png'],
+      ciecie: ['ciecie_stal.png', 'zanik_stal.png', 'ciecie_fiolet.png', 'zanik_fiolet.png', 'ciecie_jad.png', 'zanik_jad.png', 'ciecie_ogien.png', 'zanik_ogien.png', 'ciecie_krew.png', 'zanik_krew.png', 'ciecie_kosc.png', 'zanik_kosc.png'],
+      pchniecie: ['pchniecie_stal.png', 'pchniecie_fiolet.png', 'pchniecie_jad.png'], bestie: ['pazury.png', 'kly_gora.png', 'kly_dol.png', 'ogon.png'] }
+  },
+
   // Wybuch bomb i garnków z prochem
   wybuch: {
     folder: 'assets/postacie/prochownik',
