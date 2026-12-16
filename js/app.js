@@ -355,12 +355,15 @@ function rysujOpcje() {
 /* ---------- towarzysz (pole towarzysze w pliku misji) ---------- */
 let wybTow = {};   // misja -> wybrany towarzysz ('' = bez)
 let wybGracz = {};  // misja -> kim grasz (pole grywalni w pliku misji)
-function grywalni(m) { return (m.grywalni || []).filter(id => BOHATEROWIE[id] && odblokowany(id)); }
-function kimGrasz(m) { if (m.bohaterDomyslny === undefined) m.bohaterDomyslny = m.bohater || 'redan'; const g = grywalni(m), w = wybGracz[wybMisja]; return g.includes(w) ? w : m.bohaterDomyslny; }
+// champion (pole zapiszChampiona w misji): kto wygrał tę misję, gra w misjach z polem championem: true. Aby zmienić, trzeba wygrać ją ponownie.
+function championKonta() { return USER && DB.konta[USER] ? DB.konta[USER].champion || null : null; }
+function grywalni(m) { if (m.championem && championKonta() && BOHATEROWIE[championKonta()]) return [championKonta()]; return (m.grywalni || []).filter(id => BOHATEROWIE[id] && odblokowany(id)); }
+function kimGrasz(m) { if (m.bohaterDomyslny === undefined) m.bohaterDomyslny = m.bohater || 'redan'; if (m.championem && championKonta() && BOHATEROWIE[championKonta()]) return championKonta(); const g = grywalni(m), w = wybGracz[wybMisja]; return g.includes(w) ? w : m.bohaterDomyslny; }
 function listaTow(m) { if (m.bezTowarzysza) return []; const g = grywalni(m), boh = kimGrasz(m); return (g.length ? g.concat((m.towarzysze || []).filter(id => !g.includes(id))) : (m.towarzysze || [])).filter(id => BOHATEROWIE[id] && odblokowany(id) && id !== boh); }
 function rysujTowarzyszy(m) {
   const el = $('#towarzyszWybor'); if (!el) return; const lista = listaTow(m), g = grywalni(m), boh = kimGrasz(m);
-  const mid = wybMisja; if (!lista.length && g.length < 2) { el.innerHTML = ''; return; } if (wybTow[mid] === undefined || (wybTow[mid] && !lista.includes(wybTow[mid]))) wybTow[mid] = lista[0] || '';
+  const mid = wybMisja; if (m.championem) { const ch = championKonta(); el.innerHTML = ch && BOHATEROWIE[ch] ? `<div class="towGracz">Grasz: <b>${esc(BOHATEROWIE[ch].imie)}</b>, Champion Trzech Koron <span class="maly">(poz. ${poziomZPD(stanBoh(ch).pd).poziom}) · aby walczyć kimś innym, wygraj jeszcze raz ${esc(m.championZ || 'poprzednią misję')}</span></div>` : ''; if (ch) return; }
+  if (!lista.length && g.length < 2) { el.innerHTML = ''; return; } if (wybTow[mid] === undefined || (wybTow[mid] && !lista.includes(wybTow[mid]))) wybTow[mid] = lista[0] || '';
   const gr = g.length > 1 ? '<div class="towGracz">Grasz: ' + g.map(id => { const P = poziomZPD(stanBoh(id).pd).poziom; return `<label class="${id === boh ? 'on' : ''}"><input type="radio" name="kimGram" data-gracz="${id}" ${id === boh ? 'checked' : ''}> <b>${esc(BOHATEROWIE[id].imie)}</b> <span class="maly">(${esc(BOHATEROWIE[id].klasa || '')}, poz. ${P})</span></label>`; }).join('') + '</div>' : '';
   if (m.wszyscyTowarzysze) { el.innerHTML = gr + '<div class="towGracz">Towarzysze: ' + lista.map(id => `<b>${esc(BOHATEROWIE[id].imie)}</b> <span class="maly">(poz. ${poziomZPD(stanBoh(id).pd).poziom})</span>`).join(' · ') + '</div>'; $$('[data-gracz]').forEach(c => c.onchange = () => { wybGracz[mid] = c.dataset.gracz; wybTow[mid] = undefined; rysujTowarzyszy(m); odswiezBriefing(m); }); return; }
   el.innerHTML = gr + lista.map(id => { const P = poziomZPD(stanBoh(id).pd).poziom, on = wybTow[mid] === id; return `<label class="${on ? 'on' : ''}"><input type="checkbox" data-tow="${id}" ${on ? 'checked' : ''}> Towarzysz: <b>${esc(BOHATEROWIE[id].imie)}</b> <span class="maly">(poz. ${P})</span></label>`; }).join('');
@@ -385,7 +388,7 @@ $('#btnGraj').onclick = () => {
   m.kampaniaNazwa = k ? k.nazwa : ''; const id = wybMisja; m.id = id; m.trudny = !!(wybTrud[id] && trudnyDostepny(m)); m.bohater = kimGrasz(m); const LT = listaTow(m); m.towarzysz = LT.length ? (wybTow[id] === undefined ? LT[0] : wybTow[id]) || null : null;
   document.activeElement && document.activeElement.blur(); pokaz('ekGra'); wGrze = true; muzyka(m.muzyka || MUZYKA_MENU);
   setTimeout(() => window.GRA.start(m, (wygrana, dalej) => {
-    if (wygrana && USER) { const K = DB.konta[USER]; K.postep = K.postep || {}; K.postep[id] = K.postep[id] || Date.now(); if (m.trudny) { K.trudne = K.trudne || {}; K.trudne[id] = K.trudne[id] || Date.now(); } zapis.set('orthalis2_konta', DB); }
+    if (wygrana && USER) { const K = DB.konta[USER]; K.postep = K.postep || {}; K.postep[id] = K.postep[id] || Date.now(); if (m.zapiszChampiona) K.champion = m.bohater; if (m.trudny) { K.trudne = K.trudne || {}; K.trudne[id] = K.trudne[id] || Date.now(); } zapis.set('orthalis2_konta', DB); }
     wGrze = false; muzyka(MUZYKA_MENU); pokaz('ekKampania');
     if (wygrana && dalej) { const nx = nastepnaMisja(id); if (nx && stanMisji(nx) === 'ok') { wybMisja = nx.id; rysujKampanie(); setTimeout(() => { const b = $('#btnStart'); if (b) b.click(); }, 60); } }
   }), 450);

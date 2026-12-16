@@ -858,3 +858,25 @@ Opis bohatera (ekran Bohater): bohaterowie.js → tytul, bron, wyglad, opis.
   jeden prawdziwy), wybuchCH (wybuch żaru wokół), pole przegrzanie { co, ile, odstep, obrazenia, wypalenie } (seria
   pocisków po `co` atakach, potem wypalenie: +50% obrażeń).
 - Muzyka: Krasnoludy_11.mp3.
+
+49. KAMPANIA KRASNOLUDÓW, ROZDZIAŁ 12: OSTATNIA PRÓBA — GOLEM TRZECH KORON (koniec kampanii)
+- Misja krasnoludy-12 (1 etap). Pole championem: true — gra ten bohater, który ostatni raz wygrał misję z polem
+  zapiszChampiona: true (krasnoludy-11). Kto chce zagrać kimś innym, wygrywa Rozdział 11 jeszcze raz (zapis nadpisuje się).
+  Gdy na koncie nie ma jeszcze Championa, w briefingu można wybrać bohatera z grywalni.
+- W scenach: postac '@gracz' = kim grasz, '@inny1', '@inny2', '@inny3' = pozostała trójka (harlan, nadina, redan, matrox
+  w tej kolejności, bez gracza). Linia z { gracz: 'nadina' } pokazuje się tylko, gdy gra Nadina. {gracz} działa też w tytul.
+- Boss golem (bossowie.js), pole klatkiGL: true. Ataki:
+  blokGL { czas, obrot, progKontry, zamachKontry, doskok, zasieg, obrazenia, ogluszenie } — tarcza paruje ciosy z przodu,
+    po progKontry sparowanych ciosach (albo na końcu) kontra tarczą. Golem obraca się z opóźnieniem `obrot` — zajdź go od tyłu.
+  szarzaGL { zamach, predkosc, obrazenia, ogluszenie, oszolomMur, razy, razyWFazie3 } — trafiony bohater jest ogłuszony
+    i golem od razu dobija (piescGL); chybienie = uderzenie w mur, golem stoi ogłuszony `oszolomMur` s (+25% obrażeń).
+  piescGL { zamach, zasieg, obrazenia } — uderzenie pięściami, od II fazy zostawia płonącą ziemię.
+  kamienGL { zamach, lot, ile, dodatkoweWFazie3, obrazenia } — głaz leci łukiem, cień pokazuje miejsce upadku, pęka na odłamki.
+  kolceGL — jak stalaktyty (ile, co, ostrzezenie, obrazenia, promien).
+  promienGL { zamach, czas, sledzenie (px/s), martwaStrefa, obrazenia, obrazeniaOgnia, ogienCzas, dluzejWFazie3, przegrzanie } —
+    promień z rdzenia podąża za bohaterem, pod golemem (martwaStrefa) nie sięga; w III fazie po promieniu rdzeń się przegrzewa
+    (golem stoi w parze, +50% obrażeń).
+  W fazie: zar: true (żar i poświata), deszczGL { co, ile, obrazenia } (kolce spadają same co `co` s), animacja: 'ryk'.
+- Klatki golema (assets/postacie/golem, patrzy w prawo): stoi1-2, chod1-2, blok1, kontra1, zamach1, szarza1, podnosi1
+  (ręce nad głową, bez głazu — głaz rysuje gra), piesc1, rzut1, kolce1, promien1, ryk1, oszolom1, smierc1.
+- Muzyka: Krasnoludy_11.mp3 (ta sama co w turnieju).

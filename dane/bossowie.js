@@ -957,3 +957,33 @@ BOSSOWIE.champion_harlan = {
     przegrzanie: { co: 4, ile: 10, odstep: 0.26, obrazenia: 14, wypalenie: 2 }, fazy: { 1: { dodaj: ['kule'] } } }
 };
 
+
+// ===== Rozdział 12: Ostatnia próba =====
+// Golem Trzech Koron — wykuty przez krasnoludów z Nerudii, nasycony magią ziemi i ognia. klatkiGL: ataki blokGL, szarzaGL, piescGL, kamienGL, kolceGL, promienGL (opis w PORADNIKU, sekcja 49).
+//  I   Strażnik Koron — tarcza, szarża (trafi = ogłusza i dobija pięściami; chybi = golem uderza w mur i stoi ogłuszony), głazy
+//  II  Runy ognia     — dochodzą ognisty promień z rdzenia (podąża za bohaterem, pod samym golemem nie sięga) i kamienne kolce z nieba
+//  III Rozżarzony rdzeń — podwójna szarża, dwa głazy naraz, kolce spadają same co kilka sekund; po promieniu rdzeń się przegrzewa (+50% obrażeń)
+BOSSOWIE.golem = {
+  nazwa: 'Golem Trzech Koron', tytul: 'Ostatnia próba Championa', postac: 'golem', skala: 1, szerokoscCiala: 130, klatkiGL: true, zostajeCialo: true,
+  zdrowie: 5200, doswiadczenie: 1200, szybkosc: 105, przerwa: 0.75,
+  dzwieki: { ryk: 'assets/dzwieki/nadu/ryk.ogg', trafiony: 'assets/dzwieki/nadu/trafiony.ogg', smierc: 'assets/dzwieki/balkar/wybuch.ogg' },
+  fazy: [
+    { od: 1.0, nazwa: 'Strażnik Koron', ataki: ['blokGL', 'szarzaGL', 'piescGL', 'kamienGL', 'podejscie'] },
+    { od: 0.66, nazwa: 'Runy ognia', animacja: 'ryk', czasAnimacji: 1.4, zar: true, przyspieszenie: 1.08,
+      ataki: ['blokGL', 'szarzaGL', 'piescGL', 'kamienGL', 'promienGL', 'kolceGL', 'podejscie'] },
+    { od: 0.33, nazwa: 'Rozżarzony rdzeń', animacja: 'ryk', czasAnimacji: 1.6, zar: true, przyspieszenie: 1.18, deszczGL: { co: 7, ile: 3, obrazenia: 18 },
+      ataki: ['blokGL', 'szarzaGL', 'piescGL', 'kamienGL', 'promienGL', 'kolceGL'] }
+  ],
+  ataki: {
+    podejscie: {},
+    blokGL:    { czas: 2.2, obrot: 0.45, progKontry: 3, zamachKontry: 0.25, doskok: 420, zasieg: 170, obrazenia: 26, ogluszenie: 0.6, odnowienie: 5, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    szarzaGL:  { zamach: 0.6, zamachKolejny: 0.35, predkosc: 1250, obrazenia: 30, ogluszenie: 1.3, oszolomMur: 2.2, razy: 1, razyWFazie3: 1, odnowienie: 4, dzwiek: 'assets/dzwieki/nadu/ryk.ogg', dzwiekMur: 'assets/dzwieki/balkar/wybuch.ogg' },
+    piescGL:   { zamach: 0.55, zasieg: 210, obrazenia: 32, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    kamienGL:  { zamach: 0.85, lot: 0.95, ile: 1, dodatkoweWFazie3: 1, obrazenia: 28, odnowienie: 4, dzwiek: 'assets/dzwieki/balkar/uderzenie.ogg' },
+    kolceGL:   { zamach: 0.7, ile: 6, co: 0.2, ostrzezenie: 0.9, obrazenia: 22, promien: 42, odnowienie: 6, dzwiek: 'assets/dzwieki/balkar/wybuch.ogg' },
+    promienGL: { zamach: 1.0, czas: 3, sledzenie: 300, martwaStrefa: 120, obrazenia: 11, obrazeniaOgnia: 5, ogienCzas: 2.2, dluzejWFazie3: 1.35, przegrzanie: 2.4, odnowienie: 9, dzwiek: 'assets/dzwieki/balkar/wybuch.ogg' }
+  },
+  trudny: { mechanika: 'Promień i kolce już od pierwszej fazy, promień szybciej podąża za bohaterem, szarża w III fazie jest potrójna, a kontra tarczą przychodzi po dwóch sparowanych ciosach.', zdrowie: 9000, przerwa: 0.55,
+    fazy: { 1: { dodaj: ['promienGL', 'kolceGL'] }, 3: { deszczGL: { co: 5, ile: 4, obrazenia: 22 } } },
+    ataki: { promienGL: { sledzenie: 420, czas: 3.4 }, blokGL: { progKontry: 2, obrot: 0.3 }, kolceGL: { ile: 8 }, szarzaGL: { predkosc: 1400, zamach: 0.5, razyWFazie3: 2 } } }
+};

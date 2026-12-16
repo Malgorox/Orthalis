@@ -94,6 +94,7 @@ MISJA('krasnoludy-11', {
   bohater: 'harlan',
   grywalni: ['harlan', 'nadina', 'redan', 'matrox'],
   bezTowarzysza: true,
+  zapiszChampiona: true,   // zwycięzca zostaje Championem — gra nim Rozdział 12 (pole championem)
   skalujDoBohatera: true,
   poziom: 17,
   mnoznikPD: 1,

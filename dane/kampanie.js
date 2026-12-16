@@ -62,7 +62,7 @@ const KAMPANIE = [
       { id: 'krasnoludy-9', nazwa: 'Rozdział 9: Armia Arcanonu', dostepna: true, wymaga: 'krasnoludy-8' },
       { id: 'krasnoludy-10', nazwa: 'Rozdział 10: Kopuła voodoo', dostepna: true, wymaga: 'krasnoludy-9' },
       { id: 'krasnoludy-11', nazwa: 'Rozdział 11: Turniej Trzech Koron', dostepna: true, wymaga: 'krasnoludy-10' },
-      { id: 'krasnoludy-12', nazwa: 'Rozdział 12', dostepna: false }
+      { id: 'krasnoludy-12', nazwa: 'Rozdział 12: Ostatnia próba', dostepna: true, wymaga: 'krasnoludy-11' }
     ]
   }
   // Nowa kampania (np. Orków): skopiuj cały blok { id: 'ludzie', ... } i zmień nazwy.

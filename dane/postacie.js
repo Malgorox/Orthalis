@@ -798,6 +798,11 @@ const POSTACIE = {
   hataxi_szaman: { folder: 'assets/postacie/hataxi_szaman', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 145, skala: 1,
     klatki: { stoi: ['stoi1.png'], chod: ['chod1.png'], czar: ['czar1.png'], oko: ['oko1.png'], mowi: ['stoi1.png'], trafiony: ['czar1.png'], smierc: ['stoi1.png'] } },
   // Kampania Krasnoludów 9: Mo'zuka, Głos Zulina — arcyszaman Hataxi (te same klatki co szaman Hataxi, większy, klatkiVO)
+  // Rozdział 12: Golem Trzech Koron (16 klatek, patrzy w prawo; podnosi = ręce nad głową bez głazu — głaz rysuje gra)
+  golem: { folder: 'assets/postacie/golem', patrzy: 'prawo', wysokosc: 300, skala: 1,
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], blok: ['blok1.png'], kontra: ['kontra1.png'], zamach: ['zamach1.png'], szarza: ['szarza1.png'],
+              podnosi: ['podnosi1.png'], piesc: ['piesc1.png'], rzut: ['rzut1.png'], kolce: ['kolce1.png'], promien: ['promien1.png'], ryk: ['ryk1.png'], oszolom: ['oszolom1.png'],
+              smierc: ['smierc1.png'], trafiony: ['stoi1.png'], kleczy: ['oszolom1.png'] } },
   arcyszaman: { folder: 'assets/postacie/hataxi_szaman', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 145, skala: 1,
     klatki: { stoi: ['stoi1.png'], mowi: ['stoi1.png'], bieg: ['chod1.png', 'stoi1.png'], chod: ['chod1.png', 'stoi1.png'], zamach: ['czar1.png'], ciecie: ['czar1.png'],
               skok: ['czar1.png'], ladowanie: ['czar1.png'], ryk: ['oko1.png'], trafiony: ['czar1.png'], kleczy: ['czar1.png'], smierc: ['stoi1.png'], czar: ['czar1.png'], oko: ['oko1.png'] } },
