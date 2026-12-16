@@ -2088,7 +2088,7 @@ function aktualizujCH(dt) { const p = G.p, b = G.boss;
 function rysujCHGora(c) { const b = G.boss;
   if (b && b.act && b.act.n === 'wybuchCH' && b.act.ost) { const r = (BOSS().ataki.wybuchCH || {}).promien || 170, a = .2 + .2 * Math.sin(G.t * 20); c.save(); c.globalAlpha = a; c.fillStyle = '#ff8a3a'; c.beginPath(); c.ellipse(b.x, GROUND + 4, r, r * .25, 0, 0, 7); c.fill(); c.restore(); }
   if (b && BOSS().przegrzanie && b.stan === 'walka') { const z = clamp((b.zarCH || 0) / ((BOSS().przegrzanie || {}).co || 5), 0, 1); if (b.act && b.act.n === 'przegrzanieCH') glow(c, b.x, b.y - 70, 110, 'rgba(255,140,40,.45)'); else if (z > 0) glow(c, b.x, b.y - 70, 40 + 50 * z, `rgba(255,150,60,${.12 + .2 * z})`); }
-  for (const s of (G.cienieCH || [])) { rysujDoWys(c, 'matrox', s.t > .9 ? 'atak' : 'cien', 0, s.x, GROUND, 104, s.face, .75); glow(c, s.x, GROUND - 60, 50, 'rgba(20,20,28,.35)'); } }
+  for (const s of (G.cienieCH || [])) { c.save(); c.globalAlpha = .75; rysujKlatke(c, 'matrox', s.t > .9 ? 'atak' : 'cien', s.x, GROUND, s.face, BOSS().skala || .56); c.restore(); glow(c, s.x, GROUND - 60, 50, 'rgba(20,20,28,.35)'); } }
 /* ==================== Rozdział 12: Golem Trzech Koron (klatkiGL) ====================
    Boss z polem klatkiGL: true. Ataki (pole ataki w bossowie.js):
    blokGL    — podnosi tarczę: ciosy z przodu są parowane; po kilku sparowanych ciosach (progKontry) albo na końcu — kontra tarczą.

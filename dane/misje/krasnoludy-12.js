@@ -141,7 +141,7 @@ MISJA('krasnoludy-12', {
               ['Corvin', 'W imieniu Arcanonu nadaję ci tytuł Arcymaga. Od lat nikt nie zasłużył na niego bardziej.', { anim: { corvin: 'czar' }, blysk: '180,160,255', tytul: ['Nadina', 'Arcymag Arcanonu', 3.2] }],
               ['Nadina', 'Arcymag... Dziękuję, Corvinie. Ale połowa tego tytułu należy do Harlana. To on nauczył mnie cierpliwości.', { anim: { corvin: 'stoi', nadina: 'mowi' } }],
               ['Harlan', 'Połowa? Biorę! ...Żartuję. Zasłużyłaś, mistrzyni.', { anim: { nadina: 'stoi', harlan: 'mowi' } }],
-              ['Thorvald', 'Za Championa, za Arcymaga i za cztery królestwa, które może kiedyś znów usiądą przy jednym stole!', { anim: { harlan: 'stoi', thorvald: 'toast' } }],
+              ['Thorvald', 'Za Championa, za Arcymaga i za Trzy Korony!', { anim: { harlan: 'stoi', thorvald: 'toast' } }],
               ['Herold', 'I tak zakończył się Turniej Trzech Koron. Ale na północy, pod zieloną kopułą, trolle wciąż czekają.', { anim: { thorvald: 'stoi' }, tytul: ['Koniec kampanii Krasnoludów', 'Orthalis', 4] }]
             ] }
         ]

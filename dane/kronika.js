@@ -304,7 +304,7 @@ const KRONIKA = {
             { odblokowanie: 'ludzie-12', tekst: '## Toast trzech koron\n\nNa święcie w Valdorze Thorvald wzniósł toast za trzy korony i za trójkę, która przeszła przez portal i wróciła. Nadinie powierzył misję posłanki Nerudii w mieście magów, do którego prowadzi znak zostawiony przez zakapturzonego maga.' },
             { odblokowanie: 'krasnoludy-1', tekst: '## Ojciec księcia\n\nThorvald oddał swojego syna Harlana na nauki Nadinie i wysłał oboje do Arcanonu ze swoją pieczęcią. Twierdzi, że ogień słucha Harlana lepiej niż własny ojciec.' },
             { odblokowanie: 'krasnoludy-11', tekst: '## Turniej\n\nPo powrocie Harlana i Nadiny Thorvald przyznał, że Nerudia może tylko się zbroić i czekać na atak trolli. Zapytał Nadinę, jak sprawował się jego syn, a potem wpisał oboje na listę Turnieju Trzech Koron.' },
-            { odblokowanie: 'krasnoludy-12', tekst: '## Przy jednym stole\n\nPo turnieju Thorvald przyznał, że Nerudia i Miedziany Oręż to za mało na trzy plemiona trolli. Wzniósł toast za cztery królestwa krasnoludów, które może kiedyś znów usiądą przy jednym stole.' }
+            { odblokowanie: 'krasnoludy-12', tekst: '## Toast\n\nPo turnieju Thorvald przyznał, że Nerudia i Miedziany Oręż to za mało na trzy plemiona trolli. Wzniósł toast za nowego Championa, za Arcymaga Nadinę i za Trzy Korony.' }
           ] },
         { id: 'garros', nazwa: 'Garros', podtytul: 'Pan Czerwonej Przełęczy', odblokowanie: 'prolog-1',
           ikona: 'assets/kronika/ikony/p_garros.png', obraz: '',
