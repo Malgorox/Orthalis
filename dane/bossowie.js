@@ -896,8 +896,8 @@ BOSSOWIE.champion_matrox = {
   nazwa: 'Matrox', tytul: 'Cień Bractwa Szarego Kruka', postac: 'matrox', skala: 0.56, szerokoscCiala: 44,   // ta sama wielkość co Matrox gracza
   zdrowie: 2650, doswiadczenie: 400, szybkosc: 210, przerwa: 0.5, kapituluje: 0.1, dzwieki: _DZW_M,
   klatkiMapa: { stoi: 'stoi', chod: 'chod', pokonany: 'trafiony',
-    akty: { ciecie: ['stoi', 'atak'], nozeCH: ['rzut', 'rzut'], truciznaCH: ['trucizna', 'atak'], cien: ['cien', 'atak'], znikCH: ['znikniecie', 'cien'] },
-    poza: { mgla: 'znikniecie', zamach: 'cien', ciecie: 'atak' } },
+    akty: { ciecie: ['zamach', 'cios'], nozeCH: ['rzut', 'rzut'], truciznaCH: ['trucizna', 'cios'], cien: ['cien', 'cios'], znikCH: ['znikniecie', 'cien'] },
+    poza: { mgla: 'znikniecie', zamach: 'zamach', ciecie: 'cios' } },
   fazy: [
     { od: 1.0, nazwa: 'Ostrza w mroku', ataki: ['ciecie', 'nozeCH', 'truciznaCH', 'cien', 'podejscie'] },
     { od: 0.5, nazwa: 'Zniknięcie', przyspieszenie: 1.15, ataki: ['ciecie', 'nozeCH', 'znikCH', 'truciznaCH', 'cien', 'podejscie'] }

@@ -177,7 +177,10 @@ const POSTACIE = {
     klatki: { wybuch: ['wybuch1.png', 'wybuch2.png', 'wybuch3.png', 'wybuch4.png'], uderz: ['uderz1.png', 'uderz2.png', 'uderz3.png', 'uderz4.png'], tarcza: ['tarcza1.png', 'tarcza2.png', 'tarcza3.png', 'tarcza4.png'],
       szarza: ['szarza1.png', 'szarza2.png', 'szarza3.png', 'szarza4.png'], wir: ['wir1.png', 'wir2.png', 'wir3.png', 'wir4.png'], tornado: ['tornado1.png', 'tornado2.png', 'tornado3.png', 'tornado4.png'],
       ciecie: ['ciecie_stal.png', 'zanik_stal.png', 'ciecie_fiolet.png', 'zanik_fiolet.png', 'ciecie_jad.png', 'zanik_jad.png', 'ciecie_ogien.png', 'zanik_ogien.png', 'ciecie_krew.png', 'zanik_krew.png', 'ciecie_kosc.png', 'zanik_kosc.png'],
-      pchniecie: ['pchniecie_stal.png', 'pchniecie_fiolet.png', 'pchniecie_jad.png'], bestie: ['pazury.png', 'kly_gora.png', 'kly_dol.png', 'ogon.png'] }
+      pchniecie: ['pchniecie_stal.png', 'pchniecie_fiolet.png', 'pchniecie_jad.png'], bestie: ['pazury.png', 'kly_gora.png', 'kly_dol.png', 'ogon.png'],
+      dym: ['dym1.png', 'dym2.png', 'dym3.png', 'dym4.png'], matrox: ['blysk.png', 'iks1.png', 'iks2.png'],
+      falak: ['falak1.png', 'falak2.png', 'falak3.png', 'falak4.png'], dymk: ['dymk1.png', 'dymk2.png', 'dymk3.png', 'dymk4.png'],
+      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'] }
   },
 
   // Wybuch bomb i garnków z prochem
@@ -199,44 +202,33 @@ const POSTACIE = {
 
   // Wilkołak (Kampania Ludzi, rozdział 2). Klatki jak u wilka: szarza = przyczajenie, skok, lądowanie
   wilkolak: {
-    folder: 'assets/postacie/wilkolak', patrzy: 'prawo', wysokosc: 218,
+    folder: 'assets/postacie/wilkolak2', skalaObrazkow: 0.59, patrzy: 'prawo', wysokosc: 218,   // nowa grafika 17.12.2026 (stara: wilkolak)
     klatki: {
-      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
-      bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      szarza: ['szarza1.png', 'szarza2.png', 'szarza3.png'],
-      trafiony: ['trafiony1.png'],
-      wycie: ['wycie1.png']
+      stoi: ['stoi1.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      szarza: ['czai1.png', 'czai1.png', 'skok1.png'],       // przyczajenie i skok
+      atak: ['stoi1.png', 'zamach1.png', 'cios1.png'],       // po skoku: zamach i cios pazurami
+      wycie: ['wycie1.png'], trafiony: ['trafiony1.png'], smierc: ['trafiony1.png', 'lezy1.png', 'lezy1.png']
     }
   },
 
   // Vlad „Krwawy Kieł”, boss rozdziału 2. skok = przyczajenie/lot/lądowanie, szal = szybkie ciosy, fala = pazur po ziemi, mgla = znika w cieniu
   vlad: {
-    folder: 'assets/postacie/vlad', patrzy: 'prawo', wysokosc: 186,
+    folder: 'assets/postacie/vlad2', skalaObrazkow: 0.35, patrzy: 'prawo', wysokosc: 186,   // nowa grafika 17.12.2026 (stara: vlad)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      fala: ['fala1.png', 'fala2.png'],
-      mgla: ['mgla1.png', 'mgla2.png'],
-      przywolanie: ['przywolanie1.png', 'przywolanie2.png'],
-      ryk: ['ryk1.png'],
-      skok: ['skok1.png', 'skok2.png', 'skok3.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      szal: ['szal1.png', 'szal2.png', 'szal3.png'],
-      trafiony: ['trafiony1.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'], fala: ['zamach1.png', 'fala1.png'],
+      skok: ['czai1.png', 'skok1.png', 'fala1.png'], szal: ['szal1.png', 'ciecie1.png'],
+      mgla: ['plaszcz1.png'], przywolanie: ['stoi1.png', 'ryk1.png'], ryk: ['ryk1.png'],
+      trafiony: ['trafiony1.png'], smierc: ['trafiony1.png', 'lezy1.png', 'lezy1.png']
     }
   },
 
   // Nieznajomy (zakapturzony łotrzyk z klatki). siedzi / krzyk = w klatce
   nieznajomy: {
-    folder: 'assets/postacie/nieznajomy', patrzy: 'prawo', wysokosc: 370, skala: 0.34,
+    folder: 'assets/postacie/nieznajomy2', skalaObrazkow: 0.774, patrzy: 'prawo', wysokosc: 370, skala: 0.34,   // nowa grafika 17.12.2026 (stara: nieznajomy)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      krzyk: ['krzyk1.png', 'krzyk2.png'],
-      siedzi: ['siedzi1.png', 'siedzi2.png'],
-      stoi: ['stoi1.png', 'stoi2.png']
+      siedzi: ['siedzi1.png', 'siedzi1.png', 'siedzi1.png', 'siedzi2.png'], krzyk: ['krzyk1.png'], stoi: ['stoi1.png'],
+      chod: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png']
     }
   },
 
@@ -264,19 +256,15 @@ const POSTACIE = {
 
   // Matrox — łotrzyk z Bractwa Szarego Kruka (towarzysz; później grywalny)
   matrox: {
-    folder: 'assets/postacie/matrox', patrzy: 'prawo', wysokosc: 218, skala: 0.56, pocisk: 'noz_lot.png',
+    folder: 'assets/postacie/matrox2', skalaObrazkow: 0.47, patrzy: 'prawo', wysokosc: 218, skala: 0.56, pocisk: 'noz_lot.png', pociskSk: 0.19,   // nowa grafika 17.12.2026 (stara: matrox)
     klatki: {
-      atak: ['atak1.png', 'atak2.png', 'atak3.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      cien: ['cien1.png', 'cien2.png', 'cien3.png'],
-      rzut: ['rzut1.png', 'rzut2.png'],
-      skok: ['skok1.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      spadanie: ['spadanie1.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png'],
-      trucizna: ['trucizna1.png', 'trucizna2.png'],
-      znikniecie: ['znikniecie1.png', 'znikniecie2.png', 'znikniecie3.png']
+      stoi: ['stoi1.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], chod: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      skok: ['skok1.png'], spadanie: ['spadanie1.png'], przysiad: ['przysiad1.png'],
+      ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie2.png', 'ciecie3.png'],   // zamach + 3 ciosy kombo Q
+      atak: ['zamach1.png', 'ciecie1.png', 'ciecie2.png'],                    // towarzysz
+      zamach: ['zamach1.png'], cios: ['ciecie3.png'], rzut: ['rzut1.png', 'rzut2.png'],
+      cien: ['cios1.png', 'znikniecie1.png', 'cios1.png'], znikniecie: ['znikniecie1.png'], trucizna: ['trucizna1.png'],
+      trafiony: ['trafiony1.png'], kleczy: ['kleczy1.png'], smierc: ['kleczy1.png', 'kleczy1.png', 'lezy1.png']
     }
   },
 
@@ -299,32 +287,23 @@ const POSTACIE = {
 
   // Rozpruwacz (ciężki wilkołak). zamach/atak = uderzenie obiema łapami w ziemię
   rozpruwacz: {
-    folder: 'assets/postacie/rozpruwacz', patrzy: 'prawo', wysokosc: 282,
+    folder: 'assets/postacie/rozpruwacz2', skalaObrazkow: 0.78, patrzy: 'prawo', wysokosc: 282,   // nowa grafika 17.12.2026 (stara: rozpruwacz)
     klatki: {
-      atak: ['atak1.png', 'atak2.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      powrot: ['powrot1.png', 'powrot2.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png'],
-      zamach: ['zamach1.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      zamach: ['zamach1.png'], atak: ['uderz1.png'], powrot: ['uderz1.png', 'uderz1.png', 'stoi1.png'],
+      trafiony: ['stoi1.png'], smierc: ['uderz1.png', 'lezy1.png', 'lezy1.png']
     }
   },
 
   // Morgrim, Szaman Czarnoboru (boss). korzen = kolce z ziemi (efekt)
   morgrim: {
-    folder: 'assets/postacie/morgrim', patrzy: 'prawo', wysokosc: 228,
+    folder: 'assets/postacie/morgrim2', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 228,   // nowa grafika 17.12.2026 (stara: morgrim)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      duchy: ['duchy1.png', 'duchy2.png'],
-      korzen: ['korzen1.png'],
-      korzenie: ['korzenie1.png', 'korzenie2.png'],
-      mgla: ['mgla1.png', 'mgla2.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png'],
-      uscisk: ['uscisk1.png', 'uscisk2.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'], korzenie: ['zamach1.png', 'korzenie1.png'],
+      duchy: ['wycie1.png'], mgla: ['mgla1.png', 'stoi1.png'], uscisk: ['stoi1.png', 'uscisk1.png'],
+      przywolanie: ['stoi1.png', 'wycie1.png'], ryk: ['wycie1.png'],
+      trafiony: ['stoi1.png'], smierc: ['korzenie1.png', 'lezy1.png', 'lezy1.png']
     }
   },
   // Broks — uczony zielarz z Czarnoboru (NPC). mowi = gestykuluje, wskaz = wskazuje drogę, lampa = unosi latarnię
