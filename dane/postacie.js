@@ -234,17 +234,17 @@ const POSTACIE = {
 
   // Król Valdoru Mael (sceny)
   mael: {
-    folder: 'assets/postacie/mael', patrzy: 'prawo', wysokosc: 732, skala: 0.185,
+    folder: 'assets/postacie/mael2', skalaObrazkow: 1.149, patrzy: 'prawo', wysokosc: 732, skala: 0.185, zywy: true,   // nowa grafika 17.12.2026 (stara: mael)
     klatki: {
-      stoi: ['stoi1.png', 'stoi2.png']
+      stoi: ['stoi1.png'], mowi: ['mowi1.png'], rozkaz: ['rozkaz1.png'], slucha: ['slucha1.png']
     }
   },
 
   // Strażnik bramy Kazoranu (sceny)
   straznik_kazoranu: {
-    folder: 'assets/postacie/straznik', patrzy: 'prawo', wysokosc: 908, skala: 0.19,
+    folder: 'assets/postacie/straznik2', skalaObrazkow: 1.341, patrzy: 'prawo', wysokosc: 908, skala: 0.19, zywy: true,   // nowa grafika 17.12.2026 (stara: straznik)
     klatki: {
-      stoi: ['stoi1.png', 'stoi2.png']
+      stoi: ['stoi1.png'], mowi: ['mowi1.png'], blok: ['blok1.png'], slucha: ['stoi1.png'], salut: ['salut1.png']
     }
   },
 
@@ -270,18 +270,17 @@ const POSTACIE = {
 
   // Król Kazoranu Kaz (sceny)
   kaz: {
-    folder: 'assets/postacie/kaz', patrzy: 'prawo', wysokosc: 873, skala: 0.158,
+    folder: 'assets/postacie/kaz2', skalaObrazkow: 1.366, patrzy: 'prawo', wysokosc: 873, skala: 0.158, zywy: true,   // nowa grafika 17.12.2026 (stara: kaz)
     klatki: {
-      stoi: ['stoi1.png', 'stoi2.png']
+      stoi: ['stoi1.png'], mowi: ['mowi1.png'], rozkaz: ['rozkaz1.png'], slucha: ['slucha1.png']
     }
   },
 
   // Królewska Czarodziejka Kazoranu (sceny). czar = rzuca zaklęcie na dziennik
   czarodziejka: {
-    folder: 'assets/postacie/czarodziejka', patrzy: 'prawo', wysokosc: 621, skala: 0.20,
+    folder: 'assets/postacie/czarodziejka2', skalaObrazkow: 1.109, patrzy: 'prawo', wysokosc: 621, skala: 0.20, zywy: true, swiatlo: { czar: [88, -400, 60, '130,190,255', 1] },   // nowa grafika 17.12.2026 (stara: czarodziejka)
     klatki: {
-      czar: ['czar1.png', 'czar2.png'],
-      stoi: ['stoi1.png', 'stoi2.png']
+      stoi: ['stoi1.png'], mowi: ['mowi1.png'], czar: ['czar1.png'], slucha: ['czyta1.png']
     }
   },
 
@@ -308,78 +307,54 @@ const POSTACIE = {
   },
   // Broks — uczony zielarz z Czarnoboru (NPC). mowi = gestykuluje, wskaz = wskazuje drogę, lampa = unosi latarnię
   broks: {
-    folder: 'assets/postacie/broks', patrzy: 'prawo', wysokosc: 346, skala: 0.36,
+    folder: 'assets/postacie/broks2', skalaObrazkow: 0.555, patrzy: 'prawo', wysokosc: 346, skala: 0.36, zywy: true, swiatlo: { stoi: [-100, -190, 34, '170,255,190'], mowi: [-12, -300, 34, '170,255,190'], wskaz: [-113, -190, 34, '170,255,190'], rozkaz: [-113, -190, 34, '170,255,190'], lampa: [140, -430, 70, '170,255,190'] },   // nowa grafika 17.12.2026 (stara: broks)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      lampa: ['lampa1.png', 'lampa2.png'],
-      mowi: ['mowi1.png', 'mowi2.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      wskaz: ['wskaz1.png']
+      stoi: ['stoi1.png'], mowi: ['mowi1.png'], wskaz: ['wskaz1.png'], rozkaz: ['wskaz1.png'], lampa: ['lampa1.png']
     }
   },
   // Wortes — bóg Natury w postaci wilka (NPC w scenach i obserwator walki). mowi, wycie, pojaw = wyłania się z mgły
   wortes: {
-    folder: 'assets/postacie/wortes', patrzy: 'lewo', wysokosc: 161, skala: 0.95,
+    folder: 'assets/postacie/wortes2', skalaObrazkow: 0.9, patrzy: 'prawo', wysokosc: 236, skala: 0.95, zywy: true, poswiata: 'rgba(130,205,255,.3)',   // nowa grafika 17.12.2026 (stara: wortes)
     klatki: {
-      mowi: ['mowi1.png', 'mowi2.png', 'mowi3.png', 'mowi4.png'],
-      pojaw: ['pojaw1.png', 'pojaw2.png', 'pojaw3.png', 'pojaw4.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      wycie: ['wycie1.png', 'wycie2.png']
+      stoi: ['stoi1.png'], mowi: ['mowi1.png'], wycie: ['wycie1.png'], pojaw: ['idzie1.png', 'idzie1.png', 'stoi1.png'], slucha: ['stoi1.png']
     }
   },
   // Bestia Redana — wilkołacze odbicie Redana (boss rozdziału 4). tornado = wir pazurów, tarcza = uderzenie tarczą, skok = przyczajenie/lot/lądowanie
   bestia_redana: {
-    folder: 'assets/postacie/bestia_redana', patrzy: 'prawo', wysokosc: 117, skala: 1.25,
+    folder: 'assets/postacie/bestia_redana2', skalaObrazkow: 0.345, patrzy: 'prawo', wysokosc: 117, skala: 1.25,   // nowa grafika 17.12.2026 (stara: bestia_redana)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      skok: ['szarza1.png', 'skok1.png', 'skok2.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      szarza: ['szarza1.png', 'szarza2.png'],
-      tarcza: ['tarcza1.png', 'tarcza2.png'],
-      tornado: ['wir1.png', 'wir2.png', 'wir3.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'], skok: ['czai1.png', 'skok1.png', 'czai1.png'], szal: ['zamach1.png', 'ciecie1.png'],
+      szarza: ['czai1.png', 'taran1.png'], tarcza: ['stoi1.png', 'taran1.png'], tornado: ['zamach1.png', 'wir1.png', 'ciecie1.png'],
+      trafiony: ['stoi1.png'], smierc: ['czai1.png', 'lezy1.png', 'lezy1.png']
     }
   },
   // Bestia Matroxa — wilkołacze odbicie Matroxa (boss rozdziału 4). mgla = znika w cieniu, pazury = rzut pazurami, skok = przyczajenie/skok
   bestia_matroxa: {
-    folder: 'assets/postacie/bestia_matroxa', patrzy: 'prawo', wysokosc: 128, skala: 1.05,
+    folder: 'assets/postacie/bestia_matroxa2', skalaObrazkow: 0.46, patrzy: 'prawo', wysokosc: 128, skala: 1.05,   // nowa grafika 17.12.2026 (stara: bestia_matroxa)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      cien: ['cien1.png', 'cien2.png', 'cien3.png'],
-      mgla: ['cien1.png', 'cien2.png'],
-      oslona: ['mgla1.png'],
-      pazury: ['rzut1.png', 'rzut2.png'],
-      skok: ['skok1.png', 'skok2.png', 'skok3.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'], skok: ['czai1.png', 'skok1.png', 'czai1.png'], szal: ['zamach1.png', 'ciecie1.png'],
+      pazury: ['zamach1.png', 'rzut1.png'], mgla: ['znika1.png'], fala: ['zamach1.png', 'ciecie1.png'],
+      trafiony: ['stoi1.png'], smierc: ['czai1.png', 'lezy1.png', 'lezy1.png']
     }
   },
   // Pradawny dzik z Wymiaru Natury
   dzik: {
-    folder: 'assets/postacie/dzik', patrzy: 'prawo', wysokosc: 135, skala: 0.62,
+    folder: 'assets/postacie/dzik2', skalaObrazkow: 0.72, patrzy: 'prawo', wysokosc: 135, skala: 0.62,   // nowa grafika 17.12.2026 (stara: dzik)
     klatki: {
-      atak: ['atak1.png', 'atak2.png'],
-      bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      szarza: ['szarza1.png', 'szarza2.png'],
-      trafiony: ['trafiony1.png']
+      stoi: ['stoi1.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      szarza: ['szykuje1.png', 'szykuje1.png', 'bieg4.png'], atak: ['stoi1.png', 'klami1.png', 'klami1.png'],
+      trafiony: ['stoi1.png'], smierc: ['szykuje1.png', 'lezy1.png', 'lezy1.png']
     }
   },
   // Pradawny niedźwiedź z Wymiaru Natury
   niedzwiedz: {
-    folder: 'assets/postacie/niedzwiedz', patrzy: 'prawo', wysokosc: 167, skala: 0.78,
+    folder: 'assets/postacie/niedzwiedz2', skalaObrazkow: 0.67, patrzy: 'prawo', wysokosc: 167, skala: 0.78,   // nowa grafika 17.12.2026 (stara: niedzwiedz)
     klatki: {
-      atak: ['atak1.png', 'atak2.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      ryk: ['ryk1.png', 'ryk2.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png'],
-      zamach: ['zamach1.png']
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      zamach: ['zamach1.png'], atak: ['uderz1.png'], powrot: ['uderz1.png', 'stoi1.png'], ryk: ['zamach1.png'],
+      trafiony: ['stoi1.png'], smierc: ['uderz1.png', 'lezy1.png', 'lezy1.png']
     }
   },
   // Krasnoludzki strażnik bramy Nerudii (NPC). mowi = gestykuluje, salut = salutuje halabardą
