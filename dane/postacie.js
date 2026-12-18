@@ -180,7 +180,7 @@ const POSTACIE = {
       pchniecie: ['pchniecie_stal.png', 'pchniecie_fiolet.png', 'pchniecie_jad.png'], bestie: ['pazury.png', 'kly_gora.png', 'kly_dol.png', 'ogon.png'],
       dym: ['dym1.png', 'dym2.png', 'dym3.png', 'dym4.png'], matrox: ['blysk.png', 'iks1.png', 'iks2.png'],
       falak: ['falak1.png', 'falak2.png', 'falak3.png', 'falak4.png'], dymk: ['dymk1.png', 'dymk2.png', 'dymk3.png', 'dymk4.png'],
-      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'], ziemia: ['krater1.png', 'kolcek.png', 'promienz.png'], falaz: ['falaz1.png', 'falaz2.png', 'falaz3.png', 'falaz4.png'], oltarz: ['wyrwa1.png', 'slupz.png'],
+      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'], ziemia: ['krater1.png', 'kolcek.png', 'promienz.png'], falaz: ['falaz1.png', 'falaz2.png', 'falaz3.png', 'falaz4.png'], oltarz: ['wyrwa1.png', 'slupz.png'], woda: ['rozprysk.png', 'ciecie_woda.png', 'zanik_woda.png'],
       portal: ['portal1_bursztyn.png', 'portal2_bursztyn.png', 'portalw_bursztyn.png', 'portal2_arkana.png', 'portalw_arkana.png', 'portal2_woda.png', 'portalw_woda.png', 'portal2_ogien.png', 'portalw_ogien.png', 'portal2_wiatr.png', 'portalw_wiatr.png', 'portal2_zielony.png', 'portalw_zielony.png'] }
   },
 
@@ -462,33 +462,34 @@ const POSTACIE = {
   ,
   // ===== Rozdział 7: Wymiar Żywiołów =====
   // Władcy żywiołów (sceny): Naquil (woda), Wazzum (wiatr), Ajris (ogień) — Aranshe jest wyżej
-  naquil: { folder: 'assets/postacie/naquil', patrzy: 'prawo', wysokosc: 314, skala: 1, cienSkala: 2, poswiata: 'rgba(90,200,255,.2)',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
-  wazzum: { folder: 'assets/postacie/wazzum', patrzy: 'prawo', wysokosc: 322, skala: 1, cienSkala: 1.2, poswiata: 'rgba(220,230,255,.18)',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
-  ajris: { folder: 'assets/postacie/ajris', patrzy: 'prawo', wysokosc: 320, skala: 1, cienSkala: 2, poswiata: 'rgba(255,120,40,.25)',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
+  naquil: { folder: 'assets/postacie/naquil2', skalaObrazkow: 0.575, patrzy: 'prawo', wysokosc: 314, skala: 1, zywy: true, cienSkala: 2, poswiata: 'rgba(90,200,255,.2)',   // nowa grafika 18.12.2026 (stara: naquil)
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
+  wazzum: { folder: 'assets/postacie/wazzum2', skalaObrazkow: 0.585, patrzy: 'prawo', wysokosc: 322, skala: 1, zywy: true, cienSkala: 1.2, poswiata: 'rgba(220,230,255,.18)',   // nowa grafika 18.12.2026 (stara: wazzum)
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
+  ajris: { folder: 'assets/postacie/ajris2', skalaObrazkow: 0.465, patrzy: 'prawo', wysokosc: 320, skala: 1, zywy: true, cienSkala: 2, poswiata: 'rgba(255,120,40,.25)',
+    swiatlo: { moc: [174, -568, 120, '255,150,60'] },   // nowa grafika 18.12.2026 (stara: ajris)
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], gniew: ['gniew1.png'], moc: ['moc1.png'] } },
   // Moby prób
-  toczyglaz: { folder: 'assets/postacie/toczyglaz', patrzy: 'prawo', wysokosc: 100, skala: 1,
-    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['stoi1.png'], atak: ['atak1.png'], zwija: ['zwija1.png', 'zwija2.png'], kula: ['kula1.png', 'kula2.png', 'kula3.png'], oszolom: ['oszolom1.png', 'oszolom2.png'], smierc: ['smierc1.png'] } },
-  magnetyt: { folder: 'assets/postacie/magnetyt', patrzy: 'prawo', wysokosc: 143, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], przyciaga: ['przyciaga1.png', 'przyciaga2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], smierc: ['smierc1.png'] } },
-  meduza: { folder: 'assets/postacie/meduza', patrzy: 'prawo', wysokosc: 122, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png', 'stoi3.png'], chod: ['stoi1.png', 'stoi2.png', 'stoi3.png'], atak: ['atak1.png'], smierc: ['smierc1.png'], kaluza: ['kaluza.png'] } },
-  krab: { folder: 'assets/postacie/krab', patrzy: 'prawo', wysokosc: 67, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], blok: ['blok1.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], smierc: ['smierc1.png'] } },
-  topielica: { folder: 'assets/postacie/topielica', patrzy: 'prawo', wysokosc: 145, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['chod2.png'], atak: ['atak1.png'], zanurza: ['zanurza1.png'], wynurza: ['wynurza1.png'], smierc: ['smierc1.png'] } },
+  toczyglaz: { folder: 'assets/postacie/toczyglaz2', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 100, skala: 1,   // nowa grafika 18.12.2026 (stara: toczyglaz)
+    klatki: { stoi: ['chod1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['zwija1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod1.png'], zwija: ['zwija1.png', 'kula1.png'], kula: ['kula1.png'], oszolom: ['zwija1.png'], smierc: ['lezy1.png'] } },
+  magnetyt: { folder: 'assets/postacie/magnetyt2', skalaObrazkow: 0.37, patrzy: 'prawo', wysokosc: 143, skala: 1,   // nowa grafika 18.12.2026 (stara: magnetyt)
+    klatki: { stoi: ['chod1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], przyciaga: ['przyciaga1.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod1.png'], smierc: ['lezy1.png'] } },
+  meduza: { folder: 'assets/postacie/meduza2', skalaObrazkow: 0.295, patrzy: 'prawo', wysokosc: 122, skala: 1,   // nowa grafika 18.12.2026 (stara: meduza)
+    klatki: { stoi: ['stoi1.png', 'stoi1.png', 'stoi2.png', 'stoi2.png'], chod: ['stoi1.png', 'stoi2.png'], atak: ['atak1.png'], smierc: ['lezy1.png'], kaluza: ['../rekwizyty2/kaluza.png'] } },
+  krab: { folder: 'assets/postacie/krab2', skalaObrazkow: 0.34, patrzy: 'prawo', wysokosc: 67, skala: 1,   // nowa grafika 18.12.2026 (stara: krab)
+    klatki: { stoi: ['chod1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], blok: ['blok1.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod1.png'], smierc: ['lezy1.png'] } },
+  topielica: { folder: 'assets/postacie/topielica2', skalaObrazkow: 0.3, patrzy: 'prawo', wysokosc: 145, skala: 1,   // nowa grafika 18.12.2026 (stara: topielica)
+    klatki: { stoi: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod1.png'], zanurza: ['wynurza1.png'], wynurza: ['wynurza1.png'], smierc: ['lezy1.png'] } },
   // Bossowie prób
-  awatar_ziemi: { folder: 'assets/postacie/awatar_ziemi', patrzy: 'prawo', wysokosc: 277, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['stoi1.png'], zamach: ['zamach1.png'], szarza: ['szarza1.png'], oszolom: ['oszolom1.png'],
-              filary: ['filary1.png'], podnosi: ['podnosi1.png'], rzut: ['rzut1.png'], uderzenie: ['stoi1.png', 'uderzenie1.png', 'uderzenie1.png', 'stoi1.png'], smierc: ['smierc1.png'] } },
-  awatar_wody: { folder: 'assets/postacie/awatar_wody', patrzy: 'prawo', wysokosc: 238, skala: 1.1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['trafiony1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'],
-              rozdziela: ['rozdziela1.png'], przemiana: ['przemiana1.png'], wir: ['wir1.png', 'wir2.png'], banki: ['banki1.png'], zmeczony: ['przemiana1.png'], smierc: ['smierc1.png'] } },
+  awatar_ziemi: { folder: 'assets/postacie/awatar_ziemi2', skalaObrazkow: 0.71, patrzy: 'prawo', wysokosc: 277, skala: 1,   // nowa grafika 18.12.2026 (stara: awatar_ziemi)
+    klatki: { stoi: ['chod1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], trafiony: ['chod1.png'], zamach: ['zamach1.png'], szarza: ['szarza1.png'], oszolom: ['oszolom1.png'],
+              filary: ['filary1.png'], podnosi: ['podnosi1.png'], rzut: ['rzut1.png'], uderzenie: ['zamach1.png', 'zamach1.png', 'uderz1.png', 'chod1.png'], smierc: ['oszolom1.png', 'oszolom1.png', 'lezy1.png', 'lezy1.png'] } },
+  awatar_wody: { folder: 'assets/postacie/awatar_wody2', skalaObrazkow: 0.47, patrzy: 'prawo', wysokosc: 238, skala: 1.1,   // nowa grafika 18.12.2026 (stara: awatar_wody)
+    klatki: { stoi: ['chod1.png', 'chod4.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], trafiony: ['chod3.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'],
+              rozdziela: ['rozdziela1.png'], przemiana: ['przem1.png'], wir: ['wir1.png', 'wir2.png'], banki: ['banki1.png'], zmeczony: ['przem1.png'], smierc: ['przem1.png', 'lezy1.png', 'lezy1.png'] } },
   // Rekwizyty walk z awatarami (filary, głaz, bańka, kałuża, fala przypływu)
   rekwizyty: { folder: 'assets/postacie/rekwizyty', patrzy: 'prawo', wysokosc: 195, skala: 1,
-    klatki: { filar: ['filar.png'], filar_peka: ['filar_peka.png'], glaz: ['glaz.png'], banka: ['banka.png'], kaluza: ['kaluza.png'], fala: ['fala.png'], stoi: ['filar.png'],
+    klatki: { filar: ['../rekwizyty2/filar.png'], filar_peka: ['../rekwizyty2/filar_peka.png'], rumosz: ['../rekwizyty2/rumosz.png'], glaz: ['../rekwizyty2/glaz.png'], banka: ['../rekwizyty2/banka.png'], kaluza: ['../rekwizyty2/kaluza.png'], fala: ['../rekwizyty2/fala.png'], tafla: ['../rekwizyty2/tafla.png'], stoi: ['../rekwizyty2/filar.png'],
               // Rozdział 8: ogień i wiatr
               slup_ognia: ['slup_ognia.png'], szczelina: ['szczelina.png'], lawa: ['lawa.png'], kula_ognia: ['kula_ognia.png'], plomienie: ['plomienie.png'],
               tornado: ['tornado.png'], sciana_burzy: ['sciana_burzy.png'], strzala_wiatru: ['strzala_wiatru.png'], piorun: ['piorun.png'],
