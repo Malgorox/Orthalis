@@ -142,4 +142,4 @@ const PORTRETY = {
 
 // Wersja gry w prawym dolnym rogu: numer i krótka nazwa tego, co się zmieniło.
 // Claude podnosi numer przy każdej zmianie (0.4.5 -> 0.4.6), a środkową liczbę przy nowym rozdziale (0.5.0).
-const WERSJA_GRY = { numer: '0.6.2', nazwa: 'Nowa Nadina' };
+const WERSJA_GRY = { numer: '0.6.3', nazwa: 'Żołnierze Koraga' };

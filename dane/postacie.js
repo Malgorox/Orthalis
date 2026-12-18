@@ -559,20 +559,19 @@ const POSTACIE = {
               zrywa: ['zrywa1.png'], spokoj: ['wolny1.png'], chwyta: ['cios1.png'], odchodzi: ['wolny1.png'] } },
   // ===== Rozdział 10: Marsz na Valdor =====
   // Dobosz: bebni = gra na bębnie (wzmacnia sojuszników), ucieka = biegnie z bębnem
-  dobosz: { folder: 'assets/postacie/dobosz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], bebni: ['bebni1.png', 'bebni2.png'], ucieka: ['ucieka1.png', 'ucieka2.png'], zamach: ['stoi1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  dobosz: { folder: 'assets/postacie/dobosz2', skalaObrazkow: 0.234, patrzy: 'prawo', wysokosc: 122, skala: 1,   // nowa grafika 18.12.2026 (stara: dobosz)
+    klatki: { stoi: ['chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], bebni: ['bebni1.png', 'bebni2.png'], ucieka: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['bebni1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod2.png'], smierc: ['lezy1.png'] } },
   // Sieciarz: siecZamach / siecRzut = rzut siecią, atak = pchnięcie trójzębem
-  sieciarz: { folder: 'assets/postacie/sieciarz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], siecZamach: ['zamach1.png'], siecRzut: ['rzut1.png'], zamach: ['chod2.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
+  sieciarz: { folder: 'assets/postacie/sieciarz2', skalaObrazkow: 0.234, patrzy: 'prawo', wysokosc: 122, skala: 1,   // nowa grafika 18.12.2026 (stara: sieciarz)
+    klatki: { stoi: ['chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], siecZamach: ['zamach1.png'], siecRzut: ['rzut1.png'], zamach: ['chod2.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod2.png'], smierc: ['lezy1.png'] } },
   // Pieczętnik: pieczec = klęka i kładzie pieczęć ciszy, zamach/atak = arkaniczny pocisk
-  pieczetnik: { folder: 'assets/postacie/pieczetnik', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1, pocisk: '../rekwizyty2/pocisk_arkan.png',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], pieczec: ['pieczec1.png'], zamach: ['czar1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  pieczetnik: { folder: 'assets/postacie/pieczetnik2', skalaObrazkow: 0.236, patrzy: 'prawo', wysokosc: 122, skala: 1, pocisk: '../rekwizyty2/pocisk_arkan.png',   // nowa grafika 18.12.2026 (stara: pieczetnik)
+    klatki: { stoi: ['chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], pieczec: ['pieczec1.png'], zamach: ['czar1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod2.png'], smierc: ['lezy1.png'] } },
   // Psiarz z Mroźnych Turni: gwizd = rozkaz skoku dla ogarów, wypuszcza = spuszcza ogary ze smyczy
-  psiarz: { folder: 'assets/postacie/psiarz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 131, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], gwizd: ['gwizd1.png'], wypuszcza: ['wypuszcza1.png'], zamach: ['stoi2.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
-  ogar: { folder: 'assets/postacie/ogar', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 75, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], szarza: ['bieg3.png', 'bieg4.png', 'skok1.png'], skok: ['skok1.png'],
-              atak: ['atak1.png'], ucieka: ['ucieka1.png', 'bieg2.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  psiarz: { folder: 'assets/postacie/psiarz2', skalaObrazkow: 0.252, patrzy: 'prawo', wysokosc: 131, skala: 1,   // nowa grafika 18.12.2026 (stara: psiarz)
+    klatki: { stoi: ['chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], gwizd: ['gwizd1.png'], wypuszcza: ['wypuszcza1.png'], zamach: ['chod2.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod2.png'], smierc: ['lezy1.png'] } },
+  ogar: { folder: 'assets/postacie/ogar2', skalaObrazkow: 0.47, patrzy: 'prawo', wysokosc: 75, skala: 1,   // nowa grafika 18.12.2026 (stara: ogar)
+    klatki: { stoi: ['stoi1.png'], chod: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], szarza: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], skok: ['skok1.png'], zamach: ['stoi1.png'], atak: ['atak1.png'], ucieka: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], smierc: ['lezy1.png'] } },
   // Generał Koraga: I faza ze sztandarem (wbij = wbija sztandar, czuwa = trzyma wbity sztandar, rogG = dmie w róg, wyrywa, cios),
   //  II faza z drzewcem (drzewiec, szarza, uderzenie = wbicie grotu), rogKleczy = ostatni róg przed śmiercią
   general: { folder: 'assets/postacie/general', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 150, skala: 1, poswiata: 'rgba(180,120,255,.12)',
