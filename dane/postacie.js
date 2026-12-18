@@ -528,16 +528,15 @@ const POSTACIE = {
   // ===== Rozdział 9: Łańcuchy żywiołów =====
   // Nadina — krasnoludzka czarodziejka wody (sojuszniczka; klatki przygotowane pod przyszłą grywalną postać)
   // Rozdział 10: grywalna — bieg (4 klatki), skok, spadanie, śmierć, Lodowy odłamek, Lodowe więzienie, Lodowy ślizg, Lecząca mgła
-  nadina: { folder: 'assets/postacie/nadina', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 108, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], mowi: ['mowi1.png'], czar: ['wiezienie1.png'], pocisk: ['odlamek2.png'],
-              fala: ['fala1.png', 'fala2.png'], leczy: ['mgla1.png'], tarcza: ['wiezienie2.png'], wyczuwa: ['wyczuwa1.png'], trafiona: ['trafiona1.png'], trafiony: ['trafiona1.png'], kleczy: ['kleczy1.png'],
-              skok: ['skok1.png'], spadanie: ['spadanie1.png'], smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-              odlamek: ['odlamek1.png', 'odlamek2.png'], wiezienie: ['wiezienie1.png', 'wiezienie2.png'], slizg: ['slizg1.png', 'slizg2.png'], mgla: ['mgla1.png'] } },
+  nadina: { folder: 'assets/postacie/nadina2', skalaObrazkow: 0.385, patrzy: 'prawo', wysokosc: 108, skala: 1, zywy: true,   // nowa grafika 18.12.2026 (stara: nadina)
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], bieg: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'], mowi: ['mowi1.png'], czar: ['odlamek1.png'], pocisk: ['odlamek2.png'],
+              fala: ['fala1.png', 'fala2.png'], leczy: ['mgla1.png'], tarcza: ['wiezienie1.png'], wyczuwa: ['wyczuwa1.png'], trafiona: ['trafiona1.png'], trafiony: ['trafiona1.png'], kleczy: ['kleczy1.png'],
+              skok: ['skok1.png'], spadanie: ['spadanie1.png'], smierc: ['trafiona1.png', 'kleczy1.png', 'lezy1.png'],
+              odlamek: ['odlamek1.png', 'odlamek2.png'], wiezienie: ['wiezienie1.png', 'wiezienie2.png'], slizg: ['slizg1.png', 'slizg1.png'], mgla: ['mgla1.png'] } },
   // efekty zaklęć Nadiny (rysowane przez silnik)
-  nadina_fx: { folder: 'assets/postacie/nadina/efekty', patrzy: 'prawo', wysokosc: 100, skala: 1,
-    klatki: { stoi: ['blok_lodu.png'], odlamek: ['odlamek_lot.png'], roztrzaskanie: ['roztrzaskanie1.png', 'roztrzaskanie2.png', 'roztrzaskanie3.png'], blok: ['blok_lodu.png'],
-              mroz: ['mroz1.png', 'mroz2.png', 'mroz3.png'], skorupa: ['skorupa.png'], kaluza: ['kaluza.png'], lod: ['lod_slad.png'], mgla: ['mgla.png'], para: ['para.png'],
-              tsunami: ['tsunami1.png', 'tsunami2.png', 'tsunami3.png'] } },
+  nadina_fx: { folder: 'assets/postacie/nadina2/efekty', patrzy: 'prawo', wysokosc: 100, skala: 1,
+    klatki: { stoi: ['blok.png'], odlamek: ['odlamek1.png', 'odlamek2.png'], roztrzaskanie: ['blok_peka.png'], blok: ['blok.png'], mroz: ['mroz1.png', 'mroz2.png', 'mroz3.png', 'mroz4.png'], skorupa: ['skorupa.png'],
+              kaluza: ['../../rekwizyty2/kaluza.png'], lod: ['lod.png'], mgla: ['mgla.png'], para: ['para.png'], tsunami: ['fala1.png', 'fala2.png', 'fala3.png', 'fala4.png'] } },
   zwiadowca: { folder: 'assets/postacie/zwiadowca2', skalaObrazkow: 0.285, patrzy: 'prawo', wysokosc: 132, skala: 1, zywy: true,   // nowa grafika 18.12.2026 (stara: zwiadowca)
     klatki: { stoi: ['stoi1.png'], chod: ['stoi1.png'], mowi: ['mowi1.png'], kleka: ['kleka1.png'], wskazuje: ['wskazuje1.png'], bieg: ['stoi1.png'] } },
   zaklinacz: { folder: 'assets/postacie/zaklinacz2', skalaObrazkow: 0.3, patrzy: 'prawo', wysokosc: 126, skala: 1, pocisk: '../rekwizyty2/pocisk_arkan.png',   // nowa grafika 18.12.2026 (stara: zaklinacz)
