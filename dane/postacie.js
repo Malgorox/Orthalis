@@ -180,7 +180,8 @@ const POSTACIE = {
       pchniecie: ['pchniecie_stal.png', 'pchniecie_fiolet.png', 'pchniecie_jad.png'], bestie: ['pazury.png', 'kly_gora.png', 'kly_dol.png', 'ogon.png'],
       dym: ['dym1.png', 'dym2.png', 'dym3.png', 'dym4.png'], matrox: ['blysk.png', 'iks1.png', 'iks2.png'],
       falak: ['falak1.png', 'falak2.png', 'falak3.png', 'falak4.png'], dymk: ['dymk1.png', 'dymk2.png', 'dymk3.png', 'dymk4.png'],
-      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'] }
+      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'], ziemia: ['krater1.png', 'kolcek.png', 'promienz.png'], falaz: ['falaz1.png', 'falaz2.png', 'falaz3.png', 'falaz4.png'], oltarz: ['wyrwa1.png', 'slupz.png'],
+      portal: ['portal1_bursztyn.png', 'portal2_bursztyn.png', 'portalw_bursztyn.png', 'portal2_arkana.png', 'portalw_arkana.png', 'portal2_woda.png', 'portalw_woda.png', 'portal2_ogien.png', 'portalw_ogien.png', 'portal2_wiatr.png', 'portalw_wiatr.png', 'portal2_zielony.png', 'portalw_zielony.png'] }
   },
 
   // Wybuch bomb i garnków z prochem
@@ -359,132 +360,104 @@ const POSTACIE = {
   },
   // Krasnoludzki strażnik bramy Nerudii (NPC). mowi = gestykuluje, salut = salutuje halabardą
   straznik_nerudii: {
-    folder: 'assets/postacie/straznik_nerudii', patrzy: 'prawo', wysokosc: 171, skala: 0.62,
+    folder: 'assets/postacie/straznik_nerudii2', skalaObrazkow: 0.385, patrzy: 'prawo', wysokosc: 171, skala: 0.62, zywy: true,   // nowa grafika 18.12.2026 (stara: straznik_nerudii)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
-      mowi: ['mowi1.png', 'mowi2.png'],
-      salut: ['salut1.png'],
-      stoi: ['stoi1.png', 'stoi2.png']
+      stoi: ['stoi1.png'], chod: ['stoi1.png'], mowi: ['mowi1.png'], salut: ['salut1.png'], rozkaz: ['blok1.png']
     }
   },
   // Ondar Kamienna Broda — stary krasnoludzki mędrzec (NPC). mowi, kostur = unosi kostur, tablica = unosi kamienną tablicę
   ondar: {
-    folder: 'assets/postacie/ondar', patrzy: 'prawo', wysokosc: 174, skala: 0.6,
+    folder: 'assets/postacie/ondar2', skalaObrazkow: 0.375, patrzy: 'prawo', wysokosc: 174, skala: 0.6, zywy: true,
+    swiatlo: { mowi: [-82, -448, 70, '255,190,90'], kostur: [106, -540, 120, '255,190,90'], rozkaz: [106, -540, 100, '255,190,90'], tablica: [98, -335, 90, '255,200,110'] },   // nowa grafika 18.12.2026 (stara: ondar)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png'],
-      kostur: ['kostur1.png'],
-      mowi: ['mowi1.png', 'mowi2.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      tablica: ['tablica1.png']
+      stoi: ['stoi1.png'], chod: ['stoi1.png'], mowi: ['mowi1.png'], rozkaz: ['kostur1.png'], kostur: ['kostur1.png'], tablica: ['tablica1.png']
     }
   },
   // Kultysta Dzieci Ziemi — krasnolud rzucający kamieniami
   kultysta: {
-    folder: 'assets/postacie/kultysta', patrzy: 'prawo', wysokosc: 191, skala: 0.57, pocisk: 'glaz.png',
+    folder: 'assets/postacie/kultysta2', skalaObrazkow: 0.386, patrzy: 'prawo', wysokosc: 191, skala: 0.57, pocisk: 'glaz.png',   // nowa grafika 18.12.2026 (stara: kultysta)
     klatki: {
-      atak: ['atak1.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      zamach: ['zamach1.png'],
-      czar: ['czar1.png', 'czar2.png'],           // rzucanie bursztynowej osłony
-      oslona: ['oslona1.png', 'oslona2.png']      // sama osłona na sojuszniku (cała / pęknięta)
+      stoi: ['chod4.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      zamach: ['zamach1.png'], atak: ['rzut1.png'], powrot: ['rzut1.png', 'chod4.png'], czar: ['czar1.png'],
+      trafiony: ['chod4.png'], smierc: ['chod4.png', 'lezy1.png', 'lezy1.png'],
+      oslona: ['oslona1.png', 'oslona2.png']      // osłona na sojuszniku (cała / pęknięta)
     }
   },
   // Nawrócony wędrowiec — człowiek z przedmieść, którego sekta przeciągnęła na swoją stronę
   wedrowiec: {
-    folder: 'assets/postacie/wedrowiec', patrzy: 'prawo', wysokosc: 147, skala: 0.8, pocisk: 'glaz.png',
+    folder: 'assets/postacie/wedrowiec2', skalaObrazkow: 0.3525, patrzy: 'prawo', wysokosc: 147, skala: 0.8, pocisk: 'glaz.png',   // nowa grafika 18.12.2026 (stara: wedrowiec)
     klatki: {
-      atak: ['atak1.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png'],
-      zamach: ['zamach1.png'],
-      bieg: ['bieg1.png'],          // biegnie ukraść kulę zdrowia
-      podnosi: ['podnosi1.png'],    // podnosi kulę
-      ucieka: ['ucieka1.png']       // ucieka z kulą
+      stoi: ['bieg1.png'], chod: ['bieg1.png', 'bieg2.png', 'bieg3.png', 'bieg4.png'],
+      zamach: ['zamach1.png'], atak: ['rzut1.png'], powrot: ['rzut1.png', 'bieg1.png'],
+      bieg: ['bieg4.png'], podnosi: ['podnosi1.png'], ucieka: ['bieg4.png'],   // kradnie kulę zdrowia i ucieka
+      trafiony: ['bieg1.png'], smierc: ['podnosi1.png', 'lezy1.png', 'lezy1.png']
     }
   },
   // Odstępca — krasnoludzki górnik z kilofem, który przystał do sekty
   odstepca: {
-    folder: 'assets/postacie/odstepca', patrzy: 'prawo', wysokosc: 141, skala: 0.75,
+    folder: 'assets/postacie/odstepca2', skalaObrazkow: 0.328, patrzy: 'prawo', wysokosc: 141, skala: 0.75,   // nowa grafika 18.12.2026 (stara: odstepca)
     klatki: {
-      atak: ['atak1.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png'],
-      zamach: ['zamach1.png'],
-      kopiec: ['kopiec1.png', 'kopiec2.png'],   // ruchomy kopiec, gdy sunie pod ziemią
-      kopiec_wybuch: ['kopiec3.png'],          // ziemia wybucha tuż przed wyskokiem
-      kopanie: ['kopanie1.png', 'kopanie2.png', 'kopanie3.png'],   // zakopuje się
-      wyskok: ['wyskok1.png', 'atak1.png']                         // wyskakuje z ziemi i uderza
+      stoi: ['chod1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      zamach: ['zamach1.png'], atak: ['cios1.png'], powrot: ['cios1.png', 'chod1.png'], zakopuje: ['cios1.png'],
+      kopiec: ['kopiec1.png', 'kopiec2.png'], kopiec_wybuch: ['kopiec3.png'],   // sunie pod ziemią / ziemia wybucha
+      wyskok: ['wyskok1.png', 'cios1.png'],
+      trafiony: ['chod1.png'], smierc: ['cios1.png', 'lezy1.png', 'lezy1.png']
     }
   },
   // Mały żywiołak ziemi — sługa Matki Ziemi
   zywiolak: {
-    folder: 'assets/postacie/zywiolak', patrzy: 'prawo', wysokosc: 127, skala: 0.95,
+    folder: 'assets/postacie/zywiolak2', skalaObrazkow: 0.3175, patrzy: 'prawo', wysokosc: 127, skala: 0.95,   // nowa grafika 18.12.2026 (stara: zywiolak)
     klatki: {
-      atak: ['atak1.png', 'atak2.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png', 'chod6.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png', 'smierc5.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      trafiony: ['trafiony1.png', 'trafiony2.png'],
-      zamach: ['zamach1.png', 'zamach2.png']
+      stoi: ['chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      zamach: ['zamach1.png'], atak: ['uderz1.png'], powrot: ['uderz1.png', 'chod2.png'],
+      trafiony: ['peka1.png'], smierc: ['peka1.png', 'peka1.png', 'gruzy1.png', 'gruzy1.png']
     }
   },
   // Prorok Dzieci Ziemi (boss rozdziału 5). Faza 2: stoi_k = w kamiennym pancerzu, przemiana = zakładanie pancerza
   prorok: {
-    folder: 'assets/postacie/prorok', patrzy: 'prawo', wysokosc: 141, skala: 1.1,
+    folder: 'assets/postacie/prorok2', skalaObrazkow: 0.345, patrzy: 'prawo', wysokosc: 141, skala: 1.1,   // nowa grafika 18.12.2026 (stara: prorok)
     klatki: {
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png', 'chod6.png'],
-      ciecie: ['ciecie1.png', 'ciecie2.png', 'ciecie3.png'],
-      czar: ['czar1.png', 'czar2.png'],
-      promien: ['promien1.png'],
-      przemiana: ['przemiana1.png', 'przemiana2.png', 'przemiana3.png'],
-      przywolanie: ['przywolanie1.png', 'przywolanie2.png'],
-      smierc: ['smierc1.png', 'smierc2.png', 'smierc3.png', 'smierc4.png'],
-      stoi: ['stoi1.png', 'stoi2.png'],
-      stoi_k: ['stoi_k1.png', 'stoi_k2.png', 'stoi_k3.png', 'stoi_k4.png'],
-      trafiony: ['trafiony1.png'],
-      uderzenie: ['uderzenie1.png', 'uderzenie2.png', 'uderzenie3.png', 'uderzenie4.png'],
-      strop: ['strop1.png', 'strop2.png'],          // unosi kostur do stropu i uderza nim w ziemię (stalaktyty, kryształy)
-      zmeczony: ['zmeczony1.png', 'zmeczony2.png'], // kamienny pancerz: odpoczywa po tupnięciu (okno na kontrę)
+      stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'],
+      ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'], czar: ['zamach1.png'], promien: ['promien1.png'],
+      strop: ['gora1.png', 'ciecie1.png'], przywolanie: ['stoi1.png', 'gora1.png'],
+      przemiana: ['przem1.png', 'przem1.png', 'przem2.png'],
+      stoi_k: ['kam1.png'], uderzenie: ['kzamach1.png', 'kzamach1.png', 'kuderz1.png', 'kkleczy1.png'], zmeczony: ['kkleczy1.png'],   // Kamienny Pancerz
+      trafiony: ['stoi1.png'], smierc: ['kkleczy1.png', 'kkleczy1.png', 'lezy1.png', 'lezy1.png'],
       stalaktyt: ['stalaktyt.png'], gruz: ['gruz.png']
     }
   },
   // Odłamek żywiołaka — mały, szybki kawałek skały
   odlamek: {
-    folder: 'assets/postacie/odlamek', patrzy: 'prawo', wysokosc: 79, skala: 0.75,
+    folder: 'assets/postacie/odlamek2', skalaObrazkow: 0.3185, patrzy: 'prawo', wysokosc: 79, skala: 0.75,   // nowa grafika 18.12.2026 (stara: odlamek)
     klatki: {
-      stoi: ['stoi1.png', 'stoi2.png'],
-      chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png', 'chod5.png'],
-      zamach: ['zamach1.png'],
-      atak: ['atak1.png', 'atak2.png'],
-      smierc: ['smierc1.png']
+      stoi: ['bieg1.png'], chod: ['bieg1.png', 'bieg2.png'],
+      zamach: ['bieg2.png'], atak: ['skok1.png'], smierc: ['gruzy1.png']
     }
   },
   // Bursztynowy kryształ Proroka
   krysztal: {
-    folder: 'assets/postacie/krysztal', patrzy: 'prawo', wysokosc: 118, skala: 0.8,
-    klatki: { stoi: ['stoi1.png'], pekniety: ['pekniety1.png'], smierc: ['smierc1.png'] }
+    folder: 'assets/postacie/krysztal2', skalaObrazkow: 0.3, patrzy: 'prawo', wysokosc: 118, skala: 0.8,   // nowa grafika 18.12.2026 (stara: krysztal)
+    klatki: {
+      stoi: ['stoi1.png'], pekniety: ['pekniety1.png'], smierc: ['pekniety1.png']
+    }
   }
   ,
   // Thorvald Żelaznooki — król Nerudii (żelazna opaska na lewym oku)
   thorvald: {
-    folder: 'assets/postacie/thorvald', patrzy: 'prawo', wysokosc: 172, skala: 0.66,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi2.png'], wita: ['wita1.png'], toast: ['toast1.png'], rozkaz: ['rozkaz1.png'] }
+    folder: 'assets/postacie/thorvald2', skalaObrazkow: 0.378, patrzy: 'prawo', wysokosc: 172, skala: 0.66, zywy: true,   // nowa grafika 18.12.2026 (stara: thorvald)
+    klatki: { stoi: ['stoi1.png'], chod: ['stoi1.png'], mowi: ['mowi1.png'], wita: ['mowi1.png'], toast: ['toast1.png'], rozkaz: ['rozkaz1.png'] }
   },
   // Ołtarz Matki Ziemi (rekwizyt w obronie Rozdziału 6): uśpiony → budzi się → aktywny
   oltarz: {
-    folder: 'assets/postacie/oltarz', patrzy: 'prawo', wysokosc: 232, skala: 1,
-    klatki: { uspiony: ['uspiony1.png'], budzi: ['budzi1.png'], aktywny: ['aktywny1.png'], stoi: ['aktywny1.png'] }
+    folder: 'assets/postacie/oltarz2', skalaObrazkow: 0.6, patrzy: 'prawo', wysokosc: 232, skala: 1,   // nowa grafika 18.12.2026 (stara: oltarz)
+    klatki: { uspiony: ['uspiony1.png'], budzi: ['budzi1.png'], aktywny: ['aktywny1.png'], puls: ['puls1.png'], stoi: ['aktywny1.png'] }
   },
   // Aranshe — Matka Ziemia (scena końcowa Rozdziału 6). wylania = wyłania się z ziemi (grane raz: 'wylania!')
   aranshe: {
-    folder: 'assets/postacie/aranshe', patrzy: 'prawo', wysokosc: 326, skala: 1, tempoRaz: 2.5, cienSkala: 2, poswiata: 'rgba(255,170,60,.22)',
-    klatki: { wylania: ['wylania1.png', 'wylania2.png', 'wylania3.png'], stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png', 'stoi1.png'], gniew: ['gniew1.png'], portal: ['portal1.png'] }
+    folder: 'assets/postacie/aranshe2', skalaObrazkow: 0.465, patrzy: 'prawo', wysokosc: 326, skala: 1, zywy: true, tempoRaz: 2.5, cienSkala: 2, poswiata: 'rgba(255,170,60,.22)',
+    swiatlo: { gniew: [10, -330, 190, '255,175,70'], portal: [170, -480, 90, '255,190,90'] },   // nowa grafika 18.12.2026 (stara: aranshe)
+    klatki: { stoi: ['stoi1.png'], mowi: ['mowi1.png'], gniew: ['gniew1.png'], portal: ['portal1.png'],
+      wylania: ['wylania1.png', 'wylania2.png', 'wylania3.png', 'wylania4.png'] }
   }
   ,
   // ===== Rozdział 7: Wymiar Żywiołów =====

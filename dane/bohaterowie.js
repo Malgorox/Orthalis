@@ -118,7 +118,9 @@ BOHATEROWIE.matrox = {
     obrazenia: ['assets/dzwieki/matrox/obrazenia-1.ogg', 'assets/dzwieki/matrox/obrazenia-2.ogg'],
     smierc: 'assets/dzwieki/matrox/smierc.ogg',
     skok: ['assets/dzwieki/matrox/skok-1.ogg', 'assets/dzwieki/matrox/skok-2.ogg', 'assets/dzwieki/matrox/skok-3.ogg'],
-    ladowanie: 'assets/dzwieki/matrox/ladowanie.ogg'
+    ladowanie: 'assets/dzwieki/matrox/ladowanie.ogg',
+    kroki: ['assets/dzwieki/matrox/kroki-1.ogg', 'assets/dzwieki/matrox/kroki-2.ogg', 'assets/dzwieki/matrox/kroki-3.ogg', 'assets/dzwieki/matrox/kroki-4.ogg'],   // ciche, miękkie kroki w skórzanych butach
+    krokiTempo: 0.475
   },
   umiejetnosci: {
     Q: { nazwa: 'Cięcie sztyletami', typ: 'kombo', obrazenia: 15, odnowienie: 0.28,
