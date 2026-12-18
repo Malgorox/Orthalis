@@ -180,7 +180,7 @@ const POSTACIE = {
       pchniecie: ['pchniecie_stal.png', 'pchniecie_fiolet.png', 'pchniecie_jad.png'], bestie: ['pazury.png', 'kly_gora.png', 'kly_dol.png', 'ogon.png'],
       dym: ['dym1.png', 'dym2.png', 'dym3.png', 'dym4.png'], matrox: ['blysk.png', 'iks1.png', 'iks2.png'],
       falak: ['falak1.png', 'falak2.png', 'falak3.png', 'falak4.png'], dymk: ['dymk1.png', 'dymk2.png', 'dymk3.png', 'dymk4.png'],
-      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'], ziemia: ['krater1.png', 'kolcek.png', 'promienz.png'], falaz: ['falaz1.png', 'falaz2.png', 'falaz3.png', 'falaz4.png'], oltarz: ['wyrwa1.png', 'slupz.png'], woda: ['rozprysk.png', 'ciecie_woda.png', 'zanik_woda.png'],
+      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'], ziemia: ['krater1.png', 'kolcek.png', 'promienz.png'], falaz: ['falaz1.png', 'falaz2.png', 'falaz3.png', 'falaz4.png'], oltarz: ['wyrwa1.png', 'slupz.png'], woda: ['rozprysk.png', 'ciecie_woda.png', 'zanik_woda.png'], dymw: ['dymw1.png', 'dymw2.png', 'dymw3.png', 'dymw4.png', '../chmurnik2/rozwiany1.png'],
       portal: ['portal1_bursztyn.png', 'portal2_bursztyn.png', 'portalw_bursztyn.png', 'portal2_arkana.png', 'portalw_arkana.png', 'portal2_woda.png', 'portalw_woda.png', 'portal2_ogien.png', 'portalw_ogien.png', 'portal2_wiatr.png', 'portalw_wiatr.png', 'portal2_zielony.png', 'portalw_zielony.png'] }
   },
 
@@ -491,8 +491,8 @@ const POSTACIE = {
   rekwizyty: { folder: 'assets/postacie/rekwizyty', patrzy: 'prawo', wysokosc: 195, skala: 1,
     klatki: { filar: ['../rekwizyty2/filar.png'], filar_peka: ['../rekwizyty2/filar_peka.png'], rumosz: ['../rekwizyty2/rumosz.png'], glaz: ['../rekwizyty2/glaz.png'], banka: ['../rekwizyty2/banka.png'], kaluza: ['../rekwizyty2/kaluza.png'], fala: ['../rekwizyty2/fala.png'], tafla: ['../rekwizyty2/tafla.png'], stoi: ['../rekwizyty2/filar.png'],
               // Rozdział 8: ogień i wiatr
-              slup_ognia: ['slup_ognia.png'], szczelina: ['szczelina.png'], lawa: ['lawa.png'], kula_ognia: ['kula_ognia.png'], plomienie: ['plomienie.png'],
-              tornado: ['tornado.png'], sciana_burzy: ['sciana_burzy.png'], strzala_wiatru: ['strzala_wiatru.png'], piorun: ['piorun.png'],
+              slup_ognia: ['../rekwizyty2/slup1.png', '../rekwizyty2/slup2.png'], szczelina: ['../rekwizyty2/szczelina.png'], lawa: ['../rekwizyty2/lawa1.png', '../rekwizyty2/lawa2.png'], kula_ognia: ['../rekwizyty2/kula_ognia.png'], plomienie: ['../rekwizyty2/plomienie.png'],
+              tornado: ['../rekwizyty2/tornado1.png', '../rekwizyty2/tornado2.png'], sciana_burzy: ['../rekwizyty2/sciana1.png', '../rekwizyty2/sciana2.png'], strzala_wiatru: ['../rekwizyty2/smuga.png'], piorun: ['../rekwizyty2/piorun.png'],
               // Rozdział 9: stocznia w Brennie
               wiadro: ['wiadro.png'], smola: ['smola.png'], smola_plonie: ['smola_plonie.png'], pochodnia: ['pochodnia.png'], lancuch: ['lancuch.png'], runa: ['runa.png'],
               kotwica: ['kotwica.png'], kotwica_peka: ['kotwica_peka.png'], kotwica_zniszczona: ['kotwica_zniszczona.png'], bariera: ['bariera.png'], klatka: ['klatka.png'],
@@ -503,28 +503,28 @@ const POSTACIE = {
               siec_lot: ['siec_lot.png'], siec_kokon: ['siec_kokon.png'], siec_rozcieta: ['siec_rozcieta.png'], pieczec: ['pieczec.png'], pieczec_gasnie: ['pieczec_gasnie.png'] } }
   ,
   // ===== Rozdział 8: Próby Ognia i Wiatru =====
-  salamandra: { folder: 'assets/postacie/salamandra', skalaObrazkow: 0.55, patrzy: 'prawo', wysokosc: 100, skala: 1, cienSkala: 1.6,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['bieg1.png', 'bieg2.png', 'bieg3.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], smierc: ['smierc1.png'] } },
-  iskrzak: { folder: 'assets/postacie/iskrzak', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 70, skala: 1, poswiata: 'rgba(255,150,40,.25)',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], bieg: ['bieg1.png', 'bieg2.png'], zar: ['zar1.png'], wybuch: ['wybuch1.png'], smierc: ['smierc1.png'] } },
-  zarowiec: { folder: 'assets/postacie/zarowiec', skalaObrazkow: 0.55, patrzy: 'prawo', wysokosc: 159, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png', 'zamach2.png'], atak: ['atak1.png'], rozgrzany: ['rozgrzany1.png'], wybuch: ['wybuch1.png'], smierc: ['smierc1.png'] } },
-  wichrzyk: { folder: 'assets/postacie/wichrzyk', skalaObrazkow: 0.5, patrzy: 'lewo', wysokosc: 106, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png', 'stoi3.png'], chod: ['stoi1.png', 'stoi2.png', 'stoi3.png'], zamach: ['wdech1.png'], atak: ['podmuch1.png'], wdech: ['wdech1.png'], podmuch: ['podmuch1.png'], smierc: ['smierc1.png'] } },
-  harpia: { folder: 'assets/postacie/harpia', skalaObrazkow: 0.5, patrzy: 'lewo', wysokosc: 86, skala: 1,
-    klatki: { stoi: ['laduje1.png'], chod: ['lot1.png', 'nurkuje1.png'], lot: ['lot1.png', 'nurkuje1.png'], nurkuje: ['lot2.png'], laduje: ['laduje1.png'], zamach: ['laduje1.png'], atak: ['atak1.png'], smierc: ['smierc1.png'] } },
-  chmurnik: { folder: 'assets/postacie/chmurnik', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 74, skala: 1, cienSkala: .6,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['stoi1.png', 'stoi2.png'], laduje: ['laduje1.png'], piorun: ['piorun1.png'], trafiony: ['deszcz1.png'], smierc: ['smierc1.png'] } },
+  salamandra: { folder: 'assets/postacie/salamandra2', skalaObrazkow: 0.72, patrzy: 'prawo', wysokosc: 100, skala: 1, cienSkala: 1.6,   // nowa grafika 18.12.2026 (stara: salamandra)
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'stoi1.png'], smierc: ['lezy1.png'] } },
+  iskrzak: { folder: 'assets/postacie/iskrzak2', skalaObrazkow: 0.27, patrzy: 'prawo', wysokosc: 70, skala: 1, poswiata: 'rgba(255,150,40,.25)',   // nowa grafika 18.12.2026 (stara: iskrzak)
+    klatki: { stoi: ['bieg1.png'], chod: ['bieg1.png', 'bieg2.png'], bieg: ['bieg1.png', 'bieg2.png'], zar: ['zar1.png'], smierc: ['lezy1.png'] } },
+  zarowiec: { folder: 'assets/postacie/zarowiec2', skalaObrazkow: 0.335, patrzy: 'prawo', wysokosc: 159, skala: 1,   // nowa grafika 18.12.2026 (stara: zarowiec)
+    klatki: { stoi: ['chod1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod1.png'], rozgrzany: ['zar1.png'], wybuch: ['zar1.png'], smierc: ['lezy1.png'] } },
+  wichrzyk: { folder: 'assets/postacie/wichrzyk2', skalaObrazkow: 0.31, patrzy: 'prawo', wysokosc: 106, skala: 1,   // nowa grafika 18.12.2026 (stara: wichrzyk)
+    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['stoi1.png', 'stoi2.png'], zamach: ['wdech1.png'], atak: ['podmuch1.png'], powrot: ['podmuch1.png', 'stoi1.png'], wdech: ['wdech1.png'], podmuch: ['podmuch1.png'] } },
+  harpia: { folder: 'assets/postacie/harpia2', skalaObrazkow: 0.34, patrzy: 'prawo', wysokosc: 86, skala: 1,   // nowa grafika 18.12.2026 (stara: harpia)
+    klatki: { stoi: ['siedzi1.png'], chod: ['lot1.png', 'lot2.png'], lot: ['lot1.png', 'lot2.png'], nurkuje: ['nurk1.png'], laduje: ['siedzi1.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'siedzi1.png'], smierc: ['lezy1.png'] } },
+  chmurnik: { folder: 'assets/postacie/chmurnik2', skalaObrazkow: 0.35, patrzy: 'prawo', wysokosc: 74, skala: 1, cienSkala: .6,   // nowa grafika 18.12.2026 (stara: chmurnik)
+    klatki: { stoi: ['stoi1.png'], chod: ['stoi1.png'], laduje: ['laduje1.png'], piorun: ['piorun1.png'], trafiony: ['laduje1.png'] } },
   // Awatar Ognia: feniks = lot w III fazie, jajo = jajo z popiołu (odrodzenie)
-  awatar_ognia: { folder: 'assets/postacie/awatar_ognia', patrzy: 'prawo', wysokosc: 262, skala: 1, poswiata: 'rgba(255,120,40,.18)',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['stoi1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'], rzut: ['rzut1.png'],
-              kule: ['zamach1.png', 'rzut1.png'], slupy: ['zamach1.png', 'uderzenie1.png'], lawa: ['zamach1.png', 'uderzenie1.png'], uderzenie: ['uderzenie1.png'],
-              przemiana: ['przemiana1.png'], feniks: ['feniks1.png', 'feniks2.png'], nurkuje: ['nurkuje1.png'], zmeczony: ['przemiana1.png'], jajo: ['jajo1.png', 'jajo2.png'], smierc: ['smierc1.png'] } },
+  awatar_ognia: { folder: 'assets/postacie/awatar_ognia2', skalaObrazkow: 0.56, patrzy: 'prawo', wysokosc: 262, skala: 1, poswiata: 'rgba(255,120,40,.18)',   // nowa grafika 18.12.2026 (stara: awatar_ognia)
+    klatki: { stoi: ['chod1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], trafiony: ['chod1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'ciecie1.png', 'ciecie1.png'], rzut: ['rzut1.png'],
+              kule: ['zamach1.png', 'rzut1.png'], slupy: ['zamach1.png', 'uderz1.png'], lawa: ['zamach1.png', 'uderz1.png'], uderzenie: ['uderz1.png'],
+              przemiana: ['przem1.png'], feniks: ['feniks1.png', 'feniks2.png'], nurkuje: ['nurk1.png'], zmeczony: ['przem1.png'], jajo: ['jajo1.png', 'jajo2.png'], smierc: ['jajo2.png', 'popiol1.png', 'popiol1.png'] } },
   // Awatar Wiatru: znika/pojawia = teleport w podmuchu, oko = oko burzy (II faza)
-  awatar_wiatru: { folder: 'assets/postacie/awatar_wiatru', patrzy: 'prawo', wysokosc: 251, skala: 1, poswiata: 'rgba(210,230,255,.15)',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['trafiony1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'pchniecie1.png', 'pchniecie1.png'],
-              znika: ['znika1.png'], pojawia: ['pojawia1.png'], pchniecie: ['pchniecie1.png'], wiatr: ['pojawia1.png'], tornada: ['tornado1.png'], pioruny: ['piorun1.png'],
-              oko: ['oko1.png'], zmeczony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
+  awatar_wiatru: { folder: 'assets/postacie/awatar_wiatru2', skalaObrazkow: 0.56, patrzy: 'prawo', wysokosc: 251, skala: 1, poswiata: 'rgba(210,230,255,.15)',   // nowa grafika 18.12.2026 (stara: awatar_wiatru)
+    klatki: { stoi: ['chod1.png', 'chod2.png', 'chod3.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png'], trafiony: ['zmeczony1.png'], zamach: ['zamach1.png'], ciecie: ['zamach1.png', 'pchniecie1.png', 'pchniecie1.png'],
+              znika: ['znika1.png'], pojawia: ['pojawia1.png'], pchniecie: ['pchniecie1.png'], wiatr: ['czaruje1.png'], tornada: ['czaruje1.png'], pioruny: ['czaruje1.png'],
+              oko: ['oko1.png'], zmeczony: ['zmeczony1.png'], smierc: ['znika1.png', 'lezy1.png', 'lezy1.png'] } },
   // ===== Rozdział 9: Łańcuchy żywiołów =====
   // Nadina — krasnoludzka czarodziejka wody (sojuszniczka; klatki przygotowane pod przyszłą grywalną postać)
   // Rozdział 10: grywalna — bieg (4 klatki), skok, spadanie, śmierć, Lodowy odłamek, Lodowe więzienie, Lodowy ślizg, Lecząca mgła
