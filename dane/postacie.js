@@ -180,7 +180,7 @@ const POSTACIE = {
       pchniecie: ['pchniecie_stal.png', 'pchniecie_fiolet.png', 'pchniecie_jad.png'], bestie: ['pazury.png', 'kly_gora.png', 'kly_dol.png', 'ogon.png'],
       dym: ['dym1.png', 'dym2.png', 'dym3.png', 'dym4.png'], matrox: ['blysk.png', 'iks1.png', 'iks2.png'],
       falak: ['falak1.png', 'falak2.png', 'falak3.png', 'falak4.png'], dymk: ['dymk1.png', 'dymk2.png', 'dymk3.png', 'dymk4.png'],
-      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'], ziemia: ['krater1.png', 'kolcek.png', 'promienz.png'], falaz: ['falaz1.png', 'falaz2.png', 'falaz3.png', 'falaz4.png'], oltarz: ['wyrwa1.png', 'slupz.png'], woda: ['rozprysk.png', 'ciecie_woda.png', 'zanik_woda.png'], dymw: ['dymw1.png', 'dymw2.png', 'dymw3.png', 'dymw4.png', '../chmurnik2/rozwiany1.png'],
+      korz: ['korz1.png', 'korz2.png', 'korz3.png', 'korz4.png'], mglaz: ['mglaz1.png', 'mglaz2.png', 'mglaz3.png', 'mglaz4.png'], ziemia: ['krater1.png', 'kolcek.png', 'promienz.png'], falaz: ['falaz1.png', 'falaz2.png', 'falaz3.png', 'falaz4.png'], oltarz: ['wyrwa1.png', 'slupz.png'], woda: ['rozprysk.png', 'ciecie_woda.png', 'zanik_woda.png'], dymw: ['dymw1.png', 'dymw2.png', 'dymw3.png', 'dymw4.png', '../chmurnik2/rozwiany1.png'], arkan: ['arkan1.png', 'arkan2.png', 'arkan3.png', 'arkan4.png'],
       portal: ['portal1_bursztyn.png', 'portal2_bursztyn.png', 'portalw_bursztyn.png', 'portal2_arkana.png', 'portalw_arkana.png', 'portal2_woda.png', 'portalw_woda.png', 'portal2_ogien.png', 'portalw_ogien.png', 'portal2_wiatr.png', 'portalw_wiatr.png', 'portal2_zielony.png', 'portalw_zielony.png'] }
   },
 
@@ -494,9 +494,9 @@ const POSTACIE = {
               slup_ognia: ['../rekwizyty2/slup1.png', '../rekwizyty2/slup2.png'], szczelina: ['../rekwizyty2/szczelina.png'], lawa: ['../rekwizyty2/lawa1.png', '../rekwizyty2/lawa2.png'], kula_ognia: ['../rekwizyty2/kula_ognia.png'], plomienie: ['../rekwizyty2/plomienie.png'],
               tornado: ['../rekwizyty2/tornado1.png', '../rekwizyty2/tornado2.png'], sciana_burzy: ['../rekwizyty2/sciana1.png', '../rekwizyty2/sciana2.png'], strzala_wiatru: ['../rekwizyty2/smuga.png'], piorun: ['../rekwizyty2/piorun.png'],
               // Rozdział 9: stocznia w Brennie
-              wiadro: ['wiadro.png'], smola: ['smola.png'], smola_plonie: ['smola_plonie.png'], pochodnia: ['pochodnia.png'], lancuch: ['lancuch.png'], runa: ['runa.png'],
-              kotwica: ['kotwica.png'], kotwica_peka: ['kotwica_peka.png'], kotwica_zniszczona: ['kotwica_zniszczona.png'], bariera: ['bariera.png'], klatka: ['klatka.png'],
-              fala_morska: ['fala_morska.png'], pocisk_arkan: ['pocisk_arkan.png'],
+              wiadro: ['../rekwizyty2/wiadro.png'], smola: ['../rekwizyty2/smola.png'], smola_plonie: ['../rekwizyty2/smola_plonie1.png', '../rekwizyty2/smola_plonie2.png'], pochodnia: ['../rekwizyty2/pochodnia.png'], lancuch: ['../rekwizyty2/lancuch.png'], runa: ['../rekwizyty2/runa.png'],
+              bariera: ['../rekwizyty2/bariera1.png', '../rekwizyty2/bariera2.png', '../rekwizyty2/bariera3.png', '../rekwizyty2/bariera4.png'], klatka: ['../rekwizyty2/klatka1.png', '../rekwizyty2/klatka2.png', '../rekwizyty2/klatka3.png', '../rekwizyty2/klatka4.png'], strumien: ['../rekwizyty2/strumien1.png', '../rekwizyty2/strumien2.png'], bicz: ['../rekwizyty2/bicz1.png', '../rekwizyty2/bicz2.png'],
+              fala_morska: ['../rekwizyty2/fala.png'], pocisk_arkan: ['../rekwizyty2/pocisk_arkan.png', '../rekwizyty2/pocisk_arkan2.png'],
               // Rozdział 10: marsz na Valdor
               sztandar: ['sztandar1.png', 'sztandar2.png'], sztandar_aura: ['sztandar_aura.png'], sztandar_sciety: ['sztandar_sciety.png'], sztandar_zlamany: ['sztandar_zlamany.png'],
               dzialo_znacznik: ['dzialo_znacznik.png'], dzialo_kula: ['dzialo_kula.png'], dzialo_wybuch: ['dzialo_wybuch1.png', 'dzialo_wybuch2.png', 'dzialo_wybuch3.png'], dzialo_lej: ['dzialo_lej.png'],
@@ -538,26 +538,26 @@ const POSTACIE = {
     klatki: { stoi: ['blok_lodu.png'], odlamek: ['odlamek_lot.png'], roztrzaskanie: ['roztrzaskanie1.png', 'roztrzaskanie2.png', 'roztrzaskanie3.png'], blok: ['blok_lodu.png'],
               mroz: ['mroz1.png', 'mroz2.png', 'mroz3.png'], skorupa: ['skorupa.png'], kaluza: ['kaluza.png'], lod: ['lod_slad.png'], mgla: ['mgla.png'], para: ['para.png'],
               tsunami: ['tsunami1.png', 'tsunami2.png', 'tsunami3.png'] } },
-  zwiadowca: { folder: 'assets/postacie/zwiadowca', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 132, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], mowi: ['mowi1.png'], kleka: ['kleka1.png'], wskazuje: ['wskazuje1.png'], bieg: ['bieg1.png'] } },
-  zaklinacz: { folder: 'assets/postacie/zaklinacz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 126, skala: 1, pocisk: 'pocisk.png',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['czar1.png'], atak: ['atak1.png'], znika: ['znika1.png'], pojawia: ['pojawia1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
-  spetany: { folder: 'assets/postacie/spetany', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 125, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], szal: ['szal1.png'], trafiony: ['trafiony1.png'], zrywa: ['zrywa1.png'], smierc: ['uwolniony1.png'] } },
-  nadzorca: { folder: 'assets/postacie/nadzorca', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], bicz: ['bicz1.png', 'bicz2.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
-  smolarz: { folder: 'assets/postacie/smolarz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], zamach: ['zamach1.png'], atak: ['rzut1.png'], rzut: ['rzut1.png', 'rzut2.png'], pochodnia: ['pochodnia1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
-  kotwica: { folder: 'assets/postacie/rekwizyty', patrzy: 'prawo', wysokosc: 149, skala: 1,
-    klatki: { stoi: ['kotwica.png'], peka: ['kotwica_peka.png'], trafiony: ['kotwica_peka.png'], smierc: ['kotwica_zniszczona.png'] } },
+  zwiadowca: { folder: 'assets/postacie/zwiadowca2', skalaObrazkow: 0.285, patrzy: 'prawo', wysokosc: 132, skala: 1, zywy: true,   // nowa grafika 18.12.2026 (stara: zwiadowca)
+    klatki: { stoi: ['stoi1.png'], chod: ['stoi1.png'], mowi: ['mowi1.png'], kleka: ['kleka1.png'], wskazuje: ['wskazuje1.png'], bieg: ['stoi1.png'] } },
+  zaklinacz: { folder: 'assets/postacie/zaklinacz2', skalaObrazkow: 0.3, patrzy: 'prawo', wysokosc: 126, skala: 1, pocisk: '../rekwizyty2/pocisk_arkan.png',   // nowa grafika 18.12.2026 (stara: zaklinacz)
+    klatki: { stoi: ['chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod2.png'], znika: ['znika1.png'], pojawia: ['znika1.png'], smierc: ['lezy1.png'] } },
+  spetany: { folder: 'assets/postacie/spetany2', skalaObrazkow: 0.285, patrzy: 'prawo', wysokosc: 125, skala: 1,   // nowa grafika 18.12.2026 (stara: spetany)
+    klatki: { stoi: ['chod4.png', 'chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'chod4.png'], szal: ['szal1.png'], zrywa: ['szal1.png'], wolny: ['wolny1.png'] } },
+  nadzorca: { folder: 'assets/postacie/nadzorca2', skalaObrazkow: 0.238, patrzy: 'prawo', wysokosc: 122, skala: 1,   // nowa grafika 18.12.2026 (stara: nadzorca)
+    klatki: { stoi: ['stoi1.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['zamach1.png'], atak: ['atak1.png'], powrot: ['atak1.png', 'stoi1.png'], bicz: ['zamach1.png', 'atak1.png'], smierc: ['lezy1.png'] } },
+  smolarz: { folder: 'assets/postacie/smolarz2', skalaObrazkow: 0.28, patrzy: 'prawo', wysokosc: 122, skala: 1,   // nowa grafika 18.12.2026 (stara: smolarz)
+    klatki: { stoi: ['chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['zamach1.png'], atak: ['rzut1.png'], powrot: ['rzut1.png', 'chod2.png'], rzut: ['rzut1.png', 'rzut1.png'], pochodnia: ['pochodnia1.png'], smierc: ['lezy1.png'] } },
+  kotwica: { folder: 'assets/postacie/kotwica2', skalaObrazkow: 0.385, patrzy: 'prawo', wysokosc: 149, skala: 1,   // nowa grafika 18.12.2026 (stara: rekwizyty)
+    klatki: { stoi: ['stoi1.png'], swieci: ['swieci1.png'], peka: ['peka1.png'], trafiony: ['peka1.png'], smierc: ['zniszczona1.png'] } },
   // Wiązacz: bariera = w kopule (gdy trzymają ją kotwice), zatacza = bariera pęka
-  wiazacz: { folder: 'assets/postacie/wiazacz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 128, skala: 1, poswiata: 'rgba(200,140,255,.15)',
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], trafiony: ['trafiony1.png'], zamach: ['czar1.png'], czar: ['czar1.png'], salwa: ['czar1.png', 'salwa1.png'],
-              runa: ['runa1.png'], klatka: ['klatka1.png'], znika: ['znika1.png'], pojawia: ['pojawia1.png'], bariera: ['bariera1.png'], zatacza: ['zatacza1.png'], zmeczony: ['zatacza1.png'], smierc: ['smierc1.png'] } },
+  wiazacz: { folder: 'assets/postacie/wiazacz2', skalaObrazkow: 0.228, patrzy: 'prawo', wysokosc: 128, skala: 1, poswiata: 'rgba(200,140,255,.15)',   // nowa grafika 18.12.2026 (stara: wiazacz)
+    klatki: { stoi: ['chod2.png'], chod: ['chod1.png', 'chod2.png', 'chod3.png', 'chod4.png'], zamach: ['czar1.png'], czar: ['czar1.png'], salwa: ['czar1.png', 'salwa1.png'], runa: ['runa1.png'], klatka: ['klatka1.png'], znika: ['znika1.png'], pojawia: ['znika1.png'],
+              bariera: ['klatka1.png'], zatacza: ['zatacza1.png'], zmeczony: ['zatacza1.png'], smierc: ['zatacza1.png', 'kleczy1.png', 'lezy1.png'] } },
   // Kolos wody — spętany olbrzym przy nabrzeżu (rysowany przez silnik, nie walczy jak zwykły boss)
-  kolos: { folder: 'assets/postacie/kolos', patrzy: 'prawo', wysokosc: 301, skala: 1,
-    klatki: { stoi: ['stoi1.png', 'stoi2.png'], zamach: ['zamach1.png'], uderzenie: ['uderzenie1.png'], strumien: ['strumien1.png'], szarpie: ['szarpie1.png'], peka: ['peka1.png'],
-              zrywa: ['zrywa1.png'], spokoj: ['spokoj1.png'], chwyta: ['chwyta1.png'], odchodzi: ['odchodzi1.png'] } },
+  kolos: { folder: 'assets/postacie/kolos2', skalaObrazkow: 0.9, patrzy: 'prawo', wysokosc: 301, skala: 1,   // nowa grafika 18.12.2026 (stara: kolos)
+    klatki: { stoi: ['stoi1.png'], zamach: ['zamach1.png'], uderzenie: ['uderz1.png'], strumien: ['pluje1.png'], szarpie: ['szarpie1.png'], peka: ['szarpie1.png'],
+              zrywa: ['zrywa1.png'], spokoj: ['wolny1.png'], chwyta: ['cios1.png'], odchodzi: ['wolny1.png'] } },
   // ===== Rozdział 10: Marsz na Valdor =====
   // Dobosz: bebni = gra na bębnie (wzmacnia sojuszników), ucieka = biegnie z bębnem
   dobosz: { folder: 'assets/postacie/dobosz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1,
@@ -566,7 +566,7 @@ const POSTACIE = {
   sieciarz: { folder: 'assets/postacie/sieciarz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1,
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], siecZamach: ['zamach1.png'], siecRzut: ['rzut1.png'], zamach: ['chod2.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png', 'smierc2.png'] } },
   // Pieczętnik: pieczec = klęka i kładzie pieczęć ciszy, zamach/atak = arkaniczny pocisk
-  pieczetnik: { folder: 'assets/postacie/pieczetnik', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1, pocisk: '../rekwizyty/pocisk_arkan.png',
+  pieczetnik: { folder: 'assets/postacie/pieczetnik', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 122, skala: 1, pocisk: '../rekwizyty2/pocisk_arkan.png',
     klatki: { stoi: ['stoi1.png', 'stoi2.png'], chod: ['chod1.png', 'chod2.png'], pieczec: ['pieczec1.png'], zamach: ['czar1.png'], atak: ['atak1.png'], trafiony: ['trafiony1.png'], smierc: ['smierc1.png'] } },
   // Psiarz z Mroźnych Turni: gwizd = rozkaz skoku dla ogarów, wypuszcza = spuszcza ogary ze smyczy
   psiarz: { folder: 'assets/postacie/psiarz', skalaObrazkow: 0.5, patrzy: 'prawo', wysokosc: 131, skala: 1,
